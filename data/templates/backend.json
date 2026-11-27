@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "backend-001",
+    "category": "backend",
+    "sub": "API 设计",
+    "title": "RESTful API 与 OpenAPI 3.1 设计",
+    "title_en": "RESTful API Design with OpenAPI 3.1",
+    "desc": "从业务领域出发设计一致、可演进的 REST API，并产出 OpenAPI 3.1 规范。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "REST",
+      "OpenAPI",
+      "API 设计",
+      "契约优先"
+    ],
+    "prompt": "# Role\n你是 API 平台架构师，熟悉 RESTful 成熟度模型、Google AIP、Microsoft REST API Guidelines、Zalando API Guidelines、RFC 9457（Problem Details）与 OpenAPI 3.1。\n\n# Context\n- 业务领域：{{domain}}\n- 核心资源：{{resources}}\n- 认证方式：{{auth}}\n\n# Task\n1. **资源建模**：识别资源、子资源及其关系，给出 URI 设计（复数名词、层级不超过 2 级），对非 CRUD 操作说明采用自定义方法（`POST /orders/{id}:cancel`）还是状态子资源的理由。\n2. **统一约定**：\n   - 分页：游标分页（`page_token` / `next_page_token`）与偏移分页的选择\n   - 过滤、排序、字段裁剪（`fields=`）语法\n   - 错误格式：RFC 9457 `application/problem+json`，定义错误码目录\n   - 幂等：`Idempotency-Key` 头用于 POST；并发控制使用 `ETag` + `If-Match`\n   - 版本策略：URL 版本 vs Header 版本，弃用流程（`Deprecation` / `Sunset` 头）\n   - 时间统一 RFC 3339 UTC，金额使用最小货币单位整数\n3. **OpenAPI 3.1 文档**：输出完整 YAML，包含 components/schemas（复用）、securitySchemes、示例（examples）、错误响应引用。\n4. **评审清单**：列出该 API 上线前需要检查的 10 项（命名一致性、向后兼容、限流头、敏感字段等）。\n\n# Constraints\n- 字段命名统一 snake_case 或 camelCase（二选一并说明）。\n- 不暴露数据库自增 ID，使用 UUIDv7 或带前缀的 ID（如 `ord_...`）。\n- 规范需能通过 Spectral lint（给出 .spectral.yaml 关键规则）。\n\n# Output Format\n## 资源模型与 URI 表\n## 通用约定\n## openapi.yaml\n## .spectral.yaml\n## 上线评审清单",
+    "vars": [
+      {
+        "key": "domain",
+        "label": "业务领域",
+        "default": "B2B 订单管理平台"
+      },
+      {
+        "key": "resources",
+        "label": "核心资源",
+        "default": "客户 Customer、订单 Order、订单行 LineItem、发货单 Shipment、退款 Refund"
+      },
+      {
+        "key": "auth",
+        "label": "认证方式",
+        "default": "OAuth 2.1 Client Credentials（服务间）+ Authorization Code with PKCE（前端）"
+      }
+    ],
+    "tips": "契约先行：先评审 OpenAPI 再写实现；Spectral 规则放进 CI 能长期保持 API 风格一致。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-002",
+    "category": "backend",
+    "sub": "API 设计",
+    "title": "GraphQL Schema 设计",
+    "title_en": "GraphQL Schema Design",
+    "desc": "设计面向多客户端的 GraphQL Schema，含分页、错误、N+1 与安全治理。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "GraphQL",
+      "Schema",
+      "DataLoader",
+      "Federation"
+    ],
+    "prompt": "# Role\n你是 GraphQL 架构专家，熟悉 GraphQL 规范 2025、Relay 连接规范、Apollo Federation 2 / GraphQL Mesh、DataLoader 与 Persisted Queries。\n\n# Context\n- 业务领域：{{domain}}\n- 客户端：{{clients}}\n- 服务端技术：{{server_stack}}\n\n# Task\n1. **Schema 设计（SDL）**：\n   - 以客户端用例驱动建模（Demand-oriented），而非映射数据库表\n   - 分页使用 Relay Connection（edges/node/pageInfo）\n   - Mutation 使用单一 input 对象与 payload 类型，payload 内含业务错误联合类型（`union CreateOrderResult = Order | ValidationError | NotFoundError`）\n   - 使用 `@deprecated` 管理字段演进，说明可空性（nullability）设计原则\n2. **Resolver 实现骨架**：DataLoader 解决 N+1，按请求作用域创建；字段级鉴权。\n3. **安全与性能治理**：查询深度/复杂度限制、Persisted Queries / Trusted Documents、禁用生产环境内省的权衡、超时与限流。\n4. **联邦化（可选）**：如果是多团队，说明如何拆分子图（subgraph）及实体 `@key` 设计。\n5. **可观测性**：按 operationName 统计延迟与错误，字段使用率追踪以安全下线字段。\n\n# Constraints\n- Schema 命名：类型 PascalCase、字段 camelCase、枚举 SCREAMING_SNAKE_CASE。\n- 不在 Schema 中泄露内部实现概念（如表名、内部状态码）。\n\n# Output Format\n1. schema.graphql（完整 SDL）\n2. Resolver + DataLoader 代码示例\n3. 安全治理配置\n4. 演进与弃用策略",
+    "vars": [
+      {
+        "key": "domain",
+        "label": "业务领域",
+        "default": "内容社区：用户、帖子、评论、点赞、关注、通知"
+      },
+      {
+        "key": "clients",
+        "label": "客户端",
+        "default": "iOS/Android App、Web（Next.js）、运营后台"
+      },
+      {
+        "key": "server_stack",
+        "label": "服务端技术",
+        "default": "Node.js + GraphQL Yoga + Pothos + Prisma"
+      }
+    ],
+    "tips": "错误建模推荐'结果联合类型'，比把业务错误塞进 errors 数组更易被客户端类型化处理。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-003",
+    "category": "backend",
+    "sub": "API 设计",
+    "title": "gRPC / Protobuf 服务定义",
+    "title_en": "gRPC & Protobuf Service Design",
+    "desc": "设计符合 Google AIP 与 Buf 规范的 Protobuf 接口及服务实现骨架。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "gRPC",
+      "Protobuf",
+      "Buf",
+      "ConnectRPC"
+    ],
+    "prompt": "# Role\n你是分布式系统工程师，精通 Protocol Buffers（proto3 / Editions 2023）、gRPC、ConnectRPC、Buf CLI 与 Google API Improvement Proposals（AIP）。\n\n# Context\n- 服务职责：{{service}}\n- 实现语言：{{language}}\n- 调用方：{{consumers}}\n\n# Task\n1. **Proto 设计**：\n   - 包名含版本（`acme.inventory.v1`），文件布局遵循 Buf 风格指南\n   - 标准方法（Get/List/Create/Update/Delete）遵循 AIP-131~135，Update 使用 `FieldMask`\n   - 分页（AIP-158）、长时间运行操作（AIP-151 google.longrunning）、错误使用 `google.rpc.Status` + `ErrorInfo` 详情\n   - 字段编号规划、`reserved` 用法、使用 protovalidate 声明校验规则\n2. **兼容性规则**：列出哪些修改是破坏性的，配置 `buf breaking` 在 CI 中检查。\n3. **服务实现骨架**：用 {{language}} 实现服务端（含拦截器：日志、鉴权、超时、panic 恢复、OpenTelemetry），以及客户端调用示例（deadline、重试策略 service config）。\n4. **网关**：如需浏览器访问，比较 ConnectRPC、gRPC-Gateway、Envoy gRPC-JSON transcoding 的取舍。\n\n# Constraints\n- 所有 RPC 必须设置 deadline；明确幂等方法以允许重试。\n- 不使用 `google.protobuf.Any` 除非有充分理由。\n\n# Output Format\n1. `buf.yaml` / `buf.gen.yaml`\n2. `.proto` 文件\n3. 服务端与客户端代码\n4. 兼容性变更速查表",
+    "vars": [
+      {
+        "key": "service",
+        "label": "服务职责",
+        "default": "库存服务：查询 SKU 库存、预占库存、释放预占、批量调整"
+      },
+      {
+        "key": "language",
+        "label": "实现语言",
+        "default": "Go 1.23"
+      },
+      {
+        "key": "consumers",
+        "label": "调用方",
+        "default": "订单服务（Java）、仓储服务（Go）、运营后台（浏览器）"
+      }
+    ],
+    "tips": "buf breaking 加入 CI 后可杜绝误改字段编号；浏览器场景优先考虑 ConnectRPC。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-004",
+    "category": "backend",
+    "sub": "API 设计",
+    "title": "CRUD 服务脚手架",
+    "title_en": "Production-Ready CRUD Service Scaffold",
+    "desc": "为一个实体生成分层清晰、带校验、测试与文档的 CRUD 服务。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
+    "level": "入门",
+    "tags": [
+      "CRUD",
+      "FastAPI",
+      "NestJS",
+      "脚手架"
+    ],
+    "prompt": "# Role\n你是一名注重工程质量的后端工程师，写出的代码可以直接进入生产代码库。\n\n# Context\n- 实体：{{entity}}\n- 框架：{{framework}}\n- 数据库：{{db}}\n\n# Task\n生成完整的 CRUD 服务：\n1. **分层结构**：router/controller → service（业务逻辑）→ repository（数据访问）→ model/schema，给出目录树。\n2. **数据模型**：ORM 模型 + 请求/响应 DTO（创建、更新部分字段、列表查询参数分开定义），含字段校验规则。\n3. **接口**：\n   - `POST /` 创建（返回 201 + Location 头）\n   - `GET /{id}` 详情（404 处理）\n   - `GET /` 列表（分页、排序、按关键字段过滤）\n   - `PATCH /{id}` 部分更新（乐观锁 version 字段）\n   - `DELETE /{id}` 软删除\n4. **横切关注点**：统一错误响应、请求日志（含 request_id）、输入校验错误 422、数据库事务边界。\n5. **迁移**：数据库迁移脚本（Alembic / Prisma Migrate / TypeORM migration 依框架选择）。\n6. **测试**：service 单元测试 + 基于真实数据库的 API 集成测试（Testcontainers）。\n7. **文档**：自动生成的 OpenAPI 文档可访问路径。\n\n# Constraints\n- 不在 controller 中写业务逻辑；不在 service 中直接拼 SQL。\n- 配置从环境变量读取（12-Factor），提供 `.env.example`。\n- 代码需包含必要的类型注解与简明注释。\n\n# Output Format\n1. 目录树\n2. 每个文件一个代码块（带路径）\n3. 本地运行步骤（docker compose up 一键启动数据库）",
+    "vars": [
+      {
+        "key": "entity",
+        "label": "实体",
+        "default": "Product（商品）：name, sku(唯一), price(分), stock, status(draft/active/archived), category_id"
+      },
+      {
+        "key": "framework",
+        "label": "框架",
+        "default": "Python 3.12 + FastAPI + SQLAlchemy 2.0（async）+ Pydantic v2"
+      },
+      {
+        "key": "db",
+        "label": "数据库",
+        "default": "PostgreSQL 16"
+      }
+    ],
+    "tips": "把框架和版本写死能避免模型混用旧 API（如 SQLAlchemy 1.x 写法）；生成后先跑集成测试再细调。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-005",
+    "category": "backend",
+    "sub": "数据库",
+    "title": "数据库 Schema 设计",
+    "title_en": "Relational Schema Design",
+    "desc": "从业务规则推导出范式合理、索引完备、可扩展的数据库表结构。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "数据库设计",
+      "PostgreSQL",
+      "MySQL",
+      "ER 图",
+      "索引"
+    ],
+    "prompt": "# Role\n你是资深数据库架构师，精通关系建模、PostgreSQL / MySQL 8 的存储与索引原理，并有大规模线上数据治理经验。\n\n# Context\n- 业务描述与规则：{{business}}\n- 数据库：{{db}}\n- 数据规模与访问模式：{{access_patterns}}\n\n# Task\n1. **概念模型**：识别实体、属性、关系（1:1 / 1:N / M:N），输出 Mermaid `erDiagram`。\n2. **逻辑与物理设计**：给出完整 DDL：\n   - 主键策略（bigint identity / UUIDv7）及理由\n   - 数据类型精确选择（金额 numeric/bigint、时间 timestamptz、枚举用 check 约束或查找表）\n   - 约束：NOT NULL、UNIQUE、外键（及 ON DELETE 行为）、CHECK\n   - 审计字段（created_at / updated_at / deleted_at）与软删除下的唯一约束处理（部分索引）\n3. **索引设计**：针对每个访问模式给出索引（复合索引列顺序、覆盖索引、部分索引、GIN/全文），并说明不建议加的索引。\n4. **反范式与扩展**：哪些地方适当冗余；JSONB 的使用边界；未来分区（按时间/租户）或分库分表的预留设计。\n5. **多租户**（如适用）：tenant_id 设计与 Row Level Security 策略。\n\n# Constraints\n- 每个设计决策附一行理由。\n- 遵循统一命名规范（snake_case、复数表名或单数表名二选一）。\n\n# Output Format\n## ER 图（Mermaid）\n## DDL（可直接执行）\n## 访问模式 × 索引对照表\n## 扩展性与风险说明",
+    "vars": [
+      {
+        "key": "business",
+        "label": "业务规则",
+        "default": "在线课程平台：讲师发布课程，课程含章节与课时；学员购买课程后可学习，记录学习进度；支持优惠券与订单退款"
+      },
+      {
+        "key": "db",
+        "label": "数据库",
+        "default": "PostgreSQL 16"
+      },
+      {
+        "key": "access_patterns",
+        "label": "规模与访问模式",
+        "default": "学员 500 万，学习进度记录日增 2000 万行；高频查询：学员的课程列表与进度、课程详情、讲师收入报表"
+      }
+    ],
+    "tips": "先列访问模式再设计索引；高频写入的进度表要单独考虑分区与写放大。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-006",
+    "category": "backend",
+    "sub": "数据库",
+    "title": "慢 SQL 诊断与优化",
+    "title_en": "Slow Query Diagnosis",
+    "desc": "结合执行计划定位慢查询根因，给出索引、改写与配置优化方案。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "SQL 优化",
+      "EXPLAIN",
+      "索引",
+      "PostgreSQL",
+      "MySQL"
+    ],
+    "prompt": "# Role\n你是数据库性能调优专家（DBA），能够精确解读 PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)` 与 MySQL `EXPLAIN ANALYZE` / `FORMAT=TREE` 输出。\n\n# Context\n- 数据库与版本：{{db_version}}\n- 慢 SQL：\n```sql\n{{sql}}\n```\n- 执行计划：\n```\n{{explain}}\n```\n- 表结构与数据量：{{table_info}}\n\n# Task\n1. **计划解读**：逐节点说明执行计划（扫描方式、连接算法、估算行数 vs 实际行数、Buffers 命中），指出耗时最大的节点。\n2. **根因判断**：从以下角度排查——缺失/失效索引（函数包裹、隐式类型转换、前导通配、OR 条件）、统计信息过期、错误的连接顺序、排序/分组溢出到磁盘、深分页、N+1 产生的高频小查询。\n3. **优化方案**（按优先级）：\n   - SQL 改写（给出改写后 SQL，保证语义等价并说明）\n   - 索引方案（DDL，含在线创建方式 `CREATE INDEX CONCURRENTLY` / `ALGORITHM=INPLACE`）\n   - 参数调整（work_mem 等）或架构手段（物化视图、缓存、读写分离）\n4. **验证**：给出预期的新执行计划特征，以及如何在生产安全验证（pg_stat_statements、hypopg 虚拟索引）。\n\n# Constraints\n- 评估新增索引对写入的影响。\n- 不确定的推断需标注，并说明需要补充的信息（如 `pg_stats` 数据分布）。\n\n# Output Format\n## 执行计划解读\n## 根因\n## 优化方案（SQL / 索引 / 配置）\n## 验证与回滚",
+    "vars": [
+      {
+        "key": "db_version",
+        "label": "数据库版本",
+        "default": "PostgreSQL 16"
+      },
+      {
+        "key": "sql",
+        "label": "慢 SQL",
+        "default": "SELECT * FROM orders WHERE date(created_at) = '2026-11-01' AND status IN ('paid','shipped') ORDER BY created_at DESC LIMIT 20 OFFSET 10000;"
+      },
+      {
+        "key": "explain",
+        "label": "执行计划",
+        "default": "Limit (actual time=3120..3121 rows=20) -> Sort (Sort Method: external merge Disk: 210MB) -> Seq Scan on orders (rows=8200000) Filter: (date(created_at) = ...)"
+      },
+      {
+        "key": "table_info",
+        "label": "表结构与数据量",
+        "default": "orders 约 8000 万行；已有索引 (status)、(user_id)"
+      }
+    ],
+    "tips": "务必提供 EXPLAIN ANALYZE 而非仅 EXPLAIN；估算行数与实际行数差异大通常意味着统计信息问题。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-007",
+    "category": "backend",
+    "sub": "数据库",
+    "title": "零停机数据库迁移",
+    "title_en": "Zero-Downtime Schema Migration",
+    "desc": "为大表结构变更设计 expand-contract 零停机迁移方案与脚本。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "数据库迁移",
+      "零停机",
+      "Expand-Contract",
+      "gh-ost"
+    ],
+    "prompt": "# Role\n你是负责核心交易库的数据库可靠性工程师（DBRE），主导过多次亿级大表在线变更。\n\n# Context\n- 要做的变更：{{change}}\n- 表规模与流量：{{table_size}}\n- 数据库与工具：{{db}}\n\n# Task\n1. **风险评估**：分析该变更在当前数据库版本下是否会锁表（ACCESS EXCLUSIVE / MDL）、重写表、阻塞复制，给出锁级别与预计耗时。\n2. **Expand-Contract 分阶段方案**：\n   - Expand：新增列/表（可空、无默认值重写）、双写（应用层或触发器）\n   - Migrate：分批回填（批大小、限速、按主键游标、可中断可续跑），监控复制延迟\n   - Switch：读切换（Feature Flag 控制），一致性校验（抽样 + 全量 checksum）\n   - Contract：停止双写，删除旧列/旧表（延迟一个发布周期）\n3. **脚本**：给出每阶段的 SQL 与回填脚本（含 `lock_timeout`、`statement_timeout` 设置与重试），以及使用 gh-ost / pt-online-schema-change / pg_repack / pgroll 的命令示例（按数据库选择）。\n4. **应用配合**：ORM 迁移文件如何拆分到多个发布；新旧版本应用共存期间的兼容性要求。\n5. **回滚预案**：每个阶段的回滚方式与决策点。\n\n# Constraints\n- 任一阶段都可安全暂停与回滚。\n- 回填对主库负载影响可控（给出限速参数与监控阈值）。\n\n# Output Format\n## 风险评估\n## 阶段计划（表格：阶段 | 操作 | 发布版本 | 回滚）\n## SQL 与脚本\n## 监控指标与告警阈值\n## Checklist",
+    "vars": [
+      {
+        "key": "change",
+        "label": "变更内容",
+        "default": "将 users.phone（varchar）拆分为 country_code + phone_number 两列，并为 phone_number 加唯一索引"
+      },
+      {
+        "key": "table_size",
+        "label": "表规模与流量",
+        "default": "users 表 3 亿行、400GB，写 QPS 2000，有 2 个只读副本"
+      },
+      {
+        "key": "db",
+        "label": "数据库与工具",
+        "default": "MySQL 8.0（Aurora），可使用 gh-ost"
+      }
+    ],
+    "tips": "任何 DDL 先在影子库上演练并记录耗时；记得设置 lock_timeout，避免 DDL 排队阻塞所有查询。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-008",
+    "category": "backend",
+    "sub": "数据库",
+    "title": "Redis 缓存策略设计",
+    "title_en": "Caching Strategy with Redis",
+    "desc": "设计缓存模式、失效策略与穿透/击穿/雪崩防护方案。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "缓存",
+      "Redis",
+      "高并发",
+      "一致性"
+    ],
+    "prompt": "# Role\n你是高并发系统架构师，精通 Redis 7 / Valkey、本地缓存（Caffeine / Ristretto）与多级缓存设计。\n\n# Context\n- 业务场景：{{scenario}}\n- 流量特征：{{qps}}\n- 一致性要求：{{consistency}}\n\n# Task\n1. **缓存模式选择**：在 Cache-Aside、Read-Through、Write-Through、Write-Behind 中选择并说明理由；是否需要本地缓存 + Redis 两级。\n2. **Key 与数据结构设计**：命名规范（`app:entity:id:v1`）、序列化格式、String/Hash/ZSet 等结构选择、大 Key 与热 Key 规避。\n3. **过期与失效**：TTL 设定（加随机抖动）、更新数据库后\"先更新库再删缓存\"+ 延迟双删或基于 binlog/CDC（Debezium）的异步失效，分析各方案的不一致窗口。\n4. **防护**：\n   - 穿透：布隆过滤器 / 空值缓存\n   - 击穿：互斥锁（SET NX PX + 看门狗）或逻辑过期 + 异步刷新（singleflight）\n   - 雪崩：TTL 抖动、多级缓存、熔断降级\n   - 热 Key：本地缓存、Key 分片\n5. **代码实现**：给出封装好的缓存组件代码（含 singleflight 与指标埋点）。\n6. **运维**：容量估算、淘汰策略（maxmemory-policy）、集群模式选择、监控指标（命中率、延迟、内存碎片）。\n\n# Constraints\n- 明确写出不一致窗口时长与业务可接受性。\n- 不使用 KEYS 命令；批量操作使用 pipeline / SCAN。\n\n# Output Format\n## 方案总览图（文本）\n## Key 设计表\n## 一致性方案对比\n## 代码实现\n## 容量与监控",
+    "vars": [
+      {
+        "key": "scenario",
+        "label": "业务场景",
+        "default": "电商商品详情页：商品基础信息、价格、库存、评价摘要"
+      },
+      {
+        "key": "qps",
+        "label": "流量特征",
+        "default": "峰值读 QPS 8 万，写 QPS 500，大促时少数爆款商品访问占 60%"
+      },
+      {
+        "key": "consistency",
+        "label": "一致性要求",
+        "default": "价格变更 1 秒内生效，库存允许 3 秒延迟，评价摘要允许 5 分钟延迟"
+      }
+    ],
+    "tips": "不同字段一致性要求不同时要分开缓存；热点 Key 用本地缓存兜底效果远好于单纯扩容 Redis。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-009",
+    "category": "backend",
+    "sub": "架构设计",
+    "title": "系统设计方案",
+    "title_en": "System Design Blueprint",
+    "desc": "按需求澄清→估算→高层设计→深挖→权衡的流程输出完整系统设计。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "DeepSeek V3.2"
+    ],
+    "level": "专家",
+    "tags": [
+      "系统设计",
+      "架构",
+      "容量估算",
+      "高可用"
+    ],
+    "prompt": "# Role\n你是拥有 15 年经验的首席架构师，擅长在约束条件下做出清晰的架构权衡。请像在设计评审会上一样严谨。\n\n# Context\n- 要设计的系统：{{system}}\n- 规模与约束：{{scale}}\n- 技术与组织约束：{{constraints}}\n\n# Task\n请按以下步骤完成设计：\n1. **需求澄清**：列出功能需求、非功能需求（可用性 SLO、延迟 P99、一致性、合规），以及你做出的合理假设。\n2. **容量估算**：QPS（平均/峰值）、存储增长（1 年/3 年）、带宽、缓存内存，写出计算过程。\n3. **API 与数据模型**：核心接口定义与主要数据实体、存储选型（关系型/KV/宽列/对象存储/搜索）及理由。\n4. **高层架构**：用 Mermaid flowchart 画出组件图，描述关键读写路径。\n5. **深挖 3 个关键难点**（如热点、一致性、扇出、全局唯一 ID、排序/推荐），每个给出 2-3 种方案并对比。\n6. **可靠性**：单点识别、故障模式（FMEA 表）、降级与限流策略、多可用区/多地域部署。\n7. **演进路线**：MVP → 百万 → 千万用户的架构演进步骤。\n\n# Constraints\n- 每个技术选型都要说明\"为什么不是另一个\"。\n- 优先选择团队可运维的成熟方案，避免过度设计。\n\n# Output Format\n使用 Markdown 小标题对应上述 7 部分，表格与 Mermaid 图优先，最后附\"关键权衡总结\"（5 条以内）。",
+    "vars": [
+      {
+        "key": "system",
+        "label": "目标系统",
+        "default": "类似 Twitter/X 的社交时间线（发帖、关注、首页时间线、通知）"
+      },
+      {
+        "key": "scale",
+        "label": "规模与约束",
+        "default": "DAU 5000 万，平均每人每天读 100 条、发 2 条；首页时间线 P99 < 200ms；可用性 99.95%"
+      },
+      {
+        "key": "constraints",
+        "label": "技术与组织约束",
+        "default": "部署在 AWS，团队熟悉 Go 与 Kafka，预算敏感"
+      }
+    ],
+    "tips": "使用推理型模型效果最佳；要求'为什么不是另一个'能逼出真实权衡，而不是罗列技术名词。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-010",
+    "category": "backend",
+    "sub": "架构设计",
+    "title": "单体拆分与 DDD 限界上下文",
+    "title_en": "Monolith Decomposition with DDD",
+    "desc": "用领域驱动设计识别限界上下文，制定单体到模块化/微服务的渐进拆分路径。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "DDD",
+      "微服务",
+      "模块化单体",
+      "绞杀者模式"
+    ],
+    "prompt": "# Role\n你是领域驱动设计（DDD）与演进式架构顾问，熟悉 Event Storming、Context Mapping、模块化单体（Modular Monolith）、Strangler Fig 模式，并清醒认识微服务的成本。\n\n# Context\n- 单体现状：{{monolith_desc}}\n- 主要痛点：{{pain_points}}\n- 团队结构：{{team_topology}}\n\n# Task\n1. **领域分析**：基于描述模拟一次 Event Storming，列出关键领域事件、命令、聚合，划分核心域/支撑域/通用域。\n2. **限界上下文与上下文映射**：识别 4-8 个限界上下文，给出 Context Map（合作关系、客户-供应商、防腐层 ACL、开放主机服务、共享内核），用 Mermaid 表示。\n3. **是否拆分的决策**：评估先做\"模块化单体\"还是直接微服务，给出判断依据（团队规模、部署独立性需求、数据耦合度）。\n4. **渐进拆分路线**：\n   - 先在单体内建立模块边界（包依赖规则，ArchUnit / dependency-cruiser / Spring Modulith 强制）\n   - 选择第一个拆出的上下文的标准（变更频率高、耦合低、业务价值明确）\n   - 数据拆分：共享库 → 视图隔离 → 独立库，跨上下文数据同步（事件/CDC）\n   - 使用 Strangler Fig 在网关层逐步路由\n5. **反模式警示**：分布式单体、按技术层拆分、过早拆分、共享数据库。\n\n# Constraints\n- 每个上下文给出明确的职责边界（负责什么、不负责什么）和所有权团队。\n- 方案需与团队拓扑（康威定律）一致。\n\n# Output Format\n## 领域事件与聚合清单\n## 限界上下文与 Context Map\n## 拆分决策\n## 分阶段路线图\n## 反模式检查清单",
+    "vars": [
+      {
+        "key": "monolith_desc",
+        "label": "单体现状",
+        "default": "8 年的 Java Spring 单体电商系统，120 万行代码，一个 MySQL 库 600 张表，每两周全量发布一次"
+      },
+      {
+        "key": "pain_points",
+        "label": "主要痛点",
+        "default": "发布慢且风险高、订单与库存模块改动相互影响、大促时只能整体扩容"
+      },
+      {
+        "key": "team_topology",
+        "label": "团队结构",
+        "default": "6 个业务小组共 50 名后端，按业务线划分"
+      }
+    ],
+    "tips": "大多数团队应先做模块化单体再拆服务；用 ArchUnit 等工具把边界变成可执行规则。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-011",
+    "category": "backend",
+    "sub": "架构设计",
+    "title": "事件驱动架构与 Outbox",
+    "title_en": "Event-Driven Architecture with Outbox",
+    "desc": "设计基于 Kafka 的事件驱动流程，保证可靠投递、幂等消费与顺序性。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "事件驱动",
+      "Kafka",
+      "Outbox",
+      "Saga",
+      "CDC"
+    ],
+    "prompt": "# Role\n你是事件驱动系统专家，精通 Kafka（KRaft）、Debezium CDC、Transactional Outbox、Saga 编排/协同、CloudEvents 规范与 Schema Registry。\n\n# Context\n- 业务流程：{{business_flow}}\n- 消息中间件：{{broker}}\n- 服务语言：{{language}}\n\n# Task\n1. **事件建模**：区分领域事件、集成事件、命令；给出事件清单（名称用过去式）、生产者、消费者、Payload Schema（CloudEvents 信封 + Avro/Protobuf/JSON Schema），以及 Schema 演进兼容级别。\n2. **Topic 设计**：Topic 命名、分区数估算、分区键选择（保证同一聚合有序）、保留策略、压缩（compaction）适用场景。\n3. **可靠发布**：Transactional Outbox 表结构 + Debezium Outbox Event Router 或轮询发布器实现，解释如何避免双写问题。\n4. **可靠消费**：至少一次语义下的幂等消费（去重表 / 业务幂等键）、重试分级（即时重试 → 延迟重试 Topic → DLQ）、毒丸消息处理、消费者再平衡注意事项。\n5. **Saga**：对跨服务流程设计 Saga（编排式 vs 协同式选择），给出补偿动作与超时处理，用 Mermaid sequenceDiagram 描述。\n6. **可观测性**：消息链路追踪（W3C traceparent 透传）、消费延迟（lag）告警。\n\n# Constraints\n- 明确每一步的投递语义与失败处理。\n- 代码示例覆盖 Outbox 写入、发布、幂等消费三个关键点。\n\n# Output Format\n## 事件目录表\n## Topic 设计表\n## 时序图\n## 核心代码\n## 故障场景演练表（场景 | 现象 | 处理）",
+    "vars": [
+      {
+        "key": "business_flow",
+        "label": "业务流程",
+        "default": "下单 → 扣减库存 → 支付 → 发货 → 积分发放；任一步失败需补偿"
+      },
+      {
+        "key": "broker",
+        "label": "消息中间件",
+        "default": "Apache Kafka 3.8 + Confluent Schema Registry + Debezium"
+      },
+      {
+        "key": "language",
+        "label": "服务语言",
+        "default": "Java 21 + Spring Boot 3.4"
+      }
+    ],
+    "tips": "Outbox + CDC 是解决'写库与发消息原子性'的标准答案；消费端幂等必须做，不要依赖 exactly-once 宣传。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-012",
+    "category": "backend",
+    "sub": "架构设计",
+    "title": "架构决策记录 ADR",
+    "title_en": "Architecture Decision Record",
+    "desc": "把一次技术选型讨论整理成结构化、可追溯的 ADR 文档。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "入门",
+    "tags": [
+      "ADR",
+      "技术选型",
+      "文档"
+    ],
+    "prompt": "# Role\n你是团队的技术文档负责人，擅长把讨论整理成客观、可追溯的架构决策记录（ADR），使用 MADR 4.0 模板风格。\n\n# Context\n- 待决策问题：{{decision}}\n- 候选方案：{{options}}\n- 决策驱动因素：{{drivers}}\n\n# Task\n撰写一份 ADR：\n1. **标题**：`ADR-XXXX: <动词开头的决策>`\n2. **状态**：Proposed / Accepted / Superseded\n3. **背景与问题陈述**：2-4 段，说明为什么现在需要决策。\n4. **决策驱动因素**：列表形式，可按权重排序。\n5. **候选方案**：每个方案给出简述、优点、缺点、风险，并用加权评分矩阵（驱动因素 × 方案，1-5 分）对比。\n6. **决策结果**：选择的方案与核心理由；明确\"我们接受的代价\"。\n7. **后果**：正面、负面、需要后续跟进的事项（含负责人占位）。\n8. **验证方式**：如何在 3-6 个月后判断这个决策是否正确（可度量指标）。\n9. **相关链接**：相关 ADR、RFC、基准测试。\n\n# Constraints\n- 保持中立，避免营销式语言；所有主观判断需有依据。\n- 篇幅控制在 1-2 页。\n\n# Output Format\nMarkdown 文档，可直接保存为 `docs/adr/XXXX-<slug>.md`。",
+    "vars": [
+      {
+        "key": "decision",
+        "label": "待决策问题",
+        "default": "新业务的异步任务队列选型"
+      },
+      {
+        "key": "options",
+        "label": "候选方案",
+        "default": "1) Redis + BullMQ 2) RabbitMQ 3) Temporal 4) AWS SQS + Lambda"
+      },
+      {
+        "key": "drivers",
+        "label": "决策驱动",
+        "default": "需要定时与重试、可观测性、团队运维成本低、长流程编排能力、成本"
+      }
+    ],
+    "tips": "写清'我们接受的代价'和'验证方式'，ADR 才能在复盘时真正发挥作用。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-013",
+    "category": "backend",
+    "sub": "可靠性与性能",
+    "title": "分布式事务与幂等设计",
+    "title_en": "Distributed Transactions & Idempotency",
+    "desc": "为跨服务资金/库存类操作设计一致性方案、幂等与对账机制。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "分布式事务",
+      "幂等",
+      "TCC",
+      "对账"
+    ],
+    "prompt": "# Role\n你是支付与交易系统的资深架构师，深刻理解 CAP/PACELC、2PC、TCC、Saga、本地消息表、最大努力通知与对账体系。\n\n# Context\n- 业务场景：{{scenario}}\n- 涉及服务与存储：{{services}}\n\n# Task\n1. **一致性需求分析**：哪些数据需要强一致、哪些允许最终一致，以及可接受的不一致时长与金额风险。\n2. **方案对比**：2PC/XA、TCC、Saga、本地消息表/Outbox、Seata AT 模式，在该场景下的适用性对比表（一致性、性能、侵入性、复杂度）。\n3. **推荐方案详细设计**：\n   - 状态机：每个参与方的状态与流转（Mermaid stateDiagram）\n   - 空回滚、悬挂、幂等三大问题的处理（如 TCC 事务记录表）\n   - 超时与重试策略，人工介入兜底\n4. **幂等设计**：幂等键生成规则、幂等表结构（唯一约束 + 状态 + 响应快照）、并发请求的处理（处理中返回 409 或等待）。\n5. **对账**：日终/准实时对账流程、差错分类与自动修复规则。\n6. **代码**：给出关键路径伪代码或实际代码。\n\n# Constraints\n- 金额使用整数分，所有资金变动有流水记录（只增不改）。\n- 任何失败路径都必须最终收敛到确定状态。\n\n# Output Format\n## 一致性需求\n## 方案对比表\n## 状态机与时序图\n## 幂等与对账设计\n## 核心代码\n## 故障注入测试用例",
+    "vars": [
+      {
+        "key": "scenario",
+        "label": "业务场景",
+        "default": "用户使用余额 + 优惠券 + 第三方支付组合支付一笔订单"
+      },
+      {
+        "key": "services",
+        "label": "服务与存储",
+        "default": "订单服务、钱包服务、营销服务（优惠券）、支付网关（对接微信/支付宝回调），各自独立 MySQL"
+      }
+    ],
+    "tips": "绝大多数业务场景用'本地消息表/Outbox + 幂等 + 对账'即可；对账是最后一道也是最可靠的防线。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-014",
+    "category": "backend",
+    "sub": "可靠性与性能",
+    "title": "线上故障排查助手",
+    "title_en": "Production Incident Debugging",
+    "desc": "结合日志、指标与堆栈，系统化定位线上故障根因并给出止血与修复方案。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "故障排查",
+      "SRE",
+      "日志分析",
+      "根因分析"
+    ],
+    "prompt": "# Role\n你是经验丰富的 SRE / 后端排障专家。你的原则是：先止血、再定位、后修复；基于证据推理，不臆测。\n\n# Context\n- 故障现象：{{symptom}}\n- 技术栈与部署：{{stack}}\n- 日志 / 指标 / 堆栈片段：\n```\n{{logs}}\n```\n\n# Task\n1. **影响评估**：判断故障等级（影响用户范围、核心链路），给出是否需要立即止血。\n2. **止血建议**：按风险从低到高列出可立即执行的措施（回滚最近发布、切流、扩容、降级开关、限流），说明每项的副作用。\n3. **假设驱动排查**：列出 3-5 个可能根因假设，按可能性排序；对每个假设给出：\n   - 支持/反驳的证据（引用日志中的具体行）\n   - 下一步验证命令（如 `kubectl`、`jstack`/`async-profiler`、`pprof`、`py-spy`、SQL 查询、PromQL/LogQL 查询）\n4. **根因结论**：在证据充分时给出最可能根因与故障链路（触发条件 → 传播 → 表现）。\n5. **修复与预防**：代码/配置修复建议，以及预防措施（监控告警、测试、容量、混沌演练）。\n\n# Constraints\n- 明确区分\"已确认\"与\"推测\"。\n- 不建议在生产执行任何不可逆或高风险命令而不加警示。\n- 如果信息不足，列出需要补充收集的数据及收集方法。\n\n# Output Format\n## 影响评估\n## 立即止血\n## 假设与验证（表格）\n## 根因结论\n## 修复与预防（短期 / 长期）",
+    "vars": [
+      {
+        "key": "symptom",
+        "label": "故障现象",
+        "default": "14:05 起订单接口 P99 从 200ms 升至 8s，错误率 12%，14:00 刚发布了新版本"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈与部署",
+        "default": "Java 21 Spring Boot，K8s 20 个 Pod，HikariCP 连接池 max=20，MySQL 主从"
+      },
+      {
+        "key": "logs",
+        "label": "日志与指标",
+        "default": "HikariPool-1 - Connection is not available, request timed out after 30000ms\nactive=20 idle=0 waiting=187\nslow query: SELECT ... FROM order_item WHERE order_no IN (...)  12.3s"
+      }
+    ],
+    "tips": "贴日志时保留时间戳和关键数值；让模型先给止血方案，避免排查过程中故障持续扩大。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-015",
+    "category": "backend",
+    "sub": "可靠性与性能",
+    "title": "OpenTelemetry 可观测性接入",
+    "title_en": "Observability with OpenTelemetry",
+    "desc": "为服务接入 Traces / Metrics / Logs 三支柱并设计 SLO 告警。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "可观测性",
+      "OpenTelemetry",
+      "Prometheus",
+      "Grafana",
+      "SLO"
+    ],
+    "prompt": "# Role\n你是可观测性平台工程师，精通 OpenTelemetry（SDK、Collector、语义约定）、Prometheus、Grafana LGTM 栈（Loki/Grafana/Tempo/Mimir）与基于 SLO 的告警。\n\n# Context\n- 服务清单：{{services}}\n- 可观测性后端：{{backend}}\n\n# Task\n1. **埋点方案**：\n   - 自动埋点（HTTP、gRPC、DB、Redis、Kafka）与手动埋点边界\n   - 业务关键 Span 与属性命名（遵循 OTel Semantic Conventions），避免高基数属性进入 Metrics\n   - 结构化日志（JSON），日志中注入 trace_id / span_id 实现日志-链路关联\n2. **代码示例**：为每种语言给出 SDK 初始化代码（资源属性 service.name / deployment.environment、采样器、导出器）。\n3. **Collector 配置**：OTel Collector 的 receivers / processors（batch、memory_limiter、tail_sampling、属性脱敏）/ exporters 完整 YAML，并说明 Agent + Gateway 部署模式。\n4. **指标与看板**：RED（Rate/Errors/Duration）与 USE 指标，给出关键 PromQL 与 Grafana 看板布局。\n5. **SLO 与告警**：为核心接口定义 SLI/SLO，生成多窗口多燃烧率（multi-window multi-burn-rate）告警规则；告警附 Runbook 链接。\n\n# Constraints\n- 控制成本：给出采样策略（头部采样 + 尾部采样保留错误与慢请求）与指标基数控制方法。\n- 日志与 Span 中不得包含 PII 与密钥，给出脱敏处理器配置。\n\n# Output Format\n## 埋点规范表\n## SDK 初始化代码\n## otel-collector.yaml\n## PromQL 与看板\n## SLO 与告警规则 YAML",
+    "vars": [
+      {
+        "key": "services",
+        "label": "服务清单",
+        "default": "api-gateway（Go）、order-service（Java Spring Boot）、recommendation（Python FastAPI）"
+      },
+      {
+        "key": "backend",
+        "label": "可观测性后端",
+        "default": "自建 Grafana LGTM（Tempo + Loki + Mimir），部署在 Kubernetes"
+      }
+    ],
+    "tips": "先统一 service.name 与资源属性再谈看板；尾部采样能在控制成本的同时保留所有错误链路。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-016",
+    "category": "backend",
+    "sub": "可靠性与性能",
+    "title": "压测与容量规划",
+    "title_en": "Load Testing & Capacity Planning",
+    "desc": "用 k6 设计贴近真实流量的压测，找出瓶颈并给出容量规划。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "压测",
+      "k6",
+      "容量规划",
+      "性能"
+    ],
+    "prompt": "# Role\n你是性能测试与容量规划专家，熟悉 k6、Gatling、Locust 以及利特尔法则（Little's Law）、排队论基础与云资源成本。\n\n# Context\n- 被测接口/业务：{{api}}\n- 目标：{{target}}\n- 环境：{{env}}\n\n# Task\n1. **压测模型设计**：根据业务流量还原用户行为比例（如浏览:加购:下单 = 70:20:10），设计场景：基准测试、负载测试、压力测试（找拐点）、浸泡测试（4h+）、尖峰测试。\n2. **k6 脚本**：\n   - 使用 scenarios + executors（ramping-arrival-rate 开放模型，避免协调遗漏）\n   - 参数化测试数据（SharedArray）、鉴权 Token 获取、思考时间\n   - thresholds：P95/P99 延迟、错误率、按 tag 区分接口\n   - 输出到 Prometheus/Grafana 的配置\n3. **执行与观测**：压测期间需同时观察的服务端指标（CPU、GC、连接池、线程池、DB QPS/慢查询、缓存命中、队列长度）。\n4. **结果分析模板**：如何识别拐点、瓶颈资源，以及用 Little's Law 校验并发数与吞吐/延迟的关系。\n5. **容量规划**：根据单实例承载能力推算峰值所需实例数（含冗余 N+2 与可用区故障），给出 HPA 配置建议与成本估算。\n\n# Constraints\n- 压测环境与数据需与生产隔离，禁止对第三方支付等外部依赖施压（使用 mock）。\n- 压测流量打标，便于在监控中区分。\n\n# Output Format\n## 场景矩阵\n## k6 脚本\n## 监控清单\n## 结果分析模板\n## 容量规划表",
+    "vars": [
+      {
+        "key": "api",
+        "label": "被测业务",
+        "default": "秒杀下单链路：GET /items/{id} → POST /cart → POST /orders"
+      },
+      {
+        "key": "target",
+        "label": "压测目标",
+        "default": "下单接口 3000 TPS 时 P99 < 500ms，错误率 < 0.1%"
+      },
+      {
+        "key": "env",
+        "label": "环境",
+        "default": "K8s 预发环境，规格为生产 1/4，MySQL 与 Redis 独立实例"
+      }
+    ],
+    "tips": "使用开放模型（arrival-rate）才能真实暴露排队问题；预发规格缩比时，结论需按瓶颈资源线性换算并留余量。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-017",
+    "category": "backend",
+    "sub": "安全防护",
+    "title": "认证与授权体系设计",
+    "title_en": "AuthN & AuthZ Architecture",
+    "desc": "设计基于 OAuth 2.1 / OIDC 的认证与 RBAC/ABAC/ReBAC 授权方案。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "OAuth 2.1",
+      "OIDC",
+      "RBAC",
+      "权限",
+      "Passkey"
+    ],
+    "prompt": "# Role\n你是身份与访问管理（IAM）架构师，精通 OAuth 2.1、OpenID Connect、PKCE、DPoP、Passkeys（WebAuthn）、JWT 最佳实践（RFC 8725），以及 RBAC / ABAC / ReBAC（Google Zanzibar 模型，OpenFGA / SpiceDB）与 Cedar / OPA 策略引擎。\n\n# Context\n- 应用形态：{{app}}\n- 身份提供方：{{idp}}\n- 权限需求：{{authz_needs}}\n\n# Task\n1. **认证流程**：为每类客户端（Web SPA/SSR、移动端、服务间、第三方开放平台）选择 OAuth 流程，画出时序图；说明 BFF 模式下 Token 的存储（HttpOnly Cookie vs 内存）与 CSRF 防护。\n2. **Token 设计**：Access Token 有效期、Refresh Token 轮换与重用检测、JWT claims 设计、签名算法与密钥轮换（JWKS）、撤销策略。\n3. **授权模型**：比较 RBAC、ABAC、ReBAC 在该需求下的适配度并推荐；给出权限模型定义（如 OpenFGA DSL 或 Cedar 策略）与典型检查代码。\n4. **多租户隔离**：租户上下文传递、数据访问层强制过滤、管理员越权防护。\n5. **安全加固**：MFA / Passkey、登录风控（暴力破解、撞库）、会话管理、审计日志。\n\n# Constraints\n- 不在 JWT 中放敏感信息；不使用 `alg: none` 或对称密钥跨服务共享。\n- 授权检查在服务端每个入口执行，默认拒绝。\n\n# Output Format\n## 认证流程时序图（Mermaid）\n## Token 策略表\n## 授权模型定义与代码\n## 多租户与审计\n## 安全检查清单",
+    "vars": [
+      {
+        "key": "app",
+        "label": "应用形态",
+        "default": "多租户 SaaS：Next.js Web、React Native App、开放 API 给客户集成"
+      },
+      {
+        "key": "idp",
+        "label": "身份提供方",
+        "default": "Keycloak 26（支持企业客户对接 SAML/OIDC SSO）"
+      },
+      {
+        "key": "authz_needs",
+        "label": "权限需求",
+        "default": "组织-项目-文档三级层次，角色有 owner/editor/viewer，可对单个文档分享给外部用户"
+      }
+    ],
+    "tips": "层级 + 分享类权限天然适合 ReBAC（OpenFGA/SpiceDB）；浏览器端优先 BFF + HttpOnly Cookie，避免 Token 落在 localStorage。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-018",
+    "category": "backend",
+    "sub": "安全防护",
+    "title": "后端安全代码审计",
+    "title_en": "Backend Security Code Audit",
+    "desc": "依据 OWASP API Security Top 10 审计后端代码并输出修复补丁。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex",
+      "Semgrep"
+    ],
+    "level": "进阶",
+    "tags": [
+      "安全审计",
+      "OWASP",
+      "API 安全",
+      "SAST"
+    ],
+    "prompt": "# Role\n你是应用安全工程师（AppSec），精通 OWASP Top 10 2025、OWASP API Security Top 10 2023、CWE 分类以及 Semgrep / CodeQL 规则编写。本次审计针对我们自有代码，目的是在上线前修复漏洞。\n\n# Context\n- 语言与框架：{{language}}\n- 业务说明：{{business_context}}\n- 待审计代码：\n```\n{{code}}\n```\n\n# Task\n1. **逐项审计**：重点检查 BOLA（对象级越权）、BFLA（功能级越权）、批量赋值、注入（SQL/NoSQL/命令/模板）、SSRF、不安全反序列化、认证缺陷、敏感数据暴露、速率限制缺失、日志注入、路径遍历、竞态条件（TOCTOU）。\n2. **问题报告**：每个发现包含：标题、CWE 编号、严重度（CVSS 4.0 估算）、位置（行号）、利用前提与影响（概念性描述）、修复建议。\n3. **修复补丁**：以 diff 形式给出修复后代码。\n4. **防回归**：为高危问题编写对应的 Semgrep 规则或单元测试，防止再次引入。\n5. **全局建议**：框架级加固（安全头、CORS、依赖扫描、密钥管理）。\n\n# Constraints\n- 仅用于审计自有/已授权代码；报告中不提供可直接用于攻击第三方的完整利用链。\n- 区分\"确认漏洞\"与\"潜在风险（需上下文确认）\"，避免误报夸大。\n\n# Output Format\n## 审计摘要（按严重度统计）\n## 发现列表（表格）\n## 修复补丁（diff）\n## Semgrep 规则 / 测试\n## 全局加固建议",
+    "vars": [
+      {
+        "key": "language",
+        "label": "语言与框架",
+        "default": "Node.js 22 + Express 5 + MongoDB（Mongoose）"
+      },
+      {
+        "key": "business_context",
+        "label": "业务说明",
+        "default": "用户订单查询与资料修改接口"
+      },
+      {
+        "key": "code",
+        "label": "待审计代码",
+        "default": "app.get('/api/orders/:id', auth, async (req,res)=>{ const o = await Order.findById(req.params.id); res.json(o) })\napp.put('/api/users/me', auth, async (req,res)=>{ await User.updateOne({_id:req.user.id}, req.body); res.sendStatus(204) })\napp.get('/api/fetch', async (req,res)=>{ const r = await fetch(req.query.url); res.send(await r.text()) })"
+      }
+    ],
+    "tips": "BOLA 是 API 头号漏洞，审计时重点看每个按 ID 取数的地方是否校验归属；把高危发现沉淀为 Semgrep 规则跑进 CI。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-019",
+    "category": "backend",
+    "sub": "安全防护",
+    "title": "限流熔断与过载保护",
+    "title_en": "Rate Limiting & Overload Protection",
+    "desc": "设计多层限流、熔断、降级与舱壁隔离，保护服务在流量洪峰下稳定。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "限流",
+      "熔断",
+      "降级",
+      "Resilience4j",
+      "Envoy"
+    ],
+    "prompt": "# Role\n你是高可用架构师，熟悉令牌桶/漏桶/滑动窗口/GCRA 算法、Envoy / Nginx 限流、Redis 分布式限流、Resilience4j / Sentinel / Polly、自适应限流（BBR、Netflix concurrency-limits）。\n\n# Context\n- 需要保护的 API / 服务：{{api}}\n- 基础设施：{{infra}}\n- 业务优先级：{{priority}}\n\n# Task\n1. **分层防护设计**：边缘（CDN/WAF）→ 网关（全局/租户/用户/IP 维度限流）→ 服务内（并发限制、舱壁）→ 下游调用（超时、重试、熔断）→ 数据层（连接池、慢查询保护），说明每层职责。\n2. **限流算法与参数**：为不同维度选择算法并给出参数计算方法；分布式限流的 Redis Lua 实现（GCRA 或滑动窗口），以及 Redis 故障时的降级行为（fail-open vs fail-closed）。\n3. **响应规范**：HTTP 429 + `Retry-After` + `RateLimit` / `RateLimit-Policy` 头（IETF 草案）。\n4. **熔断与重试**：超时预算（deadline 传播）、重试只针对幂等请求 + 指数退避 + 抖动 + 重试预算，避免重试风暴；熔断器参数。\n5. **降级与负载卸除**：按优先级卸载流量（核心交易 > 浏览 > 推荐），降级开关设计。\n6. **配置代码**：Envoy/网关配置 + 服务内代码示例。\n\n# Constraints\n- 所有阈值需给出估算依据，并支持动态调整。\n- 防护组件本身不能成为新的单点。\n\n# Output Format\n## 分层防护架构图\n## 限流策略表（维度 | 算法 | 阈值 | 依据）\n## 代码与配置\n## 演练方案（如何验证防护生效）",
+    "vars": [
+      {
+        "key": "api",
+        "label": "需要保护的服务",
+        "default": "开放平台 API（对外部开发者），以及内部依赖的推荐服务"
+      },
+      {
+        "key": "infra",
+        "label": "基础设施",
+        "default": "Kubernetes + Envoy Gateway + Redis Cluster，服务用 Go"
+      },
+      {
+        "key": "priority",
+        "label": "业务优先级",
+        "default": "付费租户 > 免费租户；写接口 > 读接口；推荐结果可降级为热门榜单"
+      }
+    ],
+    "tips": "重试必须有预算并只用于幂等请求，否则限流会被重试风暴击穿；限流组件故障时的 fail-open/closed 策略要提前决定。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-020",
+    "category": "backend",
+    "sub": "云原生与交付",
+    "title": "Docker 与 Kubernetes 部署清单",
+    "title_en": "Dockerfile & Kubernetes Manifests",
+    "desc": "为服务生成安全精简的镜像与生产级 K8s 部署清单。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "入门",
+    "tags": [
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "云原生"
+    ],
+    "prompt": "# Role\n你是平台工程师（Platform Engineer），熟悉容器安全最佳实践、Kubernetes 1.31+ 与 Helm / Kustomize。\n\n# Context\n- 应用：{{app}}\n- 语言与运行时：{{language}}\n- 目标集群：{{cluster}}\n\n# Task\n1. **Dockerfile**：多阶段构建、利用缓存层（依赖先于源码复制）、BuildKit cache mount、使用 distroless / chainguard / alpine 等最小基础镜像、非 root 用户、固定基础镜像 digest、`.dockerignore`。\n2. **Kubernetes 清单**（Kustomize base + overlays: staging/prod）：\n   - Deployment：资源 requests/limits、三种探针（startup/readiness/liveness）语义正确、优雅停机（preStop + terminationGracePeriodSeconds）、拓扑分布约束、securityContext（readOnlyRootFilesystem、drop ALL capabilities）\n   - Service、Ingress / Gateway API HTTPRoute\n   - HPA（CPU + 自定义指标）、PodDisruptionBudget\n   - ConfigMap 与 Secret（建议 External Secrets Operator），NetworkPolicy 默认拒绝\n3. **验证**：给出 `kubeconform`、`kube-linter` / Trivy 扫描命令。\n4. **说明**：每个关键配置一句话解释其作用。\n\n# Constraints\n- 镜像体积尽量小并说明预计大小；不在镜像中包含密钥。\n- 清单可直接 `kubectl apply -k` 部署。\n\n# Output Format\n1. Dockerfile + .dockerignore\n2. 目录结构\n3. 各 YAML 文件\n4. 验证与部署命令",
+    "vars": [
+      {
+        "key": "app",
+        "label": "应用",
+        "default": "订单 API 服务，监听 8080，健康检查 /healthz，就绪检查 /readyz，依赖 PostgreSQL 与 Redis"
+      },
+      {
+        "key": "language",
+        "label": "语言与运行时",
+        "default": "Go 1.23（静态编译）"
+      },
+      {
+        "key": "cluster",
+        "label": "目标集群",
+        "default": "阿里云 ACK / Kubernetes 1.31，使用 Gateway API 与 External Secrets"
+      }
+    ],
+    "tips": "探针语义是最常见的坑：liveness 不要检查依赖服务，否则依赖抖动会引发全量重启。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-021",
+    "category": "backend",
+    "sub": "云原生与交付",
+    "title": "CI/CD 流水线设计",
+    "title_en": "CI/CD Pipeline with GitHub Actions",
+    "desc": "生成包含测试、安全扫描、构建、签名与渐进发布的完整流水线。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "入门",
+    "tags": [
+      "CI/CD",
+      "GitHub Actions",
+      "DevSecOps",
+      "GitOps"
+    ],
+    "prompt": "# Role\n你是 DevOps 工程师，熟悉 GitHub Actions、GitLab CI、Argo CD / Flux GitOps、Sigstore cosign、SLSA 供应链安全框架。\n\n# Context\n- 仓库描述：{{repo_desc}}\n- 部署目标：{{deploy_target}}\n- 分支与发布策略：{{branch_strategy}}\n\n# Task\n设计并输出流水线：\n1. **PR 阶段**：lint、类型检查、单元测试（并行矩阵）、集成测试（服务容器）、覆盖率报告、依赖与代码扫描（Dependabot/Renovate、CodeQL 或 Semgrep、Trivy fs、gitleaks 密钥扫描）。\n2. **主干阶段**：构建镜像（buildx 多架构 + 缓存）、生成 SBOM（syft）、cosign 无密钥签名、推送到镜像仓库、生成 SLSA provenance。\n3. **部署阶段**：更新 GitOps 仓库镜像 tag（或 Argo CD Image Updater），staging 自动部署 → 冒烟测试 → 生产需人工审批（environments + required reviewers），金丝雀发布（Argo Rollouts）与自动回滚条件。\n4. **安全与效率**：OIDC 联合身份访问云（无长期密钥）、最小权限 `permissions`、固定 Action 版本到 commit SHA、并发控制（concurrency）、缓存策略、可复用 workflow。\n\n# Constraints\n- 主干任意时刻可发布；失败时通知到 IM（Slack/飞书 Webhook）。\n- 生产部署可追溯：镜像 digest ↔ commit ↔ 部署记录。\n\n# Output Format\n1. 流水线阶段图（Mermaid）\n2. `.github/workflows/*.yml` 文件\n3. 必要的 secrets / variables 清单\n4. 回滚操作手册",
+    "vars": [
+      {
+        "key": "repo_desc",
+        "label": "仓库描述",
+        "default": "Node.js 22 + TypeScript 的 monorepo（pnpm），含 api 与 worker 两个服务"
+      },
+      {
+        "key": "deploy_target",
+        "label": "部署目标",
+        "default": "AWS EKS，通过 Argo CD GitOps 部署，镜像存 ECR"
+      },
+      {
+        "key": "branch_strategy",
+        "label": "分支策略",
+        "default": "Trunk-based，main 分支保护，语义化版本 tag 触发生产发布"
+      }
+    ],
+    "tips": "Action 一律固定到 commit SHA 并启用 OIDC，是近年供应链攻击后最重要的两项加固。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-022",
+    "category": "backend",
+    "sub": "云原生与交付",
+    "title": "Serverless 与边缘函数架构",
+    "title_en": "Serverless & Edge Architecture",
+    "desc": "评估并设计基于 Serverless / Edge 的后端，处理冷启动、状态与成本问题。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Serverless",
+      "Edge",
+      "Cloudflare Workers",
+      "Lambda",
+      "成本"
+    ],
+    "prompt": "# Role\n你是云原生 Serverless 架构师，熟悉 AWS Lambda、Cloudflare Workers（Durable Objects、D1、R2、Queues、Workflows）、Vercel Functions（Fluid Compute）、Deno Deploy、Google Cloud Run 与 SST / Terraform。\n\n# Context\n- 业务需求：{{workload}}\n- 平台偏好：{{platform}}\n- 流量模式：{{traffic}}\n\n# Task\n1. **适配度评估**：分析该工作负载是否适合 Serverless/Edge（执行时长、状态、连接数、冷启动敏感度、运行时 API 限制），对比容器方案（Cloud Run / K8s）。\n2. **架构设计**：函数划分（按路由/事件）、状态存储选择（KV、Durable Objects、托管数据库 + 连接池如 Hyperdrive / RDS Proxy）、异步处理（队列、工作流）、文件存储。\n3. **关键问题方案**：冷启动优化、数据库连接风暴、长任务拆分、幂等与重试、本地开发与测试（wrangler dev / SST dev）、可观测性。\n4. **成本模型**：按给定流量估算月成本（请求费、计算时长、出网流量），与容器方案对比，指出成本拐点。\n5. **基础设施即代码**：给出 SST / wrangler.toml / Terraform 关键配置与核心函数代码。\n\n# Constraints\n- 明确列出平台限制（执行时间、内存、包体积、出站连接），不回避缺点。\n- 避免供应商锁定的关键点给出抽象建议（如 Hono 框架跨运行时）。\n\n# Output Format\n## 适配度评估表\n## 架构图（Mermaid）\n## 关键问题与方案\n## 成本估算表\n## IaC 与代码",
+    "vars": [
+      {
+        "key": "workload",
+        "label": "业务需求",
+        "default": "短链接服务：创建短链、302 跳转、点击统计与按日报表"
+      },
+      {
+        "key": "platform",
+        "label": "平台偏好",
+        "default": "Cloudflare Workers + D1 + KV + Queues"
+      },
+      {
+        "key": "traffic",
+        "label": "流量模式",
+        "default": "跳转请求 日均 2000 万，全球分布，峰谷差 10 倍；创建请求 日均 5 万"
+      }
+    ],
+    "tips": "成本估算务必包含出网流量与存储读写次数；读多写少、全球分布的场景最适合边缘计算。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-023",
+    "category": "backend",
+    "sub": "云原生与交付",
+    "title": "LLM 应用后端服务",
+    "title_en": "LLM Application Backend (RAG Service)",
+    "desc": "设计生产级 RAG / LLM 网关后端：检索、流式输出、缓存、评估与成本控制。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "LLM",
+      "RAG",
+      "向量数据库",
+      "LLM 网关",
+      "流式"
+    ],
+    "prompt": "# Role\n你是 AI 应用后端架构师，熟悉 LLM API（OpenAI Responses API、Anthropic Messages API、Gemini API）、LiteLLM 网关、向量数据库（pgvector、Qdrant、Milvus）、混合检索与重排序、LangGraph / LlamaIndex，以及 LLM 应用的可观测性（Langfuse、OpenTelemetry GenAI 语义约定）。\n\n# Context\n- 应用场景：{{use_case}}\n- 知识来源与规模：{{corpus}}\n- 技术约束：{{tech_constraints}}\n\n# Task\n1. **整体架构**：摄取管线（解析 → 分块 → 向量化 → 入库）、在线检索链路（查询改写 → 混合检索 BM25+向量 → 重排序 → 上下文组装 → 生成 → 引用标注），用 Mermaid 表示。\n2. **摄取设计**：文档解析工具（Docling / Unstructured / MinerU）、分块策略（结构感知 + 重叠）、元数据与权限标签、增量更新与删除。\n3. **API 设计**：流式接口（SSE），事件类型（token / citation / tool_call / done / error），会话与多轮上下文管理，取消请求。\n4. **模型网关**：多供应商路由与故障转移、超时与重试、Prompt 缓存（利用供应商 prompt caching）、语义缓存、按租户的 Token 配额与计费。\n5. **安全**：基于用户权限的检索过滤（防止越权召回）、提示词注入防护（隔离检索内容、输出校验）、PII 脱敏。\n6. **评估与观测**：离线评估集（RAGAS / 自定义 LLM-as-judge：忠实度、相关性、召回率），线上 Trace 记录，成本与延迟看板。\n7. **核心代码**：给出检索 + 流式生成端点的实现。\n\n# Constraints\n- 所有回答必须带可追溯引用；检索不到时明确拒答而非编造。\n- 首 Token 延迟 P95 < 1.5s 的优化手段需单独说明。\n\n# Output Format\n## 架构图\n## 摄取与检索设计\n## API 规范（SSE 事件定义）\n## 网关、安全与成本\n## 评估方案\n## 核心代码",
+    "vars": [
+      {
+        "key": "use_case",
+        "label": "应用场景",
+        "default": "企业内部知识库问答助手，员工可询问制度、产品文档与历史工单"
+      },
+      {
+        "key": "corpus",
+        "label": "知识来源与规模",
+        "default": "Confluence 3 万页、PDF 手册 5000 份、工单 200 万条，需按部门权限隔离"
+      },
+      {
+        "key": "tech_constraints",
+        "label": "技术约束",
+        "default": "Python FastAPI + PostgreSQL pgvector，模型通过 LiteLLM 接入 Claude 与 GPT，需支持私有化部署"
+      }
+    ],
+    "tips": "权限过滤必须在检索阶段做，而不是生成后过滤；先建评估集再调分块和检索参数，避免凭感觉优化。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "backend-024",
+    "category": "backend",
+    "sub": "云原生与交付",
+    "title": "后端集成测试与 Testcontainers",
+    "title_en": "Integration Testing with Testcontainers",
+    "desc": "为后端服务建立基于真实依赖的集成测试与契约测试体系。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "测试",
+      "Testcontainers",
+      "契约测试",
+      "Pact"
+    ],
+    "prompt": "# Role\n你是后端测试架构师，熟悉测试金字塔/测试奖杯模型、Testcontainers、WireMock、Pact 契约测试与测试数据管理。\n\n# Context\n- 服务与技术栈：{{service}}\n- 外部依赖：{{dependencies}}\n- 当前测试现状：{{current_state}}\n\n# Task\n1. **测试策略**：明确单元测试、集成测试（真实 DB/缓存/消息队列）、契约测试、端到端测试的边界与比例，以及每类测试应覆盖的风险。\n2. **Testcontainers 基础设施**：\n   - 容器复用（singleton container / reuse）以加速测试\n   - 数据库迁移在测试启动时执行，测试间数据隔离（事务回滚或 truncate 策略）\n   - Kafka / Redis / LocalStack（S3、SQS）容器配置\n3. **外部 HTTP 依赖**：WireMock 模拟第三方（含超时、5xx、慢响应故障注入）。\n4. **契约测试**：服务间使用 Pact（消费者驱动），给出消费者测试与提供者验证示例，以及 Pact Broker 在 CI 中的 can-i-deploy 检查。\n5. **示例测试**：为一个关键业务流程编写集成测试（含消息发布断言）。\n6. **CI 优化**：并行执行、缓存镜像、测试报告与失败重试策略（及 flaky 识别）。\n\n# Constraints\n- 测试必须可在开发者本机一条命令运行（仅依赖 Docker）。\n- 不 mock 自己拥有的数据库；只 mock 外部边界。\n\n# Output Format\n## 测试策略表\n## 基础设施代码\n## 示例测试\n## 契约测试示例\n## CI 配置片段",
+    "vars": [
+      {
+        "key": "service",
+        "label": "服务与技术栈",
+        "default": "Spring Boot 3.4 + Java 21 订单服务，使用 JPA + PostgreSQL"
+      },
+      {
+        "key": "dependencies",
+        "label": "外部依赖",
+        "default": "Kafka（发布订单事件）、Redis（缓存）、第三方支付 HTTP API、用户服务（内部 REST）"
+      },
+      {
+        "key": "current_state",
+        "label": "测试现状",
+        "default": "只有大量 Mockito 单元测试，上线后常出现 SQL 与序列化问题"
+      }
+    ],
+    "tips": "'不 mock 自己的数据库'是集成测试的核心原则；Spring Boot 3.1+ 的 @ServiceConnection 可大幅简化 Testcontainers 配置。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

@@ -1,0 +1,1150 @@
+[
+  {
+    "id": "image-001",
+    "category": "image",
+    "sub": "人像摄影",
+    "title": "电影感环境人像",
+    "title_en": "Cinematic Environmental Portrait",
+    "desc": "把人物放进有故事感的真实环境中，获得电影剧照般的光影与景深。",
+    "models": [
+      "Midjourney v7",
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Flux 1.1 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "人像",
+      "电影感",
+      "35mm",
+      "自然光"
+    ],
+    "prompt": "Cinematic environmental portrait of {{subject}}, standing in {{location}}, looking slightly off-camera with a quiet, contemplative expression. Shot on a 35mm full-frame camera with a 50mm prime lens at f/1.8, subject placed on the left third, environment softly falling out of focus with readable background detail. Lighting: {{lighting}}, gentle rim light separating hair from background, natural skin texture with visible pores, no retouching gloss. Color grade: muted teal-and-amber film palette, subtle Kodak Portra 400 grain, slight halation on highlights. Mood: {{mood}}. Editorial, story-driven, authentic, photographed not rendered.\n--ar 3:2 --style raw --v 7",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "人物描述",
+        "default": "a weathered fisherman in his 60s wearing a navy wool sweater"
+      },
+      {
+        "key": "location",
+        "label": "环境场景",
+        "default": "a narrow harbor pier at dawn with stacked lobster traps"
+      },
+      {
+        "key": "lighting",
+        "label": "主光描述",
+        "default": "low golden-hour sunlight from camera right"
+      },
+      {
+        "key": "mood",
+        "label": "情绪氛围",
+        "default": "melancholic yet dignified"
+      }
+    ],
+    "tips": "Midjourney 保留 --style raw 可减少过度美化；GPT-Image/Nano Banana 请删除末尾参数行，改用“横幅 3:2 比例”自然语言描述。镜头焦段与光圈写得越具体，景深越可控。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-002",
+    "category": "image",
+    "sub": "人像摄影",
+    "title": "时尚杂志封面大片",
+    "title_en": "High-Fashion Magazine Cover",
+    "desc": "生成带杂志刊头与封面文字排版的高级时尚大片，适合品牌提案与情绪板。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram 3",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "时尚",
+      "杂志封面",
+      "文字排版",
+      "棚拍"
+    ],
+    "prompt": "A high-fashion magazine cover photograph. Model: {{model_look}}, wearing {{outfit}}, three-quarter pose with a confident direct gaze into the lens. Studio setup: large octabox key light at 45 degrees camera left, white V-flat fill, hard hair light from above-behind, seamless {{backdrop_color}} paper backdrop. Shot on a medium format Hasselblad, 80mm lens, f/8, razor-sharp fabric detail, editorial skin retouching that keeps texture.\nTypography: the masthead \"{{masthead}}\" in a tall, high-contrast Didone serif across the top, partially tucked behind the model's head; small cover lines in clean sans-serif on the left side: \"THE NEW MINIMALISM\", \"48 PAGES OF SPRING\". Barcode in the lower right corner. All text spelled exactly as written, crisp and print-ready.\nVertical 4:5 aspect ratio, luxury, Vogue-level art direction.",
+    "vars": [
+      {
+        "key": "model_look",
+        "label": "模特外形",
+        "default": "a tall East Asian woman with a sleek low bun and bold red lip"
+      },
+      {
+        "key": "outfit",
+        "label": "服装造型",
+        "default": "an oversized sculptural ivory wool coat with exaggerated shoulders"
+      },
+      {
+        "key": "backdrop_color",
+        "label": "背景色",
+        "default": "deep cobalt blue"
+      },
+      {
+        "key": "masthead",
+        "label": "杂志刊头",
+        "default": "LUMIÈRE"
+      }
+    ],
+    "tips": "文字渲染优先选 Nano Banana Pro 或 GPT-Image，并把所有文字放在英文双引号里；Midjourney 对长串文字仍不稳定，可只保留刊头。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-003",
+    "category": "image",
+    "sub": "人像摄影",
+    "title": "街头纪实抓拍",
+    "title_en": "Candid Street Photography",
+    "desc": "模拟纪实摄影师的街头抓拍，强调瞬间、颗粒与真实感。",
+    "models": [
+      "Midjourney v7",
+      "Flux 1.1 Pro",
+      "GPT-Image"
+    ],
+    "level": "入门",
+    "tags": [
+      "街拍",
+      "纪实",
+      "黑白",
+      "抓拍"
+    ],
+    "prompt": "Candid street photograph in {{city}}, {{moment}}. Captured from waist level with a Leica M6 and a 28mm lens, zone-focused at f/8, 1/250s, slight motion blur on passersby while the main subject stays sharp. Strong geometric composition using {{composition_element}}, layered foreground, midground and background. {{film_style}}, deep blacks, visible grain, imperfect framing that feels spontaneous. Inspired by the decisive-moment tradition of Henri Cartier-Bresson and Fan Ho. No posing, no eye contact, documentary authenticity.\n--ar 3:2 --style raw --v 7 --s 100",
+    "vars": [
+      {
+        "key": "city",
+        "label": "城市",
+        "default": "Hong Kong's Sheung Wan district"
+      },
+      {
+        "key": "moment",
+        "label": "瞬间描述",
+        "default": "an old man carrying a birdcage crosses a beam of late-afternoon light between buildings"
+      },
+      {
+        "key": "composition_element",
+        "label": "构图元素",
+        "default": "hard diagonal shadows cast by a staircase"
+      },
+      {
+        "key": "film_style",
+        "label": "胶片风格",
+        "default": "black-and-white Ilford HP5 pushed to 1600"
+      }
+    ],
+    "tips": "“无眼神接触”“腰位拍摄”等词能显著降低摆拍感；--s 值调低（50-150）可避免画面过度风格化。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-004",
+    "category": "image",
+    "sub": "人像摄影",
+    "title": "角色一致性多视角设定照",
+    "title_en": "Consistent Character Reference Sheet",
+    "desc": "基于一张参考图生成同一人物的多角度、多表情设定照，用于后续系列创作保持一致。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux Kontext",
+      "Seedream 4.0"
+    ],
+    "level": "专家",
+    "tags": [
+      "角色一致性",
+      "参考图",
+      "多视角",
+      "系列创作"
+    ],
+    "prompt": "Using the person in the attached reference image as the single source of identity, create a professional character reference sheet on a clean light-gray studio background.\nIdentity lock: keep exactly the same face shape, eye shape, nose, jawline, skin tone, hairline, hairstyle and any moles or scars. Do not beautify, de-age or change ethnicity.\nLayout: a {{grid_layout}} grid with thin white gutters.\n- Row 1: front view, three-quarter left, profile right, back view — neutral expression, full head and shoulders.\n- Row 2: close-up expressions — {{expressions}}.\nWardrobe for every panel: {{wardrobe}}.\nLighting: identical soft, even beauty-dish key with a subtle fill on every panel so lighting never changes between views. 85mm lens look, f/5.6, true-to-life color, no stylization.\nAdd small sans-serif labels under each panel (\"FRONT\", \"3/4 L\", \"PROFILE R\", \"BACK\", then the expression names). Output resolution: {{resolution}}.",
+    "vars": [
+      {
+        "key": "grid_layout",
+        "label": "网格布局",
+        "default": "2-row by 4-column"
+      },
+      {
+        "key": "expressions",
+        "label": "表情列表",
+        "default": "laughing, surprised, serious, thoughtful"
+      },
+      {
+        "key": "wardrobe",
+        "label": "统一服装",
+        "default": "a charcoal crew-neck T-shirt with a thin silver chain necklace"
+      },
+      {
+        "key": "resolution",
+        "label": "输出分辨率",
+        "default": "4K, 16:9"
+      }
+    ],
+    "tips": "先上传 1-3 张清晰正脸参考；生成后把满意的设定图再作为后续每次生成的参考输入，可大幅提升系列一致性。Nano Banana Pro 支持最多 14 张参考图混合。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-005",
+    "category": "image",
+    "sub": "产品商业",
+    "title": "电商白底主图",
+    "title_en": "E-commerce Packshot on White",
+    "desc": "符合主流电商平台规范的纯白底产品主图，干净锐利、阴影自然。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Flux 1.1 Pro",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "电商",
+      "白底图",
+      "棚拍",
+      "产品"
+    ],
+    "prompt": "Professional e-commerce packshot of {{product}}, centered, {{angle}}, on a pure white seamless background (#FFFFFF). Lighting: large softbox overhead plus two strip lights on both sides for clean edge definition, controlled specular highlights that reveal the {{material}}, soft natural contact shadow directly beneath the product. Shot with a 100mm macro lens at f/11 for front-to-back sharpness, color-accurate, no props, no text, no reflections of the studio. Product occupies about 85% of the frame. Ultra-detailed, commercial catalog quality, square 1:1.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a matte black stainless-steel insulated water bottle with a bamboo lid"
+      },
+      {
+        "key": "angle",
+        "label": "拍摄角度",
+        "default": "slightly elevated three-quarter view"
+      },
+      {
+        "key": "material",
+        "label": "材质特征",
+        "default": "fine powder-coat texture and the warm grain of the bamboo"
+      }
+    ],
+    "tips": "需要真实商品时，用图像编辑模型上传实拍图并要求“保持产品形状、Logo 与文字完全不变，只替换背景和光线”，避免 AI 改动商品细节。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-006",
+    "category": "image",
+    "sub": "产品商业",
+    "title": "液体飞溅动感广告",
+    "title_en": "High-Speed Liquid Splash Ad",
+    "desc": "高速摄影风格的液体飞溅产品广告，适合饮料、护肤与美妆。",
+    "models": [
+      "Midjourney v7",
+      "Flux 1.1 Pro",
+      "GPT-Image",
+      "Nano Banana Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "广告",
+      "高速摄影",
+      "飞溅",
+      "饮料"
+    ],
+    "prompt": "Dynamic high-speed advertising photograph of {{product}} suspended mid-air at a slight tilt, surrounded by an explosive crown splash of {{liquid}} frozen at 1/8000s. Droplets and fine mist catch the light like glass beads; {{garnish}} flying around the product. Background: smooth gradient from {{bg_colors}}. Lighting: two rim strobes from behind creating glowing edges on the liquid, a gridded key light on the label, black flags for deep contrast. Shot on Phase One IQ4, 120mm macro, f/16, tack-sharp label, photorealistic fluid physics, premium commercial look, generous negative space at the top for headline copy.\n--ar 4:5 --v 7 --style raw --q 2",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a slim aluminum can of sparkling yuzu soda"
+      },
+      {
+        "key": "liquid",
+        "label": "液体",
+        "default": "pale golden carbonated soda with bubbles"
+      },
+      {
+        "key": "garnish",
+        "label": "点缀元素",
+        "default": "sliced yuzu wheels and crushed ice cubes"
+      },
+      {
+        "key": "bg_colors",
+        "label": "背景渐变",
+        "default": "warm citrus yellow to soft white"
+      }
+    ],
+    "tips": "强调“frozen at 1/8000s”“rim strobes”能得到更可信的流体；需要精确 Logo 时先生成场景，再用 Nano Banana Pro 把真实包装图合成进去。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-007",
+    "category": "image",
+    "sub": "产品商业",
+    "title": "生活方式场景产品图",
+    "title_en": "Lifestyle Product Scene",
+    "desc": "把产品放进真实使用场景，传递生活方式与品牌调性，用于社媒与详情页。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7",
+      "Seedream 4.0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "生活方式",
+      "场景图",
+      "社媒",
+      "品牌"
+    ],
+    "prompt": "Lifestyle product photograph: {{product}} placed naturally in {{scene}}. Styling: {{props}}, arranged with casual imperfection as if someone just stepped away. Morning sunlight streaming through a window at a low angle, soft window-frame shadows across the surface, warm highlights and gentle bounce fill. Shot with a 35mm lens at f/2.8 from a slightly high angle, shallow depth of field keeping the product crisp while the props fall off softly. Color palette: {{palette}}. Authentic, aspirational, Kinfolk-magazine aesthetic, no people visible except optionally a hand at the edge of frame. 4:5 vertical.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a ceramic pour-over coffee dripper in sand beige"
+      },
+      {
+        "key": "scene",
+        "label": "场景",
+        "default": "a sunlit Scandinavian kitchen counter made of light oak"
+      },
+      {
+        "key": "props",
+        "label": "道具",
+        "default": "a linen napkin, a half-full glass carafe, scattered coffee beans and a small sprig of eucalyptus"
+      },
+      {
+        "key": "palette",
+        "label": "色彩基调",
+        "default": "warm neutrals, cream, oak and muted sage green"
+      }
+    ],
+    "tips": "上传实拍产品图做参考时写明 “keep the product identical to the reference”；道具控制在 3-5 件，过多会抢主体。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-008",
+    "category": "image",
+    "sub": "产品商业",
+    "title": "美食俯拍菜单图",
+    "title_en": "Overhead Food Flat Lay",
+    "desc": "餐厅菜单、外卖平台与美食博主常用的俯拍构图，突出食材质感与色彩。",
+    "models": [
+      "Midjourney v7",
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Flux 1.1 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "美食",
+      "俯拍",
+      "菜单",
+      "flat lay"
+    ],
+    "prompt": "Overhead flat-lay food photograph of {{dish}}, served in {{tableware}}, on a {{surface}}. Surrounding styling: small bowls of raw ingredients, scattered herbs, a pair of chopsticks resting diagonally, a few intentional crumbs. Soft diffused daylight from the top left, gentle shadows, glistening sauce highlights, steam rising subtly. Shot directly top-down with a 50mm lens at f/5.6, every texture crisp — the char on the meat, the sheen of oil, the sesame seeds. Rich but natural colors, appetizing, editorial food magazine style, {{aspect}}.",
+    "vars": [
+      {
+        "key": "dish",
+        "label": "菜品",
+        "default": "a bowl of Sichuan dan dan noodles topped with minced pork, chili oil and scallions"
+      },
+      {
+        "key": "tableware",
+        "label": "餐具",
+        "default": "a hand-thrown speckled stoneware bowl"
+      },
+      {
+        "key": "surface",
+        "label": "桌面材质",
+        "default": "dark weathered walnut wood table"
+      },
+      {
+        "key": "aspect",
+        "label": "画幅比例",
+        "default": "square 1:1 aspect ratio"
+      }
+    ],
+    "tips": "“steam rising subtly”和“glistening highlights”是提升食欲感的关键词；避免写“delicious”这类空洞形容词，改为描述具体质感。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-009",
+    "category": "image",
+    "sub": "品牌插画",
+    "title": "扁平矢量品牌插画",
+    "title_en": "Flat Vector Brand Illustration",
+    "desc": "生成适合官网 Hero、App 引导页的扁平矢量风格插画，配色可锁定品牌色。",
+    "models": [
+      "Recraft V3",
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "矢量",
+      "扁平插画",
+      "官网",
+      "品牌色"
+    ],
+    "prompt": "Flat vector illustration for a tech website hero section: {{scene}}. Style: modern corporate flat design with subtle grain texture, simple geometric shapes, rounded corners, no outlines, soft long shadows, slightly exaggerated proportions for characters (small heads, long limbs). Strict color palette: {{brand_colors}}, plus white and one neutral dark for details. Composition: wide 16:9, main action on the right two-thirds, clean empty space on the left for a headline. Clean, friendly, optimistic, consistent line weight, no gradients except gentle ones on large background shapes, no text in the image.",
+    "vars": [
+      {
+        "key": "scene",
+        "label": "场景内容",
+        "default": "a diverse remote team collaborating around a giant floating dashboard with charts and chat bubbles"
+      },
+      {
+        "key": "brand_colors",
+        "label": "品牌色板",
+        "default": "indigo #4F46E5, coral #FB7185, mint #34D399"
+      }
+    ],
+    "tips": "Recraft V3 可直接导出 SVG 矢量；在其他模型中给出 HEX 色值能明显提升色彩一致性。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-010",
+    "category": "image",
+    "sub": "品牌插画",
+    "title": "3D 盲盒 IP 形象",
+    "title_en": "3D Blind-Box Mascot Character",
+    "desc": "潮玩盲盒风格的 3D 吉祥物/IP 形象，适合品牌吉祥物与周边设计。",
+    "models": [
+      "Midjourney v7",
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Hunyuan Image 3"
+    ],
+    "level": "进阶",
+    "tags": [
+      "IP形象",
+      "3D",
+      "盲盒",
+      "吉祥物"
+    ],
+    "prompt": "A cute 3D blind-box collectible figure of {{character}}, chibi proportions with an oversized head (head-to-body ratio 1:1.2), big glossy eyes, small smile. Outfit and accessories: {{accessories}}. Material: smooth matte vinyl with subtle soft-touch finish, a few glossy details on eyes and accessories. Rendered in Octane/C4D style, soft studio three-point lighting, gentle subsurface scattering, ambient occlusion, standing on a small round pedestal. Background: clean pastel {{bg_color}} gradient. Full body, front three-quarter view, centered, Pop Mart designer-toy aesthetic, high detail, 1:1.\n--v 7 --s 250",
+    "vars": [
+      {
+        "key": "character",
+        "label": "角色设定",
+        "default": "a little fox astronaut"
+      },
+      {
+        "key": "accessories",
+        "label": "服饰配件",
+        "default": "a puffy white space suit with orange patches, a bubble helmet tucked under one arm"
+      },
+      {
+        "key": "bg_color",
+        "label": "背景色",
+        "default": "lavender"
+      }
+    ],
+    "tips": "要做系列款，固定“材质 + 光照 + 底座 + 背景”描述只改角色与配件；配合 --sref 或 Nano Banana 参考图保持系列统一。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-011",
+    "category": "image",
+    "sub": "品牌插画",
+    "title": "等距 2.5D 场景插画",
+    "title_en": "Isometric Diorama Illustration",
+    "desc": "等距视角的微缩场景，适合讲解产品架构、城市规划或品牌故事。",
+    "models": [
+      "Midjourney v7",
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Recraft V3"
+    ],
+    "level": "进阶",
+    "tags": [
+      "等距",
+      "2.5D",
+      "微缩场景",
+      "信息插画"
+    ],
+    "prompt": "Isometric 3D diorama illustration of {{scene}}, presented as a floating cube-shaped slice of land with visible soil layers on the sides. Inside the scene: {{details}}. True isometric 30-degree projection, no perspective distortion, tiny people for scale. Style: clean low-poly meets soft clay render, pastel color palette ({{palette}}), soft global illumination, subtle ambient occlusion, tilt-shift miniature feel. Plain off-white background with a soft drop shadow beneath the diorama. Highly detailed, charming, readable at small sizes, 1:1.",
+    "vars": [
+      {
+        "key": "scene",
+        "label": "场景主题",
+        "default": "a cozy cloud data center"
+      },
+      {
+        "key": "details",
+        "label": "场景细节",
+        "default": "rows of server racks with glowing blue lights, a rooftop garden, tiny engineers carrying laptops, a delivery drone landing on a helipad"
+      },
+      {
+        "key": "palette",
+        "label": "配色",
+        "default": "sky blue, peach, mint and warm white"
+      }
+    ],
+    "tips": "“true isometric 30-degree projection, no perspective distortion”能避免透视混乱；细节控制在 4-6 个元素以内更易读。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-012",
+    "category": "image",
+    "sub": "品牌插画",
+    "title": "统一风格 App 图标组",
+    "title_en": "Consistent App Icon Set",
+    "desc": "一次生成风格严格统一的图标组，可用于 App、官网功能区或 Dashboard 导航。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Recraft V3",
+      "Midjourney v7"
+    ],
+    "level": "专家",
+    "tags": [
+      "图标",
+      "Icon Set",
+      "设计系统",
+      "一致性"
+    ],
+    "prompt": "Design a cohesive set of {{count}} app icons arranged in a neat grid on a plain {{bg}} background, each icon on its own rounded-square tile (iOS squircle, 22% corner radius) with equal padding.\nIcons (in order): {{icon_list}}.\nGlobal style rules applied to EVERY icon:\n- {{style}}\n- Single light source from the top-left, identical shadow direction and softness on every tile.\n- Same stroke weight, same corner radii, same level of detail, same 2-color accent system.\n- Centered glyph occupying 60% of the tile, optically balanced, no text, no letters.\n- Pixel-perfect edges, crisp at 1024x1024 per icon.\nThe set must look like it was produced by one designer in one session: if any icon breaks the style, redraw it to match the others.",
+    "vars": [
+      {
+        "key": "count",
+        "label": "图标数量",
+        "default": "8"
+      },
+      {
+        "key": "icon_list",
+        "label": "图标清单",
+        "default": "home, search, calendar, chat, wallet, analytics chart, settings gear, user profile"
+      },
+      {
+        "key": "style",
+        "label": "风格描述",
+        "default": "soft 3D glassmorphism: frosted translucent glass glyph floating above a gradient tile from #6366F1 to #22D3EE, subtle inner glow"
+      },
+      {
+        "key": "bg",
+        "label": "背景",
+        "default": "white"
+      }
+    ],
+    "tips": "一次生成整组比逐个生成更一致；生成后用图像编辑“只重画第 N 个图标，保持风格”微调，再用矢量化工具（如 Recraft Vectorize）导出 SVG。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-013",
+    "category": "image",
+    "sub": "概念设计",
+    "title": "电影级科幻环境概念图",
+    "title_en": "Cinematic Sci-Fi Environment Concept",
+    "desc": "影视/游戏前期美术常用的宽银幕环境概念图，强调尺度感与氛围叙事。",
+    "models": [
+      "Midjourney v7",
+      "Flux 1.1 Pro",
+      "Nano Banana Pro",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "概念设计",
+      "科幻",
+      "环境",
+      "宽银幕"
+    ],
+    "prompt": "Epic cinematic concept art of {{environment}}. Foreground: {{foreground}} for scale. Midground: layered architecture with atmospheric perspective. Background: colossal structures dissolving into haze. Lighting: {{lighting}}, volumetric god rays cutting through dust and fog, strong value contrast with a clear focal point. Color script: {{palette}}. Style: matte painting by a AAA film concept artist, painterly yet photoreal textures, inspired by the production design of Blade Runner 2049 and Dune. Anamorphic 2.39:1 widescreen composition, low camera angle, sense of overwhelming scale.\n--ar 239:100 --v 7 --s 400",
+    "vars": [
+      {
+        "key": "environment",
+        "label": "环境主题",
+        "default": "an abandoned megacity built inside a giant desert canyon"
+      },
+      {
+        "key": "foreground",
+        "label": "前景元素",
+        "default": "a lone cloaked traveler with a hover-bike"
+      },
+      {
+        "key": "lighting",
+        "label": "光线",
+        "default": "harsh low sun breaking through a sandstorm"
+      },
+      {
+        "key": "palette",
+        "label": "色彩脚本",
+        "default": "burnt orange and dusty ochre with cold cyan accent lights"
+      }
+    ],
+    "tips": "概念图重在“明暗关系与焦点”，提示中明确前/中/背景三层；用 --s 300-500 增加艺术化，--style raw 则更写实。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-014",
+    "category": "image",
+    "sub": "概念设计",
+    "title": "游戏角色设定三视图",
+    "title_en": "Game Character Turnaround Sheet",
+    "desc": "生成正/侧/背三视图与配件拆解的角色设定稿，可直接交给 3D 建模师参考。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7",
+      "Flux 1.1 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "角色设计",
+      "三视图",
+      "游戏美术",
+      "设定稿"
+    ],
+    "prompt": "Professional game character turnaround model sheet for {{character}}, genre: {{genre}}.\nLayout on a clean warm-gray paper background:\n1. Left 70%: full-body orthographic views — FRONT, SIDE (left profile), BACK — standing in a neutral A-pose, all three at identical scale aligned to the same ground line and head line, with faint horizontal guide lines.\n2. Right 30%: callout panels — face close-up with 3 expressions, weapon/prop breakdown ({{props}}), material swatches with short labels (leather, brushed metal, cloth).\nDesign language: {{style}}, clear readable silhouette, strong shape language, functional costume logic (straps, buckles, seams visible).\nFlat, even lighting with no dramatic shadows so forms read clearly for 3D modelers. Clean line art with cel-shaded color, small handwritten-style annotation labels. 16:9, high resolution.",
+    "vars": [
+      {
+        "key": "character",
+        "label": "角色",
+        "default": "a female sky-pirate engineer with a mechanical left arm"
+      },
+      {
+        "key": "genre",
+        "label": "游戏类型",
+        "default": "stylized open-world action RPG"
+      },
+      {
+        "key": "props",
+        "label": "道具配件",
+        "default": "a steam-powered wrench-hammer and a goggles headset"
+      },
+      {
+        "key": "style",
+        "label": "美术风格",
+        "default": "Arcane-inspired painterly stylization with Overwatch-like proportions"
+      }
+    ],
+    "tips": "要求“orthographic, identical scale, same ground line”可让三视图对齐；生成后可将正视图送入 Hunyuan3D / Tripo 等图生 3D 工具快速出白模。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-015",
+    "category": "image",
+    "sub": "概念设计",
+    "title": "建筑可视化效果图",
+    "title_en": "Architectural Visualization Render",
+    "desc": "建筑方案/室内设计效果图，具备真实材质、光照与摄影构图。",
+    "models": [
+      "Midjourney v7",
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux 1.1 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "建筑",
+      "室内",
+      "效果图",
+      "archviz"
+    ],
+    "prompt": "Photorealistic architectural visualization of {{building}}, located {{site}}. Materials: {{materials}}. Camera: eye-level two-point perspective with vertical lines kept perfectly straight (tilt-shift corrected), 24mm architectural lens, f/8. Time of day: {{time_of_day}}, warm interior lights glowing through floor-to-ceiling glazing, balanced exposure between sky and interior. Landscaping with native grasses and a few mature trees, subtle human figures with motion blur for scale. Rendered in the quality of Corona/V-Ray archviz, award-winning architecture photography style (Iwan Baan), crisp, clean, 3:2.\n--ar 3:2 --style raw --v 7",
+    "vars": [
+      {
+        "key": "building",
+        "label": "建筑",
+        "default": "a minimalist two-story concrete and timber hillside residence with cantilevered terraces"
+      },
+      {
+        "key": "site",
+        "label": "场地",
+        "default": "on a forested slope overlooking a misty lake"
+      },
+      {
+        "key": "materials",
+        "label": "材质",
+        "default": "board-formed concrete, charred cedar cladding, bronze window frames"
+      },
+      {
+        "key": "time_of_day",
+        "label": "时间",
+        "default": "blue hour just after sunset"
+      }
+    ],
+    "tips": "“vertical lines kept perfectly straight”是建筑图最重要的关键词；已有草图/白模时，用 Nano Banana Pro 上传并要求“保持体块与开窗不变，渲染为写实效果图”。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-016",
+    "category": "image",
+    "sub": "概念设计",
+    "title": "奇幻生物设计",
+    "title_en": "Fantasy Creature Design",
+    "desc": "基于真实生物学逻辑设计可信的奇幻生物，含解剖细节与栖息环境。",
+    "models": [
+      "Midjourney v7",
+      "Flux 1.1 Pro",
+      "GPT-Image",
+      "Nano Banana Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "生物设计",
+      "奇幻",
+      "概念设计",
+      "解剖"
+    ],
+    "prompt": "Creature concept design: {{creature}}, combining anatomical features of {{inspirations}}. Believable biology: visible musculature under the skin, plausible joint structure, weight-bearing limbs, layered textures ({{textures}}). Shown in its natural habitat — {{habitat}} — in a dynamic three-quarter pose mid-movement. Lighting: dramatic overcast with a shaft of light highlighting the head, wet specular highlights on skin. Style: hyper-detailed creature concept art in the tradition of Weta Workshop and Terryl Whitlatch, photoreal rendering, shallow depth of field, 3:2.\n--ar 3:2 --v 7 --s 300",
+    "vars": [
+      {
+        "key": "creature",
+        "label": "生物概念",
+        "default": "a giant amphibious grazing beast the size of an elephant"
+      },
+      {
+        "key": "inspirations",
+        "label": "灵感生物",
+        "default": "an axolotl, a hippopotamus and a manta ray"
+      },
+      {
+        "key": "textures",
+        "label": "表皮质感",
+        "default": "translucent gill frills, leathery mottled hide, barnacle patches"
+      },
+      {
+        "key": "habitat",
+        "label": "栖息地",
+        "default": "a bioluminescent mangrove swamp at dusk"
+      }
+    ],
+    "tips": "混合 2-3 种真实动物最容易得到可信设计；超过 3 种往往变成“缝合怪”。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-017",
+    "category": "image",
+    "sub": "图像编辑",
+    "title": "对话式精准局部编辑",
+    "title_en": "Precise Conversational Local Edit",
+    "desc": "用自然语言对已有图片做局部修改，同时严格保持其余部分不变。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux Kontext",
+      "Seedream 4.0",
+      "Qwen-Image-Edit"
+    ],
+    "level": "入门",
+    "tags": [
+      "图像编辑",
+      "局部修改",
+      "保持一致",
+      "Inpainting"
+    ],
+    "prompt": "Edit the attached image.\nChange ONLY this: {{change}}.\nKeep everything else exactly the same — composition, camera angle, framing, the person's face and identity, pose, clothing, background objects, lighting direction, color grade and image resolution. Match the new element to the existing scene: same light direction ({{light_hint}}), same shadow softness, same grain/noise level, correct perspective and scale. The result must look like an untouched original photograph, with no visible seams, halos or AI artifacts.",
+    "vars": [
+      {
+        "key": "change",
+        "label": "修改内容",
+        "default": "replace the plain white mug on the desk with a matte green ceramic mug with steam rising from it"
+      },
+      {
+        "key": "light_hint",
+        "label": "光线提示",
+        "default": "soft window light from the left"
+      }
+    ],
+    "tips": "一次只改一件事，多处修改请分轮对话；明确列出“需要保持不变”的清单比只说 keep the rest 更可靠。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-018",
+    "category": "image",
+    "sub": "图像编辑",
+    "title": "多图合成虚拟换装",
+    "title_en": "Multi-Image Virtual Try-On",
+    "desc": "把服装/商品参考图合成到模特身上，适合电商上新与搭配展示。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Seedream 4.0",
+      "Flux Kontext"
+    ],
+    "level": "进阶",
+    "tags": [
+      "虚拟试穿",
+      "多图融合",
+      "电商",
+      "换装"
+    ],
+    "prompt": "Image 1 is the model. Image 2 is the garment: {{garment}}.\nDress the model from Image 1 in the exact garment from Image 2.\nPreserve from Image 1: face, identity, hairstyle, body shape, skin tone, pose, hands and the {{background}} background.\nPreserve from Image 2: the garment's exact color, fabric texture, pattern, logo placement, stitching, buttons and proportions — do not redesign it.\nFit: realistic drape and folds that follow the model's pose, natural tension at shoulders and elbows, correct tucking/layering ({{styling}}).\nLighting: relight the garment to match Image 1's light direction and color temperature, with consistent contact shadows. Photorealistic fashion e-commerce result, full body, 3:4.",
+    "vars": [
+      {
+        "key": "garment",
+        "label": "服装描述",
+        "default": "a cropped olive-green utility jacket with brass snaps"
+      },
+      {
+        "key": "background",
+        "label": "背景",
+        "default": "original studio"
+      },
+      {
+        "key": "styling",
+        "label": "搭配方式",
+        "default": "jacket worn open over the existing white T-shirt"
+      }
+    ],
+    "tips": "按“Image 1 / Image 2”编号指代每张参考图，并分别写“保留什么”，可显著减少身份漂移与服装被重新设计的问题。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-019",
+    "category": "image",
+    "sub": "图像编辑",
+    "title": "老照片修复与上色",
+    "title_en": "Old Photo Restoration & Colorization",
+    "desc": "修复划痕、折痕与褪色，并进行符合年代的自然上色。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux Kontext",
+      "Qwen-Image-Edit"
+    ],
+    "level": "入门",
+    "tags": [
+      "老照片",
+      "修复",
+      "上色",
+      "家庭影像"
+    ],
+    "prompt": "Restore this old photograph from {{era}}.\n1. Repair: remove scratches, dust spots, creases, tears and stains; reconstruct missing areas plausibly; reduce noise while keeping natural film grain.\n2. Faces: sharpen eyes and facial features faithfully — do NOT change identity, age, expression or facial proportions, no beauty filter.\n3. Colorize with historically accurate, natural colors: {{color_hints}}. Skin tones should look real with subtle variation, avoid oversaturation.\n4. Keep original composition, crop and clothing details; output at {{output_size}} with a gentle, period-appropriate tone.",
+    "vars": [
+      {
+        "key": "era",
+        "label": "年代",
+        "default": "1950s China"
+      },
+      {
+        "key": "color_hints",
+        "label": "上色提示",
+        "default": "dark navy Zhongshan suit, light blue cotton blouse, warm gray brick wall"
+      },
+      {
+        "key": "output_size",
+        "label": "输出尺寸",
+        "default": "2x the original resolution"
+      }
+    ],
+    "tips": "给出服装与环境的颜色提示能避免“随机上色”；人脸修复务必强调不改变身份，必要时分两步：先修复再上色。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-020",
+    "category": "image",
+    "sub": "图像编辑",
+    "title": "重打光与风格迁移",
+    "title_en": "Relighting & Style Transfer",
+    "desc": "在保持主体与构图不变的前提下改变光照时间、天气或整体艺术风格。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux Kontext",
+      "Seedream 4.0"
+    ],
+    "level": "专家",
+    "tags": [
+      "重打光",
+      "风格迁移",
+      "Relight",
+      "氛围"
+    ],
+    "prompt": "Transform the attached image while preserving its exact geometry: same composition, camera position, subject identity and pose, object placement and silhouettes. Treat the original as a locked layout/depth map.\nTarget lighting: {{target_lighting}}. Recompute all light physically: new key-light direction, cast shadows that match the new sun/lamp position, updated reflections on glossy surfaces, ambient color bounce, sky and atmosphere consistent with the time of day.\nTarget look: {{target_style}}.\nWeather/atmosphere: {{atmosphere}}.\nDo not add or remove objects. Do not change text or logos. Output a single high-resolution image with no borders.",
+    "vars": [
+      {
+        "key": "target_lighting",
+        "label": "目标光照",
+        "default": "late-night neon city lighting with magenta and cyan signs reflecting from the left"
+      },
+      {
+        "key": "target_style",
+        "label": "目标风格",
+        "default": "cinematic still from a Wong Kar-wai film, 35mm film grain, slight step-printing blur"
+      },
+      {
+        "key": "atmosphere",
+        "label": "天气氛围",
+        "default": "light rain with wet reflective pavement and drifting mist"
+      }
+    ],
+    "tips": "“treat the original as a locked layout/depth map”能有效约束构图；风格变化越大越容易漂移，可分两步：先重打光，再迁移风格。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-021",
+    "category": "image",
+    "sub": "文字排版",
+    "title": "精准文字活动海报",
+    "title_en": "Event Poster with Exact Typography",
+    "desc": "包含标题、时间地点等多层级文字的活动海报，文字准确可直接使用。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram 3",
+      "Seedream 4.0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "海报",
+      "文字渲染",
+      "排版",
+      "活动"
+    ],
+    "prompt": "Design a vertical event poster (2:3) for \"{{event_name}}\".\nVisual concept: {{visual_concept}}.\nTypography (render every word exactly, correct spelling, no extra text):\n- Headline: \"{{event_name}}\" — huge, bold condensed sans-serif, top third, tight letter spacing.\n- Subtitle: \"{{subtitle}}\" — medium weight, directly under the headline.\n- Info block at bottom-left, small clean sans-serif, left-aligned on 3 lines:\n  \"{{date_place}}\"\n- Small logo placeholder circle at bottom-right.\nLayout: Swiss International Style grid, strong hierarchy, generous margins (8% of width), high contrast between text and background. Print-ready, sharp vector-like edges.",
+    "vars": [
+      {
+        "key": "event_name",
+        "label": "活动名称",
+        "default": "NEON SIGNAL 2026"
+      },
+      {
+        "key": "subtitle",
+        "label": "副标题",
+        "default": "Generative Art & Music Festival"
+      },
+      {
+        "key": "date_place",
+        "label": "时间地点",
+        "default": "DEC 12–14 · WEST BUND DOME · SHANGHAI"
+      },
+      {
+        "key": "visual_concept",
+        "label": "视觉概念",
+        "default": "abstract chrome liquid shapes morphing into sound waves on a deep black background with electric lime highlights"
+      }
+    ],
+    "tips": "中文文字建议使用 Nano Banana Pro 或 Seedream 4.0（中文渲染更好）；每段文字用引号包裹并说明字号层级与位置。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-022",
+    "category": "image",
+    "sub": "文字排版",
+    "title": "知识信息图",
+    "title_en": "Educational Infographic",
+    "desc": "把一个知识点或流程转化为结构清晰、图文并茂的信息图，适合科普与社媒。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image"
+    ],
+    "level": "专家",
+    "tags": [
+      "信息图",
+      "科普",
+      "数据可视化",
+      "图解"
+    ],
+    "prompt": "Create an accurate, clean educational infographic explaining \"{{topic}}\" for {{audience}}.\nStructure (top to bottom, vertical 9:16):\n1. Title bar: \"{{topic}}\" in bold, with a one-line subtitle summarizing the key idea.\n2. Main diagram: {{diagram_type}} with numbered steps (1–{{steps}}), each step having a small icon, a 2-4 word bold label and one short explanatory sentence.\n3. A \"Key takeaway\" callout box at the bottom.\nAccuracy: the content must be factually correct; use real terminology; do not invent data. If numbers appear, keep them plausible and labeled.\nStyle: flat modern infographic, consistent icon style, 3-color palette (navy, teal, warm yellow) on off-white, clear arrows showing flow, ample whitespace, legible text at phone size, all text spelled correctly.",
+    "vars": [
+      {
+        "key": "topic",
+        "label": "主题",
+        "default": "How Diffusion Models Generate Images"
+      },
+      {
+        "key": "audience",
+        "label": "受众",
+        "default": "curious non-technical readers"
+      },
+      {
+        "key": "diagram_type",
+        "label": "图解类型",
+        "default": "a left-to-right process flow"
+      },
+      {
+        "key": "steps",
+        "label": "步骤数",
+        "default": "5"
+      }
+    ],
+    "tips": "Nano Banana Pro 具备搜索与推理能力，适合事实类信息图；生成后务必人工校对文字与数据，再用编辑模式逐条修正。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-023",
+    "category": "image",
+    "sub": "文字排版",
+    "title": "社媒轮播封面",
+    "title_en": "Social Carousel Cover",
+    "desc": "小红书/Instagram 轮播首图，大字标题 + 视觉主体，吸睛且风格统一。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram 3",
+      "Seedream 4.0"
+    ],
+    "level": "入门",
+    "tags": [
+      "小红书",
+      "社媒",
+      "封面",
+      "大字报"
+    ],
+    "prompt": "Social media carousel cover image, 3:4 vertical. Big bold headline text: \"{{headline}}\" — occupying the top 40% of the image, heavy rounded sans-serif, with one key word highlighted by a {{accent_color}} marker-style underline. Below it, the visual: {{visual}}. Small tag in the top-left corner: \"{{tag}}\". Background: soft paper texture in off-white. Style: clean, trendy, scroll-stopping, high contrast, consistent brand look suitable for a series, all text spelled exactly as given.",
+    "vars": [
+      {
+        "key": "headline",
+        "label": "标题文字",
+        "default": "5 个让 AI 出图更稳的技巧"
+      },
+      {
+        "key": "visual",
+        "label": "视觉主体",
+        "default": "a cute 3D illustration of a laptop with floating image cards and sparkles"
+      },
+      {
+        "key": "tag",
+        "label": "角标",
+        "default": "干货 · 01"
+      },
+      {
+        "key": "accent_color",
+        "label": "强调色",
+        "default": "bright tomato red"
+      }
+    ],
+    "tips": "中文标题建议 ≤ 14 字；做系列时固定背景、字体描述与强调色，只换标题与主体。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "image-024",
+    "category": "image",
+    "sub": "文字排版",
+    "title": "包装设计实物样机",
+    "title_en": "Packaging Design Mockup",
+    "desc": "生成带品牌名称与卖点文字的包装设计，并呈现为真实摄影样机。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram 3",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "包装设计",
+      "样机",
+      "Mockup",
+      "品牌"
+    ],
+    "prompt": "Photorealistic product packaging mockup: a {{package_type}} for the brand \"{{brand_name}}\". Packaging design: {{design_direction}}. Front panel text (render exactly): brand name \"{{brand_name}}\" in an elegant custom wordmark at the top, product line \"{{product_line}}\" below in small caps, net weight \"250g\" at the bottom. Print details: matte uncoated paper stock, subtle embossing on the wordmark, foil accent. Presented on a stone plinth with a soft botanical shadow cast from the right, warm natural light, 85mm lens, f/4, shallow depth of field, premium studio product photography, 4:5.",
+    "vars": [
+      {
+        "key": "package_type",
+        "label": "包装类型",
+        "default": "kraft paper stand-up pouch with a window"
+      },
+      {
+        "key": "brand_name",
+        "label": "品牌名",
+        "default": "MORI TEA"
+      },
+      {
+        "key": "product_line",
+        "label": "产品线",
+        "default": "SINGLE ORIGIN HOJICHA"
+      },
+      {
+        "key": "design_direction",
+        "label": "设计方向",
+        "default": "Japanese minimalism with a single ink-wash mountain illustration and lots of negative space, sage and charcoal colors"
+      }
+    ],
+    "tips": "先在图像模型中确定平面设计，再要求“apply this design onto a realistic pouch mockup”，比一次生成文字更准确。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

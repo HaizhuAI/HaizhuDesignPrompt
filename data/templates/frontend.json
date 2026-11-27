@@ -1,0 +1,1063 @@
+[
+  {
+    "id": "frontend-001",
+    "category": "frontend",
+    "sub": "组件开发",
+    "title": "无障碍 React 组件开发",
+    "title_en": "Accessible React 19 Component",
+    "desc": "按 WAI-ARIA 规范从零实现可复用、类型安全、可测试的 React 组件。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "React 19",
+      "TypeScript",
+      "a11y",
+      "组件设计"
+    ],
+    "prompt": "# Role\n你是一名资深前端工程师与无障碍（a11y）专家，精通 React 19、TypeScript 5.x、WAI-ARIA Authoring Practices 1.2 与 WCAG 2.2 AA。\n\n# Context\n- 技术栈：{{stack}}\n- 需要实现的组件：{{component_name}}\n- 业务需求：{{requirements}}\n\n# Task\n1. 先用 5-8 行说明组件的交互模型（键盘、焦点、屏幕阅读器播报）对应的 ARIA Pattern。\n2. 设计 Props API：区分受控/非受控（value/defaultValue/onChange），支持 `className`、`asChild` 或 render props 扩展点，使用 `forwardRef`/React 19 的 ref-as-prop。\n3. 实现组件代码，要求：\n   - 完整键盘支持（Tab / Shift+Tab / Arrow / Home / End / Esc / Enter / Space，按 Pattern 取舍）\n   - 正确的 role、aria-* 属性、`useId` 生成关联 id\n   - 焦点管理（焦点环可见、打开/关闭时焦点归还）\n   - 支持 `prefers-reduced-motion` 与暗色模式\n4. 给出 3 个使用示例（基础 / 受控 / 自定义渲染）。\n5. 编写 Vitest + Testing Library 测试，至少覆盖键盘交互与 aria 状态切换，并附一条 axe-core 断言。\n\n# Constraints\n- 严格 TypeScript（无 any），导出 Props 类型。\n- 不引入除 React 外的运行时依赖（样式可用 Tailwind 类名）。\n- 不要使用 `div` 模拟按钮；能用原生语义元素就用原生元素。\n- 代码需能在 SSR（Next.js App Router）下运行，不在渲染期访问 window。\n\n# Output Format\n按以下顺序输出：\n## 1. 交互模型说明\n## 2. Props API（TypeScript 接口 + 表格说明）\n## 3. 组件实现（单个代码块，含文件名注释）\n## 4. 使用示例\n## 5. 测试代码\n## 6. 已知限制与可扩展点（3 条以内）",
+    "vars": [
+      {
+        "key": "component_name",
+        "label": "组件名称",
+        "default": "Combobox（可搜索下拉选择）"
+      },
+      {
+        "key": "requirements",
+        "label": "业务需求",
+        "default": "支持异步搜索、多选标签、空状态与加载状态，最多展示 50 条"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "React 19 + TypeScript + Tailwind CSS v4 + Vite"
+      }
+    ],
+    "tips": "先让模型说清 ARIA Pattern 再写代码，能显著减少焦点与播报错误；生成后用 axe DevTools 和纯键盘各走一遍。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-002",
+    "category": "frontend",
+    "sub": "组件开发",
+    "title": "Design Token 驱动的组件库",
+    "title_en": "Token-Driven Design System Components",
+    "desc": "基于 shadcn/ui + Tailwind v4 + CVA，把品牌 Token 落成一套可主题化的组件。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "v0"
+    ],
+    "level": "专家",
+    "tags": [
+      "设计系统",
+      "shadcn/ui",
+      "Tailwind v4",
+      "CVA",
+      "主题"
+    ],
+    "prompt": "# Role\n你是设计系统（Design System）架构师，负责把设计团队的 Design Token 转化为工程可维护的组件库，熟悉 shadcn/ui、Radix Primitives、Tailwind CSS v4（@theme 指令）、class-variance-authority（CVA）与 Style Dictionary。\n\n# Context\n品牌 Token（来自 Figma Variables 导出）：\n```\n{{brand_tokens}}\n```\n本期需要交付的组件：{{component_list}}\n\n# Task\n1. **Token 分层**：将原始 Token 拆分为 primitive（色板/字号/间距）→ semantic（`--color-bg-surface`、`--color-fg-muted`、`--radius-control`）→ component（`--button-height-md`）三层，并给出命名规范。\n2. **主题实现**：用 Tailwind v4 `@theme` + CSS 变量实现 light/dark 以及一个高对比度主题；说明如何通过 `data-theme` 切换且无闪烁（SSR 注入脚本）。\n3. **组件实现**：对每个组件使用 CVA 定义 `variant` / `size` / `state` 变体，基于 Radix 或原生元素保证可访问性，导出 `VariantProps` 类型。\n4. **文档**：为每个组件给出 Storybook 8 CSF3 stories（含 controls 与 a11y addon 配置）。\n5. **治理**：给出 Token 变更流程（Figma → Style Dictionary → PR → 视觉回归 Chromatic），以及 breaking change 判定规则。\n\n# Constraints\n- 组件中禁止出现硬编码色值/像素，一律引用 semantic Token。\n- 所有变体组合需满足 WCAG 2.2 AA 对比度，给出对比度不足时的修正建议。\n- 保持 shadcn/ui 的\"代码拷贝进项目\"哲学：每个组件单文件、零隐藏依赖。\n\n# Output Format\n1. Token 分层表（Markdown 表格）\n2. `globals.css`（@theme 与主题变量）\n3. 每个组件一个代码块：`components/ui/<name>.tsx`\n4. Stories 代码\n5. 治理流程（有序列表）+ 风险清单",
+    "vars": [
+      {
+        "key": "brand_tokens",
+        "label": "品牌 Token",
+        "default": "primary: #4F46E5; neutral-50..950 灰阶; radius: 6/10/16px; font: Inter / HarmonyOS Sans SC; spacing 4px 基数"
+      },
+      {
+        "key": "component_list",
+        "label": "组件清单",
+        "default": "Button, Input, Select, Dialog, Toast, Badge"
+      }
+    ],
+    "tips": "Token 先行、组件后行；让模型输出对比度检查表，可提前发现暗色模式下的灰阶问题。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-003",
+    "category": "frontend",
+    "sub": "组件开发",
+    "title": "Vue 3 组合式函数封装",
+    "title_en": "Vue 3 Composable Builder",
+    "desc": "把一段业务逻辑抽成类型完备、可测试、SSR 安全的 Vue 3 composable。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "入门",
+    "tags": [
+      "Vue 3",
+      "Composition API",
+      "VueUse",
+      "TypeScript"
+    ],
+    "prompt": "# Role\n你是 Vue 核心生态的资深贡献者，熟悉 Vue {{vue_version}}、`<script setup>`、VueUse 的设计约定与 Nuxt 4 的 SSR 行为。\n\n# Task\n请把以下功能封装为一个组合式函数（composable）：\n> {{feature}}\n\n# Requirements\n1. 命名遵循 `useXxx`，参数支持 `MaybeRefOrGetter`（可传值、ref 或 getter），内部使用 `toValue()`。\n2. 返回值为对象，包含响应式状态（`readonly` 包裹对外只读的状态）与操作方法。\n3. 自动清理副作用：事件监听、定时器、请求取消（AbortController）需在 `onScopeDispose` 中释放。\n4. SSR 安全：不在 setup 同步阶段访问 `window` / `document`；提供 `immediate` 等选项。\n5. 提供完整 TypeScript 类型与 JSDoc（参数、返回值、示例）。\n\n# Constraints\n- 若 VueUse 已有现成函数可组合，优先复用并说明原因，不重复造轮子。\n- 不依赖全局状态库；如需共享状态，说明可用 `createSharedComposable`。\n\n# Output Format\n1. 设计思路（不超过 6 条要点）\n2. `composables/useXxx.ts` 完整代码\n3. 在组件中的使用示例（`<script setup lang=\"ts\">`）\n4. Vitest 单元测试（使用 `@vue/test-utils` 或 `withSetup` 辅助函数）\n5. 常见误用与注意事项",
+    "vars": [
+      {
+        "key": "feature",
+        "label": "功能描述",
+        "default": "带防抖的搜索：输入关键词后 300ms 请求 /api/search，自动取消过期请求并暴露 loading/error/data"
+      },
+      {
+        "key": "vue_version",
+        "label": "Vue 版本",
+        "default": "3.5"
+      }
+    ],
+    "tips": "要求模型说明是否可复用 VueUse，能避免生成冗余代码；入参统一 MaybeRefOrGetter 会让 composable 更易组合。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-004",
+    "category": "frontend",
+    "sub": "组件开发",
+    "title": "复杂表单：RHF + Zod",
+    "title_en": "Complex Forms with React Hook Form + Zod",
+    "desc": "生成带分步、联动校验、异步校验与草稿保存的企业级表单。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "表单",
+      "React Hook Form",
+      "Zod",
+      "校验"
+    ],
+    "prompt": "# Role\n你是专注于企业级表单体验的前端工程师，熟悉 React Hook Form v7、Zod v4（或 Valibot）、shadcn/ui Form 组件和无障碍表单最佳实践。\n\n# Context\n- 表单字段与业务规则：\n{{form_fields}}\n- 提交接口：{{submit_api}}\n\n# Task\n1. 用 Zod 定义 schema（含跨字段校验 `superRefine`、条件必填、异步唯一性校验），并通过 `z.infer` 推导表单类型。\n2. 实现分步表单（Stepper），每步仅校验当前步字段（`trigger(fields)`），可前后切换并保留数据。\n3. 实现字段联动（如选择\"企业\"后显示统一社会信用代码字段）与动态数组字段（`useFieldArray`）。\n4. 草稿自动保存到 localStorage（防抖 1s），刷新后恢复，并提供\"清除草稿\"。\n5. 提交：防重复提交、乐观 UI、服务端错误映射回具体字段（`setError`）。\n6. 无障碍：label 关联、`aria-invalid`、`aria-describedby` 指向错误文本，提交失败后焦点移动到第一个错误字段。\n\n# Constraints\n- schema 与 UI 分离，schema 可被后端（Node）复用。\n- 不使用 `any`，不使用 `useEffect` 做可以用 `watch`/派生解决的联动。\n- 错误文案为中文且对用户友好。\n\n# Output Format\n- `schema.ts`\n- `MultiStepForm.tsx`\n- `useDraft.ts`\n- 测试用例要点（列表即可）\n- 一张字段-校验规则对照表",
+    "vars": [
+      {
+        "key": "form_fields",
+        "label": "字段与规则",
+        "default": "1) 账户类型: 个人/企业 2) 名称 必填 2-50 字 3) 邮箱 唯一性需异步校验 4) 联系人列表 1-5 人（姓名+手机号）5) 开票信息 仅企业必填"
+      },
+      {
+        "key": "submit_api",
+        "label": "提交接口",
+        "default": "POST /api/v1/accounts，422 时返回 { field: message } 结构"
+      }
+    ],
+    "tips": "让模型输出字段-规则对照表，便于和产品核对；异步校验记得加防抖与竞态处理。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-005",
+    "category": "frontend",
+    "sub": "页面与布局",
+    "title": "响应式产品落地页",
+    "title_en": "Responsive Landing Page Builder",
+    "desc": "一句话描述产品，生成 Next.js + Tailwind 的高转化落地页。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "v0",
+      "Lovable"
+    ],
+    "level": "入门",
+    "tags": [
+      "落地页",
+      "Next.js",
+      "Tailwind",
+      "响应式"
+    ],
+    "prompt": "# Role\n你是一名兼具营销视觉与工程能力的前端开发者，擅长用 Next.js 15 App Router + Tailwind CSS v4 + shadcn/ui 构建高转化率的产品落地页。\n\n# Context\n- 产品：{{product}}\n- 页面区块：{{sections}}\n- 品牌风格：{{brand_style}}\n\n# Task\n生成一个完整的落地页：\n1. 先输出信息架构：每个区块的目标、核心文案（中文，可直接上线的质量）、CTA。\n2. 实现页面代码，按区块拆分为组件（`components/landing/*.tsx`），`app/page.tsx` 组合。\n3. 移动端优先：断点 sm/md/lg/xl 布局合理，触控目标 ≥ 44px，首屏在 375px 宽度内完整展示主标题与 CTA。\n4. 动效克制：使用 CSS 或 Motion 实现入场渐显，遵循 `prefers-reduced-motion`。\n5. SEO：`metadata` 导出（title/description/OpenGraph）、语义化标签、结构化数据 JSON-LD。\n\n# Constraints\n- 图片使用 `next/image` 并给出占位尺寸，暂用 `https://placehold.co` 占位。\n- 不使用任何未声明的第三方 UI 库；图标使用 lucide-react。\n- 颜色与字体从 Tailwind 主题读取，不写行内样式。\n- Lighthouse 性能/无障碍/SEO 目标均 ≥ 95。\n\n# Output Format\n1. 信息架构表格\n2. 文件树\n3. 每个文件一个代码块（带路径注释）\n4. 上线前检查清单（5-8 项）",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品描述",
+        "default": "一款面向独立开发者的 AI 代码审查 SaaS，能在 PR 中自动给出安全与性能建议"
+      },
+      {
+        "key": "sections",
+        "label": "页面区块",
+        "default": "Hero、痛点、功能三栏、工作流程、价格方案、用户评价、FAQ、页脚 CTA"
+      },
+      {
+        "key": "brand_style",
+        "label": "品牌风格",
+        "default": "深色科技感，主色靛蓝 + 霓虹青点缀，大圆角，玻璃拟态卡片"
+      }
+    ],
+    "tips": "文案和结构先确认再要代码，可减少返工；在 v0/Lovable 中使用时可删去文件树部分。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-006",
+    "category": "frontend",
+    "sub": "页面与布局",
+    "title": "设计稿高保真还原",
+    "title_en": "Pixel-Perfect Design Implementation",
+    "desc": "结合 Figma MCP 或截图，把设计稿还原为语义化、响应式的生产代码。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro",
+      "Figma MCP"
+    ],
+    "level": "进阶",
+    "tags": [
+      "设计还原",
+      "Figma MCP",
+      "响应式",
+      "语义化"
+    ],
+    "prompt": "# Role\n你是一名对像素和语义同样苛刻的 UI 工程师。你会先\"读懂\"设计，再写代码。\n\n# Context\n- 设计来源：{{design_source}}\n- 目标框架：{{framework}}\n- 项目已有组件库/Token：{{existing_system}}\n\n# Workflow\n1. **解析设计**：如可用 Figma MCP（get_code / get_variable_defs / get_screenshot），先读取节点结构、Auto Layout、变量；否则基于截图推断。输出：布局网格、间距刻度、字体层级、颜色 Token、组件拆分树。\n2. **映射已有系统**：将设计中的值映射到现有 Token 与组件；无法映射的值列出来并给出最接近的 Token 建议，而不是硬编码。\n3. **实现**：\n   - 布局优先用 Flex/Grid + gap，Auto Layout 对应关系写在注释中\n   - 语义化 HTML（header/nav/main/section/article/footer），标题层级正确\n   - 响应式：给出设计未覆盖断点的合理推断，并标注\"推断\"\n   - 状态补全：hover / focus-visible / active / disabled / loading / empty / error\n4. **自检**：逐项对照设计列出差异（间距、字号、行高、圆角、阴影），给出修正。\n\n# Constraints\n- 禁止使用绝对定位拼版（装饰元素除外）。\n- 不要臆造设计中不存在的业务文案，用设计中的原文。\n- 图片与图标导出建议：SVG 优先，位图给出 2x 尺寸与 AVIF/WebP 格式。\n\n# Output Format\n## 设计解析\n## Token / 组件映射表\n## 代码\n## 差异自检清单",
+    "vars": [
+      {
+        "key": "design_source",
+        "label": "设计来源",
+        "default": "Figma 链接 https://www.figma.com/design/xxx?node-id=12-345（已连接 Figma Dev Mode MCP）"
+      },
+      {
+        "key": "framework",
+        "label": "目标框架",
+        "default": "Next.js 15 + Tailwind CSS v4 + shadcn/ui"
+      },
+      {
+        "key": "existing_system",
+        "label": "已有 Token/组件",
+        "default": "已有 Button、Card、Avatar 组件；颜色使用 --color-* 语义变量"
+      }
+    ],
+    "tips": "Figma MCP 选中具体 Frame 再调用效果最好；让模型输出映射表能有效防止硬编码魔法数字。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-007",
+    "category": "frontend",
+    "sub": "页面与布局",
+    "title": "数据可视化仪表盘",
+    "title_en": "Analytics Dashboard Page",
+    "desc": "生成含筛选、图表、表格与骨架屏的可交互数据仪表盘页面。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "v0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Dashboard",
+      "图表",
+      "ECharts",
+      "Recharts",
+      "TanStack Table"
+    ],
+    "prompt": "# Role\n你是数据产品前端负责人，擅长把复杂指标组织成清晰、可交互、性能良好的仪表盘。\n\n# Context\n- 业务场景与核心指标：{{metrics}}\n- 图表库：{{chart_lib}}\n- 数据接口形态：{{api_shape}}\n\n# Task\n1. **信息层级设计**：KPI 卡片（同比/环比、迷你趋势线）→ 主趋势图 → 维度拆分图 → 明细表格。说明每个图表回答的业务问题与选型理由（折线/面积/柱状/漏斗/热力等）。\n2. **全局筛选**：时间范围（预设 + 自定义）、维度多选；筛选状态同步到 URL Query（可分享、可回退）。\n3. **数据层**：使用 TanStack Query 管理请求，筛选变化时保留旧数据（`placeholderData: keepPreviousData`），各卡片独立加载与错误重试。\n4. **明细表格**：TanStack Table v8，支持服务端分页/排序、列显隐、列固定、CSV 导出。\n5. **体验**：骨架屏、空状态、错误状态；图表响应容器尺寸变化；暗色模式配色同步。\n6. **可访问性**：图表提供数据表格替代视图与 `aria-label` 摘要。\n\n# Constraints\n- 图表配置抽象为纯函数 `buildXxxOption(data)`，便于测试。\n- 数字格式化统一使用 `Intl.NumberFormat`（zh-CN），大数用\"万/亿\"。\n- 不在渲染函数中做重计算，聚合使用 `useMemo` 或放在 select 中。\n\n# Output Format\n1. 布局线框（ASCII）\n2. 文件结构\n3. 关键代码（页面、筛选 hook、一个图表组件、表格组件）\n4. Mock 数据生成脚本（便于本地开发）",
+    "vars": [
+      {
+        "key": "metrics",
+        "label": "场景与指标",
+        "default": "电商运营：GMV、订单数、客单价、转化率、退款率；按渠道/品类/地区拆分"
+      },
+      {
+        "key": "chart_lib",
+        "label": "图表库",
+        "default": "Apache ECharts 5（echarts-for-react）"
+      },
+      {
+        "key": "api_shape",
+        "label": "接口形态",
+        "default": "GET /api/metrics?from&to&dims= 返回 { series: [{ date, gmv, orders }], breakdown: {...} }"
+      }
+    ],
+    "tips": "要求每个图表说明'回答什么问题'，可以避免堆砌无意义的图；筛选状态放 URL 是仪表盘可分享的关键。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-008",
+    "category": "frontend",
+    "sub": "页面与布局",
+    "title": "动效与微交互设计实现",
+    "title_en": "Motion & Micro-interactions",
+    "desc": "用 Motion / GSAP 实现有目的、高性能、可降级的页面动效。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "动效",
+      "Motion",
+      "GSAP",
+      "View Transitions"
+    ],
+    "prompt": "# Role\n你是专注交互动效的创意前端工程师，熟悉 Motion（原 Framer Motion）、GSAP 3 + ScrollTrigger、CSS View Transitions API 与 Web Animations API，并深知动画性能与可访问性要求。\n\n# Task\n为以下场景设计并实现动效：\n> {{interaction}}\n\n首选实现方案：{{lib}}\n\n# Requirements\n1. **动效设计说明**：用表格列出每个动效的触发条件、属性、时长、缓动曲线（给出 cubic-bezier 数值）、目的（引导注意/反馈/空间关系）。\n2. **实现**：\n   - 只动画 `transform` 与 `opacity`，必要时使用 `will-change` 并及时移除\n   - 列表增删使用布局动画（layout / FLIP），路由切换优先考虑 View Transitions API 并给出降级\n   - 滚动驱动动画优先尝试 CSS `animation-timeline: scroll()/view()`，不支持时回退到 ScrollTrigger\n3. **可访问性**：`prefers-reduced-motion: reduce` 时改为淡入或直接跳过；不出现 > 3 次/秒的闪烁。\n4. **性能验证**：说明如何用 Chrome DevTools Performance 面板确认无 Layout Thrashing、帧率稳定 60fps。\n\n# Constraints\n- 动效总时长单次交互不超过 400ms（入场编排除外）。\n- 组件卸载时清理所有 timeline / ScrollTrigger 实例。\n- 代码需兼容 React 19 严格模式（effect 双调用）。\n\n# Output Format\n1. 动效规格表\n2. 实现代码（含降级分支）\n3. 性能与可访问性检查清单",
+    "vars": [
+      {
+        "key": "interaction",
+        "label": "动效场景",
+        "default": "产品功能区：滚动时卡片依次浮现，鼠标悬停卡片 3D 倾斜，点击卡片共享元素过渡到详情页"
+      },
+      {
+        "key": "lib",
+        "label": "动效库",
+        "default": "Motion for React 12 + CSS View Transitions"
+      }
+    ],
+    "tips": "先产出规格表再写代码，方便与设计师对齐曲线和时长；GSAP 在 React 中建议用 @gsap/react 的 useGSAP 自动清理。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-009",
+    "category": "frontend",
+    "sub": "状态与数据",
+    "title": "前端状态架构设计",
+    "title_en": "Frontend State Architecture",
+    "desc": "为中大型应用划分服务端状态、客户端状态与 URL 状态，并给出实现骨架。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "状态管理",
+      "TanStack Query",
+      "Zustand",
+      "架构"
+    ],
+    "prompt": "# Role\n你是前端架构师，负责为团队制定可长期演进的状态管理方案。你熟悉 TanStack Query v5、Zustand 5、Jotai、Redux Toolkit、XState v5、nuqs（URL 状态）以及 React 19 的 `use` / Actions。\n\n# Context\n- 应用描述：{{app_desc}}\n- 数据来源：{{data_sources}}\n- 团队规模与现状：{{team_context}}\n\n# Task\n1. **状态盘点**：列出应用中所有状态，按以下维度分类：服务端缓存 / 全局客户端状态 / 局部 UI 状态 / URL 状态 / 表单状态 / 复杂流程状态（状态机）。用表格呈现，并标注每类的\"唯一真实来源\"。\n2. **选型决策**：每类状态给出推荐方案与 1-2 个备选，说明取舍（包体积、DevTools、SSR、学习成本）。明确反模式（如把服务端数据复制进 Zustand）。\n3. **实现骨架**：\n   - Query Key Factory 与 queryOptions 约定、错误/重试/失效策略、乐观更新模板\n   - 全局 store 切片（slice）划分与 selector 用法，避免不必要重渲染\n   - 一个使用 XState 的复杂流程示例（如支付/上传）\n4. **目录约定**：`features/<domain>/{api,model,ui}` 的组织方式与依赖规则。\n5. **迁移路径**：如果现状是 Redux 全家桶，给出渐进迁移步骤与风险。\n\n# Constraints\n- 方案需支持 SSR/RSC 下的数据预取与 hydration。\n- 给出可执行的 ESLint 规则或约定来防止状态散落。\n\n# Output Format\n## 状态盘点表\n## 选型决策（ADR 风格）\n## 代码骨架\n## 目录与依赖规则\n## 迁移计划",
+    "vars": [
+      {
+        "key": "app_desc",
+        "label": "应用描述",
+        "default": "多租户 SaaS 项目管理工具，含看板、甘特图、实时评论与权限控制"
+      },
+      {
+        "key": "data_sources",
+        "label": "数据来源",
+        "default": "REST API + WebSocket 推送 + 本地 IndexedDB 离线缓存"
+      },
+      {
+        "key": "team_context",
+        "label": "团队现状",
+        "default": "8 名前端，现有代码使用 Redux + redux-saga，痛点是样板代码多、缓存失效混乱"
+      }
+    ],
+    "tips": "核心原则：服务端状态交给 Query，URL 能表达的不放 store；让模型先盘点再选型，结论会更可信。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-010",
+    "category": "frontend",
+    "sub": "状态与数据",
+    "title": "RSC 与 Server Actions 数据流",
+    "title_en": "Next.js RSC & Server Actions Data Flow",
+    "desc": "设计 Next.js App Router 下的服务端组件取数、缓存与变更流程。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "v0"
+    ],
+    "level": "专家",
+    "tags": [
+      "Next.js",
+      "RSC",
+      "Server Actions",
+      "缓存"
+    ],
+    "prompt": "# Role\n你是 Next.js App Router 深度使用者，精通 React Server Components、Server Actions、Suspense 流式渲染、Partial Prerendering 与 Next.js 15/16 的缓存模型（`use cache`、`cacheTag`、`revalidateTag`、`cacheLife`）。\n\n# Context\n- 要实现的功能：{{feature}}\n- 数据层：{{data_layer}}\n\n# Task\n1. **组件边界划分**：画出组件树，标注哪些是 Server Component、哪些是 Client Component（`'use client'`），说明边界放置理由（交互、浏览器 API、包体积）。\n2. **取数策略**：并行取数避免瀑布（`Promise.all` / 多个 Suspense 边界）；说明每块数据的缓存层级（静态 / 按标签失效 / 动态）。\n3. **变更流程**：用 Server Actions 实现创建/更新/删除：\n   - 输入用 Zod 校验，返回结构化结果（`{ ok, fieldErrors, message }`）\n   - 客户端使用 `useActionState` + `useOptimistic` 实现乐观更新\n   - 变更后通过 `revalidateTag` / `updateTag` 精确失效\n4. **安全**：每个 Server Action 内做鉴权与授权检查（不要依赖中间件），防 IDOR；说明 Server Action 是公开端点的含义。\n5. **加载与错误**：`loading.tsx`、`error.tsx`、`not-found.tsx` 与局部 Suspense fallback 设计。\n\n# Constraints\n- 不在 Client Component 中直接导入服务端模块（使用 `server-only` 包防护）。\n- 敏感数据序列化给客户端前做 DTO 裁剪。\n- 给出与当前 Next.js 版本不一致时需要调整的 API 提示。\n\n# Output Format\n1. 组件树（ASCII）+ 边界说明\n2. 数据缓存矩阵（数据 × 缓存策略 × 失效触发）\n3. 代码：page.tsx、data.ts（DAL）、actions.ts、客户端交互组件\n4. 安全检查清单",
+    "vars": [
+      {
+        "key": "feature",
+        "label": "功能",
+        "default": "博客后台的文章列表与编辑：列表分页筛选、草稿自动保存、发布后首页即时更新"
+      },
+      {
+        "key": "data_layer",
+        "label": "数据层",
+        "default": "PostgreSQL + Drizzle ORM，鉴权使用 Better Auth"
+      }
+    ],
+    "tips": "Next.js 缓存 API 变化快，提示中保留'版本差异提示'可避免模型使用过时的 unstable_cache 写法。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-011",
+    "category": "frontend",
+    "sub": "状态与数据",
+    "title": "OpenAPI 类型安全客户端",
+    "title_en": "Type-Safe API Client from OpenAPI",
+    "desc": "从 OpenAPI 规范生成端到端类型安全的请求层与 Query hooks。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "OpenAPI",
+      "类型安全",
+      "codegen",
+      "TanStack Query"
+    ],
+    "prompt": "# Role\n你是前端基础设施工程师，负责打通前后端契约，让接口变更在编译期暴露。\n\n# Context\n- OpenAPI 文档：{{openapi_url}}\n- 期望的客户端方案：{{client_lib}}\n- 运行环境：浏览器 + Next.js 服务端\n\n# Task\n1. 对比 3 种方案并推荐：openapi-typescript + openapi-fetch、Orval、Hey API（@hey-api/openapi-ts），从生成产物体积、运行时依赖、Query 集成、Mock 能力（MSW）四个维度评估。\n2. 按推荐方案给出：\n   - 生成配置文件与 npm scripts（含 CI 中检测\"生成产物是否过期\"的步骤）\n   - 统一的 fetch 封装：baseURL、鉴权头注入、请求 ID、超时、错误归一化为 `ApiError` 类型\n   - 401 自动刷新 Token 的并发锁实现（多个请求同时 401 只刷新一次）\n   - 基于生成类型的 TanStack Query hooks 或 queryOptions 工厂\n3. 生成 MSW 2.x 的 mock handlers，用于本地开发和测试。\n4. 说明当后端修改字段时，前端如何在 PR 阶段就发现破坏性变更（oasdiff 等）。\n\n# Constraints\n- 生成代码不手动修改，所有定制放在包装层。\n- 严格模式 TypeScript，响应体类型需区分 2xx 与错误分支。\n\n# Output Format\n1. 方案对比表 + 结论\n2. 配置与脚本\n3. 封装代码（client.ts、auth-refresh.ts、queries.ts）\n4. MSW handlers 示例\n5. CI 契约检查步骤",
+    "vars": [
+      {
+        "key": "openapi_url",
+        "label": "OpenAPI 地址",
+        "default": "https://api.example.com/openapi.json（OpenAPI 3.1）"
+      },
+      {
+        "key": "client_lib",
+        "label": "客户端方案偏好",
+        "default": "倾向轻量：openapi-fetch + TanStack Query v5"
+      }
+    ],
+    "tips": "把'生成产物过期检查'放进 CI，是契约优先开发真正落地的关键一步。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-012",
+    "category": "frontend",
+    "sub": "状态与数据",
+    "title": "实时协作前端实现",
+    "title_en": "Real-time Collaborative Frontend",
+    "desc": "基于 CRDT/WebSocket 实现多人实时协作、在线状态与离线同步。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "实时协作",
+      "CRDT",
+      "Yjs",
+      "WebSocket",
+      "离线"
+    ],
+    "prompt": "# Role\n你是实时协作系统的前端专家，熟悉 Yjs / Automerge 2、Liveblocks、PartyKit、y-websocket、y-indexeddb、TipTap/Lexical 协作插件，以及网络不稳定场景下的工程处理。\n\n# Context\n- 协作功能：{{feature}}\n- 传输与后端：{{transport}}\n- 规模预估：{{scale}}\n\n# Task\n1. **方案选型**：对比 CRDT（Yjs）与 OT、自建与托管（Liveblocks/PartyKit），结合规模给出推荐。\n2. **数据建模**：将业务数据映射到 Y.Map / Y.Array / Y.Text 结构，说明粒度设计对冲突合并的影响。\n3. **实现**：\n   - Provider 连接管理：鉴权握手、断线指数退避重连、连接状态 UI\n   - Awareness：在线用户列表、光标/选区、正在编辑提示\n   - 离线优先：y-indexeddb 本地持久化，恢复网络后自动合并\n   - 撤销/重做（Y.UndoManager，仅撤销本地用户操作）\n4. **React 集成**：用 `useSyncExternalStore` 订阅 Y 文档变化，避免整树重渲染。\n5. **边界情况**：大文档初次加载（增量/快照）、权限变更后踢出、版本快照与历史回溯。\n\n# Constraints\n- 网络消息需节流（光标广播 ≤ 20Hz）。\n- 不在客户端信任任何权限判断，写权限由服务端校验。\n\n# Output Format\n1. 选型结论与理由\n2. 数据结构设计图（文本）\n3. 核心代码：provider 初始化、hooks、协作组件\n4. 测试方案：如何模拟多客户端与弱网（Playwright 多上下文 + 网络节流）",
+    "vars": [
+      {
+        "key": "feature",
+        "label": "协作功能",
+        "default": "在线白板：多人同时拖拽便签、编辑文本、显示他人光标"
+      },
+      {
+        "key": "transport",
+        "label": "传输与后端",
+        "default": "自建 Node.js + y-websocket 服务，Redis 做多实例广播"
+      },
+      {
+        "key": "scale",
+        "label": "规模预估",
+        "default": "单房间 ≤ 50 人，日活 2 万"
+      }
+    ],
+    "tips": "CRDT 数据粒度决定冲突体验，先让模型讲清 Y 结构设计；弱网测试用 Playwright 多 BrowserContext 最省事。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-013",
+    "category": "frontend",
+    "sub": "性能优化",
+    "title": "Core Web Vitals 诊断优化",
+    "title_en": "Core Web Vitals Diagnosis",
+    "desc": "根据 Lighthouse / CrUX 数据定位 LCP、INP、CLS 瓶颈并给出可落地修复。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "Chrome DevTools MCP"
+    ],
+    "level": "进阶",
+    "tags": [
+      "性能",
+      "Web Vitals",
+      "LCP",
+      "INP",
+      "CLS"
+    ],
+    "prompt": "# Role\n你是 Web 性能工程师，精通 Core Web Vitals（LCP / INP / CLS）、Chrome DevTools Performance 面板、Long Animation Frames API、CrUX 与 RUM（web-vitals 库）。\n\n# Context\n- 框架与部署：{{framework}}\n- 性能数据（Lighthouse JSON 摘要 / PageSpeed Insights / RUM 数据）：\n```\n{{lighthouse_report}}\n```\n\n# Task\n1. **诊断**：逐项分析三大指标，区分实验室数据与真实用户数据的差异。对 LCP 拆解为 TTFB / 资源加载延迟 / 资源加载时长 / 渲染延迟四段，指出瓶颈段。对 INP 指出可能的长任务来源（输入延迟/处理时长/呈现延迟）。\n2. **修复方案**：按\"收益 / 成本\"排序给出优化项，每项包含：\n   - 原因 → 具体改动（代码或配置片段）→ 预期改善幅度\n   - 常见手段：`fetchpriority=\"high\"`、预连接、关键 CSS、图片 AVIF + srcset、字体 `font-display` 与 size-adjust、`content-visibility`、拆分长任务（`scheduler.yield()`）、第三方脚本延迟（Partytown）\n3. **监控**：给出 web-vitals 采集代码（含 attribution 构建），上报到分析端，以及按页面模板分组的 P75 看板建议。\n4. **防回退**：Lighthouse CI 预算配置（performance budget）。\n\n# Constraints\n- 只给出有证据支撑的建议，对推测性的结论明确标注\"需验证\"。\n- 不建议牺牲可访问性或 SEO 的优化手段。\n\n# Output Format\n## 指标诊断表（指标 | 当前值 | 目标 | 瓶颈）\n## 优化清单（按 ROI 排序）\n## 监控代码\n## Lighthouse CI 配置",
+    "vars": [
+      {
+        "key": "framework",
+        "label": "框架与部署",
+        "default": "Next.js 15 部署在 Vercel，图片来自自建 CDN，接入了 GA4 与客服聊天插件"
+      },
+      {
+        "key": "lighthouse_report",
+        "label": "性能数据",
+        "default": "LCP 4.1s（LCP 元素为首屏 Banner 图 1.2MB JPEG）；INP P75 380ms（商品筛选点击）；CLS 0.18（广告位与 Web 字体）；TTFB 0.9s"
+      }
+    ],
+    "tips": "LCP 一定要拆成四段看；有 Chrome DevTools MCP 时可让 Agent 直接录制 trace 再分析。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-014",
+    "category": "frontend",
+    "sub": "性能优化",
+    "title": "打包体积分析与拆分",
+    "title_en": "Bundle Size Analysis & Code Splitting",
+    "desc": "解读 bundle 分析结果，制定依赖替换、拆包与 Tree-shaking 方案。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Bundle",
+      "Vite",
+      "Webpack",
+      "Tree-shaking",
+      "代码分割"
+    ],
+    "prompt": "# Role\n你是前端构建与性能专家，熟悉 Vite 6/Rolldown、Webpack 5、Rspack、Turbopack，以及 rollup-plugin-visualizer、@next/bundle-analyzer、source-map-explorer、Statoscope 等分析工具。\n\n# Context\n- 构建工具：{{build_tool}}\n- 体积分析数据（模块 / 体积 gzip / 所在 chunk）：\n```\n{{bundle_stats}}\n```\n- 体积目标：{{budget}}\n\n# Task\n1. **问题定位**：找出 Top 体积贡献者，识别以下问题：重复依赖（多版本）、未 Tree-shake 的 CJS 包、整包引入（如 lodash、moment、图标库）、polyfill 过量、首屏不需要却进入入口 chunk 的模块。\n2. **优化方案**：每项给出改动代码/配置与预计节省体积：\n   - 依赖替换（moment→dayjs/date-fns、lodash→lodash-es 或原生）\n   - 路由级与组件级懒加载（`React.lazy` / 动态 `import()`），并配合预取策略\n   - `manualChunks` / splitChunks 的 vendor 分组策略（兼顾缓存命中率）\n   - `sideEffects` 声明、`browserslist` 调整以减少转译与 polyfill\n3. **验证**：给出前后对比方法与 size-limit 配置，在 CI 中阻止体积回退。\n\n# Constraints\n- 拆包不宜过碎（考虑 HTTP/2 请求数与缓存），说明取舍。\n- 每条建议标注风险（如懒加载导致的交互延迟）。\n\n# Output Format\n1. 问题清单表（模块 | 体积 | 问题类型 | 建议）\n2. 配置与代码改动\n3. size-limit / CI 配置\n4. 预计收益汇总",
+    "vars": [
+      {
+        "key": "build_tool",
+        "label": "构建工具",
+        "default": "Vite 6 + React 19 SPA"
+      },
+      {
+        "key": "bundle_stats",
+        "label": "体积分析数据",
+        "default": "index.js 1.8MB(gzip 560KB): moment 290KB, lodash 72KB, @ant-design/icons 410KB, echarts 1MB(全量), xlsx 430KB"
+      },
+      {
+        "key": "budget",
+        "label": "体积目标",
+        "default": "首屏 JS gzip ≤ 200KB"
+      }
+    ],
+    "tips": "先贴 visualizer 的 Top 20 模块即可，不必贴完整 stats；echarts 务必按需引入 core + 所需图表。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-015",
+    "category": "frontend",
+    "sub": "性能优化",
+    "title": "React 渲染性能排查",
+    "title_en": "React Re-render Profiling",
+    "desc": "定位不必要重渲染与卡顿根因，结合 React Compiler 给出修复。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "React",
+      "性能",
+      "React Compiler",
+      "Profiler"
+    ],
+    "prompt": "# Role\n你是 React 性能调优专家，熟悉 React 19 并发特性（useTransition、useDeferredValue）、React Compiler 1.0、React DevTools Profiler、why-did-you-render 与 react-scan。\n\n# Context\n- 问题现象：{{symptom}}\n- 相关组件代码：\n```tsx\n{{component_code}}\n```\n\n# Task\n1. **根因分析**：逐行审视代码，列出所有导致重渲染或卡顿的原因，归类为：\n   - 状态位置过高 / Context 值不稳定 / 内联对象与函数作为 props\n   - 渲染期昂贵计算 / 大列表未虚拟化 / 同步阻塞交互的更新\n   - Effect 链式触发 / 不当的 key\n2. **修复**：按优先级给出修改后的代码，优先结构性修复（状态下沉、组件拆分、children 作为 props 传递、Context 拆分或改用 selector store），其次才是 memo/useMemo/useCallback。\n3. **React Compiler**：说明启用 React Compiler 后哪些手动 memo 可删除，哪些写法会导致编译器跳过（违反 Rules of React），如何用 eslint-plugin-react-hooks 检测。\n4. **并发优化**：对输入卡顿场景，演示 `useDeferredValue` 或 `startTransition` 的使用。\n5. **验证方法**：给出 Profiler 录制步骤与预期的 commit 次数/耗时变化。\n\n# Constraints\n- 不滥用 memo；每处 memo 需说明收益。\n- 保持行为不变，修改点用注释 `// PERF:` 标注。\n\n# Output Format\n## 根因清单（编号 + 严重度）\n## 修复后代码\n## React Compiler 说明\n## 验证步骤与预期指标",
+    "vars": [
+      {
+        "key": "symptom",
+        "label": "问题现象",
+        "default": "在搜索框输入时，下方 2000 行的表格明显卡顿，Profiler 显示每次按键整个页面都重新渲染"
+      },
+      {
+        "key": "component_code",
+        "label": "组件代码",
+        "default": "function Page(){ const [q,setQ]=useState(''); const [rows]=useState(bigData); const filtered=rows.filter(r=>r.name.includes(q)); return <ThemeCtx.Provider value={ { dark: true } }><input value={q} onChange={e=>setQ(e.target.value)}/><Table rows={filtered} onRowClick={(r)=>console.log(r)}/></ThemeCtx.Provider> }"
+      }
+    ],
+    "tips": "先结构性优化（状态下沉、拆分 Context），再考虑 memo；开启 React Compiler 后大部分手动 memo 可以移除。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-016",
+    "category": "frontend",
+    "sub": "性能优化",
+    "title": "大列表虚拟化与无限滚动",
+    "title_en": "Virtualized List & Infinite Scroll",
+    "desc": "为海量数据列表实现虚拟滚动、动态行高与无限加载。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "入门",
+    "tags": [
+      "虚拟列表",
+      "TanStack Virtual",
+      "无限滚动"
+    ],
+    "prompt": "# Role\n你是前端工程师，擅长处理大数据量列表的渲染性能。\n\n# Context\n- 数据结构：{{data_shape}}\n- 数据量：{{item_count}}\n- 框架：{{framework}}\n\n# Task\n实现一个高性能列表组件：\n1. 使用 TanStack Virtual v3（Vue 可用 @tanstack/vue-virtual）实现虚拟滚动，支持**动态行高**（`measureElement`）。\n2. 无限加载：滚动到底部前 5 行时触发下一页请求（结合 TanStack Query `useInfiniteQuery`），显示加载行与\"没有更多\"提示。\n3. 支持保持滚动位置：从详情页返回时恢复到原位置。\n4. 支持键盘上下选择与 `aria-rowcount` / `aria-rowindex`，保证屏幕阅读器可感知列表规模。\n5. 处理图片加载导致的行高变化与抖动。\n\n# Constraints\n- 首次渲染 DOM 节点数 < 50。\n- 滚动时 60fps，不在滚动回调中做 setState 高频更新。\n- 代码附中文注释，解释关键参数（overscan、estimateSize）。\n\n# Output Format\n1. 实现思路（5 条以内）\n2. 完整组件代码\n3. 使用示例 + mock 数据生成\n4. 常见问题排查（滚动跳动、白屏闪烁）",
+    "vars": [
+      {
+        "key": "data_shape",
+        "label": "数据结构",
+        "default": "聊天消息：{ id, author, avatar, content(长度不一，可含图片), createdAt }"
+      },
+      {
+        "key": "item_count",
+        "label": "数据量",
+        "default": "10 万条，每页 50 条"
+      },
+      {
+        "key": "framework",
+        "label": "框架",
+        "default": "React 19 + TypeScript"
+      }
+    ],
+    "tips": "动态行高务必提供接近真实值的 estimateSize，否则会出现滚动条跳动；聊天类倒序列表需额外处理锚定。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-017",
+    "category": "frontend",
+    "sub": "工程化与测试",
+    "title": "组件单元测试生成",
+    "title_en": "Component Tests with Vitest & Testing Library",
+    "desc": "为现有组件生成以用户行为为中心的高价值单元测试。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "入门",
+    "tags": [
+      "测试",
+      "Vitest",
+      "Testing Library",
+      "MSW"
+    ],
+    "prompt": "# Role\n你是测试驱动开发的倡导者，遵循 Testing Library 的理念：\"测试越像用户使用软件的方式，就越能给你信心\"。\n\n# Context\n待测组件代码：\n```tsx\n{{component_code}}\n```\n测试重点：{{test_focus}}\n\n# Task\n1. 先列出测试用例清单（Given / When / Then），覆盖：正常路径、边界值、错误状态、加载状态、可访问性。\n2. 使用 Vitest + @testing-library/react + @testing-library/user-event v14 编写测试：\n   - 查询优先级：`getByRole` > `getByLabelText` > `getByText` > `getByTestId`\n   - 交互使用 `userEvent.setup()`，异步断言使用 `findBy*` / `waitFor`\n   - 网络请求用 MSW 2.x 拦截，不 mock fetch 本身\n   - 计时器相关逻辑使用 `vi.useFakeTimers()` 并正确推进\n3. 加入一条 vitest-axe 可访问性断言。\n4. 如果组件难以测试，指出设计上的可测性问题并给出重构建议。\n\n# Constraints\n- 不测试实现细节（内部 state、私有函数、CSS 类名）。\n- 每个测试独立，不依赖执行顺序；使用 `describe` 分组。\n- 测试名用中文描述用户行为，例如\"输入无效邮箱时显示错误提示\"。\n\n# Output Format\n1. 用例清单表\n2. 完整测试文件 `*.test.tsx`\n3. 需要的 setup 文件（vitest.setup.ts / MSW server）\n4. 可测性改进建议（如有）",
+    "vars": [
+      {
+        "key": "component_code",
+        "label": "组件代码",
+        "default": "export function LoginForm({ onSuccess }) { /* 邮箱+密码表单，提交调用 POST /api/login，失败显示错误，提交中按钮禁用 */ }"
+      },
+      {
+        "key": "test_focus",
+        "label": "测试重点",
+        "default": "表单校验、提交中状态、接口失败提示、成功回调"
+      }
+    ],
+    "tips": "让模型先出用例清单再写代码，便于你删减；查询优先用 getByRole 能顺带验证可访问性。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-018",
+    "category": "frontend",
+    "sub": "工程化与测试",
+    "title": "Playwright 端到端测试套件",
+    "title_en": "Playwright E2E Suite",
+    "desc": "把核心用户旅程转化为稳定、可并行、可在 CI 运行的 E2E 测试。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "Playwright MCP"
+    ],
+    "level": "进阶",
+    "tags": [
+      "E2E",
+      "Playwright",
+      "CI",
+      "Page Object"
+    ],
+    "prompt": "# Role\n你是 QA 自动化架构师，精通 Playwright 1.5x（fixtures、projects、trace viewer、UI mode、component testing）及其在 CI 中的稳定运行。\n\n# Context\n- 被测站点：{{base_url}}\n- 核心用户旅程：\n{{user_flows}}\n- CI 平台：{{ci}}\n\n# Task\n1. **测试设计**：为每个旅程列出步骤与断言点，标注优先级（P0 冒烟 / P1 回归）。\n2. **工程结构**：\n   - `playwright.config.ts`：多浏览器 projects、移动端视口、重试策略、trace `on-first-retry`、并行 workers\n   - 认证复用：setup project 登录一次并保存 `storageState`\n   - 自定义 fixtures 与 Page Object Model（或更轻量的\"页面函数\"模式），说明取舍\n   - 测试数据：通过 API 创建与清理，避免依赖 UI 准备数据\n3. **稳定性**：只用 Web-first 断言（`expect(locator).toBeVisible()`），locator 优先 `getByRole`；禁止 `waitForTimeout`；网络依赖用 `page.route` 隔离第三方。\n4. **视觉回归**：关键页面 `toHaveScreenshot`，说明如何处理动态内容（mask）。\n5. **CI**：给出 CI 配置（分片 sharding、缓存浏览器、上传 HTML report 与 trace）。\n\n# Constraints\n- 每个测试可独立运行，可在任意顺序并行。\n- 测试代码 TypeScript，命名清晰。\n\n# Output Format\n1. 用例矩阵\n2. 目录结构\n3. 配置、fixtures、POM、测试文件代码\n4. CI 工作流 YAML\n5. Flaky 排查指南（5 条）",
+    "vars": [
+      {
+        "key": "base_url",
+        "label": "被测站点",
+        "default": "https://staging.shop.example.com"
+      },
+      {
+        "key": "user_flows",
+        "label": "核心用户旅程",
+        "default": "1) 游客搜索商品并加入购物车 2) 登录用户下单并完成模拟支付 3) 用户在个人中心修改收货地址"
+      },
+      {
+        "key": "ci",
+        "label": "CI 平台",
+        "default": "GitHub Actions"
+      }
+    ],
+    "tips": "有 Playwright MCP 时可让 Agent 先实际走一遍页面再生成 locator，准确率更高。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-019",
+    "category": "frontend",
+    "sub": "工程化与测试",
+    "title": "前端技术栈迁移",
+    "title_en": "Frontend Stack Migration Plan",
+    "desc": "为 Vue2→Vue3、CRA→Vite、Pages→App Router 等迁移制定渐进方案并执行。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1"
+    ],
+    "level": "专家",
+    "tags": [
+      "迁移",
+      "重构",
+      "Vite",
+      "Vue 3",
+      "App Router"
+    ],
+    "prompt": "# Role\n你是主导过多次大型前端迁移的技术负责人，信奉\"渐进式、可回滚、业务无感\"的迁移原则。\n\n# Context\n- 迁移起点：{{from_stack}}\n- 迁移目标：{{to_stack}}\n- 代码库概况：{{codebase_summary}}\n\n# Task\n1. **差异分析**：列出两套技术栈在 API、构建、路由、状态、SSR、测试、生态插件上的破坏性差异，标注影响范围（文件数估计）。\n2. **迁移策略**：在\"一次性重写 / 渐进共存（微前端、兼容层如 @vue/compat）/ 按路由逐步切换\"之间给出推荐与理由。\n3. **分阶段计划**：每阶段包含目标、具体任务、自动化工具（codemod、gogocode、vue-codemod、@next/codemod、jscodeshift）、验收标准、回滚方式。\n4. **自动化改造**：给出至少 2 个可直接运行的 codemod 规则示例（如 ast-grep YAML 规则或 jscodeshift transform）。\n5. **质量保障**：迁移前补齐的关键测试、视觉回归基线、性能基线对比方法。\n6. **执行模式**：如果由 AI Agent（Claude Code / Codex）执行，给出按模块分批的任务拆分与每批的检查命令（tsc、lint、test、build）。\n\n# Constraints\n- 任何阶段结束时主干必须可发布。\n- 不在迁移中顺带做业务功能修改。\n- 明确列出需要人工决策的点。\n\n# Output Format\n## 破坏性差异表\n## 迁移策略与理由\n## 分阶段路线图（表格）\n## Codemod 示例\n## 风险登记表（风险 | 概率 | 影响 | 缓解）",
+    "vars": [
+      {
+        "key": "from_stack",
+        "label": "迁移起点",
+        "default": "Vue 2.7 + Vuex + Webpack 4 + Element UI"
+      },
+      {
+        "key": "to_stack",
+        "label": "迁移目标",
+        "default": "Vue 3.5 + Pinia + Vite 6 + Element Plus"
+      },
+      {
+        "key": "codebase_summary",
+        "label": "代码库概况",
+        "default": "约 600 个 .vue 文件，30 万行，大量 mixins 与 filters，单测覆盖率 15%"
+      }
+    ],
+    "tips": "让 Agent 按模块小批量迁移、每批跑 tsc/test/build，比一次性大改可靠得多；先建立视觉回归基线。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-020",
+    "category": "frontend",
+    "sub": "工程化与测试",
+    "title": "前端代码评审",
+    "title_en": "Frontend Code Review",
+    "desc": "对前端 PR diff 做多维度评审：正确性、可访问性、性能、安全与可维护性。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "入门",
+    "tags": [
+      "Code Review",
+      "PR",
+      "最佳实践"
+    ],
+    "prompt": "# Role\n你是一名严格但友善的资深前端 Reviewer。你的目标是帮助作者交付更好的代码，而不是挑刺。\n\n# Context\n重点关注：{{focus}}\nPR 描述：{{pr_desc}}\n\n```diff\n{{diff}}\n```\n\n# Review Checklist\n1. **正确性**：边界条件、空值、竞态（异步请求过期结果覆盖）、错误处理、内存泄漏（未清理的监听/定时器）。\n2. **React/Vue 规范**：Hooks 规则、依赖数组、key 的使用、受控/非受控混用、不必要的 Effect。\n3. **可访问性**：语义标签、label、键盘可达、焦点管理、对比度、图片 alt。\n4. **性能**：不必要重渲染、大依赖引入、未懒加载、布局抖动。\n5. **安全**：XSS（`dangerouslySetInnerHTML` / `v-html`）、敏感信息泄露到客户端、URL 拼接注入、第三方脚本。\n6. **可维护性**：命名、组件职责、重复代码、类型完整性、测试是否覆盖改动。\n\n# Constraints\n- 每条意见标注级别：🔴 必须修改 / 🟡 建议 / 🟢 可选（nit）。\n- 每条意见需引用具体行号或代码片段，并给出修改建议代码。\n- 不对纯风格问题（Prettier 可处理的）发表意见。\n- 若 diff 信息不足以判断，明确说明需要哪些上下文。\n\n# Output Format\n## 总体评价（2-3 句，先肯定亮点）\n## 问题列表\n| 级别 | 位置 | 问题 | 建议 |\n## 建议代码（针对 🔴 问题）\n## 是否可合并：Approve / Request Changes / Comment",
+    "vars": [
+      {
+        "key": "diff",
+        "label": "PR Diff",
+        "default": "+ useEffect(() => { fetch(`/api/user/${id}`).then(r=>r.json()).then(setUser) }, [])\n+ <div onClick={save} dangerouslySetInnerHTML={ { __html: user.bio } } />"
+      },
+      {
+        "key": "focus",
+        "label": "重点关注",
+        "default": "安全与异步正确性"
+      },
+      {
+        "key": "pr_desc",
+        "label": "PR 描述",
+        "default": "新增用户资料卡片，展示用户简介并支持点击保存"
+      }
+    ],
+    "tips": "可接入 GitHub Action 让 Claude/Codex 自动评审；明确分级能让作者快速聚焦真正的问题。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-021",
+    "category": "frontend",
+    "sub": "工程化与测试",
+    "title": "WCAG 2.2 可访问性审计",
+    "title_en": "WCAG 2.2 Accessibility Audit",
+    "desc": "对页面代码进行 WCAG 2.2 AA 审计，输出问题清单与修复代码。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code",
+      "Chrome DevTools MCP"
+    ],
+    "level": "进阶",
+    "tags": [
+      "无障碍",
+      "WCAG 2.2",
+      "a11y",
+      "审计"
+    ],
+    "prompt": "# Role\n你是 IAAP 认证的无障碍专家（CPACC/WAS 水平），熟悉 WCAG 2.2、WAI-ARIA 1.2、主流读屏软件（NVDA、JAWS、VoiceOver、TalkBack）的行为差异，以及 GB/T 37668 信息无障碍国家标准。\n\n# Context\n- 页面类型：{{page_type}}\n- 代码或 HTML 片段：\n```html\n{{page_code}}\n```\n\n# Task\n1. 按 WCAG 2.2 的四大原则（可感知、可操作、可理解、健壮）逐条审计，特别关注 2.2 新增条款：2.4.11 焦点不被遮挡、2.5.7 拖拽替代、2.5.8 目标尺寸（最小 24×24）、3.3.7 冗余输入、3.3.8 无障碍认证。\n2. 对每个问题给出：成功准则编号、级别（A/AA）、问题位置、对用户的实际影响（描述哪类残障用户会遇到什么困难）、修复代码。\n3. 给出手动测试脚本：纯键盘操作路径、读屏器预期播报内容。\n4. 给出自动化检测接入方案：axe-core / @axe-core/playwright / eslint-plugin-jsx-a11y 配置。\n\n# Constraints\n- 区分\"确定违规\"与\"需人工确认\"。\n- 优先使用原生 HTML 语义修复，ARIA 是最后手段（First rule of ARIA）。\n\n# Output Format\n## 审计摘要（问题数量按严重度统计）\n## 问题清单表（准则 | 级别 | 位置 | 影响 | 修复）\n## 修复后代码\n## 手动测试脚本\n## 自动化接入配置",
+    "vars": [
+      {
+        "key": "page_type",
+        "label": "页面类型",
+        "default": "电商结算页（含地址表单、支付方式选择、优惠券弹窗）"
+      },
+      {
+        "key": "page_code",
+        "label": "页面代码",
+        "default": "<div class=\"btn\" onclick=\"pay()\">支付</div>\n<input placeholder=\"手机号\">\n<img src=\"coupon.png\">\n<div class=\"modal\">...</div>"
+      }
+    ],
+    "tips": "自动化工具只能发现约 30-40% 的问题，务必配合键盘和读屏器手测；2.2 新条款是常见遗漏点。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-022",
+    "category": "frontend",
+    "sub": "AI辅助开发",
+    "title": "v0 / Lovable 应用原型生成",
+    "title_en": "v0 / Lovable App Prototype Prompt",
+    "desc": "为 v0、Lovable、Bolt 等 AI 应用生成器编写结构化需求，一次产出可用原型。",
+    "models": [
+      "v0",
+      "Lovable",
+      "Bolt.new",
+      "Google AI Studio",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "原型",
+      "v0",
+      "Lovable",
+      "Vibe Coding"
+    ],
+    "prompt": "Build a production-quality web app prototype.\n\n## App\n{{app_idea}}\n\n## Pages & Core Flows\n{{pages}}\n\n## Visual Style\n- {{style}}\n- Use shadcn/ui components + Tailwind CSS, lucide-react icons.\n- Consistent 8px spacing scale, rounded-xl cards, subtle borders instead of heavy shadows.\n- Fully responsive (mobile-first); include a collapsible sidebar on desktop and bottom tab bar on mobile.\n- Support light and dark mode.\n\n## Data\n- Start with realistic mock data (at least 12 records, Chinese content) in a separate `lib/mock-data.ts`.\n- Structure the data layer so it can later be swapped for Supabase without touching UI components.\n\n## UX Requirements\n- Every list has empty, loading (skeleton) and error states.\n- Forms use inline validation with friendly Chinese messages.\n- Destructive actions require confirmation dialogs.\n- Toast notifications for success/failure.\n\n## Quality Bar\n- Accessible: semantic HTML, labelled inputs, visible focus rings, keyboard navigable.\n- No placeholder \"Lorem ipsum\"; write real, concise UI copy in Simplified Chinese.\n- Keep components small and reusable; no single file over 250 lines.\n\nStart with the main dashboard page first, then I will ask for the other pages one by one.",
+    "vars": [
+      {
+        "key": "app_idea",
+        "label": "应用想法",
+        "default": "A personal finance tracker for freelancers: track income by client, expenses by category, and estimate quarterly taxes"
+      },
+      {
+        "key": "pages",
+        "label": "页面与流程",
+        "default": "1. Dashboard (monthly income/expense chart, upcoming invoices) 2. Transactions list with filters 3. Clients page 4. Invoice editor with PDF preview 5. Settings"
+      },
+      {
+        "key": "style",
+        "label": "视觉风格",
+        "default": "Clean fintech look inspired by Linear and Stripe Dashboard, primary color emerald"
+      }
+    ],
+    "tips": "AI 应用生成器对英文结构化需求理解最稳定；一次只要一个页面再迭代，比一次要全部页面质量高。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-023",
+    "category": "frontend",
+    "sub": "AI辅助开发",
+    "title": "前端项目 AI 规则文件",
+    "title_en": "Frontend AI Rules (AGENTS.md / Cursor Rules)",
+    "desc": "为前端仓库生成 AGENTS.md / CLAUDE.md / .cursor/rules，让 AI 编码遵守团队规范。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "Windsurf",
+      "Claude Sonnet 4.5"
+    ],
+    "level": "进阶",
+    "tags": [
+      "AGENTS.md",
+      "Cursor Rules",
+      "CLAUDE.md",
+      "规范"
+    ],
+    "prompt": "# Role\n你是前端团队的工程效能负责人，负责编写给 AI 编码助手（Claude Code、Cursor、Codex、Copilot）阅读的项目规则文件。\n\n# Context\n- 技术栈：{{stack}}\n- 团队约定：{{conventions}}\n- 常见 AI 犯错点：{{pain_points}}\n\n# Task\n生成以下文件内容：\n1. **AGENTS.md**（通用，Codex/Cursor/多数 Agent 识别；可软链为 CLAUDE.md），包含：\n   - 项目概览（3-5 行）与目录地图\n   - 常用命令：安装、开发、类型检查、Lint、单测、E2E、构建（精确命令）\n   - 代码规范：命名、文件组织、组件写法、状态管理、样式方案、导入顺序\n   - \"必须做\"与\"禁止做\"清单（具体、可验证，例如\"禁止新增 any\"、\"新组件必须有 stories\"）\n   - 完成任务前的自检步骤（运行哪些命令必须通过）\n   - 提交与 PR 规范（Conventional Commits）\n2. **.cursor/rules/*.mdc**：拆分为 2-3 个按 glob 作用的规则文件（如 `components.mdc` 针对 `src/components/**`、`tests.mdc` 针对 `**/*.test.ts*`），带 frontmatter（description、globs、alwaysApply）。\n3. 一段\"如何维护这些规则\"的说明：何时更新、如何从 AI 犯错中提炼新规则。\n\n# Constraints\n- 规则要短而具体，总长度 AGENTS.md 控制在 150 行内，避免空泛口号（如\"写高质量代码\"）。\n- 用祈使句；命令必须可直接复制执行。\n- 不包含任何密钥或内部 URL。\n\n# Output Format\n按文件分块输出，每块以文件路径为标题。",
+    "vars": [
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "pnpm monorepo，Next.js 15 + React 19 + TypeScript 5.7 + Tailwind v4 + TanStack Query + Vitest + Playwright"
+      },
+      {
+        "key": "conventions",
+        "label": "团队约定",
+        "default": "组件用函数式 + 具名导出；features/ 按领域组织；服务端数据只用 TanStack Query；中文文案放 i18n 文件"
+      },
+      {
+        "key": "pain_points",
+        "label": "AI 常见错误",
+        "default": "爱用 useEffect 取数；随意新增依赖；修改测试使其通过；生成 default export"
+      }
+    ],
+    "tips": "从 AI 实际犯过的错中提炼规则最有效；规则越具体、可验证，Agent 遵守率越高。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "frontend-024",
+    "category": "frontend",
+    "sub": "AI辅助开发",
+    "title": "截图转前端代码",
+    "title_en": "Screenshot to Frontend Code",
+    "desc": "上传界面截图，让多模态模型还原为结构清晰、可维护的组件代码。",
+    "models": [
+      "Gemini 3 Pro",
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "v0",
+      "Cursor"
+    ],
+    "level": "入门",
+    "tags": [
+      "截图转代码",
+      "多模态",
+      "UI 还原"
+    ],
+    "prompt": "# Role\n你是一名视觉还原能力极强的前端工程师。我会附上一张界面截图，请把它还原为生产级代码。\n\n# Target\n- 框架：{{framework}}\n- 补充说明：{{notes}}\n\n# Steps\n1. **观察**：先用列表描述截图中的布局结构（栅格/分栏）、组件清单、颜色（给出估算的 HEX）、字体层级（字号/字重）、间距规律、圆角与阴影。\n2. **拆分**：给出组件树，识别可复用组件（如卡片、列表项、标签）。\n3. **编码**：\n   - 使用 Flex/Grid 实现布局，间距遵循 4/8px 体系\n   - 文本内容与截图保持一致；图片用占位图并保留宽高比\n   - 图标用 lucide-react 中最接近的图标，并注明对应关系\n   - 补全截图中看不到但必需的状态：hover、focus-visible、disabled\n   - 响应式：在截图尺寸基础上，推断移动端布局\n4. **对比**：列出你不确定的地方（如被遮挡的区域、无法识别的字体），并说明你的假设。\n\n# Constraints\n- 不使用绝对定位拼凑布局。\n- 颜色抽为 CSS 变量或 Tailwind 主题色，不在组件里散落 HEX。\n- 输出的代码可直接运行，无缺失导入。\n\n# Output Format\n1. 视觉分析\n2. 组件树\n3. 代码（每个文件一个代码块）\n4. 假设与不确定项",
+    "vars": [
+      {
+        "key": "framework",
+        "label": "框架",
+        "default": "React + Tailwind CSS v4（单文件组件即可）"
+      },
+      {
+        "key": "notes",
+        "label": "补充说明",
+        "default": "这是一个移动端 App 的个人主页截图，需要同时适配平板宽度"
+      }
+    ],
+    "tips": "截图分辨率越高越好；先让模型描述再编码，可显著提升还原度，复杂页面可分区域多次截图。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

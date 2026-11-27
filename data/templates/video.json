@@ -1,0 +1,1183 @@
+[
+  {
+    "id": "video-001",
+    "category": "video",
+    "sub": "电影镜头",
+    "title": "电影感单镜头公式",
+    "title_en": "Cinematic Single-Shot Formula",
+    "desc": "按“镜头-主体-动作-场景-光线-风格-声音”公式写出稳定可控的电影单镜头。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Seedance 1.0"
+    ],
+    "level": "入门",
+    "tags": [
+      "电影感",
+      "单镜头",
+      "公式",
+      "文生视频"
+    ],
+    "prompt": "Medium close-up, slow push-in. {{subject}} {{action}}, in {{setting}}.\nCamera: handheld-stabilized, 50mm lens look, shallow depth of field, the background melts into soft bokeh as the camera slowly moves closer over 8 seconds.\nLighting: {{lighting}}, soft practical lights in the background, natural skin tones.\nStyle: cinematic 35mm film look, subtle grain, gentle teal-orange grade, 24fps motion blur, photoreal.\nAudio: {{audio}}. No music, no subtitles, no on-screen text.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "主体",
+        "default": "a young woman in a yellow raincoat"
+      },
+      {
+        "key": "action",
+        "label": "动作",
+        "default": "pauses and looks up as the first raindrops hit her face"
+      },
+      {
+        "key": "setting",
+        "label": "场景",
+        "default": "a crowded Tokyo crosswalk at dusk"
+      },
+      {
+        "key": "lighting",
+        "label": "光线",
+        "default": "neon signage reflecting on wet asphalt"
+      },
+      {
+        "key": "audio",
+        "label": "声音设计",
+        "default": "ambient city traffic, rain starting to patter, distant crosswalk chime"
+      }
+    ],
+    "tips": "一个镜头只描述一个主要动作；Veo 3.1 / Sora 2 会生成同步音频，写清 Audio 行并加 no subtitles 可避免乱码字幕。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-002",
+    "category": "video",
+    "sub": "电影镜头",
+    "title": "黄金时刻跟拍长镜头",
+    "title_en": "Golden-Hour Tracking Shot",
+    "desc": "流畅的侧向/背后跟拍长镜头，营造沉浸式电影叙事。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Runway Gen-4"
+    ],
+    "level": "进阶",
+    "tags": [
+      "跟拍",
+      "长镜头",
+      "黄金时刻",
+      "Steadicam"
+    ],
+    "prompt": "A continuous Steadicam tracking shot following {{subject}} from behind and slightly to the side as they {{movement}} through {{location}}. The camera glides smoothly at walking pace, keeping the subject on the right third of the frame, occasionally revealing the landscape ahead as the path curves.\nGolden-hour backlight: the low sun flares through {{foreground_elements}}, creating rim light on the subject's hair and shoulders, warm dust particles floating in the air.\nLens: 35mm anamorphic, oval bokeh, subtle horizontal lens flare. Color: warm amber highlights, soft lifted shadows, Terrence Malick–inspired natural cinematography. Duration 8–10s, no cuts.\nAudio: footsteps on gravel, wind through grass, distant birdsong.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "主体",
+        "default": "an elderly man and his granddaughter holding hands"
+      },
+      {
+        "key": "movement",
+        "label": "移动方式",
+        "default": "walk slowly"
+      },
+      {
+        "key": "location",
+        "label": "地点",
+        "default": "a hillside path through tall wheat fields"
+      },
+      {
+        "key": "foreground_elements",
+        "label": "前景遮挡",
+        "default": "swaying wheat stalks"
+      }
+    ],
+    "tips": "强调 no cuts 和 camera glides smoothly 可减少跳切；Kling 建议开启高质量模式并用 10s 时长以保留完整运动。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-003",
+    "category": "video",
+    "sub": "电影镜头",
+    "title": "多镜头分镜序列",
+    "title_en": "Multi-Shot Storyboard Sequence",
+    "desc": "用时间码分段描述多个镜头，一次生成具备剪辑节奏的完整小场景。",
+    "models": [
+      "Sora 2",
+      "Veo 3.1",
+      "Kling 2.5",
+      "Seedance 1.0"
+    ],
+    "level": "专家",
+    "tags": [
+      "分镜",
+      "多镜头",
+      "时间码",
+      "叙事"
+    ],
+    "prompt": "A {{duration}} cinematic sequence, consistent characters, wardrobe and lighting across all shots. Genre: {{genre}}.\nCharacters: {{characters}}.\nLocation: {{location}}.\n\n[Shot 1 · 0–3s] Extreme wide establishing shot, static camera. The location at night, rain, a single light in a window.\n[Shot 2 · 3–6s] Medium shot, slow dolly-in. Character A sits at a table under a hanging lamp, turning a key over in her fingers.\n[Shot 3 · 6–8s] Close-up insert. The key: old brass, engraved with a number. Rack focus from the key to the door behind.\n[Shot 4 · 8–10s] Over-the-shoulder shot from Character A toward the door as the handle slowly turns.\n[Shot 5 · 10–12s] Extreme close-up on Character A's eyes, she holds her breath. Cut to black.\n\nVisual style: low-key chiaroscuro lighting, tungsten practicals, deep shadows, 35mm film grain, 2.39:1 letterbox.\nAudio: steady rain, a ticking clock that gets louder, the creak of the door handle on Shot 4, then sudden silence on the cut to black. No dialogue, no music, no subtitles.",
+    "vars": [
+      {
+        "key": "duration",
+        "label": "总时长",
+        "default": "12-second"
+      },
+      {
+        "key": "genre",
+        "label": "类型",
+        "default": "neo-noir mystery thriller"
+      },
+      {
+        "key": "characters",
+        "label": "角色设定",
+        "default": "Character A — a woman in her 30s with a short black bob, dark green trench coat"
+      },
+      {
+        "key": "location",
+        "label": "场景",
+        "default": "a cramped 1970s apartment in a rain-soaked city"
+      }
+    ],
+    "tips": "Sora 2 对分镜时间码理解最好；Veo 3.1 单段时长有限时可将每 2-3 个镜头拆为一次生成，再用 Extend/首尾帧衔接。每个镜头都要写景别和运镜。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-004",
+    "category": "video",
+    "sub": "电影镜头",
+    "title": "自然纪录片微距",
+    "title_en": "Nature Documentary Macro",
+    "desc": "BBC 纪录片质感的微距/长焦野生动物镜头，配合旁白式声音设计。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Hailuo 02"
+    ],
+    "level": "进阶",
+    "tags": [
+      "纪录片",
+      "微距",
+      "野生动物",
+      "自然"
+    ],
+    "prompt": "Nature documentary footage, macro lens. {{creature}} {{behavior}} on {{environment}}. Extreme shallow depth of field, focus locked on the eyes, background dissolving into creamy green bokeh. Morning dew droplets glisten, soft diffused sunlight through the canopy. Camera: locked-off on a tripod with an almost imperceptible slow slide to the left. Shot on a cinema camera at high frame rate, played back at 50% speed for silky slow motion. Ultra-detailed textures, photoreal, BBC Planet Earth cinematography.\nAudio: {{narration}}, soft forest ambience, tiny clicks and rustles from the creature.",
+    "vars": [
+      {
+        "key": "creature",
+        "label": "生物",
+        "default": "a jewel-green chameleon"
+      },
+      {
+        "key": "behavior",
+        "label": "行为",
+        "default": "slowly extends its tongue to catch a cricket"
+      },
+      {
+        "key": "environment",
+        "label": "环境",
+        "default": "a moss-covered branch in a Madagascar rainforest"
+      },
+      {
+        "key": "narration",
+        "label": "旁白",
+        "default": "a calm British male narrator says: \"Patience, here, is everything.\""
+      }
+    ],
+    "tips": "旁白台词放进英文双引号，Veo 3.1 会生成对应语音；不需要旁白时改为 no narration。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-005",
+    "category": "video",
+    "sub": "产品广告",
+    "title": "产品 360° 旋转展示",
+    "title_en": "Product 360 Turntable",
+    "desc": "棚拍质感的产品旋转展示镜头，适合电商详情页与发布会。",
+    "models": [
+      "Veo 3.1",
+      "Kling 2.5",
+      "Runway Gen-4",
+      "Seedance 1.0"
+    ],
+    "level": "入门",
+    "tags": [
+      "产品",
+      "360旋转",
+      "电商",
+      "棚拍"
+    ],
+    "prompt": "Studio product video: {{product}} rotates slowly 360 degrees on a glossy turntable in a seamless {{bg}} cyclorama. The camera is locked at a slightly elevated angle with a very slow push-in. Lighting: soft overhead key, two strip lights creating sharp edge highlights that glide across the {{material}} as it rotates, subtle reflection on the floor. Ultra-sharp, commercial quality, photoreal materials, smooth constant rotation speed, no warping or shape changes. 6 seconds, seamless loop-friendly.\nAudio: a soft, minimal electronic ambient hum.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a pair of white wireless earbuds with their open charging case"
+      },
+      {
+        "key": "bg",
+        "label": "背景色",
+        "default": "pale gray"
+      },
+      {
+        "key": "material",
+        "label": "材质",
+        "default": "glossy ceramic-white plastic and brushed metal accents"
+      }
+    ],
+    "tips": "推荐先用图像模型生成/上传产品主图，再走图生视频，能保证产品外观一致；写明 no warping 减少形变。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-006",
+    "category": "video",
+    "sub": "产品广告",
+    "title": "奢侈品质感广告片",
+    "title_en": "Luxury Brand Commercial",
+    "desc": "慢节奏、极致光影的奢侈品广告镜头，强调材质与仪式感。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Runway Gen-4"
+    ],
+    "level": "进阶",
+    "tags": [
+      "奢侈品",
+      "广告",
+      "质感",
+      "慢动作"
+    ],
+    "prompt": "Luxury commercial, ultra slow motion. {{product}} rests on {{surface}} in a dark, minimal set. A single beam of hard light sweeps across it from left to right, revealing {{details}} one by one. {{effect}} drifts through the light beam. Camera: macro probe lens gliding extremely slowly along the product's contours, then pulling back to reveal the full silhouette in the final second. Deep blacks, rich golden highlights, high contrast, refined and sensual. Shot like a Cartier or Dior perfume film, 4K, 24fps, photoreal.\nAudio: low cello note, a single crystalline chime as the full product is revealed.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a faceted crystal perfume bottle with a gold cap"
+      },
+      {
+        "key": "surface",
+        "label": "台面",
+        "default": "a slab of black volcanic stone with a thin film of water"
+      },
+      {
+        "key": "details",
+        "label": "细节展示",
+        "default": "the engraved logo, the facets of the glass, the amber liquid inside"
+      },
+      {
+        "key": "effect",
+        "label": "氛围元素",
+        "default": "fine golden dust"
+      }
+    ],
+    "tips": "奢侈品片的关键是“慢”和“暗”：控制单一光源、大面积暗部，运镜速度写 extremely slowly。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-007",
+    "category": "video",
+    "sub": "产品广告",
+    "title": "结构化 JSON 广告提示",
+    "title_en": "Structured JSON Commercial Prompt",
+    "desc": "用 JSON 结构把镜头、光线、音频、品牌约束拆分清楚，便于批量复用与团队协作。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5"
+    ],
+    "level": "专家",
+    "tags": [
+      "JSON提示",
+      "广告",
+      "结构化",
+      "批量生产"
+    ],
+    "prompt": "{\n  \"shot\": {\n    \"composition\": \"medium shot transitioning to close-up, product centered, rule of thirds for the hand\",\n    \"camera_motion\": \"slow dolly-in then a subtle orbit 30 degrees to the right\",\n    \"lens\": \"50mm, f/2.0, shallow depth of field\",\n    \"frame_rate\": \"24fps\",\n    \"duration\": \"8s\",\n    \"aspect_ratio\": \"{{aspect_ratio}}\"\n  },\n  \"subject\": {\n    \"product\": \"{{product}}\",\n    \"action\": \"{{action}}\"\n  },\n  \"scene\": {\n    \"location\": \"{{scene}}\",\n    \"time_of_day\": \"early morning\",\n    \"props\": [\"fresh citrus\", \"linen towel\", \"glass of water\"]\n  },\n  \"lighting\": {\n    \"key\": \"soft window light from camera left\",\n    \"accent\": \"warm backlight rim on the product edges\",\n    \"mood\": \"fresh, clean, optimistic\"\n  },\n  \"style\": {\n    \"look\": \"premium lifestyle commercial, photoreal, natural color grade\",\n    \"references\": \"Apple product films, Aesop campaigns\"\n  },\n  \"audio\": {\n    \"music\": \"light acoustic guitar loop, upbeat but calm\",\n    \"sfx\": [\"soft click of the cap\", \"water droplet\"],\n    \"voiceover\": \"none\"\n  },\n  \"constraints\": [\n    \"product shape, label and colors must stay identical throughout\",\n    \"no on-screen text, no subtitles, no watermark\",\n    \"no morphing or extra hands\"\n  ]\n}",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a frosted-glass bottle of vitamin C facial serum with a dropper cap"
+      },
+      {
+        "key": "action",
+        "label": "动作",
+        "default": "a hand picks up the bottle and squeezes a single golden drop from the dropper"
+      },
+      {
+        "key": "scene",
+        "label": "场景",
+        "default": "a bright marble bathroom vanity beside a window"
+      },
+      {
+        "key": "aspect_ratio",
+        "label": "画幅",
+        "default": "9:16"
+      }
+    ],
+    "tips": "JSON 并不是模型的“官方格式”，但它能强迫你把每个维度写全，并便于在表格/脚本中批量替换字段生成多个版本。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-008",
+    "category": "video",
+    "sub": "产品广告",
+    "title": "汽车广告追踪镜头",
+    "title_en": "Automotive Chase-Car Commercial",
+    "desc": "专业车载摄像车（Russian Arm）风格的汽车广告镜头，速度感与反射质感并重。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Runway Gen-4"
+    ],
+    "level": "进阶",
+    "tags": [
+      "汽车",
+      "广告",
+      "追车镜头",
+      "速度感"
+    ],
+    "prompt": "High-end automotive commercial. A {{car}} drives fast along {{road}}. Camera mounted on a Russian Arm chase car: starts low and in front of the car, then swings around to a side tracking position as the car passes, wheels spinning with realistic motion blur, the background streaking. {{time_weather}}: reflections of the sky and scenery slide smoothly across the paint and glass. Lens: 24mm, slight wide-angle drama, polarizer reducing glare on the windshield. Color grade: {{grade}}, crisp contrast, photoreal vehicle physics and correct wheel rotation. 8 seconds.\nAudio: engine roar building as it passes, tire hiss on asphalt, wind rush.",
+    "vars": [
+      {
+        "key": "car",
+        "label": "车型",
+        "default": "sleek matte silver electric grand-tourer coupe"
+      },
+      {
+        "key": "road",
+        "label": "道路",
+        "default": "a winding coastal cliff road above the ocean"
+      },
+      {
+        "key": "time_weather",
+        "label": "时间天气",
+        "default": "Sunset after rain"
+      },
+      {
+        "key": "grade",
+        "label": "调色",
+        "default": "cool steel blues with warm sunset highlights"
+      }
+    ],
+    "tips": "车辆类最常见问题是车轮方向错误和车身变形，写明 correct wheel rotation 与 photoreal vehicle physics；电动车可把 engine roar 换成 electric whine。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-009",
+    "category": "video",
+    "sub": "角色对白",
+    "title": "原生音频对白场景",
+    "title_en": "Native-Audio Dialogue Scene",
+    "desc": "让角色说出指定台词并口型同步，生成带环境声的完整对白镜头。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5"
+    ],
+    "level": "进阶",
+    "tags": [
+      "对白",
+      "口型同步",
+      "原生音频",
+      "表演"
+    ],
+    "prompt": "Two-shot, medium, eye level, slow subtle push-in. In {{setting}}, {{character_a}} sits across from {{character_b}}.\nCharacter A leans forward and says, in a quiet, tense voice: \"{{line_a}}\"\nCharacter B pauses, looks down at the table, then replies softly: \"{{line_b}}\"\nPerformance: naturalistic acting, micro-expressions, realistic lip sync, natural breathing pauses between lines.\nLighting: warm tungsten overhead lamp, faces half in shadow, cinematic contrast.\nStyle: prestige TV drama, 35mm film look, shallow depth of field.\nAudio: clear dialogue in English, low café ambience, a cup clinks once. No background music, no subtitles.",
+    "vars": [
+      {
+        "key": "setting",
+        "label": "场景",
+        "default": "a dim late-night diner booth"
+      },
+      {
+        "key": "character_a",
+        "label": "角色A",
+        "default": "a tired detective in his 50s wearing a loosened tie"
+      },
+      {
+        "key": "character_b",
+        "label": "角色B",
+        "default": "a young woman in a denim jacket"
+      },
+      {
+        "key": "line_a",
+        "label": "角色A台词",
+        "default": "You were there that night. I know you were."
+      },
+      {
+        "key": "line_b",
+        "label": "角色B台词",
+        "default": "Then you already know why I can't tell you."
+      }
+    ],
+    "tips": "8 秒镜头内台词总量控制在 2-3 句、约 20 个英文单词；用“Character A says:”结构明确谁在说话，避免串音。中文台词可用但口型准确度略低。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-010",
+    "category": "video",
+    "sub": "角色对白",
+    "title": "街头采访 Vlog",
+    "title_en": "Street Interview Vlog",
+    "desc": "手机直拍感的街头采访/口播视频，适合社媒短视频与产品测评。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5"
+    ],
+    "level": "入门",
+    "tags": [
+      "街头采访",
+      "Vlog",
+      "口播",
+      "UGC"
+    ],
+    "prompt": "Handheld smartphone footage, vertical 9:16, natural slight shake. On a busy street in {{city}}, an interviewer's hand holds a small microphone toward {{interviewee}}. The interviewee laughs, then answers enthusiastically to the camera: \"{{answer}}\"\nNatural daylight, authentic street background with passersby, auto-exposure feel, slight lens distortion of a phone wide camera. Realistic lip sync and spontaneous gestures.\nAudio: clear voice through a lavalier-style mic, street noise, a scooter passing by. No subtitles, no text overlays.",
+    "vars": [
+      {
+        "key": "city",
+        "label": "城市",
+        "default": "Seoul's Hongdae district"
+      },
+      {
+        "key": "interviewee",
+        "label": "受访者",
+        "default": "a stylish college student with headphones around her neck"
+      },
+      {
+        "key": "answer",
+        "label": "回答台词",
+        "default": "Honestly? I use AI every day — mostly to plan my trips!"
+      }
+    ],
+    "tips": "“handheld smartphone footage”“auto-exposure feel”是 UGC 真实感关键词；Sora 2 生成的口播自然度很高，适合快速产出测评素材。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-011",
+    "category": "video",
+    "sub": "角色对白",
+    "title": "3D 动画角色短片",
+    "title_en": "Stylized 3D Animated Short",
+    "desc": "皮克斯式 3D 动画角色表演镜头，含夸张表情与喜剧节奏。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Hailuo 02"
+    ],
+    "level": "进阶",
+    "tags": [
+      "3D动画",
+      "皮克斯风",
+      "角色表演",
+      "喜剧"
+    ],
+    "prompt": "Stylized 3D animated film shot, Pixar-quality rendering. {{character}} in {{setting}}. {{action}}. The character then turns to the camera with an exaggerated expression and says in a squeaky, cheerful voice: \"{{line}}\"\nAnimation: squash-and-stretch, anticipation and follow-through, expressive eyes and eyebrows, snappy comedic timing.\nCamera: medium shot, slight low angle, quick push-in on the punchline.\nLighting: warm soft global illumination, subsurface scattering on skin/fur, colorful bounce light.\nAudio: cartoon foley sound effects, playful pizzicato strings, character voice clearly lip-synced.",
+    "vars": [
+      {
+        "key": "character",
+        "label": "角色",
+        "default": "a small round hedgehog chef wearing an oversized white toque"
+      },
+      {
+        "key": "setting",
+        "label": "场景",
+        "default": "a cozy cluttered bakery kitchen"
+      },
+      {
+        "key": "action",
+        "label": "动作",
+        "default": "He tries to flip a giant pancake, which lands perfectly on his head"
+      },
+      {
+        "key": "line",
+        "label": "台词",
+        "default": "Ta-da! Totally meant to do that."
+      }
+    ],
+    "tips": "写出动画十二法则中的关键词（squash and stretch、anticipation）能明显提升表演张力。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-012",
+    "category": "video",
+    "sub": "角色对白",
+    "title": "角色一致性系列短片",
+    "title_en": "Character-Consistent Series Episode",
+    "desc": "使用参考图锁定角色与场景，持续生成同一角色的系列剧集镜头。",
+    "models": [
+      "Veo 3.1",
+      "Kling 2.5",
+      "Sora 2",
+      "Runway Gen-4"
+    ],
+    "level": "专家",
+    "tags": [
+      "角色一致性",
+      "参考图",
+      "系列",
+      "剧集"
+    ],
+    "prompt": "Use the provided reference images as ingredients: [Ref 1] = main character, [Ref 2] = location, [Ref 3] = prop.\nEpisode {{episode}}, shot {{shot_no}}.\nIdentity lock: [Ref 1] must keep the exact same face, hairstyle, outfit ({{outfit}}), body proportions and color palette as the reference — no redesign, no age change.\nLocation lock: the scene matches [Ref 2] in layout, materials and lighting.\nAction: {{action}}.\nCamera: medium-wide shot, slow lateral slide right, 35mm lens, eye level.\nLighting & style: same as previous episodes — soft overcast daylight, muted pastel grade, light film grain, Studio Ghibli–inspired live-action warmth.\nContinuity: the prop [Ref 3] stays in the character's left hand throughout; screen direction left-to-right maintained from the previous shot.\nAudio: gentle wind, footsteps, a soft piano motif (series theme). No subtitles.",
+    "vars": [
+      {
+        "key": "episode",
+        "label": "集数",
+        "default": "3"
+      },
+      {
+        "key": "shot_no",
+        "label": "镜号",
+        "default": "07"
+      },
+      {
+        "key": "outfit",
+        "label": "固定服装",
+        "default": "a mustard-yellow knit cardigan over a white collared shirt"
+      },
+      {
+        "key": "action",
+        "label": "动作",
+        "default": "the character walks along the seaside fence, stops, and opens the old map to check the way"
+      }
+    ],
+    "tips": "Veo 3.1 的 Ingredients to Video、Kling 的多图参考、Runway Gen-4 References 都支持此写法；建立一份固定的“角色/风格圣经”文本，每次原样复制可最大化一致性。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-013",
+    "category": "video",
+    "sub": "图生视频",
+    "title": "静态照片微动唤醒",
+    "title_en": "Bring a Still Photo to Life",
+    "desc": "让一张静态照片产生细腻自然的微动，保持画面主体与构图不变。",
+    "models": [
+      "Kling 2.5",
+      "Veo 3.1",
+      "Runway Gen-4",
+      "Seedance 1.0",
+      "Hailuo 02"
+    ],
+    "level": "入门",
+    "tags": [
+      "图生视频",
+      "微动",
+      "照片动态化",
+      "I2V"
+    ],
+    "prompt": "Animate the provided image with subtle, natural motion only. Keep the composition, subject identity and framing exactly as in the image.\nMotion: {{motion}}. Environment motion: {{env_motion}}.\nCamera: {{camera}}.\nRealistic physics, gentle and slow, no sudden movements, no new objects entering the frame, no morphing of faces or hands. 5 seconds.",
+    "vars": [
+      {
+        "key": "motion",
+        "label": "主体动作",
+        "default": "the woman blinks slowly, takes a soft breath and a faint smile forms"
+      },
+      {
+        "key": "env_motion",
+        "label": "环境动态",
+        "default": "her hair and the curtains sway lightly in a breeze, dust particles float in the sunbeam"
+      },
+      {
+        "key": "camera",
+        "label": "运镜",
+        "default": "very slow push-in"
+      }
+    ],
+    "tips": "图生视频提示只描述“运动”，不必重复描述画面外观；动作幅度越小越稳定，人物大动作建议用 Kling 或 Veo 3.1。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-014",
+    "category": "video",
+    "sub": "图生视频",
+    "title": "首尾帧过渡镜头",
+    "title_en": "First-Last Frame Transition",
+    "desc": "给定起始帧与结束帧，让模型生成两者之间流畅合理的过渡运动。",
+    "models": [
+      "Kling 2.5",
+      "Veo 3.1",
+      "Seedance 1.0",
+      "Hailuo 02",
+      "Runway Gen-4"
+    ],
+    "level": "进阶",
+    "tags": [
+      "首尾帧",
+      "过渡",
+      "插帧",
+      "转场"
+    ],
+    "prompt": "First frame: {{first_frame}}. Last frame: {{last_frame}}.\nGenerate a smooth, continuous {{duration}} shot that travels from the first frame to the last frame.\nTransition logic: {{transition}}.\nCamera: one continuous move with no cuts, motivated by the action, constant smooth speed with a gentle ease-in and ease-out.\nKeep the character's identity, outfit and the lighting style consistent from start to end. Photoreal, cinematic, no flicker, no sudden jumps.",
+    "vars": [
+      {
+        "key": "first_frame",
+        "label": "首帧描述",
+        "default": "close-up of a girl's face looking at a tiny paper boat in her hands"
+      },
+      {
+        "key": "last_frame",
+        "label": "尾帧描述",
+        "default": "wide aerial shot of the same girl standing by a vast lake at sunrise, the paper boat floating away"
+      },
+      {
+        "key": "transition",
+        "label": "过渡逻辑",
+        "default": "the camera pulls back and rises continuously as she kneels and releases the boat onto the water"
+      },
+      {
+        "key": "duration",
+        "label": "时长",
+        "default": "8-second"
+      }
+    ],
+    "tips": "首尾两帧的光线与色调越接近，过渡越自然；先用 Nano Banana Pro 基于首帧编辑出尾帧，再交给视频模型，是目前最稳的工作流。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-015",
+    "category": "video",
+    "sub": "图生视频",
+    "title": "插画海报动态化",
+    "title_en": "Animated Illustration / Cinemagraph",
+    "desc": "把插画、海报或概念图做成局部循环动态，适合动态壁纸与社媒封面。",
+    "models": [
+      "Kling 2.5",
+      "Runway Gen-4",
+      "Seedance 1.0",
+      "Wan 2.5",
+      "Hailuo 02"
+    ],
+    "level": "入门",
+    "tags": [
+      "动态海报",
+      "Cinemagraph",
+      "插画",
+      "循环"
+    ],
+    "prompt": "Animate this {{art_style}} illustration as a cinemagraph: most of the image stays perfectly still, only these elements move — {{moving_elements}}.\nPreserve the original art style exactly: same line work, brush texture, color palette and flat shading, no photorealism, no 3D conversion.\nCamera: completely static.\nMotion is slow, calm and seamlessly loopable; the last frame should match the first frame. {{duration}}.",
+    "vars": [
+      {
+        "key": "art_style",
+        "label": "画风",
+        "default": "Studio Ghibli–style watercolor"
+      },
+      {
+        "key": "moving_elements",
+        "label": "运动元素",
+        "default": "clouds drifting slowly, grass rippling in the wind, the girl's scarf fluttering, a few petals floating across"
+      },
+      {
+        "key": "duration",
+        "label": "时长",
+        "default": "5 seconds"
+      }
+    ],
+    "tips": "强调 preserve the original art style 与 no photorealism，防止模型把 2D 插画“写实化”；导出后可用剪辑软件做交叉淡化实现完美循环。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-016",
+    "category": "video",
+    "sub": "图生视频",
+    "title": "精准动作控制",
+    "title_en": "Precise Motion Direction for I2V",
+    "desc": "按时间顺序精确编排角色动作与镜头运动，减少图生视频的随机性。",
+    "models": [
+      "Kling 2.5",
+      "Veo 3.1",
+      "Runway Gen-4",
+      "Seedance 1.0"
+    ],
+    "level": "专家",
+    "tags": [
+      "动作控制",
+      "图生视频",
+      "时间轴",
+      "表演指导"
+    ],
+    "prompt": "Reference image: the starting frame. Do not alter the subject's appearance, outfit, or the background.\nDirect the motion in this exact order over {{duration}}:\n0–2s: {{beat_1}}\n2–4s: {{beat_2}}\n4–6s: {{beat_3}}\nCamera: {{camera_move}}, synchronized with the action; the subject stays fully in frame.\nPhysics: weight transfer on every step, cloth and hair react to motion with natural inertia, feet stay planted with no sliding, hands keep five fingers.\nStyle: identical to the reference image's lighting and color. No cuts, no zoom jumps, no extra characters.",
+    "vars": [
+      {
+        "key": "duration",
+        "label": "时长",
+        "default": "6 seconds"
+      },
+      {
+        "key": "beat_1",
+        "label": "动作节拍1",
+        "default": "the dancer lowers her head and raises both arms slowly"
+      },
+      {
+        "key": "beat_2",
+        "label": "动作节拍2",
+        "default": "she spins once to her left, skirt flaring outward"
+      },
+      {
+        "key": "beat_3",
+        "label": "动作节拍3",
+        "default": "she stops facing the camera and freezes in a final pose with one hand extended"
+      },
+      {
+        "key": "camera_move",
+        "label": "运镜",
+        "default": "slow 90-degree orbit to the right"
+      }
+    ],
+    "tips": "用时间段拆分动作节拍比一句话描述更可控；Kling 可配合运动笔刷（Motion Brush）、Runway 可配合 Act-Two 动作参考进一步锁定动作。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-017",
+    "category": "video",
+    "sub": "运镜特效",
+    "title": "FPV 无人机穿越",
+    "title_en": "FPV Drone Fly-Through",
+    "desc": "高速 FPV 穿越机视角，连续穿过复杂空间，冲击力极强。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Seedance 1.0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "FPV",
+      "无人机",
+      "穿越",
+      "一镜到底"
+    ],
+    "prompt": "Continuous FPV drone shot, one take, no cuts. The drone {{path}}. It banks sharply around obstacles, dives, and accelerates, with a slight barrel-roll at the end as it bursts out into {{reveal}}.\nLens: ultra-wide 14mm with slight fisheye distortion, gyro-stabilized but with energetic micro-shake. Strong motion blur on near objects, sharp focus in the distance. {{lighting}}. Photoreal, extreme sense of speed and depth, 8–10 seconds.\nAudio: high-pitched drone motor whine, rushing wind that peaks during the dive.",
+    "vars": [
+      {
+        "key": "path",
+        "label": "飞行路径",
+        "default": "flies low through a bustling night market, weaving between lantern-lit stalls and over steaming woks, then rises up past a temple roof"
+      },
+      {
+        "key": "reveal",
+        "label": "终点揭示",
+        "default": "a panoramic view of the glowing city skyline"
+      },
+      {
+        "key": "lighting",
+        "label": "光线",
+        "default": "Warm lantern light mixed with neon"
+      }
+    ],
+    "tips": "路径描述要有“起点-穿越-终点揭示”结构；Seedance 和 Veo 对高速运镜的稳定性较好，Sora 2 物理细节更丰富。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-018",
+    "category": "video",
+    "sub": "运镜特效",
+    "title": "希区柯克变焦",
+    "title_en": "Dolly Zoom (Vertigo Effect)",
+    "desc": "推轨+变焦反向运动造成的空间压缩/拉伸，表现角色的震惊或顿悟。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Runway Gen-4"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Dolly Zoom",
+      "眩晕效果",
+      "运镜",
+      "情绪"
+    ],
+    "prompt": "Dolly zoom (Vertigo effect) shot. {{subject}} stands in {{setting}}, {{emotion}}. The camera physically dollies backward while the lens zooms in, so the subject stays the same size in frame while the background dramatically stretches and looms closer behind them. The effect is smooth and continuous over 5 seconds.\nLighting: {{lighting}}. Style: psychological thriller, 35mm film, high contrast.\nAudio: a low rising drone tone and a heartbeat that intensifies, then cuts to silence.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "主体",
+        "default": "a man in a gray suit"
+      },
+      {
+        "key": "setting",
+        "label": "场景",
+        "default": "the middle of a long empty hospital corridor"
+      },
+      {
+        "key": "emotion",
+        "label": "情绪",
+        "default": "suddenly realizing he is not alone"
+      },
+      {
+        "key": "lighting",
+        "label": "光线",
+        "default": "flickering cold fluorescent overhead lights"
+      }
+    ],
+    "tips": "要同时写出 dolly backward + zoom in（或反过来）及“主体大小不变”的结果，模型才会理解这一效果，只写 dolly zoom 常失败。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-019",
+    "category": "video",
+    "sub": "运镜特效",
+    "title": "物体变形转场",
+    "title_en": "Seamless Morph Transition",
+    "desc": "一个物体流畅变形成另一个物体/场景，适合品牌片开场与创意转场。",
+    "models": [
+      "Kling 2.5",
+      "Veo 3.1",
+      "Sora 2",
+      "Hailuo 02",
+      "Runway Gen-4"
+    ],
+    "level": "专家",
+    "tags": [
+      "变形",
+      "转场",
+      "Morph",
+      "创意"
+    ],
+    "prompt": "One continuous shot, seamless morphing transition. Start: {{object_a}}, centered, macro close-up. The camera slowly orbits as the form begins to transform: {{morph_process}}. End: {{object_b}}, now revealed in its full environment as the camera pulls back.\nThe transformation is fluid, organic and physically suggestive — matter flows, folds and re-forms rather than cross-fading. Maintain one consistent light source from the upper left throughout so the transition feels like a single real space.\nStyle: {{style}}. 8 seconds, no cuts, no dissolves.\nAudio: a rising whoosh layered with granular crystalline sounds, resolving into a deep bass hit at the final reveal.",
+    "vars": [
+      {
+        "key": "object_a",
+        "label": "起始物体",
+        "default": "a single drop of ink falling into a glass of water"
+      },
+      {
+        "key": "morph_process",
+        "label": "变形过程",
+        "default": "the ink clouds swirl and solidify into branches that grow, splitting into roots and leaves"
+      },
+      {
+        "key": "object_b",
+        "label": "最终物体",
+        "default": "a giant ancient tree on a misty mountaintop"
+      },
+      {
+        "key": "style",
+        "label": "风格",
+        "default": "high-end brand film, photoreal, rich contrast, soft volumetric fog"
+      }
+    ],
+    "tips": "形状/轮廓相似的 A→B（如水滴→星球、齿轮→花朵）成功率最高；使用首尾帧模式分别提供 A、B 图片能进一步保证结果。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-020",
+    "category": "video",
+    "sub": "运镜特效",
+    "title": "子弹时间粒子特效",
+    "title_en": "Bullet-Time Particle VFX",
+    "desc": "时间冻结 + 环绕镜头的子弹时间效果，配合爆裂粒子，打造视觉高潮。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Seedance 1.0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "子弹时间",
+      "粒子",
+      "特效",
+      "慢动作"
+    ],
+    "prompt": "Bullet-time effect: time freezes at the exact moment {{moment}}. Frozen in mid-air: {{particles}}. The camera performs a smooth 180-degree orbit around the frozen scene, revealing depth and detail from every angle, then time resumes at normal speed in the last second.\nLighting: {{lighting}}, particles catching the light and glowing. Ultra-detailed, photoreal, The Matrix–style bullet-time, 8 seconds, crisp focus throughout the orbit.\nAudio: sound drops to a muffled, stretched low tone during the freeze, then snaps back to full volume when time resumes.",
+    "vars": [
+      {
+        "key": "moment",
+        "label": "冻结瞬间",
+        "default": "a boxer's glove connects with a punching bag"
+      },
+      {
+        "key": "particles",
+        "label": "冻结粒子",
+        "default": "beads of sweat, chalk dust and tiny fabric fibers"
+      },
+      {
+        "key": "lighting",
+        "label": "光线",
+        "default": "a single hard top light in a dark gym with backlit haze"
+      }
+    ],
+    "tips": "明确“冻结-环绕-恢复”三段结构；声音的“变闷-恢复”设计能大幅增强子弹时间的戏剧感。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-021",
+    "category": "video",
+    "sub": "短视频社媒",
+    "title": "竖屏 UGC 种草视频",
+    "title_en": "Vertical UGC Product Review",
+    "desc": "真人手持自拍式的产品种草短视频，适合抖音/小红书/TikTok 投放。",
+    "models": [
+      "Sora 2",
+      "Veo 3.1",
+      "Kling 2.5"
+    ],
+    "level": "入门",
+    "tags": [
+      "UGC",
+      "种草",
+      "竖屏",
+      "抖音"
+    ],
+    "prompt": "Vertical 9:16 selfie-style smartphone video. {{creator}} in {{location}} holds {{product}} up to the front camera, excited and genuine. She says directly to camera: \"{{line}}\"\nShe then shows the product closer to the lens, turning it to show details, the phone auto-focus briefly hunting.\nNatural window light, slightly messy authentic background, front-camera wide-lens look, casual and relatable, not overly polished.\nAudio: clear voice, room tone, a soft \"pop\" sound when she opens the cap. No subtitles, no on-screen text.",
+    "vars": [
+      {
+        "key": "creator",
+        "label": "博主形象",
+        "default": "a friendly woman in her 20s with a messy bun and an oversized hoodie"
+      },
+      {
+        "key": "location",
+        "label": "场景",
+        "default": "her small cozy bedroom"
+      },
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a pastel pink lip tint tube"
+      },
+      {
+        "key": "line",
+        "label": "台词",
+        "default": "Okay, this lip tint survived my entire hot pot dinner. I'm obsessed!"
+      }
+    ],
+    "tips": "UGC 风格要“不完美”：写 auto-focus hunting、messy background；字幕与贴纸后期添加，生成时一律 no text。注意遵守平台对 AI 生成内容的标注规定。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-022",
+    "category": "video",
+    "sub": "短视频社媒",
+    "title": "ASMR 切割解压视频",
+    "title_en": "Satisfying ASMR Cutting Video",
+    "desc": "爆款的“切割玻璃水果”类 ASMR 解压视频，强调材质与清脆音效。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5"
+    ],
+    "level": "入门",
+    "tags": [
+      "ASMR",
+      "解压",
+      "切割",
+      "爆款"
+    ],
+    "prompt": "Close-up ASMR video, top-down 45-degree angle. A sharp chef's knife slowly slices through {{object}} on {{surface}}. Each slice reveals {{interior}}. The pieces fall apart cleanly and glisten under soft diffused studio light. Macro lens, shallow depth of field, ultra-detailed, satisfying, 8 seconds.\nAudio: crisp, high-fidelity ASMR sounds — {{sound}} — with each cut, no music, no voice.",
+    "vars": [
+      {
+        "key": "object",
+        "label": "被切物体",
+        "default": "a translucent glass apple filled with liquid honey"
+      },
+      {
+        "key": "surface",
+        "label": "台面",
+        "default": "a dark walnut cutting board"
+      },
+      {
+        "key": "interior",
+        "label": "内部结构",
+        "default": "a perfectly layered crystal interior with golden honey slowly oozing out"
+      },
+      {
+        "key": "sound",
+        "label": "音效",
+        "default": "glass crackling, a soft crunch and a gentle liquid drip"
+      }
+    ],
+    "tips": "这类视频的核心是“材质反差 + 声音”，Veo 3.1 的原生音效最出彩；物体越“不可能”（玻璃水果、熔岩蛋糕）越容易出圈。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-023",
+    "category": "video",
+    "sub": "短视频社媒",
+    "title": "无缝循环动态背景",
+    "title_en": "Seamless Looping Background",
+    "desc": "可无限循环的抽象/氛围动态背景，用于直播间、网站 Hero 与音乐可视化。",
+    "models": [
+      "Kling 2.5",
+      "Veo 3.1",
+      "Runway Gen-4",
+      "Seedance 1.0",
+      "Wan 2.5"
+    ],
+    "level": "进阶",
+    "tags": [
+      "循环",
+      "动态背景",
+      "抽象",
+      "Loop"
+    ],
+    "prompt": "Seamless looping background video, {{aspect}}. {{visual}}. Motion is slow, hypnotic and continuous, moving in one constant direction so that the final frame matches the first frame perfectly for an infinite loop. Static camera, no cuts, no text, no logos. Color palette: {{palette}}. Soft depth of field, subtle film grain, calm and premium. 8 seconds.",
+    "vars": [
+      {
+        "key": "visual",
+        "label": "画面内容",
+        "default": "iridescent liquid-glass ribbons flowing and folding slowly through dark space with soft glowing caustics"
+      },
+      {
+        "key": "palette",
+        "label": "配色",
+        "default": "deep navy, violet and electric cyan"
+      },
+      {
+        "key": "aspect",
+        "label": "画幅",
+        "default": "16:9 widescreen"
+      }
+    ],
+    "tips": "选择单方向、匀速的运动最容易循环；如末帧不完全吻合，可使用首尾帧都指定为同一张图的方式生成，或在剪辑中做 0.5s 交叉淡化。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "video-024",
+    "category": "video",
+    "sub": "短视频社媒",
+    "title": "15 秒故事型广告分镜生成器",
+    "title_en": "15s Story Ad Storyboard Generator",
+    "desc": "用 LLM 把产品卖点转化为 15 秒故事型广告：分镜脚本 + 每镜可直接投喂视频模型的英文提示。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro",
+      "Veo 3.1",
+      "Sora 2"
+    ],
+    "level": "专家",
+    "tags": [
+      "分镜脚本",
+      "广告创意",
+      "LLM",
+      "工作流"
+    ],
+    "prompt": "# Role\n你是一名顶级短视频广告导演兼 AI 视频提示词工程师，熟悉 Veo 3.1、Sora 2、Kling 2.5 的能力边界（单镜 4-10 秒、原生音频、口型同步、多参考图一致性）。\n\n# Context\n- 产品：{{product}}\n- 核心卖点：{{selling_points}}\n- 目标人群与平台：{{audience_platform}}\n- 品牌调性：{{brand_tone}}\n\n# Task\n1. 先给出 3 个不同创意方向（每个 1 句话 logline + 情绪钩子），并推荐其中最适合的一个，说明理由。\n2. 将推荐方向拆成 15 秒、4-6 个镜头的分镜，遵循“0-3 秒强钩子 → 痛点/情境 → 产品出场与卖点演示 → 情绪高潮 → 品牌收尾”的节奏。\n3. 为每个镜头写一条可直接投喂视频模型的英文提示词，必须包含：景别、运镜、主体与动作、场景、光线、风格、音频（台词放在双引号内）、时长。\n4. 输出一份“角色与风格圣经”（英文，100 词以内），用于在所有镜头中保持人物与画面一致。\n\n# Constraints\n- 每个镜头只包含一个主要动作；台词每镜不超过 15 个英文单词。\n- 不在画面中生成文字/字幕/Logo，品牌元素留给后期合成。\n- 避免需要精细手部操作和复杂多人交互的镜头（当前模型易出错），必要时改用特写或遮挡。\n- 遵守广告法：不使用“最”“第一”等绝对化用语，不做无法证实的功效承诺。\n\n# Output Format\n## 创意方向\n| # | Logline | 情绪钩子 | 推荐 |\n## 分镜表\n| 镜号 | 时间 | 景别/运镜 | 画面内容 | 声音 | 目的 |\n## 逐镜提示词\n### Shot 1 (0–3s)\n```text\n<English prompt>\n```\n## 角色与风格圣经\n```text\n<English bible>\n```\n## 后期建议\n- 字幕、Logo、音乐与转场的 3-5 条建议",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "一款主打 30 分钟快充的折叠屏手机"
+      },
+      {
+        "key": "selling_points",
+        "label": "核心卖点",
+        "default": "30 分钟充满、折痕几乎不可见、户外强光下屏幕清晰"
+      },
+      {
+        "key": "audience_platform",
+        "label": "人群与平台",
+        "default": "25-35 岁都市通勤白领，抖音与 TikTok 信息流"
+      },
+      {
+        "key": "brand_tone",
+        "label": "品牌调性",
+        "default": "科技感、轻松幽默、年轻"
+      }
+    ],
+    "tips": "先让 LLM 产出分镜与“风格圣经”，再逐镜生成视频并统一调色，比直接让视频模型生成 15 秒完整广告可控得多。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

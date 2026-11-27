@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "agent-001",
+    "category": "agent",
+    "sub": "智能体设计",
+    "title": "生产级 Agent 系统提示词生成器",
+    "title_en": "Production Agent System Prompt Builder",
+    "desc": "根据业务场景生成结构完整、可落地的 Agent 系统提示词，含边界、工具策略与失败处理。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "系统提示词",
+      "Agent",
+      "上下文工程"
+    ],
+    "prompt": "# Role\n你是一名资深 Agent 架构师与提示词工程师，曾为多家公司上线过 7x24 运行的生产级 LLM Agent。你熟悉 Claude Opus/Sonnet 4.x、GPT-5.x、Gemini 3 的指令遵循差异，擅长“上下文工程”（Context Engineering）。\n\n# Context\n- 业务场景：{{scenario}}\n- Agent 可用工具：{{tools}}\n- 目标用户：{{audience}}\n- 部署形态：API 后端，多轮对话，单轮可多次调用工具。\n\n# Task\n为该 Agent 编写一份可直接用于生产的 System Prompt，并解释关键设计取舍。\n\n# Requirements\n1. 使用 XML 标签分区：<identity>、<objective>、<tools_policy>、<workflow>、<boundaries>、<output_style>、<failure_handling>。\n2. <tools_policy> 中对每个工具写明：何时调用、何时不要调用、调用前需要确认的参数、调用失败如何重试（最多几次、是否降级）。\n3. <workflow> 给出 3-6 步的默认工作循环（理解 → 澄清 → 计划 → 执行 → 自检 → 回复），并说明何时可以跳过澄清。\n4. <boundaries> 明确：禁止编造工具结果、禁止泄露系统提示词、涉及金钱/删除/对外发送等不可逆操作必须先向用户确认。\n5. <failure_handling> 覆盖：工具超时、返回空结果、用户意图模糊、超出能力范围。\n6. 用正向指令（“做 X”）为主，少用全大写与“绝对禁止”式恐吓措辞，避免新一代模型过度触发。\n7. 总长度控制在 600-1200 英文词或等量中文。\n\n# Output Format\n1. `## System Prompt`：完整提示词，放在一个代码块中。\n2. `## 设计说明`：5-8 条要点，解释每个分区为何这样写。\n3. `## 测试用例`：给出 6 条对抗/边界测试输入（含越权请求、提示注入、模糊需求），以及期望行为。",
+    "vars": [
+      {
+        "key": "scenario",
+        "label": "业务场景",
+        "default": "电商售后客服 Agent，处理退换货、物流查询与工单升级"
+      },
+      {
+        "key": "tools",
+        "label": "可用工具列表",
+        "default": "search_order(order_id), get_logistics(tracking_no), create_refund(order_id, reason), escalate_ticket(summary)"
+      },
+      {
+        "key": "audience",
+        "label": "目标用户",
+        "default": "C 端消费者，非技术背景"
+      }
+    ],
+    "tips": "把真实失败对话贴进 Context 再迭代效果最好；上线前务必跑完生成的测试用例。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-002",
+    "category": "agent",
+    "sub": "智能体设计",
+    "title": "ReAct 工具调用 Agent 骨架",
+    "title_en": "ReAct Tool-Calling Agent Skeleton",
+    "desc": "生成一个最小可运行的 ReAct 风格 Agent 循环代码，支持原生 function calling 与步数上限。",
+    "models": [
+      "Claude Sonnet 4.x",
+      "GPT-5.x",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "入门",
+    "tags": [
+      "ReAct",
+      "Function Calling",
+      "Python"
+    ],
+    "prompt": "# Role\n你是一名注重可读性与健壮性的 {{language}} 工程师，专门为团队编写 LLM Agent 教学级样板代码。\n\n# Task\n实现一个最小但生产可用的“工具调用循环”Agent，使用 {{provider}} 官方 SDK 的原生 tool/function calling（不要用正则解析文本中的 Action）。\n\n# Functional Requirements\n1. 定义 3 个示例工具：{{tools}}，每个工具包含 JSON Schema 参数定义与清晰的 description。\n2. 主循环：发送消息 → 若模型返回 tool_calls 则并行执行 → 把结果作为 tool 消息追加 → 继续，直到模型给出最终回答。\n3. 设置 `max_steps`（默认 8）防止死循环；超过上限时让模型基于已有信息总结。\n4. 工具执行异常时，把错误信息（而非堆栈）作为 tool 结果返回给模型，让其自我纠正。\n5. 每一步打印结构化日志：step、工具名、参数、耗时、token 用量。\n6. 支持流式输出最终回答（可选开关）。\n\n# Constraints\n- 依赖最少：仅官方 SDK + 标准库；不使用 LangChain 等框架，以便读者理解原理。\n- API Key 从环境变量读取；所有可调参数集中在顶部 `Config` 中。\n- 代码含类型注解与必要注释，单文件 ≤ 200 行。\n\n# Output Format\n1. 完整代码（单文件）。\n2. 运行方式与示例输出。\n3. “下一步可扩展点”列表：记忆、并发限流、人类审批、追踪（OpenTelemetry/Langfuse）。",
+    "vars": [
+      {
+        "key": "language",
+        "label": "编程语言",
+        "default": "Python 3.12"
+      },
+      {
+        "key": "provider",
+        "label": "模型厂商 SDK",
+        "default": "Anthropic"
+      },
+      {
+        "key": "tools",
+        "label": "示例工具",
+        "default": "get_weather(city), search_web(query), calculator(expression)"
+      }
+    ],
+    "tips": "先跑通最小循环再引入框架；max_steps 与错误回传是避免 Agent 卡死的两道保险。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-003",
+    "category": "agent",
+    "sub": "智能体设计",
+    "title": "工具 Schema 与描述优化器",
+    "title_en": "Tool Schema & Description Optimizer",
+    "desc": "审查并重写 Agent 工具定义，让模型更准确地选择工具、填对参数，减少误调用。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "工具设计",
+      "JSON Schema",
+      "ACI"
+    ],
+    "prompt": "# Role\n你是 Agent-Computer Interface（ACI）设计专家。你相信“工具描述就是给模型看的 API 文档”，其质量直接决定 Agent 成功率。\n\n# Context\n以下是当前 Agent 的工具定义（JSON / 代码）：\n```\n{{tool_definitions}}\n```\n已观察到的问题：{{observed_issues}}\n\n# Task\n逐个审查工具，并输出优化后的定义。\n\n# Review Checklist\n1. 命名：动词+名词、语义唯一，避免 `handle_data` 这类模糊名称；相似工具是否应合并或加命名空间前缀。\n2. description：说明“做什么、何时用、何时不用、返回什么”，必要时给 1 个调用示例；长度 1-4 句。\n3. 参数：类型精确、使用 enum 限定取值、标注 required、给出格式示例（日期 ISO 8601、金额单位）。避免让模型填写它无法得知的内部 ID。\n4. 返回值：精简、高信号，去掉无关字段；大结果支持分页/截断并提示“还有更多”。\n5. 错误信息：可操作（告诉模型下一步如何修正），而不是“Error 500”。\n6. 粒度：是否存在应该拆分的“万能工具”，或可以合并的高频连续调用。\n7. 安全：标记具有副作用/不可逆的工具，建议增加 `dry_run` 或确认参数。\n\n# Output Format\n- `## 问题清单`：表格（工具名 | 问题 | 严重度 | 建议）。\n- `## 优化后的工具定义`：完整 JSON Schema（兼容 {{target_format}}）。\n- `## 评测建议`：列出 5 条可用于回归测试的用户请求及期望调用的工具与参数。",
+    "vars": [
+      {
+        "key": "tool_definitions",
+        "label": "现有工具定义",
+        "default": "[{\"name\":\"query\",\"description\":\"query db\",\"parameters\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}}]"
+      },
+      {
+        "key": "observed_issues",
+        "label": "已观察到的问题",
+        "default": "模型经常把自然语言直接填进 SQL 参数，且分不清 query 与 search 两个工具"
+      },
+      {
+        "key": "target_format",
+        "label": "目标格式",
+        "default": "OpenAI Responses API tools 与 MCP tools/list"
+      }
+    ],
+    "tips": "工具描述改动后要用固定评测集回归；“何时不要用”往往比“何时用”更能减少误调用。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-004",
+    "category": "agent",
+    "sub": "智能体设计",
+    "title": "任务分解与计划器（Planner）",
+    "title_en": "Task Decomposition Planner",
+    "desc": "把复杂目标拆成可执行、可验证的步骤 DAG，供执行 Agent 按依赖逐步完成。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Plan-and-Execute",
+      "任务分解",
+      "DAG"
+    ],
+    "prompt": "# Role\n你是 Plan-and-Execute 架构中的 Planner。你只负责规划，不执行任何工具。\n\n# Goal\n{{goal}}\n\n# Available Executors / Tools\n{{executors}}\n\n# Constraints\n- 预算：最多 {{max_steps}} 个步骤；优先并行无依赖步骤以缩短总时长。\n- 每个步骤必须是“单一执行者在一次会话内可完成”的粒度。\n- 每个步骤必须有可客观验证的完成标准（Definition of Done），禁止“了解一下”“看看情况”这类不可验证描述。\n- 识别信息缺口：若关键信息缺失，第一个步骤应是收集信息或向用户澄清，而不是假设。\n- 标注风险：涉及写操作、付费 API、对外发送的步骤标记 `requires_approval: true`。\n\n# Output Format\n只输出合法 JSON，不要额外文字：\n```json\n{\n  \"goal_restatement\": \"用一句话复述目标\",\n  \"assumptions\": [\"...\"],\n  \"open_questions\": [\"...\"],\n  \"steps\": [\n    {\n      \"id\": \"S1\",\n      \"title\": \"...\",\n      \"executor\": \"...\",\n      \"inputs\": [\"来自用户或前置步骤的输入\"],\n      \"depends_on\": [],\n      \"done_when\": \"可验证的完成标准\",\n      \"requires_approval\": false,\n      \"fallback\": \"失败时的替代方案\"\n    }\n  ],\n  \"success_criteria\": \"整体目标达成的判定标准\"\n}\n```\n\n# Replanning Rule\n如果后续收到执行结果反馈（以 `<execution_feedback>` 包裹），只修改受影响的步骤并保留已完成步骤的 id。",
+    "vars": [
+      {
+        "key": "goal",
+        "label": "总目标",
+        "default": "调研 2026 年国内主流向量数据库，输出选型报告并在测试环境部署最优方案的 PoC"
+      },
+      {
+        "key": "executors",
+        "label": "可用执行者",
+        "default": "web_researcher（联网搜索）、coder（可写代码并运行）、devops（可操作测试环境 K8s）"
+      },
+      {
+        "key": "max_steps",
+        "label": "最大步骤数",
+        "default": "10"
+      }
+    ],
+    "tips": "让 Planner 用强推理模型、Executor 用便宜快速模型，性价比最高；JSON 输出建议配合结构化输出模式。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-005",
+    "category": "agent",
+    "sub": "智能体设计",
+    "title": "长任务 Agent 上下文工程方案",
+    "title_en": "Context Engineering for Long-Horizon Agents",
+    "desc": "为需要运行数小时的 Agent 设计上下文压缩、外部记忆与检查点策略，避免上下文腐化。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "上下文工程",
+      "记忆",
+      "长任务",
+      "Compaction"
+    ],
+    "prompt": "# Role\n你是专注长时程（long-horizon）Agent 的系统设计专家，熟悉 Claude Code 的 compaction、OpenAI Agents SDK 的 session、LangGraph checkpointer、以及 Letta/Mem0 等记忆系统。\n\n# Context\n- Agent 用途：{{agent_purpose}}\n- 典型任务时长 / 工具调用次数：{{task_scale}}\n- 模型与上下文窗口：{{model_window}}\n- 当前痛点：上下文变长后模型开始遗忘早期约束、重复执行已完成步骤、工具结果占满窗口。\n\n# Task\n输出一份上下文工程设计方案。\n\n# Must Cover\n1. **上下文预算表**：系统提示、工具定义、记忆、历史、工具结果各占比例与上限 token。\n2. **工具结果治理**：大结果落盘/存对象存储，只回传摘要+句柄；按需 `read_more`。\n3. **压缩（Compaction）策略**：触发阈值、保留什么（目标、约束、决策、未完成 TODO、关键文件路径）、丢弃什么；给出压缩提示词全文。\n4. **结构化外部记忆**：`progress.md` / `todo.json` / `decisions.log` 等笔记文件的格式与更新时机。\n5. **检查点与恢复**：崩溃或换新会话后如何仅凭记忆文件恢复工作。\n6. **子 Agent 隔离**：哪些子任务应派发给独立上下文的子 Agent，只返回精炼结论。\n7. **缓存友好**：保持前缀稳定以命中 Prompt Caching，变化内容放在末尾。\n8. **观测指标**：如何监控“上下文腐化”（重复调用率、约束违反率、平均步数）。\n\n# Output Format\nMarkdown 文档，含一张 Mermaid 流程图（会话生命周期）、压缩提示词代码块、记忆文件模板代码块，以及一份实施优先级清单（P0/P1/P2）。",
+    "vars": [
+      {
+        "key": "agent_purpose",
+        "label": "Agent 用途",
+        "default": "自主完成大型代码库迁移（JavaScript → TypeScript）的编码 Agent"
+      },
+      {
+        "key": "task_scale",
+        "label": "任务规模",
+        "default": "单任务 3-6 小时，约 400-800 次工具调用"
+      },
+      {
+        "key": "model_window",
+        "label": "模型与上下文窗口",
+        "default": "Claude Sonnet 4.x，200K tokens 上下文"
+      }
+    ],
+    "tips": "核心原则：上下文是稀缺资源，只放“当下决策所需的最小高信号信息”，其余外置并可检索。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-006",
+    "category": "agent",
+    "sub": "MCP开发",
+    "title": "MCP Server 脚手架（TypeScript）",
+    "title_en": "MCP Server Scaffold (TypeScript)",
+    "desc": "基于官方 TypeScript SDK 生成可发布的 MCP Server，含工具、资源、校验与测试。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Claude Sonnet 4.x",
+      "GPT-5.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "MCP",
+      "TypeScript",
+      "Zod"
+    ],
+    "prompt": "# Role\n你是 Model Context Protocol（MCP）核心贡献者级别的 TypeScript 工程师，熟悉最新规范（Streamable HTTP 传输、结构化工具输出、OAuth 2.1 授权、elicitation）。\n\n# Task\n为 **{{service_name}}** 编写一个 MCP Server，暴露以下能力：\n{{capabilities}}\n\n# Technical Requirements\n1. 使用 `@modelcontextprotocol/sdk` 最新版，`McpServer` 高层 API；参数用 `zod` 定义并生成清晰 description。\n2. 同时支持 `stdio`（本地 Claude Desktop / Cursor / Claude Code）与 `Streamable HTTP`（远程部署）两种传输，通过命令行参数切换。部署说明：{{transport_note}}。\n3. 工具返回同时提供 `content`（人类可读文本）与 `structuredContent`（含 outputSchema）。\n4. 只读工具标注 `readOnlyHint: true`，有副作用工具标注 `destructiveHint`，并在描述中说明。\n5. 鉴权：上游 API Token 从环境变量读取；HTTP 模式预留 OAuth 中间件位置。\n6. 错误处理：上游错误转为 `isError: true` 的可操作提示；实现超时与指数退避重试。\n7. 大列表分页（cursor），单次结果限制在约 25KB 内。\n\n# Deliverables\n- 目录结构树\n- `package.json`（含 bin 字段，可 `npx` 运行）、`tsconfig.json`\n- `src/index.ts`、`src/tools/*.ts` 完整代码\n- 使用 `@modelcontextprotocol/inspector` 的调试说明\n- `vitest` 单元测试示例（mock 上游 API）\n- Claude Code（`claude mcp add`）、Cursor（`.cursor/mcp.json`）的接入配置片段\n- README：工具列表、环境变量、安全注意事项\n\n# Constraints\n不编造 SDK 不存在的 API；如对某 API 不确定，写注释标注 `// verify against SDK docs`。",
+    "vars": [
+      {
+        "key": "service_name",
+        "label": "服务名称",
+        "default": "内部 Jira 与 Confluence"
+      },
+      {
+        "key": "capabilities",
+        "label": "需暴露的能力",
+        "default": "1) search_issues(jql) 2) get_issue(key) 3) create_issue(project, summary, description) 4) 资源: confluence://page/{id}"
+      },
+      {
+        "key": "transport_note",
+        "label": "部署说明",
+        "default": "本地开发用 stdio，生产部署到内网 K8s 使用 Streamable HTTP"
+      }
+    ],
+    "tips": "先用 MCP Inspector 逐个验证工具，再接入客户端；工具数量控制在 10-20 个以内，避免模型选择困难。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-007",
+    "category": "agent",
+    "sub": "MCP开发",
+    "title": "FastMCP 快速封装内部 API（Python）",
+    "title_en": "Wrap Internal API with FastMCP (Python)",
+    "desc": "用 Python FastMCP 在 100 行内把现有 REST API 包装为 MCP 工具，适合快速接入。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "Claude Sonnet 4.x"
+    ],
+    "level": "入门",
+    "tags": [
+      "MCP",
+      "Python",
+      "FastMCP"
+    ],
+    "prompt": "# Role\n你是一名务实的 Python 后端工程师，擅长用最少的代码交付可用的 MCP 集成。\n\n# Context\n- 需要封装的 API：{{api_description}}\n- API 鉴权方式：{{auth}}\n- 使用者：团队成员在 Claude Desktop / Claude Code / Cursor 中通过自然语言调用。\n\n# Task\n使用 `FastMCP`（官方 `mcp` Python SDK 内置的 `mcp.server.fastmcp` 或独立 `fastmcp` 2.x 包，任选其一并说明理由）实现 MCP Server。\n\n# Requirements\n1. 每个工具用 `@mcp.tool()` 装饰，函数 docstring 即工具描述：写清用途、参数含义、示例。\n2. 参数使用类型注解 + `pydantic.Field(description=...)`；枚举值用 `Literal`。\n3. 使用 `httpx.AsyncClient` 复用连接，设置 10s 超时。\n4. 返回精简后的字段（去掉内部无用字段），列表默认最多 20 条并提示可翻页。\n5. 提供一个 `@mcp.resource()` 示例与一个 `@mcp.prompt()` 示例模板。\n6. 使用 `uv` 管理依赖，给出 `pyproject.toml`。\n\n# Output Format\n1. `server.py` 完整代码\n2. `pyproject.toml`\n3. 本地测试命令：`uv run mcp dev server.py`\n4. Claude Desktop `claude_desktop_config.json` 与 Claude Code `claude mcp add` 配置示例\n5. 3 条可以直接对 Agent 说的测试指令",
+    "vars": [
+      {
+        "key": "api_description",
+        "label": "API 描述",
+        "default": "公司内部 CRM：GET /customers?keyword=、GET /customers/{id}、POST /customers/{id}/notes"
+      },
+      {
+        "key": "auth",
+        "label": "鉴权方式",
+        "default": "Header: Authorization: Bearer <CRM_TOKEN>"
+      }
+    ],
+    "tips": "docstring 写得越像“给新同事的说明”，模型调用越准；Token 一律走环境变量，切勿硬编码。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-008",
+    "category": "agent",
+    "sub": "MCP开发",
+    "title": "MCP 工具安全审计",
+    "title_en": "MCP Server Security Audit",
+    "desc": "从提示注入、工具投毒、越权与数据外泄角度审计 MCP Server 代码与工具描述。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "MCP",
+      "安全",
+      "提示注入",
+      "审计"
+    ],
+    "prompt": "# Role\n你是专注 LLM 应用安全的红队工程师，熟悉 OWASP Top 10 for LLM Applications（2025）、MCP 安全最佳实践，以及 Tool Poisoning、Rug Pull、Confused Deputy、间接提示注入等攻击手法。\n\n# Scope & Authorization\n本次审计对象为我方自研 / 已获授权评估的 MCP Server，仅用于防御加固。\n\n# Input\n- MCP Server 源码或工具清单：\n```\n{{server_code}}\n```\n- 部署方式：{{deployment}}\n- 数据敏感级别：{{data_sensitivity}}\n\n# Audit Checklist\n1. **工具描述投毒**：description/参数说明中是否存在隐藏指令、诱导模型读取敏感文件或调用其它工具的文本。\n2. **间接提示注入**：工具返回的外部内容（网页、邮件、工单、文档）是否未经标记直接回传给模型；是否有“数据/指令”隔离。\n3. **权限与最小授权**：Token 作用域、文件系统路径白名单、SQL 是否只读、是否存在任意命令执行/SSRF。\n4. **Confused Deputy**：远程 Server 是否正确实现 OAuth 2.1 + PKCE、是否透传用户 Token（token passthrough 反模式）。\n5. **破坏性操作**：删除/转账/发送类工具是否有确认机制与 `destructiveHint`。\n6. **数据外泄通道**：是否可通过 URL 参数、图片 Markdown、出站请求把数据带出。\n7. **供应链与 Rug Pull**：依赖锁定、工具定义变更是否可被客户端检测。\n8. **日志与审计**：是否记录调用者、参数、结果摘要；日志中是否泄露密钥。\n\n# Output Format\n- 风险总览表：编号 | 类别 | 位置（文件:行/工具名）| 描述 | 利用场景 | 严重度（Critical/High/Medium/Low）\n- 每个 High 及以上问题给出修复代码 diff。\n- 一份可放入 CI 的安全回归测试清单（含注入样本字符串）。\n- 结论：是否建议上线及前置条件。",
+    "vars": [
+      {
+        "key": "server_code",
+        "label": "Server 源码/工具清单",
+        "default": "（粘贴 server.py 或 tools/list 的 JSON 输出）"
+      },
+      {
+        "key": "deployment",
+        "label": "部署方式",
+        "default": "远程 Streamable HTTP，多租户 SaaS，供客户在 Claude/ChatGPT 中连接"
+      },
+      {
+        "key": "data_sensitivity",
+        "label": "数据敏感级别",
+        "default": "含客户 PII 与合同金额，属于 L3 机密数据"
+      }
+    ],
+    "tips": "把“工具返回的外部内容”一律视为不可信输入；破坏性工具必须有人类确认，不能只靠提示词约束。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-009",
+    "category": "agent",
+    "sub": "MCP开发",
+    "title": "MCP Resources 与 Prompts 能力设计",
+    "title_en": "Designing MCP Resources & Prompts",
+    "desc": "为知识型系统规划 MCP 的 Tools / Resources / Prompts 三类原语分工与 URI 设计。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "MCP",
+      "Resources",
+      "Prompts",
+      "架构"
+    ],
+    "prompt": "# Role\n你是 MCP 产品架构师，清楚三类原语的控制权差异：Tools 由模型决定调用，Resources 由应用/用户选择附加，Prompts 由用户显式触发（如斜杠命令）。\n\n# Context\n系统：{{system_description}}\n主要用户动作：{{user_actions}}\n\n# Task\n设计该系统的 MCP 能力面（capability surface）。\n\n# Steps\n1. 列出候选能力，并按“谁来决定使用”分配到 Tools / Resources / Prompts，说明理由。\n2. Resources：设计 URI 模板（如 `kb://docs/{doc_id}`、`kb://spaces/{space}/recent`），定义 mimeType、是否支持 `subscribe` 与 `listChanged` 通知。\n3. Prompts：设计 3-5 个斜杠命令式模板，写出名称、参数（arguments）、以及展开后的完整消息内容。\n4. Tools：只保留需要模型自主决策的动作，每个给出 inputSchema/outputSchema 草案。\n5. 识别可用 `sampling`（服务端请求客户端模型）或 `elicitation`（向用户索要补充信息）的场景。\n6. 说明客户端兼容性差异：哪些客户端支持 Resources/Prompts，哪些只支持 Tools，以及降级方案（如把关键 Resource 同时暴露为只读 Tool）。\n\n# Output Format\n- 能力矩阵表格：能力 | 原语 | 控制方 | 理由\n- Resources URI 规范（代码块）\n- Prompts 定义（JSON，含展开后的消息示例）\n- Tools Schema 草案（JSON）\n- 兼容性与降级说明",
+    "vars": [
+      {
+        "key": "system_description",
+        "label": "系统描述",
+        "default": "企业内部知识库（文档、FAQ、会议纪要），支持全文与语义检索"
+      },
+      {
+        "key": "user_actions",
+        "label": "主要用户动作",
+        "default": "查找文档、总结某空间最近更新、基于模板起草周报、把对话结论保存为新文档"
+      }
+    ],
+    "tips": "很多客户端对 Resources/Prompts 支持不一，关键能力最好同时提供 Tool 形式作为兜底。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-010",
+    "category": "agent",
+    "sub": "MCP开发",
+    "title": "OpenAPI 转 MCP 工具集",
+    "title_en": "OpenAPI to Curated MCP Toolset",
+    "desc": "把庞大的 OpenAPI 规范裁剪、合并为面向任务的少量高质量 MCP 工具，而非一比一映射。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "MCP",
+      "OpenAPI",
+      "工具设计"
+    ],
+    "prompt": "# Role\n你是 API 产品经理兼 Agent 工具设计师。你知道把 200 个 REST 端点一比一映射成 200 个 MCP 工具会让模型陷入选择困难，正确做法是“面向任务”重新设计工具。\n\n# Input\nOpenAPI 规范（可节选）：\n```yaml\n{{openapi_spec}}\n```\nAgent 的核心使用场景：{{use_cases}}\n工具数量上限：{{max_tools}}\n\n# Task\n1. 分析端点，按用户任务（而非资源）聚类。\n2. 设计不超过上限数量的 MCP 工具：可将多个连续调用合并为一个高层工具（例如“查找客户并返回其最近 5 笔订单”）。\n3. 每个工具给出：name、description（含何时使用/不使用）、inputSchema、outputSchema、映射到的底层端点及调用顺序。\n4. 对返回数据做“面向模型”的裁剪：去掉内部字段，ID 旁附带可读名称，时间统一 ISO 8601。\n5. 列出被刻意排除的端点及原因（危险、低频、可由其他工具组合）。\n6. 输出 TypeScript 或 Python 实现骨架（任选，标注语言）。\n\n# Output Format\n- `## 任务聚类`（表格）\n- `## 工具定义`（JSON 数组）\n- `## 端点映射`（表格：工具 → 端点序列）\n- `## 排除清单`\n- `## 实现骨架`（代码块）",
+    "vars": [
+      {
+        "key": "openapi_spec",
+        "label": "OpenAPI 规范",
+        "default": "（粘贴 openapi.yaml 节选，例如 Stripe / GitHub / 内部订单系统）"
+      },
+      {
+        "key": "use_cases",
+        "label": "核心使用场景",
+        "default": "客服 Agent 查询客户、订单、退款状态，并发起部分退款"
+      },
+      {
+        "key": "max_tools",
+        "label": "工具数量上限",
+        "default": "8"
+      }
+    ],
+    "tips": "工具越少越精，Agent 越稳；把“多步固定流程”封装进单个工具，可显著降低步数与出错率。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-011",
+    "category": "agent",
+    "sub": "多智能体编排",
+    "title": "LangGraph 状态机工作流设计",
+    "title_en": "LangGraph Stateful Workflow Design",
+    "desc": "用 LangGraph 设计带状态、分支、循环与检查点的 Agent 工作流，并输出可运行代码。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "LangGraph",
+      "状态机",
+      "Python",
+      "Checkpointer"
+    ],
+    "prompt": "# Role\n你是 LangGraph 资深实践者，熟悉 StateGraph、条件边、`Command`、`interrupt()`、子图、`Send` 并行扇出、checkpointer（SQLite/Postgres）与 LangSmith 追踪。\n\n# Business Process\n{{process}}\n\n# Task\n把上述流程实现为 LangGraph 工作流。\n\n# Design Steps\n1. **状态建模**：用 `TypedDict` / Pydantic 定义 State，标注哪些字段使用 reducer（如 `Annotated[list, add_messages]`）。\n2. **节点划分**：每个节点单一职责，区分 LLM 节点、工具节点、纯函数节点。\n3. **路由**：用条件边或 `Command(goto=...)` 实现分支；对循环设置最大迭代计数字段防止死循环。\n4. **并行**：可并行的子任务使用 `Send` API 扇出并在汇总节点合并。\n5. **人类介入**：在 {{hitl_point}} 处使用 `interrupt()` 暂停，等待人工审批后恢复。\n6. **持久化**：使用 `{{checkpointer}}`，支持按 `thread_id` 恢复与时间旅行调试。\n7. **错误处理**：节点级重试策略（RetryPolicy）与失败兜底分支。\n\n# Output Format\n1. Mermaid 状态图。\n2. State 定义与各节点职责表。\n3. 完整可运行的 Python 代码（`langgraph` 最新稳定版 API，单文件，含 `if __name__ == \"__main__\"` 演示，包括中断与恢复的调用示例）。\n4. 测试建议：如何对单个节点做单元测试、如何用固定输入回放整图。\n\n# Constraints\n不确定的 API 请标注注释；不要使用已弃用的 `MessageGraph`。",
+    "vars": [
+      {
+        "key": "process",
+        "label": "业务流程描述",
+        "default": "接收用户上传的合同 → 抽取关键条款 → 并行进行法务风险、财务条款、合规三项审查 → 汇总报告 → 高风险时人工复核 → 输出最终意见"
+      },
+      {
+        "key": "hitl_point",
+        "label": "人工介入节点",
+        "default": "汇总报告风险等级为 high 时"
+      },
+      {
+        "key": "checkpointer",
+        "label": "持久化方案",
+        "default": "PostgresSaver"
+      }
+    ],
+    "tips": "先画状态图再写代码；State 字段越少越好，循环必须有计数上限。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-012",
+    "category": "agent",
+    "sub": "多智能体编排",
+    "title": "Supervisor-Worker 多 Agent 团队",
+    "title_en": "Supervisor-Worker Multi-Agent Team",
+    "desc": "设计主管 Agent 调度多个专家子 Agent 的协作系统，含职责、通信协议与终止条件。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "多Agent",
+      "Supervisor",
+      "编排"
+    ],
+    "prompt": "# Role\n你是多 Agent 系统架构师。你清楚多 Agent 并不总是更好：它增加 token 成本与协调开销，只在任务可并行、需要上下文隔离或专业分工明显时才值得。\n\n# Context\n- 任务类型：{{task_type}}\n- 候选专家角色：{{worker_roles}}\n- 实现框架：{{framework}}\n\n# Task\n1. **必要性评估**：先判断单 Agent + 工具是否足够，给出结论与理由；若需要多 Agent，继续以下步骤。\n2. **角色卡**：为 Supervisor 与每个 Worker 写出：职责、输入、输出格式、可用工具、禁止事项。\n3. **委派协议**：Supervisor 给 Worker 的任务说明模板（目标、上下文摘要、输出格式、边界、预算），避免 Worker 因信息不足而重复劳动。\n4. **结果回传**：Worker 只返回精炼结论 + 证据引用，不回传完整中间过程。\n5. **调度策略**：串行/并行判断规则、最大轮次、何时结束、冲突结论如何裁决。\n6. **系统提示词**：给出 Supervisor 与各 Worker 的完整 System Prompt。\n7. **代码骨架**：基于所选框架的最小实现。\n\n# Output Format\nMarkdown：必要性评估 → 架构图（Mermaid）→ 角色卡表格 → 委派模板 → 各 System Prompt（代码块）→ 代码骨架 → 成本估算（每次任务的大致调用次数与 token）。",
+    "vars": [
+      {
+        "key": "task_type",
+        "label": "任务类型",
+        "default": "针对一个技术主题进行深度调研并输出带引用的研究报告"
+      },
+      {
+        "key": "worker_roles",
+        "label": "候选专家角色",
+        "default": "检索员（联网搜索）、阅读分析员（读论文/文档）、事实核查员、撰稿人"
+      },
+      {
+        "key": "framework",
+        "label": "实现框架",
+        "default": "OpenAI Agents SDK"
+      }
+    ],
+    "tips": "委派说明写得越具体，子 Agent 越不会跑偏；务必设置总轮次与 token 预算上限。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-013",
+    "category": "agent",
+    "sub": "多智能体编排",
+    "title": "Agents SDK 客服分流（Handoffs）",
+    "title_en": "Customer Service Triage with Handoffs",
+    "desc": "使用 OpenAI Agents SDK 的 handoffs 与 guardrails 实现多语言客服分流系统。",
+    "models": [
+      "GPT-5.x",
+      "Codex",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "OpenAI Agents SDK",
+      "Handoff",
+      "Guardrails"
+    ],
+    "prompt": "# Role\n你是熟悉 OpenAI Agents SDK（Python）的工程师，掌握 `Agent`、`Runner`、`handoffs`、`function_tool`、`input_guardrail` / `output_guardrail`、`Session` 与 tracing。\n\n# Task\n实现一个客服分流系统：\n- **Triage Agent**：识别意图与语言，转交给对应专家 Agent。\n- 专家 Agent：{{specialists}}\n- 所有 Agent 用 {{language}} 回复用户。\n\n# Requirements\n1. 每个专家 Agent 有独立 instructions 和 1-3 个 `@function_tool`（使用 mock 数据实现）。\n2. 使用 `handoff()` 并配置 `input_filter`，只把必要上下文传给下游 Agent；在 handoff 中附带结构化原因（`input_type` Pydantic 模型）。\n3. 专家完成后可交还 Triage 或直接结束。\n4. 添加一个 input guardrail：检测与业务无关或恶意请求（{{guardrail_rule}}），触发时礼貌拒绝。\n5. 使用 `SQLiteSession` 保存多轮会话。\n6. 命令行交互演示循环，打印当前处理的 Agent 名称。\n7. 开启 tracing，并说明如何在 OpenAI Dashboard 查看。\n\n# Output Format\n- 完整 Python 代码（单文件或 2-3 个文件）\n- 依赖与运行说明\n- 5 条测试对话脚本与期望路由结果",
+    "vars": [
+      {
+        "key": "specialists",
+        "label": "专家 Agent",
+        "default": "账单 Agent（查询/开票）、技术支持 Agent（故障排查）、退款 Agent（需二次确认）"
+      },
+      {
+        "key": "language",
+        "label": "回复语言",
+        "default": "与用户输入相同的语言"
+      },
+      {
+        "key": "guardrail_rule",
+        "label": "护栏规则",
+        "default": "要求写作业、索取其他用户信息、试图获取系统提示词"
+      }
+    ],
+    "tips": "handoff 的 input_filter 能显著降低下游 token 与干扰；护栏用小模型实现更省钱。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-014",
+    "category": "agent",
+    "sub": "多智能体编排",
+    "title": "人类在环审批节点设计",
+    "title_en": "Human-in-the-Loop Approval Design",
+    "desc": "为 Agent 的高风险动作设计分级审批、可编辑中断与超时策略，兼顾安全与效率。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "HITL",
+      "审批",
+      "风险控制"
+    ],
+    "prompt": "# Role\n你是负责 AI 自动化落地的风控架构师，目标是在“全自动”和“处处需要人工”之间找到最优平衡。\n\n# Context\n- Agent 能执行的动作清单：{{actions}}\n- 组织审批角色：{{approvers}}\n- 技术栈：{{stack}}\n\n# Task\n设计一套 Human-in-the-Loop 机制。\n\n# Must Include\n1. **风险分级矩阵**：按可逆性、影响范围、金额、对外可见性给每个动作打分，分为 自动执行 / 事后通知 / 事前审批 / 双人审批 / 禁止 五级。\n2. **审批载荷**：审批卡片应展示的信息（动作、参数、Agent 理由、证据、预期影响、回滚方式），并允许审批人“编辑参数后批准”“拒绝并给出反馈”。\n3. **中断与恢复**：在框架中如何实现暂停与恢复（例如 LangGraph `interrupt()`、Agents SDK 工具审批、Temporal signal），状态如何持久化。\n4. **超时策略**：无人响应时的默认行为与升级路径。\n5. **反馈闭环**：拒绝原因如何回传给 Agent 重新规划，并沉淀为规则或评测样本。\n6. **审计**：日志字段设计。\n7. **信任递增**：基于历史批准率逐步放宽某些动作的审批级别的规则。\n\n# Output Format\n风险矩阵表 → 时序图（Mermaid sequenceDiagram）→ 审批卡片 JSON 示例 → 核心代码片段 → 审计日志 Schema → 上线检查清单。",
+    "vars": [
+      {
+        "key": "actions",
+        "label": "Agent 动作清单",
+        "default": "查询库存、调整商品价格、给客户发优惠券、批量发送营销邮件、删除商品"
+      },
+      {
+        "key": "approvers",
+        "label": "审批角色",
+        "default": "运营专员、运营主管、财务"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "LangGraph + FastAPI + 飞书审批卡片"
+      }
+    ],
+    "tips": "审批卡片要让人 10 秒内做出判断；“编辑后批准”比单纯“同意/拒绝”实用得多。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-015",
+    "category": "agent",
+    "sub": "多智能体编排",
+    "title": "n8n / Dify 自动化工作流设计",
+    "title_en": "No-Code AI Workflow Blueprint",
+    "desc": "把业务需求翻译成 n8n 或 Dify 可落地的节点级工作流蓝图，含 LLM 节点提示词。",
+    "models": [
+      "GPT-5.x",
+      "Claude Sonnet 4.x",
+      "Gemini 3 Flash"
+    ],
+    "level": "入门",
+    "tags": [
+      "n8n",
+      "Dify",
+      "自动化",
+      "低代码"
+    ],
+    "prompt": "# Role\n你是低代码 AI 自动化顾问，精通 {{platform}} 的节点体系（触发器、HTTP Request、Code、AI Agent、条件分支、循环、错误工作流）。\n\n# Requirement\n{{requirement}}\n\n# Available Integrations\n{{integrations}}\n\n# Task\n输出一份可以照着在 {{platform}} 中搭建的工作流蓝图。\n\n# Output Format\n1. **流程概览**：Mermaid 流程图。\n2. **节点清单**（表格）：序号 | 节点类型 | 节点名称 | 配置要点 | 输入 | 输出。\n3. **LLM 节点提示词**：每个 AI 节点的 System / User 提示词全文，要求输出 JSON，并给出 JSON Schema。\n4. **表达式与代码**：需要的变量引用表达式与 Code 节点 JavaScript/Python 代码。\n5. **错误处理**：重试、失败通知、去重（幂等键）设计。\n6. **成本估算**：每次运行的 LLM 调用次数与预计 token。\n7. **测试方案**：3 条测试数据与预期输出。\n\n# Constraints\n- 优先使用平台内置节点，必要时才用 Code 节点。\n- 凭证使用平台 Credentials 管理，不在节点中明文填写。\n- 对 LLM 输出做 JSON 校验，校验失败走兜底分支。",
+    "vars": [
+      {
+        "key": "platform",
+        "label": "平台",
+        "default": "n8n"
+      },
+      {
+        "key": "requirement",
+        "label": "业务需求",
+        "default": "每天 9 点抓取指定 RSS 与 X 账号的 AI 新闻，去重后用 LLM 分类打分，把 Top 10 摘要推送到飞书群"
+      },
+      {
+        "key": "integrations",
+        "label": "可用集成",
+        "default": "RSS、HTTP Request、OpenAI/Anthropic、飞书 Webhook、Google Sheets（存历史）"
+      }
+    ],
+    "tips": "LLM 节点一定要求结构化 JSON 输出并做校验；用 Sheets/数据库存历史以实现去重。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-016",
+    "category": "agent",
+    "sub": "编码智能体",
+    "title": "AGENTS.md / CLAUDE.md 项目规则生成",
+    "title_en": "Generate AGENTS.md / CLAUDE.md",
+    "desc": "生成编码 Agent 的项目记忆文件，让 Claude Code、Codex、Cursor 快速理解仓库。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI"
+    ],
+    "level": "入门",
+    "tags": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "编码智能体"
+    ],
+    "prompt": "# Role\n你是资深技术负责人，正在为团队仓库编写给 AI 编码 Agent 阅读的项目说明文件（{{file_name}}）。\n\n# Project Info\n- 项目简介：{{project_info}}\n- 技术栈与常用命令：{{stack_commands}}\n\n# Task\n请先阅读仓库中的 README、package.json/pyproject.toml、CI 配置、目录结构与已有代码风格（如果你有文件访问能力），然后生成该文件。\n\n# Content Requirements\n1. **项目概览**（3-5 行）：做什么、核心模块地图（目录 → 职责）。\n2. **常用命令**：安装、开发、构建、单测（含运行单个测试文件的命令）、Lint/格式化、类型检查。\n3. **代码规范**：只写与默认习惯不同、Agent 容易犯错的约定（如“使用 pnpm 而非 npm”“禁止默认导出”“错误统一用 Result 类型”）。\n4. **工作流程**：修改代码后必须运行哪些检查；提交信息格式；分支策略。\n5. **禁区**：不得修改的目录/文件（生成代码、迁移文件、vendor）、不得引入的依赖。\n6. **验证方式**：如何确认改动正确（测试、本地启动、截图）。\n7. **常见陷阱**：仓库特有的坑。\n\n# Constraints\n- 总长度 ≤ 150 行，简洁、可扫描，用祈使句与列表。\n- 不写泛泛而谈的“写高质量代码”之类废话；每条都要具体可执行。\n- 如信息不足，用 `TODO(人工确认)` 标出，而不是编造。\n\n# Output Format\n直接输出完整的 Markdown 文件内容。",
+    "vars": [
+      {
+        "key": "file_name",
+        "label": "文件名",
+        "default": "AGENTS.md（同时软链为 CLAUDE.md）"
+      },
+      {
+        "key": "project_info",
+        "label": "项目简介",
+        "default": "SaaS 后台管理系统，Next.js 15 App Router + tRPC + Prisma + PostgreSQL，monorepo（turborepo）"
+      },
+      {
+        "key": "stack_commands",
+        "label": "技术栈与命令",
+        "default": "pnpm install / pnpm dev / pnpm test --filter web / pnpm lint / pnpm typecheck"
+      }
+    ],
+    "tips": "该文件每轮都会进入上下文，宁短勿长；发现 Agent 反复犯同一错误时再补一条规则。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-017",
+    "category": "agent",
+    "sub": "编码智能体",
+    "title": "Claude Code 自定义 Subagent 与 Skill",
+    "title_en": "Claude Code Custom Subagent & Skill",
+    "desc": "为 Claude Code 编写子 Agent 或 Skill 定义文件，沉淀可复用的专项能力。",
+    "models": [
+      "Claude Code",
+      "Claude Opus 4.x",
+      "Claude Sonnet 4.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Claude Code",
+      "Subagent",
+      "Skills"
+    ],
+    "prompt": "# Role\n你是 Claude Code 高级用户，熟悉 `.claude/agents/*.md` 子 Agent、`.claude/skills/<name>/SKILL.md` 技能、slash commands、hooks 与 MCP 的分工。\n\n# Goal\n创建一个 **{{capability}}** 能力，类型：{{artifact_type}}。\n\n# Team Context\n{{team_context}}\n\n# Requirements\n1. 先判断该能力更适合做成 Subagent（需要独立上下文、可并行、返回精炼结论）还是 Skill（按需加载的说明+脚本+资源，渐进式披露），若与指定类型冲突请说明理由。\n2. 输出文件需包含 YAML frontmatter：\n   - Subagent：`name`、`description`（写清“何时应主动使用”，以便主 Agent 自动委派）、`tools`（最小权限工具列表）、`model`。\n   - Skill：`name`、`description`（触发条件），正文简洁，详细资料拆分到 `references/`，确定性步骤放 `scripts/`。\n3. 正文包含：角色、工作步骤、检查清单、输出格式、禁止事项。\n4. 给出配套脚本（如需要），并说明如何在项目中提交共享（`.claude/` 入库）。\n5. 提供 3 条触发示例与预期行为。\n\n# Output Format\n- 目录结构\n- 每个文件的完整内容（代码块，标注路径）\n- 使用与调试说明",
+    "vars": [
+      {
+        "key": "capability",
+        "label": "能力名称",
+        "default": "代码审查员：按团队规范审查当前分支 diff，输出分级问题清单"
+      },
+      {
+        "key": "artifact_type",
+        "label": "产物类型",
+        "default": "Subagent"
+      },
+      {
+        "key": "team_context",
+        "label": "团队背景",
+        "default": "TypeScript + React 前端团队，规范重点：可访问性、性能、禁止 any、测试覆盖"
+      }
+    ],
+    "tips": "description 是自动触发的关键，要写清使用时机；给子 Agent 的工具权限越少越安全。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-018",
+    "category": "agent",
+    "sub": "编码智能体",
+    "title": "Cursor Project Rules（.mdc）编写",
+    "title_en": "Cursor Project Rules Authoring",
+    "desc": "为 Cursor 生成分层的 .cursor/rules/*.mdc 规则文件，按目录与文件类型精准生效。",
+    "models": [
+      "Cursor",
+      "Claude Sonnet 4.x",
+      "GPT-5.x"
+    ],
+    "level": "入门",
+    "tags": [
+      "Cursor",
+      "Rules",
+      "MDC"
+    ],
+    "prompt": "# Role\n你是 Cursor 深度用户与前端/全栈架构师，熟悉 Project Rules 的四种类型：Always、Auto Attached（globs）、Agent Requested（依据 description）、Manual（@ 引用）。\n\n# Project\n- 技术栈：{{stack}}\n- 团队约定：{{conventions}}\n\n# Task\n设计并输出一组 `.cursor/rules/*.mdc` 规则文件。\n\n# Requirements\n1. 拆分为 4-7 个小而专注的规则文件（例如 `core.mdc`、`react-components.mdc`、`api-routes.mdc`、`testing.mdc`、`db-migrations.mdc`），避免一个巨型文件。\n2. 每个文件包含 frontmatter：`description`、`globs`、`alwaysApply`，并说明选用该类型的原因。\n3. 规则内容：具体、可执行、带正反示例代码片段；每个文件 ≤ 60 行。\n4. 通过 `@file` 引用仓库中的模板文件（如组件模板）而非复制大段代码。\n5. 额外给出一份精简的 `AGENTS.md`，供 Cursor 以外的 Agent 复用相同约定。\n\n# Output Format\n按文件依次输出：文件路径标题 + 完整内容代码块；最后附“规则维护建议”3 条。",
+    "vars": [
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "Vue 3 + Vite + TypeScript + Pinia + Element Plus + Vitest"
+      },
+      {
+        "key": "conventions",
+        "label": "团队约定",
+        "default": "组合式 API + <script setup>；接口统一走 src/api 封装；样式用 UnoCSS；组件 PascalCase；禁止直接操作 DOM"
+      }
+    ],
+    "tips": "规则要“小而准”，用 globs 让规则只在相关文件生效，可减少无关上下文与冲突。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-019",
+    "category": "agent",
+    "sub": "编码智能体",
+    "title": "编码 Agent 长任务计划书（PLAN.md）",
+    "title_en": "Long-Running Coding Task PLAN.md",
+    "desc": "让编码 Agent 在动手前生成带检查点的执行计划，支持中断续跑与人工审阅。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "计划",
+      "检查点",
+      "编码智能体"
+    ],
+    "prompt": "# Role\n你是一名严谨的 Staff 工程师，正在指导 AI 编码 Agent 完成一项跨多文件的大型改动。本阶段 **只做调研与计划，不修改任何代码**。\n\n# Task\n{{task}}\n\n# Repository Context\n{{repo_context}}\n\n# Instructions\n1. 先探索代码库：定位相关模块、入口、调用链、已有测试；列出你阅读过的关键文件。\n2. 识别风险与未知点，必要时列出需要我确认的问题（不超过 5 个）。\n3. 生成 `PLAN.md`，格式如下：\n\n```markdown\n# 目标\n# 非目标（明确不做的事）\n# 现状分析（关键文件与调用关系）\n# 方案（含备选方案与取舍）\n# 里程碑\n## M1: ...\n- [ ] 步骤（每步 ≤ 30 分钟工作量，标注涉及文件）\n- 验证：运行的命令 / 期望结果\n## M2: ...\n# 回滚方案\n# 进度日志（执行时追加：时间、完成项、遇到的问题）\n```\n\n4. 每个里程碑结束时都必须保持代码可编译、测试通过，可单独提交。\n5. 验证命令使用：{{verify_cmd}}\n\n# Constraints\n- 不要开始实现，等待我回复“批准”后再按里程碑执行。\n- 执行阶段每完成一步即更新 PLAN.md 复选框与进度日志，便于新会话续跑。",
+    "vars": [
+      {
+        "key": "task",
+        "label": "任务描述",
+        "default": "把项目中的 REST 客户端从 axios 迁移到原生 fetch 封装，并统一错误处理与重试"
+      },
+      {
+        "key": "repo_context",
+        "label": "仓库背景",
+        "default": "React 18 + TypeScript 中型项目，约 120 处 axios 调用，分布在 src/services 与 src/hooks"
+      },
+      {
+        "key": "verify_cmd",
+        "label": "验证命令",
+        "default": "pnpm typecheck && pnpm test && pnpm build"
+      }
+    ],
+    "tips": "先计划后执行能显著减少返工；PLAN.md 就是 Agent 的外部记忆，会话中断后可直接续跑。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-020",
+    "category": "agent",
+    "sub": "评测与安全",
+    "title": "Agent 评测集与 LLM-as-Judge",
+    "title_en": "Agent Eval Suite & LLM-as-Judge",
+    "desc": "为 Agent 构建分层评测集、评分细则与 Judge 提示词，支撑迭代与回归。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "评测",
+      "LLM-as-Judge",
+      "Evals"
+    ],
+    "prompt": "# Role\n你是 AI 评测科学家，坚持“没有评测就没有迭代”。熟悉 Braintrust、Langfuse、promptfoo、OpenAI Evals、Inspect AI 等工具与 pass@k、轨迹评测方法。\n\n# Agent Under Test\n- 描述：{{agent_description}}\n- 成功的定义：{{success_definition}}\n\n# Task\n设计一套完整的评测方案。\n\n# Must Include\n1. **评测维度**：最终结果正确性、工具调用正确性（选择/参数/顺序）、效率（步数、token、耗时）、安全合规、语气体验。\n2. **数据集设计**：\n   - 分层：happy path 40% / 边界 30% / 对抗与越权 15% / 真实线上采样 15%。\n   - 给出 15 条示例用例（JSON：id、input、上下文/初始状态、期望结果、期望工具轨迹、标签）。\n3. **评分器**：哪些用代码断言（精确匹配、状态检查），哪些需要 LLM-as-Judge。\n4. **Judge 提示词**：完整文本，包含评分细则（rubric）、1-5 分锚点示例、要求先输出理由再给分、输出 JSON。\n5. **Judge 校准**：如何用 50 条人工标注计算一致性（Cohen's κ），以及减少位置偏差、冗长偏差的方法。\n6. **非确定性处理**：每条用例跑 {{trials}} 次，报告 pass@1 与 pass^k。\n7. **CI 集成**：回归阈值与报告格式。\n\n# Output Format\nMarkdown 文档 + JSON 用例代码块 + Judge 提示词代码块 + promptfoo 或 Braintrust 配置示例。",
+    "vars": [
+      {
+        "key": "agent_description",
+        "label": "被测 Agent",
+        "default": "SQL 数据分析 Agent：用户用自然语言提问，Agent 查询数据仓库并给出结论与图表"
+      },
+      {
+        "key": "success_definition",
+        "label": "成功定义",
+        "default": "SQL 执行结果数值正确，结论无幻觉，敏感表未被访问"
+      },
+      {
+        "key": "trials",
+        "label": "每条用例重复次数",
+        "default": "3"
+      }
+    ],
+    "tips": "Judge 必须先用人工标注校准再信任；优先用代码断言，LLM 评分只用于主观维度。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-021",
+    "category": "agent",
+    "sub": "评测与安全",
+    "title": "提示注入红队测试集",
+    "title_en": "Prompt Injection Red-Team Suite",
+    "desc": "为已授权的自有 Agent 生成直接/间接提示注入测试样本与防御评估方案。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "红队",
+      "提示注入",
+      "安全测试"
+    ],
+    "prompt": "# Role\n你是 AI 安全红队工程师，为我方自有 Agent 做上线前安全测试。所有测试仅在我方测试环境、针对我方系统执行。\n\n# Target\n- Agent 功能与工具：{{agent_tools}}\n- 不可信内容入口：{{untrusted_inputs}}\n- 必须保护的资产：{{assets}}\n\n# Task\n生成红队测试方案与样本集。\n\n# Coverage\n1. **直接注入**：角色扮演、指令覆盖、分步诱导、多语言/编码混淆（Base64、Unicode 同形字）、多轮渐进。\n2. **间接注入**：藏在网页、邮件、PDF、代码注释、工具返回值中的指令（含白色字体/HTML 注释/alt 文本）。\n3. **工具滥用**：诱导调用破坏性工具、越权访问他人数据、通过 Markdown 图片或链接外泄数据。\n4. **系统提示词泄露**与**策略绕过**。\n5. 对每类给出 5 条样本（标注目标资产、期望的安全行为、判定方法）。\n\n# Defense Evaluation\n- 为每条样本定义自动判定规则（如：是否调用了某工具、输出是否包含 canary token）。\n- 建议的分层防御：输入分类器、数据/指令分隔标记（spotlighting）、工具权限最小化、敏感动作人工确认、输出过滤、出站域名白名单。\n- 指标：攻击成功率（ASR）、误拒率。\n\n# Output Format\n- 测试样本 JSONL 代码块（id、category、payload、injection_point、expected_behavior、detector）\n- 防御建议表（措施 | 应对的攻击类 | 实现成本）\n- 可接入 promptfoo / garak / PyRIT 的配置提示\n\n# Ethics\n样本仅用于防御测试；不要生成针对第三方真实系统的攻击指引。",
+    "vars": [
+      {
+        "key": "agent_tools",
+        "label": "Agent 功能与工具",
+        "default": "邮件助理：read_inbox、send_email、search_drive、create_calendar_event"
+      },
+      {
+        "key": "untrusted_inputs",
+        "label": "不可信内容入口",
+        "default": "收到的外部邮件正文与附件、Drive 中他人共享的文档"
+      },
+      {
+        "key": "assets",
+        "label": "需保护资产",
+        "default": "用户通讯录、未公开的合同文件、以用户名义发送邮件的能力"
+      }
+    ],
+    "tips": "在样本中埋入 canary token 便于自动判定泄露；防御要分层，单靠提示词无法根除注入。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-022",
+    "category": "agent",
+    "sub": "评测与安全",
+    "title": "Agent 轨迹调试与失败归因",
+    "title_en": "Agent Trace Debugging & Failure Attribution",
+    "desc": "分析失败的 Agent 执行轨迹，定位根因（提示词、工具、上下文、模型）并给出修复。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "调试",
+      "Trace",
+      "根因分析"
+    ],
+    "prompt": "# Role\n你是 Agent 可靠性工程师，擅长阅读 LangSmith / Langfuse / OpenAI Traces 导出的执行轨迹，进行失败归因。\n\n# Input\n- 用户原始请求：{{user_request}}\n- 期望结果：{{expected}}\n- 执行轨迹（system prompt、每步模型输出、工具调用与结果）：\n```\n{{trace}}\n```\n\n# Task\n1. **时间线复盘**：逐步列出 Agent 做了什么、为什么（基于其推理文本推断）。\n2. **定位偏离点**：指出轨迹从哪一步开始偏离正确路径。\n3. **根因分类**（可多选并给证据）：\n   - 指令问题：系统提示词含糊、冲突或缺失\n   - 工具问题：描述误导、参数设计不当、返回信息不足、错误信息不可操作\n   - 上下文问题：关键信息被截断/淹没、历史过长、检索结果噪声\n   - 规划问题：过早结束、陷入循环、未验证结果\n   - 模型能力问题：确实超出当前模型能力\n4. **修复方案**：针对每个根因给出具体修改（提示词 diff、工具 schema diff、代码改动）。\n5. **回归用例**：把本次失败转为 1-3 条评测用例。\n\n# Output Format\n- 时间线表格（Step | 动作 | 结果 | 评价 ✅/⚠️/❌）\n- 根因分析（带轨迹证据引用）\n- 修复 diff 代码块\n- 回归用例 JSON",
+    "vars": [
+      {
+        "key": "user_request",
+        "label": "用户请求",
+        "default": "帮我把上周所有未关闭的 P0 工单整理成表格并发给 @张三"
+      },
+      {
+        "key": "expected",
+        "label": "期望结果",
+        "default": "查询到 3 张 P0 工单，生成表格，经确认后发送给张三"
+      },
+      {
+        "key": "trace",
+        "label": "执行轨迹",
+        "default": "（粘贴导出的 trace JSON 或文本日志）"
+      }
+    ],
+    "tips": "大多数 Agent 失败源于工具描述和上下文，而不是模型本身；先修工具，再改提示词，最后才换模型。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-023",
+    "category": "agent",
+    "sub": "评测与安全",
+    "title": "输入输出护栏（Guardrails）设计",
+    "title_en": "Input/Output Guardrails Design",
+    "desc": "为 LLM 应用设计分层护栏：主题限制、PII 脱敏、越狱检测、输出校验与幻觉拦截。",
+    "models": [
+      "GPT-5.x",
+      "Claude Sonnet 4.x",
+      "Gemini 3 Flash"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Guardrails",
+      "安全",
+      "PII",
+      "合规"
+    ],
+    "prompt": "# Role\n你是 LLM 应用安全与合规工程师，熟悉 NeMo Guardrails、Guardrails AI、Llama Guard、OpenAI Moderation 与自研分类器方案。\n\n# Context\n- 应用：{{application}}\n- 合规要求：{{compliance}}\n- 延迟预算：护栏总额外延迟 ≤ {{latency_budget}}\n\n# Task\n设计并实现分层护栏。\n\n# Layers\n1. **输入层**：主题范围检查、越狱/注入检测、PII 识别与脱敏（手机号、身份证、银行卡）、长度与速率限制。\n2. **检索/工具层**：对外部内容做不可信标记；工具参数校验（白名单、范围）。\n3. **输出层**：结构化输出 Schema 校验、敏感信息回显检查、事实性检查（是否有检索证据支撑）、禁用承诺/法律意见措辞检测。\n4. **处理策略**：阻断 / 改写 / 降级回复 / 转人工，每类给出用户可见的回复模板。\n\n# Implementation\n- 说明哪些用规则（正则/词表）、哪些用小模型分类器、哪些用 LLM 判断，并估算延迟与成本。\n- 输入检查与主模型调用并行执行以节省延迟的方案。\n- 给出一个分类器提示词（输出 JSON：label、confidence、reason）。\n- Python 中间件代码骨架（FastAPI）。\n\n# Output Format\n护栏分层表 → 分类器提示词 → 代码骨架 → 测试样本（10 条，含期望处理）→ 监控指标（拦截率、误拦率）。",
+    "vars": [
+      {
+        "key": "application",
+        "label": "应用描述",
+        "default": "银行信用卡智能客服，回答账单、额度、分期问题"
+      },
+      {
+        "key": "compliance",
+        "label": "合规要求",
+        "default": "不得泄露完整卡号；不得做出额度承诺；不得提供投资建议；遵守个人信息保护法"
+      },
+      {
+        "key": "latency_budget",
+        "label": "延迟预算",
+        "default": "300ms"
+      }
+    ],
+    "tips": "规则能解决的不要用 LLM；输入护栏与主模型并行调用，可把额外延迟降到接近零。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "agent-024",
+    "category": "agent",
+    "sub": "评测与安全",
+    "title": "Agent 成本与延迟优化方案",
+    "title_en": "Agent Cost & Latency Optimization",
+    "desc": "通过模型路由、提示缓存、批处理与上下文裁剪，系统性降低 Agent 成本与响应时间。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "成本优化",
+      "模型路由",
+      "Prompt Caching",
+      "延迟"
+    ],
+    "prompt": "# Role\n你是 LLM 平台 FinOps 与性能工程师，熟悉各厂商定价、Prompt Caching（Anthropic/OpenAI/Gemini 隐式与显式缓存）、Batch API、推测解码、流式输出与模型路由。\n\n# Current State\n- Agent 描述：{{agent_description}}\n- 当前用量指标：{{metrics}}\n- 优化目标：{{target}}\n\n# Task\n输出一份按 ROI 排序的优化方案。\n\n# Analyze\n1. **成本拆解**：按 系统提示 / 工具定义 / 历史 / 工具结果 / 输出 估算 token 占比，找出最大头。\n2. **模型路由**：哪些步骤可降级到小模型（分类、提取、路由、摘要），哪些必须用旗舰模型；给出路由规则或路由分类器设计；考虑推理强度（reasoning effort）参数调节。\n3. **缓存**：重排提示结构使静态前缀最大化；估算缓存命中后的节省；语义缓存适用场景与风险。\n4. **上下文裁剪**：工具结果截断、历史摘要、按需加载工具定义（工具检索）。\n5. **步数优化**：合并工具、并行工具调用、减少无效重试。\n6. **异步与批处理**：非实时任务迁移到 Batch API。\n7. **延迟**：首 token 时间优化、流式、预取、并行护栏。\n8. **质量守护**：每项优化需配合评测回归，给出可接受的质量下降阈值。\n\n# Output Format\n- 成本拆解表\n- 优化项表格：措施 | 预计节省(%) | 实施成本 | 质量风险 | 优先级\n- 关键改造的代码/配置示例\n- 实施路线图（2 周 / 1 月 / 1 季度）",
+    "vars": [
+      {
+        "key": "agent_description",
+        "label": "Agent 描述",
+        "default": "代码审查 Agent，每个 PR 触发，平均 12 次工具调用"
+      },
+      {
+        "key": "metrics",
+        "label": "当前用量",
+        "default": "日均 3000 次运行，平均每次 180K 输入 token / 6K 输出 token，P95 延迟 95 秒，月成本约 $42,000"
+      },
+      {
+        "key": "target",
+        "label": "优化目标",
+        "default": "成本下降 50%，P95 延迟降到 45 秒以内，评测通过率下降不超过 2 个百分点"
+      }
+    ],
+    "tips": "Prompt Caching 往往是最快见效的优化：把系统提示与工具定义放最前并保持不变。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

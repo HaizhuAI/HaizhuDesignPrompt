@@ -1,0 +1,40 @@
+{
+    "name":  "spectra-prompt-atlas",
+    "version":  "1.0.0",
+    "description":  "SPECTRA 提示词光谱馆 — 面向开发者的 AI 开发与创作提示词模板库",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "vite build",
+                    "preview":  "vite preview",
+                    "data":  "python scripts/build_data.py",
+                    "mine":  "python scripts/mine_github.py",
+                    "harvest":  "python scripts/harvest.py",
+                    "screenshots":  "node scripts/screenshots.mjs"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/HaizhuAI/HaizhuDesignPrompt.git"
+                   },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "MIT",
+    "type":  "module",
+    "bugs":  {
+                 "url":  "https://github.com/HaizhuAI/HaizhuDesignPrompt/issues"
+             },
+    "homepage":  "https://github.com/HaizhuAI/HaizhuDesignPrompt#readme",
+    "devDependencies":  {
+                            "puppeteer-core":  "^25.19.0",
+                            "vite":  "^8.4.0"
+                        },
+    "dependencies":  {
+                         "@fontsource-variable/jetbrains-mono":  "^5.3.0",
+                         "@fontsource-variable/space-grotesk":  "^5.3.0",
+                         "@fontsource/instrument-serif":  "^5.3.0",
+                         "gsap":  "^3.15.1",
+                         "lenis":  "^1.3.29",
+                         "marked":  "^18.3.0"
+                     }
+}

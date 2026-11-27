@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "vfx-001",
+    "category": "vfx",
+    "sub": "3D建模",
+    "title": "Blender bpy 程序化场景生成脚本",
+    "title_en": "Blender bpy Procedural Scene Generator",
+    "desc": "让 AI 编写可复用、可参数化的 Blender Python 脚本，一键生成带材质与灯光的场景",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Cursor",
+      "Blender"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Blender",
+      "bpy",
+      "Python",
+      "程序化"
+    ],
+    "prompt": "# Role\nYou are a senior Blender Technical Artist and Python tools developer (Blender {{blender_version}}, bpy API expert). You write clean, idempotent, production-grade scripts that artists can re-run safely.\n\n# Context\nI need a procedural scene generator script for Blender. Scene concept: **{{scene_concept}}**.\nThe script will be run from Blender's Text Editor or via `blender -b -P script.py`. It must work in both GUI and background mode.\n\n# Task\nWrite a single Python file that:\n1. Defines a `CONFIG` dataclass at the top (seed, counts, scale ranges, palette, output path) so artists only edit one place. Use `random.Random(seed)` — never the global random.\n2. Cleans up only objects it previously created (tag them with a custom property `gen_tag = \"{{collection_name}}\"` and put them in a dedicated collection `{{collection_name}}`). Never delete user objects.\n3. Builds geometry procedurally with `bmesh` or primitive ops + modifiers (Array, Bevel, Displace, Weighted Normal). Prefer data-API (`bpy.data.meshes.new`, `bmesh`) over `bpy.ops` where possible for speed and context safety.\n4. Creates node-based PBR materials (Principled BSDF) with procedural textures (Noise, Voronoi, ColorRamp) — build node trees in code, with readable node positions.\n5. Sets up lighting (HDRI via World nodes or a 3-point rig), a camera with focal length and DoF, and render settings for {{render_engine}} (samples, denoise, color management AgX, resolution).\n6. Optionally renders a preview frame to `CONFIG.output_path` when run with `--render` after `--` in argv.\n\n# Constraints\n- Blender {{blender_version}} API only; no deprecated calls (e.g. use `mesh.attributes`, `bpy.context.temp_override` instead of overriding context dicts).\n- No external pip dependencies.\n- Wrap each stage in a function (`build_geometry`, `build_materials`, `build_lighting`, `build_camera`, `configure_render`) and call them from `main()`.\n- Handle errors with clear messages; print a summary (object count, poly count, time taken).\n- Keep total poly count under a configurable budget and warn if exceeded.\n\n# Output Format\n1. The complete script in one ```python block, with docstrings and inline comments on non-obvious API usage.\n2. A \"How to run\" section (GUI + headless command line).\n3. A table of CONFIG fields: name / type / default / effect.\n4. 3 ideas for extending the generator (e.g. Geometry Nodes handoff, asset library export).\n\n# Quality Bar\nRunning the script twice must produce an identical scene with the same seed and must not duplicate objects, materials, or node groups (reuse by name or clean up orphans).",
+    "vars": [
+      {
+        "key": "scene_concept",
+        "label": "场景概念",
+        "default": "a stylized low-poly floating island with pine trees, rocks and a small wooden dock"
+      },
+      {
+        "key": "blender_version",
+        "label": "Blender 版本",
+        "default": "4.2 LTS"
+      },
+      {
+        "key": "collection_name",
+        "label": "生成集合名",
+        "default": "GEN_Island"
+      },
+      {
+        "key": "render_engine",
+        "label": "渲染引擎",
+        "default": "Cycles (GPU, OptiX)"
+      }
+    ],
+    "tips": "脚本务必幂等：用自定义属性标记生成物，重复运行只清理自己的对象；后台模式下避免依赖 bpy.context.area，涉及 ops 时用 temp_override。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-002",
+    "category": "vfx",
+    "sub": "3D建模",
+    "title": "几何节点树代码化构建器",
+    "title_en": "Geometry Nodes Tree Builder in Python",
+    "desc": "用 Python 生成完整 Geometry Nodes 节点树，实现散布、实例化与参数暴露的程序化资产",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Blender",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "Geometry Nodes",
+      "程序化",
+      "Blender",
+      "实例化"
+    ],
+    "prompt": "# Role\nYou are a Blender Geometry Nodes specialist and pipeline TD. You can design GN graphs on paper and then emit them as Python code using `bpy.data.node_groups.new(type='GeometryNodeTree')` and the Blender 4.x `interface` API.\n\n# Context\nI want a reusable, artist-friendly procedural asset: **{{asset_description}}**.\nTarget: Blender 4.2+ (new node group interface API: `ng.interface.new_socket(...)`). The node group must be exposed as a modifier with clean inputs.\n\n# Task\n## Step 1 — Graph Design\nBefore code, write a concise graph plan:\n- Inputs to expose (name, type, default, min/max) — must include: {{exposed_params}}.\n- Data flow stages (e.g. base curve/mesh → distribute points → filter by attribute/normal → align rotation → instance on points → realize (optional) → set material).\n- Named attributes you will write (e.g. `scale_var`, `mask`) and why.\n\n## Step 2 — Python Builder\nWrite a Python function `build_gn_tree(name: str) -> bpy.types.NodeTree` that:\n- Creates or rebuilds the node group (clear nodes if it exists, keep the datablock to preserve user references).\n- Creates the interface sockets with proper defaults and ranges.\n- Adds nodes with readable `location` (left-to-right columns, 250 px spacing) and `label`s, organized in Frame nodes per stage.\n- Links sockets by **identifier/name lookups via helper functions**, not fragile numeric indices (helper: `link(a, out_name, b, in_name)`).\n- Uses Random Value with a `Seed` input, Distribute Points on Faces (Poisson Disk), Rotate/Align Euler to Vector, Instance on Points, Store Named Attribute, Set Material.\n- Then a `apply_to(obj)` function adds the modifier and sets example input values.\n\n## Step 3 — Validation\nAdd a `validate(tree)` that checks: no unlinked required inputs, Group Output geometry connected, all frames non-empty. Print a report.\n\n# Constraints\n- Only Blender 4.2+ API; no `ng.inputs.new` (removed). Note any version-specific socket names.\n- Keep instance count controllable with a `Density` and `Max Count` guard to avoid viewport freezes.\n- Comment each node with its purpose.\n\n# Output Format\n1. Graph plan (bullet list + an ASCII flow diagram).\n2. Full code in one ```python block.\n3. Table: exposed input / type / default / artist-facing description.\n4. Performance notes (realize vs. instances, viewport display percentage).",
+    "vars": [
+      {
+        "key": "asset_description",
+        "label": "资产描述",
+        "default": "a modular rock-and-moss scatter system for terrain meshes, with slope-based masking"
+      },
+      {
+        "key": "exposed_params",
+        "label": "需暴露的参数",
+        "default": "Density, Seed, Slope Threshold, Scale Min/Max, Instance Collection, Material"
+      }
+    ],
+    "tips": "Blender 4.0 起节点组接口改为 interface.new_socket，旧教程的 inputs.new 会报错；按名称连接 socket 比按索引稳定得多。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-003",
+    "category": "vfx",
+    "sub": "3D建模",
+    "title": "文生3D / 图生3D 资产提示词",
+    "title_en": "Text/Image-to-3D Asset Prompt",
+    "desc": "为 Meshy、Tripo、Hunyuan3D、TRELLIS 编写结构化提示词，产出可用于游戏的 3D 资产",
+    "models": [
+      "Meshy",
+      "Tripo",
+      "Hunyuan3D",
+      "TRELLIS",
+      "Nano Banana Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "文生3D",
+      "图生3D",
+      "AI建模",
+      "游戏资产"
+    ],
+    "prompt": "[3D ASSET PROMPT — for Meshy / Tripo / Hunyuan3D / TRELLIS]\n\nSubject: {{asset_subject}}, single isolated object, centered, full object visible, no base or ground plane unless specified.\n\nStyle: {{art_style}}. Clean readable silhouette, proportions suitable for a game asset, consistent level of detail across the whole model.\n\nShape & Structure: clear primary forms, secondary bevels on hard edges, no floating parts, no thin paper-like surfaces, watertight closed mesh, symmetrical where natural, front-facing default pose.\n\nMaterials (PBR): {{material_spec}}. Separate color zones for each material, no baked lighting, no shadows painted into albedo, no reflections in the texture, neutral even illumination.\n\nTopology & Technical target: {{poly_budget}}, quad-dominant if remesh is available, 2048x2048 texture set (Base Color, Normal, Roughness, Metallic), real-world scale, Y-up, pivot at the bottom center.\n\nNegative prompt: blurry texture, baked shadows, multiple objects, text, watermark, background scenery, disconnected fragments, distorted proportions, low resolution, noisy surface.\n\n---\n[REFERENCE IMAGE PROMPT — generate the input image first with Nano Banana Pro / GPT-Image, then feed to Image-to-3D]\nA single {{asset_subject}} in {{art_style}}, three-quarter front view, orthographic-like 85mm lens, centered on a pure white seamless background, soft even studio lighting with no hard shadows, entire object in frame with margin, crisp edges, high detail, product turnaround reference sheet style, no props, no text.",
+    "vars": [
+      {
+        "key": "asset_subject",
+        "label": "资产主体",
+        "default": "a fantasy treasure chest with iron bands and a glowing blue lock"
+      },
+      {
+        "key": "art_style",
+        "label": "美术风格",
+        "default": "stylized hand-painted, Blizzard-like chunky proportions"
+      },
+      {
+        "key": "material_spec",
+        "label": "材质说明",
+        "default": "weathered oak wood, dark forged iron, emissive cyan crystal lock"
+      },
+      {
+        "key": "poly_budget",
+        "label": "面数预算",
+        "default": "under 15k triangles"
+      }
+    ],
+    "tips": "图生3D 效果通常优于纯文本：先用图像模型生成白底三分之四视角参考图；参考图里的阴影与高光会被烘进贴图，务必要求均匀光照。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-004",
+    "category": "vfx",
+    "sub": "3D建模",
+    "title": "游戏资产拓扑与UV质检脚本",
+    "title_en": "Game Asset Topology & UV Audit Script",
+    "desc": "生成 Blender 质检脚本，自动检查面数、N-gon、UV 重叠、纹素密度与命名规范并出报告",
+    "models": [
+      "Claude Sonnet 4.x",
+      "GPT-5.x",
+      "Blender",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "拓扑",
+      "UV",
+      "质检",
+      "资产规范"
+    ],
+    "prompt": "# Role\n你是一名 3A 游戏工作室的资深技术美术（TA），负责资产入库前的自动化质检（Asset Validation）。精通 Blender bpy / bmesh、UV 展开原理、纹素密度（Texel Density）与引擎导入规范。\n\n# Context\n团队目标引擎：{{target_engine}}。资产类型：{{asset_type}}。\n美术会把 .blend 文件提交到版本库前运行此脚本；CI 也会以 `blender -b file.blend -P audit.py -- --json report.json` 方式批量运行。\n\n# Task\n编写一个 Blender Python 质检脚本 `audit.py`，对场景中所有（或选中的）Mesh 对象执行以下检查，并按 ERROR / WARNING / INFO 分级：\n\n## 几何拓扑\n1. 三角面数是否超过预算：{{tri_budget}}（按 LOD0 计算，LOD1/LOD2 按名称后缀 `_LOD1` 自动降为 50%/25%）。\n2. N-gon（>4 边面）、非流形边、零面积面、重复顶点（距离 < 0.0001）、孤立顶点。\n3. 法线朝向不一致、是否应用了缩放/旋转（scale != 1 报 ERROR）。\n4. 原点位置是否在包围盒底部中心（可配置）。\n\n## UV\n5. 是否存在 UV 层；UV0 是否存在重叠面（用 bmesh 采样 UV 三角形做 2D 相交检测，给出近似算法，注意性能）；是否越出 0-1 区间。\n6. 若需要光照贴图，检查 UV1 是否存在且无重叠。\n7. 计算每个对象的纹素密度（px/m，按目标贴图 {{texture_size}}），与目标值偏差 > 20% 报 WARNING。\n\n## 命名与材质\n8. 命名规范：`SM_` 静态网格、`SK_` 骨骼网格、`M_` 材质；材质槽数量 ≤ 3；空材质槽报 ERROR。\n\n# Constraints\n- 只用 Blender 4.x 内置 API，不依赖第三方包；bmesh 用完要 free()。\n- 每项检查是独立函数，返回统一的 `Issue(level, object, check, message, value)` 数据结构，便于扩展。\n- 支持命令行参数：`--selected-only`、`--json <path>`、`--fail-on error|warning`（CI 用退出码）。\n- 大型场景（>200 对象）运行时间要可接受，避免 O(n²) 全量 UV 比较，可用网格空间哈希。\n\n# Output Format\n1. 完整脚本（一个 ```python 代码块）。\n2. 示例控制台输出与 JSON 报告结构。\n3. 一张表：检查项 / 级别 / 原因（为什么引擎侧会出问题）/ 修复建议。\n4. 如何接入 Git pre-commit 或 CI 的说明。",
+    "vars": [
+      {
+        "key": "target_engine",
+        "label": "目标引擎",
+        "default": "Unreal Engine 5.4"
+      },
+      {
+        "key": "asset_type",
+        "label": "资产类型",
+        "default": "modular sci-fi environment props"
+      },
+      {
+        "key": "tri_budget",
+        "label": "三角面预算",
+        "default": "8000 triangles"
+      },
+      {
+        "key": "texture_size",
+        "label": "贴图尺寸",
+        "default": "2048x2048, target 512 px/m"
+      }
+    ],
+    "tips": "UV 重叠检测全量两两比较会非常慢，务必要求空间哈希或 BVH；缩放未应用是导入 UE 后碰撞和光照异常的头号原因，应设为 ERROR。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-005",
+    "category": "vfx",
+    "sub": "程序化特效",
+    "title": "Houdini Pyro 爆炸特效搭建",
+    "title_en": "Houdini Pyro Explosion Setup",
+    "desc": "生成 Houdini Pyro 爆炸完整节点方案、VEX 代码与渲染参数，适合影视级烟火解算",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Houdini",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "Houdini",
+      "Pyro",
+      "VEX",
+      "爆炸"
+    ],
+    "prompt": "# Role\nYou are a senior FX TD with 10+ years in feature film pyro (Houdini {{houdini_version}}, Sparse Pyro Solver, Karma XPU). You think in terms of sourcing, forces, shaping, and render, and you write precise VEX.\n\n# Context\nShot: **{{shot_description}}**.\nScale: {{scene_scale}}. Frame range 1001-1150 at 24 fps. Final render in Karma XPU via Solaris.\n\n# Task\nDesign the full setup and explain it as a node-by-node recipe.\n\n## 1. Source (SOP)\n- Emission geometry: how to build it (e.g. scattered points on a fractured shape, `Pyro Source` SOP in volume/point mode).\n- Attributes to create: `density`, `temperature`, `flame`, `v`, `divergence`. Provide a **Attribute Wrangle VEX snippet** that adds animated noise to `v` and a short divergence burst on frames 1001-1006 for the initial expansion.\n- Rasterize Attributes / Volume Rasterize settings (voxel size relative to scale).\n\n## 2. Solver (DOP or Pyro Solver SOP)\n- Sparse solver settings: voxel size for preview vs final, padding, substeps / CFL.\n- Shaping: buoyancy, cooling rate, dissipation, Disturbance (with control field), Turbulence, Shredding — give **numeric starting values** and what each does visually.\n- Combustion model vs. pure temperature approach; when to use Flame/Fuel.\n- A VEX snippet in a Gas Field Wrangle that adds a velocity-based \"mushroom\" up-draft after frame 1020.\n\n## 3. Post & Caching\n- Cache strategy (VDB, compressed, 16-bit float for density), file naming with `$F4`.\n- Retime/upres ideas (Pyro Upres, Gas Upres) and when to use them.\n\n## 4. Render\n- Pyro Bake Volume / Pyro Shader setup for {{look_reference}}: emission from temperature with blackbody, scattering, density scale, shadow density.\n- Karma XPU volume step rate, AOVs to output (emission, direct/indirect volume, depth) for comp.\n\n# Constraints\n- Use only nodes that exist in Houdini {{houdini_version}}; flag anything version-dependent.\n- VEX must compile (declare types, use `@Frame`, `chf()` parameters for art-direction).\n- Give preview (fast) and final (quality) parameter columns.\n\n# Output Format\n1. Network overview as an ASCII node graph (SOP → DOP/Pyro → Cache → LOP render).\n2. Step-by-step settings tables (parameter / preview / final / visual effect).\n3. All VEX snippets in ```c blocks with comments.\n4. Troubleshooting: mushrooming too uniform, blocky voxels, flickering, too much smoke vs fire — causes and fixes.",
+    "vars": [
+      {
+        "key": "shot_description",
+        "label": "镜头描述",
+        "default": "a fuel truck explodes on a desert highway, fireball rising into a dark mushroom cloud"
+      },
+      {
+        "key": "houdini_version",
+        "label": "Houdini 版本",
+        "default": "20.5"
+      },
+      {
+        "key": "scene_scale",
+        "label": "场景尺度",
+        "default": "fireball ~25 m wide, 1 unit = 1 m"
+      },
+      {
+        "key": "look_reference",
+        "label": "外观参考",
+        "default": "hot orange core, dark oily smoke, Michael Bay style"
+      }
+    ],
+    "tips": "先用 4-8 倍粗体素调好造型再提精度；体素尺寸必须相对场景尺度给出，Houdini 1 单位=1 米，比例错了浮力与湍流全部失真。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-006",
+    "category": "vfx",
+    "sub": "程序化特效",
+    "title": "Niagara 粒子系统设计方案",
+    "title_en": "Unreal Niagara VFX System Design",
+    "desc": "为 UE5 Niagara 输出完整的发射器/模块堆栈、参数与性能预算，可直接照着搭建",
+    "models": [
+      "Claude Sonnet 4.x",
+      "GPT-5.x",
+      "Unreal Engine 5",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Niagara",
+      "UE5",
+      "粒子",
+      "游戏特效"
+    ],
+    "prompt": "# Role\n你是一名资深游戏特效师（Real-time VFX Artist），精通 Unreal Engine 5 Niagara（Emitter/Module 堆栈、Scratch Pad、Data Interface、GPU Sim、Lightweight Emitters）及特效性能优化。\n\n# Context\n项目：{{game_context}}。\n需要制作的特效：**{{vfx_name}}**。\n目标平台：{{target_platform}}，该特效在屏幕上同时最多出现 {{max_instances}} 个。\n\n# Task\n输出一份可直接照着在编辑器中搭建的 Niagara System 设计文档：\n\n## 1. 视觉拆解（Breakdown）\n按时间轴拆解特效层次（Anticipation 蓄力 → Impact 爆发 → Dissipation 消散），列出每层的视觉元素（核心闪光、冲击波环、火花、烟雾、碎片、地面贴花、光源），说明形状语言与节奏（帧数）。\n\n## 2. Emitter 清单\n对每个 Emitter 给出：\n- 名称（命名规范 `NE_` 前缀）、CPU/GPU 模拟及理由、Spawn 方式（Burst/Rate）与数量\n- 关键模块堆栈（Emitter Spawn / Emitter Update / Particle Spawn / Particle Update / Render），每个模块的关键参数与数值\n- 渲染器类型（Sprite / Mesh / Ribbon / Light）、材质需求（Additive/Translucent、SubUV 帧数、是否需要 Erosion/Dissolve 参数、Dynamic Parameter 用途）\n\n## 3. 用户参数（User Parameters）\n暴露给蓝图/Gameplay 的参数：颜色、规模、强度、方向等，给出类型与默认值，以及蓝图调用示例（SpawnSystemAtLocation + SetVariable）。\n\n## 4. 性能预算\n- 每个 Emitter 的粒子上限、Overdraw 风险评估、Scalability 设置（Low/Medium/High/Epic 的 Spawn Count Scale、Cull 距离）\n- Fixed Bounds 设置建议，避免 GPU 粒子被错误剔除\n- 是否使用 Niagara Effect Type 做全局预算管理\n\n## 5. 材质要点\n需要的材质函数（Soft Particle/Depth Fade、Fresnel、Panner 噪声扭曲）及参数接口。\n\n# Constraints\n- 基于 UE 5.4+，模块名称使用编辑器中真实存在的名称（如 Shape Location、Add Velocity、Curl Noise Force、Scale Color、Sub UV Animation）。\n- 每个数值都要说明调整方向带来的视觉变化。\n\n# Output Format\nMarkdown 文档：时间轴表格 + 每个 Emitter 一个小节 + 参数表 + 性能检查清单（Checklist）。",
+    "vars": [
+      {
+        "key": "game_context",
+        "label": "游戏背景",
+        "default": "third-person action RPG with stylized anime visuals"
+      },
+      {
+        "key": "vfx_name",
+        "label": "特效名称",
+        "default": "lightning sword slam that creates a ground shockwave"
+      },
+      {
+        "key": "target_platform",
+        "label": "目标平台",
+        "default": "PS5 and PC (60 fps)"
+      },
+      {
+        "key": "max_instances",
+        "label": "同屏最大数量",
+        "default": "4"
+      }
+    ],
+    "tips": "GPU 粒子必须设置 Fixed Bounds，否则镜头转动时会突然消失；冲击类特效的节奏比细节更重要，可要求按帧标注蓄力-爆发-消散时长。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-007",
+    "category": "vfx",
+    "sub": "程序化特效",
+    "title": "Unity VFX Graph 与 Shader Graph 联动特效",
+    "title_en": "Unity VFX Graph + Shader Graph Effect",
+    "desc": "规划 Unity VFX Graph 的系统结构与 HLSL 自定义节点，并给出 C# 触发与对象池代码",
+    "models": [
+      "Claude Sonnet 4.x",
+      "GPT-5.x",
+      "Unity",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Unity",
+      "VFX Graph",
+      "HLSL",
+      "Shader Graph"
+    ],
+    "prompt": "# Role\nYou are a Unity real-time VFX artist and graphics programmer (Unity 6, VFX Graph, Shader Graph, HLSL Custom Function nodes). You design effects that are art-directable and GPU-efficient.\n\n# Context\nRender pipeline: {{render_pipeline}}.\nEffect to build: **{{effect_description}}**.\nIt is triggered from gameplay C# code and must support {{exposed_controls}} as runtime controls.\n\n# Task\n## 1. VFX Graph Architecture\nDescribe the graph as a list of Systems. For each System give:\n- Spawn context (Constant/Burst/Event-based with `VFXEventAttribute`), capacity, bounds mode (manual vs recorded).\n- Initialize Particle blocks (Set Position Shape, Set Velocity Random, Set Lifetime, Set Size/Color) with numeric values.\n- Update Particle blocks (Turbulence/Vector Field, Conform to SDF, Collide with Depth Buffer, Linear Drag, Trigger Event On Die for sub-emitters).\n- Output context (Quad / Mesh / Strip, blend mode, sort, soft particles, Shader Graph output), and why.\n\n## 2. Shader Graph / HLSL\n- Shader Graph for the particle output (VFX target enabled): dissolve, fresnel rim, UV distortion with flow map, HDR emission intensity.\n- A **Custom Function node in HLSL** (file-based `.hlsl`, with `_float` precision suffix) implementing {{custom_hlsl_feature}}. Show function signature, inputs/outputs, and how to wire it.\n\n## 3. C# Integration\nA MonoBehaviour `VfxController` that:\n- Caches property IDs with `Shader.PropertyToID` / `ExposedProperty`.\n- Sends events with attributes (position, color, size) via `visualEffect.SendEvent`.\n- Pools VisualEffect instances; stops and returns them after `aliveParticleCount == 0`.\n\n## 4. Performance\nGPU memory per system (capacity × attributes), overdraw notes, LOD via `VisualEffect.culling` and distance-based capacity scaling, mobile fallback plan if pipeline is URP.\n\n# Constraints\n- Use block and node names that exist in VFX Graph 17.x (Unity 6). Mark anything that is HDRP-only.\n- HLSL must compile in Shader Graph Custom Function (no `#include` of HDRP internals unless needed and flagged).\n\n# Output Format\n1. System diagram (ASCII) showing spawn → init → update → output and GPU events.\n2. Block tables per context.\n3. ```hlsl and ```csharp code blocks.\n4. Tuning cheat sheet: parameter → visual effect.",
+    "vars": [
+      {
+        "key": "render_pipeline",
+        "label": "渲染管线",
+        "default": "URP 17 (Unity 6) targeting PC and Switch 2"
+      },
+      {
+        "key": "effect_description",
+        "label": "特效描述",
+        "default": "a magical portal: swirling particle vortex, energy strips and a distortion ring"
+      },
+      {
+        "key": "exposed_controls",
+        "label": "运行时控制项",
+        "default": "portal color, open/close progress, vortex speed"
+      },
+      {
+        "key": "custom_hlsl_feature",
+        "label": "HLSL 自定义功能",
+        "default": "a polar-coordinate swirl UV with animated noise distortion"
+      }
+    ],
+    "tips": "VFX Graph 的 Bounds 不对会导致粒子被剔除，可在编辑器中用 Bounds Recording 录制后改为手动；URP 下部分 Block（如 Lit 输出的某些特性）仅 HDRP 支持，提示词中要求标注。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-008",
+    "category": "vfx",
+    "sub": "程序化特效",
+    "title": "GLSL/TSL 程序化着色器编写",
+    "title_en": "Procedural Shader Authoring (GLSL / TSL / HLSL)",
+    "desc": "让 AI 编写带数学推导的程序化着色器，支持 GLSL、Three.js TSL 与 HLSL 多端移植",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro",
+      "Three.js"
+    ],
+    "level": "专家",
+    "tags": [
+      "Shader",
+      "GLSL",
+      "TSL",
+      "程序化纹理"
+    ],
+    "prompt": "# Role\nYou are a graphics programmer and shader artist (Shadertoy/demoscene level) who is also pragmatic about production constraints. You master SDFs, noise (value, gradient, simplex, Worley), domain warping, raymarching, and PBR lighting, and you write in GLSL ES 3.0, WGSL, HLSL and Three.js TSL (`three/tsl`).\n\n# Context\nTarget: {{target_platform}}.\nShader effect: **{{shader_effect}}**.\nPrimary language: {{shader_language}}.\n\n# Task\n## 1. Design\n- Break the look into layers (base shape, detail noise, color mapping, lighting, animation, post).\n- For each layer, give the math: formulas for the SDF/noise/warp, and how time drives animation. Explain parameter ranges.\n\n## 2. Implementation\n- Write the full shader with **uniforms** for every art-directable parameter: {{uniform_list}}.\n- Structure: small pure helper functions (`hash`, `noise`, `fbm`, `sdf*`, `palette`), then main. No magic numbers without a named constant/comment.\n- Include antialiasing (`fwidth`/`smoothstep` based) for procedural edges.\n- If raymarching: max steps, epsilon, early exit, normal via central differences or tetrahedral technique, soft shadows and AO approximation.\n\n## 3. Port\n- Provide the equivalent in one second language (if primary is GLSL → TSL node code using `Fn`, `uniform`, `uv()`, `time`, `mix`, `smoothstep`; if TSL → GLSL). Point out semantic differences (e.g. `mod` vs `fmod` sign behavior in HLSL, `fract`/`frac`, matrix order).\n\n## 4. Integration Snippet\n- Minimal host code (Three.js `ShaderMaterial`/`MeshBasicNodeMaterial`, or Unity/Unreal custom node) wiring uniforms and time.\n\n## 5. Performance\n- Estimate cost (ALU-heavy parts, texture fetches, loop counts). Provide a LOW quality path (fewer fbm octaves, fewer steps) toggled by a `#define` or uniform.\n\n# Constraints\n- Must compile without errors on WebGL2 / WebGPU; avoid dynamic loop bounds in GLSL ES (use const max with break).\n- Avoid precision issues on mobile: use `highp` for time-based math and wrap time.\n\n# Output Format\n1. Layer breakdown with formulas (use inline math in plain text).\n2. Main shader code block.\n3. Port code block.\n4. Host integration block.\n5. Parameter table: uniform / type / range / visual effect.",
+    "vars": [
+      {
+        "key": "shader_effect",
+        "label": "着色器效果",
+        "default": "an animated stylized ocean surface with foam lines, subsurface tint and Gerstner wave normals"
+      },
+      {
+        "key": "target_platform",
+        "label": "目标平台",
+        "default": "Three.js r170+ in browser, WebGPU with WebGL2 fallback"
+      },
+      {
+        "key": "shader_language",
+        "label": "主语言",
+        "default": "GLSL ES 3.0"
+      },
+      {
+        "key": "uniform_list",
+        "label": "可调 uniform",
+        "default": "uTime, uWaveHeight, uWaveSpeed, uDeepColor, uShallowColor, uFoamThreshold"
+      }
+    ],
+    "tips": "长时间运行时 time 精度会下降导致噪声抖动，要求对 time 取模；HLSL 的 fmod 与 GLSL 的 mod 对负数结果不同，移植时最容易出错。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-009",
+    "category": "vfx",
+    "sub": "动作动画",
+    "title": "动捕数据清理与修复管线",
+    "title_en": "Mocap Data Cleanup Pipeline",
+    "desc": "为光学/视频动捕数据生成清理流程与脚本：去抖、脚滑修复、穿模处理与重定向前准备",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Blender",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "动捕",
+      "Mocap",
+      "滤波",
+      "脚滑"
+    ],
+    "prompt": "# Role\nYou are a senior motion capture technical animator. You have cleaned thousands of takes from Vicon/OptiTrack and markerless/video mocap (Move.ai, Rokoko Vision, DeepMotion). You know signal processing (Butterworth, Savitzky-Golay, One Euro filter), quaternion math, IK, and DCC scripting.\n\n# Context\nData source: {{mocap_source}}.\nFormat: BVH / FBX, 120 fps, skeleton {{skeleton_type}}.\nDestination: {{destination_use}}.\nTypical problems in this data: {{known_issues}}.\n\n# Task\nProduce a cleanup pipeline and implementation.\n\n## 1. Diagnostic Pass\nScript that loads the take and reports per joint: jitter energy (high-frequency power after high-pass), velocity/acceleration spikes, flipped quaternions (dot < 0 between consecutive frames), foot contact frames (height + velocity thresholds), ground penetration, and hand-body interpenetration hints.\n\n## 2. Cleanup Stages (ordered, each idempotent)\n1. Quaternion continuity fix (sign flip), then convert to a stable representation for filtering (filter on log-quaternion or use slerp-based smoothing — never filter Euler channels independently).\n2. Adaptive smoothing: zero-phase Butterworth (filtfilt) on root translation with cutoff chosen per motion type; One Euro filter for extremities to keep fast motions crisp. Give recommended cutoffs.\n3. Foot contact detection + foot locking: pin the foot during contact using IK (two-bone analytic solver), blend in/out over 3-5 frames, adjust pelvis height to avoid knee hyperextension.\n4. Ground plane alignment and root motion extraction (root on ground projection of hips, forward facing from hips/shoulders average).\n5. Gap filling for occluded frames: spline for short gaps (<10 frames), rigid-body/pattern fill for longer.\n6. Final resample to target fps with proper quaternion slerp.\n\n## 3. Implementation\nPython code: either Blender bpy (operate on armature F-curves/pose bones) or standalone with `numpy` + `scipy` reading BVH. Clean module structure: `io.py`, `diagnose.py`, `filters.py`, `contacts.py`, `ik.py`, `pipeline.py` — provide the core of each, with type hints.\n\n# Constraints\n- Do not destroy intentional high-frequency motion (impacts, hits): include a per-joint/per-range mask.\n- Every stage logs before/after metrics so a supervisor can approve the take.\n- Batch mode via CLI for a folder of takes.\n\n# Output Format\n1. Pipeline diagram.\n2. Code blocks per module.\n3. Parameter table with recommended defaults by motion type (locomotion, combat, dance).\n4. QA checklist for animators reviewing cleaned takes.",
+    "vars": [
+      {
+        "key": "mocap_source",
+        "label": "动捕来源",
+        "default": "markerless video mocap from 2 iPhones (Move.ai)"
+      },
+      {
+        "key": "skeleton_type",
+        "label": "骨架类型",
+        "default": "Mixamo-compatible humanoid, 65 joints"
+      },
+      {
+        "key": "destination_use",
+        "label": "最终用途",
+        "default": "game locomotion and combat animations in Unreal Engine 5"
+      },
+      {
+        "key": "known_issues",
+        "label": "已知问题",
+        "default": "foot sliding, jittery hands, occasional knee pops, ground penetration"
+      }
+    ],
+    "tips": "切忌对欧拉角通道独立滤波，会引入万向节翻转；先修四元数符号连续性再平滑。打击类动作要给关键帧区间加保护掩码，否则冲击感会被滤掉。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-010",
+    "category": "vfx",
+    "sub": "动作动画",
+    "title": "Blender 自动绑定脚本",
+    "title_en": "Blender Auto-Rigging Script",
+    "desc": "生成 Blender 角色自动绑定脚本：骨骼生成、IK/FK 切换、控制器形状与权重初始化",
+    "models": [
+      "Claude Sonnet 4.x",
+      "GPT-5.x",
+      "Blender",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "绑定",
+      "Rigging",
+      "IK",
+      "Blender"
+    ],
+    "prompt": "# Role\n你是一名资深角色绑定师（Character TD），熟悉 Rigify 的设计理念，能用 Blender Python 从零编写干净、可维护的自动绑定工具。\n\n# Context\n角色类型：{{character_type}}。\nBlender 版本：4.2+。输入是一个已摆好 A-Pose/T-Pose 的网格与一组定位点（Empty 对象，命名如 `LOC_hip`, `LOC_knee.L`）。\n输出需要导出到：{{export_target}}。\n\n# Task\n编写一个 Blender 插件式脚本（可注册为 Operator + N 面板）完成：\n\n1. **骨骼生成**：根据定位点创建变形骨（DEF-）、机制骨（MCH-）、控制骨（CTRL-）三层结构；计算骨骼 roll 时使用定位点构成的平面法线，保证膝盖/手肘弯曲方向正确。\n2. **四肢 IK/FK**：{{limb_features}}；IK 极向目标（Pole）自动放置在弯曲平面上方；IK/FK 切换用自定义属性 + 驱动器（Driver）驱动 Copy Transforms 约束的 influence，并提供 IK→FK / FK→IK 吻合（Snap）按钮。\n3. **脊柱与头部**：样条或分段 FK 脊柱，头部支持跟随/世界空间隔离（Rotation Isolation）。\n4. **控制器形状**：用代码生成 widget 网格（圆环、方框、箭头），放入隐藏集合 `WGT`，按左右侧着色（骨骼颜色集）。\n5. **蒙皮初始化**：用 Armature Deform with Automatic Weights 绑定，仅 DEF 骨参与变形；失败时（Bone Heat 失败）回退为 envelope 并提示。\n6. **导出友好**：提供“烘焙到 DEF 骨”导出流程，生成干净的引擎骨架（无约束、无 MCH/CTRL），骨骼命名符合导出目标规范。\n\n# Constraints\n- 不使用 bpy.ops 进行骨骼创建（编辑模式下直接操作 `armature.edit_bones`），模式切换集中管理。\n- 所有命名集中定义在常量表，左右侧使用 `.L/.R` 后缀便于镜像。\n- 可重复运行：再次执行时删除旧 rig 重建，但保留用户手动修改的权重（可选开关）。\n\n# Output Format\n1. 骨骼层级树（文本形式）。\n2. 完整 Python 代码（一个代码块，含 `register()/unregister()`）。\n3. 操作说明：从定位点到可动画 rig 的步骤。\n4. 常见问题：骨骼 roll 翻转、自动权重失败、导出后缩放为 100 倍等的原因与解决方法。",
+    "vars": [
+      {
+        "key": "character_type",
+        "label": "角色类型",
+        "default": "stylized humanoid hero with cape (bipedal, 5 fingers)"
+      },
+      {
+        "key": "export_target",
+        "label": "导出目标",
+        "default": "Unreal Engine 5 (UE Mannequin naming convention)"
+      },
+      {
+        "key": "limb_features",
+        "label": "四肢特性",
+        "default": "arms and legs with IK/FK switch, stretchy IK, reverse-foot roll setup"
+      }
+    ],
+    "tips": "骨骼 roll 务必由定位点平面法线计算，否则 IK 会向反方向弯；导出 UE 时注意单位缩放与 Armature 根骨问题，最好单独生成干净的导出骨架。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-011",
+    "category": "vfx",
+    "sub": "动作动画",
+    "title": "AI 文生动作提示词",
+    "title_en": "Text-to-Motion Prompt",
+    "desc": "为文生动作模型编写清晰的动作描述，生成可用于游戏和动画的角色动作片段",
+    "models": [
+      "HY-Motion",
+      "MotionGPT",
+      "DeepMotion SayMotion",
+      "Kling",
+      "GPT-5.x"
+    ],
+    "level": "入门",
+    "tags": [
+      "文生动作",
+      "AI动画",
+      "角色动作",
+      "动作描述"
+    ],
+    "prompt": "[TEXT-TO-MOTION PROMPT]\n\nCharacter: {{character_profile}}.\n\nAction: {{action_description}}.\n\nTiming & Rhythm: total duration {{duration}}. Phase 1 (0-20%): anticipation, weight shifts back, slight crouch. Phase 2 (20-60%): main action, clear and committed, strong line of action. Phase 3 (60-100%): follow-through and settle, return to a balanced idle stance facing the same direction.\n\nBody mechanics: realistic weight transfer, feet firmly planted when supporting weight (no foot sliding), hips lead the motion, arms counterbalance, head stabilizes and looks toward the direction of action, natural overlap on the spine and arms.\n\nStyle: {{motion_style}}.\n\nTechnical: single character, in-place motion (root stays near origin) unless locomotion is required, starts and ends in a neutral idle pose for easy looping and blending, 30 fps, humanoid skeleton.\n\nAvoid: jitter, unnatural joint rotations, limbs passing through the body, floating off the ground, sudden pops between poses, mirrored or reversed motion.\n\n---\nTip for iterative refinement (send as follow-up):\n\"Keep the same motion but make the anticipation 30% longer, increase the power of the main strike, and add a small stumble during the settle phase.\"",
+    "vars": [
+      {
+        "key": "character_profile",
+        "label": "角色设定",
+        "default": "a muscular adult male warrior, heavy armor, two-handed sword held in both hands"
+      },
+      {
+        "key": "action_description",
+        "label": "动作描述",
+        "default": "performs a powerful overhead sword slash downward, stepping forward with the left foot"
+      },
+      {
+        "key": "duration",
+        "label": "时长",
+        "default": "3 seconds"
+      },
+      {
+        "key": "motion_style",
+        "label": "动作风格",
+        "default": "weighty and grounded, slightly exaggerated like a souls-like game"
+      }
+    ],
+    "tips": "文生动作模型对“分阶段 + 时长”描述最敏感；要求首尾回到中立 idle 姿态，后续在引擎里融合与循环会容易很多。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-012",
+    "category": "vfx",
+    "sub": "动作动画",
+    "title": "游戏动画状态机与重定向方案",
+    "title_en": "Game Animation State Machine & Retargeting Spec",
+    "desc": "设计角色动画状态机、混合空间与重定向方案，输出动画清单、过渡规则与实现代码",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Unreal Engine 5",
+      "Unity",
+      "Godot"
+    ],
+    "level": "进阶",
+    "tags": [
+      "状态机",
+      "重定向",
+      "混合空间",
+      "Root Motion"
+    ],
+    "prompt": "# Role\nYou are a lead gameplay animator / animation programmer. You design animation systems that feel responsive (input latency < 100 ms perceived) and are maintainable: state machines, blend spaces, layered blending, root motion vs in-place, motion matching awareness, and retargeting between skeletons.\n\n# Context\nEngine: {{engine}}.\nCharacter: {{character_spec}}.\nGameplay verbs required: {{gameplay_verbs}}.\nSource animations come from a mocap library on a different skeleton and must be retargeted.\n\n# Task\n## 1. Animation List\nA table of every clip needed: name (`A_Hero_Run_Fwd`), loop yes/no, root motion yes/no, length range, key events/notifies (footsteps, hit window, combo window, VFX spawn), priority (MVP vs later).\n\n## 2. State Machine Design\n- Top-level states and sub-state machines (Locomotion, Airborne, Combat, Hit-React, Death), drawn as an ASCII/mermaid-like diagram.\n- Every transition: condition, blend time, blend curve, interruptible or not, and whether it uses inertialization.\n- Blend spaces: axes (speed, direction), sample points, smoothing time.\n- Layers: upper-body override with layered blend per bone (spine_01 upward), additive lean/aim offsets, IK layer (foot IK on slopes, hand IK on weapon).\n\n## 3. Retargeting\n- Steps for {{engine}} (e.g. UE5 IK Rig + IK Retargeter chains / Unity Humanoid Avatar mapping / Godot BoneMap + SkeletonProfile).\n- Chain mapping table (source chain → target chain), how to handle proportion differences (stride length, root scale), finger mapping, and fixing arm/leg twist.\n- Validation: foot sliding check, hand contacts with weapon, pose comparison at key frames.\n\n## 4. Code\nEngine-appropriate code for the animation controller: parameter updates from movement component (speed, direction, isGrounded, lean), combo window handling via notifies, and a clean API (`PlayAction(id)`, `CanInterrupt()`).\n\n# Constraints\n- Responsiveness first: specify which transitions must be cancelable and frame windows.\n- Avoid state explosion: prefer parameters + blend spaces over many states.\n\n# Output Format\nDesign doc in Markdown: clip table, state diagram, transition table, retarget chain table, code blocks, and a test checklist (60 fps and 30 fps).",
+    "vars": [
+      {
+        "key": "engine",
+        "label": "引擎",
+        "default": "Unreal Engine 5.4"
+      },
+      {
+        "key": "character_spec",
+        "label": "角色规格",
+        "default": "third-person melee hero, UE5 Manny-compatible skeleton, 1.85 m tall"
+      },
+      {
+        "key": "gameplay_verbs",
+        "label": "玩法动作",
+        "default": "walk/jog/sprint, jump, dodge roll, 3-hit light combo, heavy attack, hit react, death"
+      }
+    ],
+    "tips": "过渡表一定要写清可打断窗口与混合时间，手感问题大多出在这里；UE5 优先用 Inertialization 代替长混合，重定向后务必检查脚滑与持武器手部 IK。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-013",
+    "category": "vfx",
+    "sub": "实时渲染",
+    "title": "React Three Fiber 交互式3D场景",
+    "title_en": "React Three Fiber Interactive 3D Scene",
+    "desc": "生成生产级 R3F 场景：模型加载、PBR 灯光、后期、交互与性能自适应，一次成型",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Cursor",
+      "Claude Code",
+      "Three.js"
+    ],
+    "level": "进阶",
+    "tags": [
+      "R3F",
+      "Three.js",
+      "WebGL",
+      "交互"
+    ],
+    "prompt": "# Role\nYou are a senior creative developer specializing in WebGL/WebGPU with React Three Fiber (R3F v9, React 19), @react-three/drei, @react-three/postprocessing, and Three.js r170+. You build award-site quality experiences that still hit 60 fps on mid-range laptops.\n\n# Context\nProject: **{{project_description}}**.\nStack: Vite + React 19 + TypeScript, R3F, drei, postprocessing, zustand for state. Assets: {{assets}}.\nTarget devices: desktop + mobile Safari/Chrome.\n\n# Task\nBuild the scene as a small, well-structured codebase:\n\n## Structure\n```\nsrc/\n  App.tsx            // Canvas setup, Suspense, Loader\n  scene/Experience.tsx\n  scene/Model.tsx    // useGLTF + Draco/Meshopt, typed nodes (gltfjsx --types style)\n  scene/Lighting.tsx\n  scene/Effects.tsx\n  scene/CameraRig.tsx\n  store/useStore.ts\n  hooks/usePerformanceTier.ts\n```\n\n## Requirements\n1. Canvas: `dpr={[1, 2]}`, ACES/AgX tone mapping, sRGB output, shadows configured (soft shadows or AccumulativeShadows/ContactShadows for static scenes).\n2. Lighting: `Environment` with an HDRI (preset or file) + one key directional light; explain intensity units (physically correct lights in r155+).\n3. Interaction: {{interactions}}. Use pointer events on meshes, `useCursor`, and smooth damping with `maath/easing` (`easing.damp3`) inside `useFrame` (delta-based, no per-frame allocations).\n4. Camera: scroll- or pointer-driven rig with constraints; optional `ScrollControls` integration.\n5. Post: Bloom (selective via emissive + luminanceThreshold), SMAA or N8AO, Vignette — toggled off on low tier.\n6. Performance: `PerformanceMonitor` to adjust dpr/effects, `AdaptiveDpr`, `Bvh` for raycasting on heavy meshes, instancing for repeated objects, `frameloop=\"demand\"` when idle if applicable, dispose of resources.\n7. Accessibility & UX: loading progress UI (drei `useProgress`), reduced-motion support, fallback for no WebGL.\n\n# Constraints\n- TypeScript strict; no `any`. No allocations in `useFrame` (reuse vectors via `useMemo`).\n- Never set React state in `useFrame`; mutate refs.\n- Keep each file < 150 lines.\n\n# Output Format\n1. File tree.\n2. Each file in its own code block with path as heading.\n3. `npm i` command with exact packages.\n4. Performance checklist with measured targets (draw calls < 100, triangles budget, texture memory).",
+    "vars": [
+      {
+        "key": "project_description",
+        "label": "项目描述",
+        "default": "a product landing page showcasing a premium wireless headphone that rotates and explodes into parts on scroll"
+      },
+      {
+        "key": "assets",
+        "label": "资产",
+        "default": "headphones.glb (Draco compressed, 180k tris), studio HDRI 2k"
+      },
+      {
+        "key": "interactions",
+        "label": "交互需求",
+        "default": "hover highlights parts, click focuses camera on a part with an info label, scroll drives exploded view"
+      }
+    ],
+    "tips": "R3F 最常见性能坑是在 useFrame 里 new Vector3 或 setState；强调 delta 驱动的 damp 动画，并用 PerformanceMonitor 给移动端降级。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-014",
+    "category": "vfx",
+    "sub": "实时渲染",
+    "title": "WebGPU 后期处理管线（TSL）",
+    "title_en": "WebGPU Post-Processing Pipeline with TSL",
+    "desc": "用 Three.js WebGPURenderer 与 TSL 构建 Bloom、SSR、景深、调色的自定义后期管线",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro",
+      "Three.js"
+    ],
+    "level": "专家",
+    "tags": [
+      "WebGPU",
+      "TSL",
+      "后期处理",
+      "渲染管线"
+    ],
+    "prompt": "# Role\nYou are a rendering engineer who contributes to Three.js and knows the WebGPU backend deeply: `WebGPURenderer`, the node system / Three Shading Language (TSL), `PostProcessing` class, `pass()`, MRT (multiple render targets), and compute shaders via `Fn().compute()`.\n\n# Context\nApp: {{app_context}}.\nThree.js version: r171+ (import from `three/webgpu` and `three/tsl`). WebGL2 fallback must work through the same node graph.\nDesired look: **{{look_target}}**.\n\n# Task\n## 1. Pipeline Design\nDraw the frame graph: scene pass with MRT (output, normal, emissive, velocity, depth) → effects chain → tone mapping → output. Justify the ordering (e.g. bloom before tone mapping in linear HDR, DOF before bloom or after, FXAA/SMAA last, film grain after tone map).\n\n## 2. Implementation\nWrite code that:\n- Initializes `WebGPURenderer` with `await renderer.init()`, detects backend (`renderer.backend.isWebGPUBackend`).\n- Builds `const postProcessing = new PostProcessing(renderer)` and a `scenePass = pass(scene, camera)` with `setMRT(mrt({ output, normal: normalView, emissive, velocity }))`.\n- Composes effects from Three's TSL addons where available ({{effects_list}}), e.g. `bloom()`, `dof()`, `ssr()`/`ao()`, `traa()`/`fxaa()` — and note the exact import paths from `three/addons/tsl/display/...`.\n- Implements ONE custom effect fully in TSL with `Fn` (e.g. chromatic aberration with radial falloff + vignette + filmic grain), using `uv()`, `texture()`, `uniform()`, `time`, `mix`, `smoothstep`.\n- Exposes all uniforms to a lil-gui/Tweakpane panel.\n\n## 3. Compute Bonus\nA small compute shader (TSL `Fn().compute(count)`) that computes average scene luminance for auto-exposure (or a histogram), written to a storage buffer and fed back into tone mapping exposure with temporal smoothing.\n\n## 4. Quality & Performance\n- Resolution scaling per effect (half-res bloom/SSR), MSAA vs TAA trade-offs with MRT.\n- GPU timing with `renderer.info` / timestamp queries; budget table per effect at 1080p on an integrated GPU.\n\n# Constraints\n- APIs evolve fast: mark every API you are unsure of with `// verify in current three.js docs` rather than inventing signatures.\n- No raw WGSL unless necessary; prefer TSL so the WebGL2 fallback works.\n\n# Output Format\n1. Frame graph diagram.\n2. Full TypeScript module(s).\n3. Uniform/control table.\n4. Performance budget table and fallback strategy.",
+    "vars": [
+      {
+        "key": "app_context",
+        "label": "应用场景",
+        "default": "a browser-based architectural visualization viewer for an interior apartment"
+      },
+      {
+        "key": "look_target",
+        "label": "目标观感",
+        "default": "cinematic, soft bloom on lamps, subtle depth of field, warm filmic grade, screen-space reflections on floors"
+      },
+      {
+        "key": "effects_list",
+        "label": "效果列表",
+        "default": "bloom, depth of field, SSR, GTAO, TRAA, custom chromatic aberration"
+      }
+    ],
+    "tips": "Three.js 的 TSL 与 WebGPU API 迭代很快，要求模型对不确定的函数签名加 verify 注释，比凭空编造更安全；Bloom 应在线性 HDR 空间、色调映射之前执行。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-015",
+    "category": "vfx",
+    "sub": "实时渲染",
+    "title": "PBR 材质 Lookdev 规格书",
+    "title_en": "PBR Material Lookdev Spec Sheet",
+    "desc": "把一句话材质描述转为可执行的 PBR 参数规格：基础色、粗糙度、金属度、法线与贴图要求",
+    "models": [
+      "GPT-5.x",
+      "Claude Sonnet 4.x",
+      "Gemini 3 Pro",
+      "Blender",
+      "Unreal Engine 5"
+    ],
+    "level": "入门",
+    "tags": [
+      "PBR",
+      "材质",
+      "Lookdev",
+      "贴图规范"
+    ],
+    "prompt": "# Role\n你是一名经验丰富的材质/Lookdev 美术，熟悉金属度-粗糙度（Metal/Rough）PBR 工作流，熟悉 Substance 3D Painter、Blender Principled BSDF 与 Unreal 材质系统，能给出物理上合理的数值。\n\n# Context\n我需要制作的材质：**{{material_description}}**。\n使用场景：{{usage_context}}。\n目标软件/引擎：{{target_software}}。\n\n# Task\n输出一份材质规格书（Material Spec Sheet），包含：\n\n1. **物理参考**：该材质真实世界的特性（导体/绝缘体、典型反射率 F0、表面微观结构、老化方式）。\n2. **参数表**：\n   | 通道 | 数值或范围 | 说明 |\n   - Base Color（给出 sRGB 值与线性值范围；非金属亮度建议控制在 sRGB 50-240 之间，金属使用测量反射色）\n   - Metallic（0 或 1 为主，说明哪里需要中间值以及为什么应避免）\n   - Roughness（主体值 + 变化范围，说明划痕/磨损/油污区域如何变化）\n   - Normal / Height（细节尺度：宏观、中观、微观）\n   - AO、Specular/IOR、Clearcoat、Sheen、Subsurface、Emissive（如适用）\n3. **分层构成**：从底层到顶层的材质层（例如：基础金属 → 漆层 → 边缘磨损 → 灰尘 → 污渍），每层的遮罩生成方式（曲率、AO、位置渐变、噪声）。\n4. **贴图规格**：分辨率、纹素密度、通道打包方式（如 ORM：R=AO, G=Roughness, B=Metallic）、色彩空间（Base Color 为 sRGB，其余为 Linear/Non-Color）、压缩格式（BC7/BC5 等）。\n5. **在目标软件中的搭建步骤**：节点/图层的简明步骤。\n6. **验证方法**：在中性灰 HDRI 与多种光照下检查，常见错误（基础色过暗或过亮、粗糙度过于均匀、法线方向 OpenGL/DirectX 混用）。\n\n# Output Format\n使用 Markdown，参数部分使用表格，最后附一段 3 行以内的“快速摘要”。",
+    "vars": [
+      {
+        "key": "material_description",
+        "label": "材质描述",
+        "default": "worn red-painted steel with chipped edges exposing bare metal, light rust and dust"
+      },
+      {
+        "key": "usage_context",
+        "label": "使用场景",
+        "default": "hero prop (industrial fuel barrel) in a third-person game, viewed up close"
+      },
+      {
+        "key": "target_software",
+        "label": "目标软件",
+        "default": "Substance 3D Painter → Unreal Engine 5"
+      }
+    ],
+    "tips": "最常见的错误是法线贴图 OpenGL/DirectX 绿通道方向混用，以及把粗糙度、金属度贴图误设为 sRGB；让模型明确写出每张贴图的色彩空间。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-016",
+    "category": "vfx",
+    "sub": "实时渲染",
+    "title": "Three.js 场景性能诊断与优化",
+    "title_en": "Three.js Scene Performance Audit",
+    "desc": "让 AI 系统诊断 Three.js 卡顿根因：Draw Call、几何体、纹理内存、着色器与 GC 并给修复代码",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Cursor",
+      "Claude Code",
+      "Three.js"
+    ],
+    "level": "进阶",
+    "tags": [
+      "性能优化",
+      "Three.js",
+      "Draw Call",
+      "WebGL"
+    ],
+    "prompt": "# Role\nYou are a WebGL performance engineer. You profile with Chrome DevTools Performance panel, Spector.js, `renderer.info`, stats-gl, and you know the cost model of GPUs (draw calls, state changes, fill rate/overdraw, bandwidth, shader complexity) and of JS (GC, main-thread work).\n\n# Context\nScene: {{scene_summary}}.\nSymptoms: {{symptoms}}.\nTarget: {{performance_target}}.\nI will paste relevant code and `renderer.info` output below.\n\n# Task\n## 1. Hypothesis-Driven Diagnosis\nRank the most likely bottlenecks for this scene and, for each, tell me exactly how to confirm it:\n- CPU-bound vs GPU-bound test (shrink canvas/resolution — if fps rises, fill-rate bound; if not, CPU/draw-call bound).\n- Draw calls & materials (`renderer.info.render.calls`), unique materials/programs (`renderer.info.programs.length`), shader compile hitches on first view.\n- Geometry: triangle count, non-indexed geometry, missing frustum culling, huge bounding spheres.\n- Textures: VRAM estimate (w × h × 4 × 1.33 for mipmaps), non-power-of-two, uncompressed PNGs vs KTX2/Basis.\n- Overdraw: transparent layers, full-screen post passes, high DPR on mobile.\n- JS: allocations in the render loop, raycasting every frame against high-poly meshes, React re-renders (if R3F).\n- Shadows: shadow map size, number of shadow-casting lights, shadow auto-update on static scenes.\n\n## 2. Fixes With Code\nFor each confirmed issue, give before/after code: `InstancedMesh`/`BatchedMesh`, `BufferGeometryUtils.mergeGeometries`, KTX2Loader + Meshopt/Draco, LOD objects, `renderer.shadowMap.autoUpdate = false` + `needsUpdate`, material sharing, `three-mesh-bvh` for raycast, DPR capping, `frustumCulled` correctness, render-on-demand, precompiling with `renderer.compileAsync`.\n\n## 3. Measurement Plan\nA small instrumentation snippet (stats-gl or custom with `performance.now()` and GPU timer query when available) and a table to fill in: metric / before / after / target.\n\n## 4. Resource Hygiene\nDispose strategy (geometry, material, texture, render targets) for route changes; detect leaks by watching `renderer.info.memory`.\n\n# Constraints\n- Prioritize by impact/effort. Don't recommend micro-optimizations before the big wins.\n- Be explicit about which fixes change visual quality.\n\n# Output Format\n1. Ranked bottleneck table (issue / evidence to collect / expected gain / effort).\n2. Fix sections with code.\n3. Measurement plan.\n4. Final checklist.",
+    "vars": [
+      {
+        "key": "scene_summary",
+        "label": "场景概况",
+        "default": "a city block with 1,200 separate building meshes, 300 unique materials, 4K PNG textures, 3 shadow-casting lights, bloom + SSAO"
+      },
+      {
+        "key": "symptoms",
+        "label": "症状",
+        "default": "22 fps on M1 MacBook Air, 9 fps on iPhone 13, stutters when rotating camera"
+      },
+      {
+        "key": "performance_target",
+        "label": "性能目标",
+        "default": "60 fps desktop, 30 fps stable on iPhone 13"
+      }
+    ],
+    "tips": "先通过缩小画布判断是 CPU 还是填充率瓶颈，再对症下药；合并材质与实例化通常是降 Draw Call 收益最大的一步，纹理转 KTX2 可大幅降低显存。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-017",
+    "category": "vfx",
+    "sub": "AI视频特效",
+    "title": "电影级爆炸特效镜头",
+    "title_en": "Cinematic Explosion VFX Shot",
+    "desc": "为 Veo 3、Sora 2、Kling 生成好莱坞级爆炸镜头提示词，含机位、慢动作、音效描述",
+    "models": [
+      "Veo 3",
+      "Sora 2",
+      "Kling",
+      "Runway",
+      "Seedance"
+    ],
+    "level": "入门",
+    "tags": [
+      "爆炸",
+      "AI视频",
+      "慢动作",
+      "镜头语言"
+    ],
+    "prompt": "A cinematic wide shot of {{explosion_subject}}, {{location_setting}}.\n\nAction: at 1 second, a blinding white-orange flash erupts from the center, followed by a massive expanding fireball with rolling turbulent flames, a visible circular shockwave ripples outward kicking up dust from the ground, debris and glowing embers fly toward the camera, thick black smoke billows upward and forms a churning column.\n\nCamera: {{camera_move}}, shot on an ARRI Alexa 65 with a 35mm anamorphic lens, slight camera shake synced to the shockwave impact, horizontal lens flares, shallow depth of field on foreground debris.\n\nLighting: the fireball becomes the dominant light source, casting warm orange light and long moving shadows on the surroundings, contrasted with cool blue ambient twilight, volumetric light through the smoke.\n\nStyle: blockbuster action film, photorealistic practical-effects look, high dynamic range, rich film grain, teal and orange color grade, physically accurate fire and smoke simulation, no cartoon look.\n\nTiming: {{duration_fps}}, the moment of detonation in slow motion (high-speed camera feel, 120 fps look) then ramping back to real time as the smoke rises.\n\nAudio: a deep sub-bass boom with a delayed crack of the shockwave, debris pattering on the ground, distant car alarms, ringing tinnitus tone for half a second.\n\nNegative: no people harmed, no text, no watermark, no flickering, no morphing objects, no sudden cuts.",
+    "vars": [
+      {
+        "key": "explosion_subject",
+        "label": "爆炸主体",
+        "default": "an abandoned gas station exploding"
+      },
+      {
+        "key": "location_setting",
+        "label": "场景环境",
+        "default": "on a desolate desert road at dusk, distant mountains, scattered tumbleweeds"
+      },
+      {
+        "key": "camera_move",
+        "label": "运镜",
+        "default": "slow push-in on a dolly from 80 meters away, low angle"
+      },
+      {
+        "key": "duration_fps",
+        "label": "时长与帧率",
+        "default": "8 seconds, 24 fps, 16:9"
+      }
+    ],
+    "tips": "Veo 3 支持原生音效，写出分层音效描述会显著提升临场感；爆炸镜头建议明确“爆发时刻发生在第几秒”，否则模型可能在开头就爆炸导致缺少铺垫。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-018",
+    "category": "vfx",
+    "sub": "AI视频特效",
+    "title": "魔法施法特效镜头",
+    "title_en": "Magic Spell Casting VFX Shot",
+    "desc": "生成奇幻施法镜头提示词：能量聚集、符文阵、粒子与光效，适配 Veo 3 / Kling / Seedance",
+    "models": [
+      "Veo 3",
+      "Kling",
+      "Seedance",
+      "Sora 2",
+      "Runway"
+    ],
+    "level": "入门",
+    "tags": [
+      "魔法",
+      "奇幻",
+      "粒子光效",
+      "AI视频"
+    ],
+    "prompt": "Medium-wide shot of {{caster_description}} standing in {{environment}}, preparing to cast a spell.\n\nSequence:\n0-2s — the character raises both hands slowly; tiny {{magic_color}} motes of light begin to drift from the ground and spiral toward the palms, hair and cloak start to lift as if in a rising wind.\n2-5s — a glowing circular rune array materializes on the ground beneath the character, intricate geometric glyphs rotating in opposite directions, light pulses along the engraved lines, small sparks crackle at the edges.\n5-8s — the energy concentrates into a bright orb between the hands, then the character thrusts forward and releases {{spell_effect}}; the burst illuminates the entire scene, dust and leaves are blown outward, the rune array flares and fades into drifting particles.\n\nCamera: {{camera_move}}, 50mm lens, smooth gimbal motion, focus stays locked on the character's hands and face, subtle lens bloom on the bright magic.\n\nLighting: the magic is the key light — saturated rim light on the character, colored bounce light on the ground and nearby surfaces, darker moody ambient environment for contrast, volumetric god rays and floating particles catching the light.\n\nStyle: high-end fantasy film VFX, photorealistic characters and environment, ethereal but physically grounded light behavior, magical particles with motion blur, cinematic color grading, 24 fps, 16:9, 8 seconds.\n\nAudio: a low resonant hum building in pitch, crystalline chimes as the runes appear, a deep whoosh and burst at the release.\n\nNegative: no distorted hands, no extra fingers, no text, no flickering glyphs, no cartoon style, consistent character identity throughout.",
+    "vars": [
+      {
+        "key": "caster_description",
+        "label": "施法者",
+        "default": "a young elven sorceress with silver hair in a dark green hooded cloak"
+      },
+      {
+        "key": "environment",
+        "label": "环境",
+        "default": "an ancient moss-covered stone ruin in a misty forest at night"
+      },
+      {
+        "key": "magic_color",
+        "label": "魔法颜色",
+        "default": "cyan and violet"
+      },
+      {
+        "key": "spell_effect",
+        "label": "法术效果",
+        "default": "a swirling vortex of frost shards that shoots toward the camera"
+      },
+      {
+        "key": "camera_move",
+        "label": "运镜",
+        "default": "slow 90-degree orbit around the character, ending in a low hero angle"
+      }
+    ],
+    "tips": "按秒分段描述动作是控制节奏的关键；手部是 AI 视频的高频崩坏点，可在负面描述中强调手部，并让焦点锁定手与脸以提高一致性。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-019",
+    "category": "vfx",
+    "sub": "AI视频特效",
+    "title": "变身/形变转场特效",
+    "title_en": "Transformation & Morph VFX Shot",
+    "desc": "为首尾帧/图生视频编写变身形变提示词，实现物体或角色的流畅蜕变与转场",
+    "models": [
+      "Kling",
+      "Seedance",
+      "Veo 3",
+      "Runway",
+      "Nano Banana Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "变身",
+      "形变",
+      "首尾帧",
+      "转场"
+    ],
+    "prompt": "[MODE] Image-to-video with start frame + end frame (Kling / Seedance / Veo 3 first-last frame). If only text-to-video is available, use the full description below.\n\nSTART FRAME: {{start_state}}.\nEND FRAME: {{end_state}}.\n\nTRANSFORMATION ({{duration}}):\n0-15% — hold on the start state; subtle anticipation: faint glowing cracks / ripples appear on the surface, small particles lift off, the ambient light flickers slightly.\n15-70% — the transformation: {{transform_style}}. The change propagates progressively from one point outward (not all at once), with the silhouette shifting smoothly, materials converting along a moving glowing boundary, fragments peeling off and reassembling into the new form, preserving overall mass and screen position.\n70-100% — settle: the new form completes, residual particles and light dissipate, a gentle secondary motion (cloth, hair, steam or dust) shows it is now physically real, final pose matches the end frame exactly.\n\nCAMERA: {{camera_move}}; keep the subject centered and fully visible in frame for the entire shot so the model can track it; no cuts.\n\nLIGHTING & LOOK: consistent key light direction across start and end frames, the transformation boundary emits light that illuminates the surroundings, photorealistic materials, cinematic shallow depth of field, 24 fps, 16:9, film grain.\n\nCONSISTENCY RULES: same background, same camera height, same lighting setup in start and end frames; only the subject changes.\n\nNEGATIVE: no sudden cut or crossfade, no flickering, no melting into blobs, no extra limbs, no warped background, no text.\n\n---\n[FRAME PREP — generate the two keyframes with Nano Banana Pro / GPT-Image using the SAME seed/reference]\n\"{{start_state}}, centered, same studio-like lighting from upper left, identical background and camera angle\" / \"{{end_state}}, identical composition, camera, lighting and background as the reference image\".",
+    "vars": [
+      {
+        "key": "start_state",
+        "label": "起始状态",
+        "default": "a rusty vintage motorcycle parked in a neon-lit Tokyo alley at night"
+      },
+      {
+        "key": "end_state",
+        "label": "结束状态",
+        "default": "a sleek futuristic hover-bike with glowing blue panels in the same alley"
+      },
+      {
+        "key": "transform_style",
+        "label": "变身方式",
+        "default": "rust flakes peel away revealing polished metal, parts unfold and reconfigure mechanically like a Transformers sequence"
+      },
+      {
+        "key": "duration",
+        "label": "时长",
+        "default": "6 seconds"
+      },
+      {
+        "key": "camera_move",
+        "label": "运镜",
+        "default": "slow 45-degree arc around the subject at waist height"
+      }
+    ],
+    "tips": "首尾帧必须保持相同机位、光照与背景，只改变主体，否则模型会生成生硬的溶解过渡；强调“从一点向外逐步传播”能避免整体同时糊化。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-020",
+    "category": "vfx",
+    "sub": "AI视频特效",
+    "title": "多镜头VFX段落分镜与生成",
+    "title_en": "Multi-Shot VFX Sequence Breakdown",
+    "desc": "把一段特效戏拆成连贯分镜，并为每个镜头输出可直接生成的视频提示词与一致性锚点",
+    "models": [
+      "Sora 2",
+      "Veo 3",
+      "Kling",
+      "GPT-5.x",
+      "Claude Opus 4.x"
+    ],
+    "level": "专家",
+    "tags": [
+      "分镜",
+      "多镜头",
+      "一致性",
+      "导演"
+    ],
+    "prompt": "# Role\nYou are a VFX supervisor and film director who now works with generative video models (Sora 2, Veo 3, Kling 2.x, Seedance). You know classic VFX shot design (establishing → build-up → money shot → reaction → aftermath), continuity rules (180° rule, screen direction, eyeline match), and the practical limits of AI video (5-10 s per clip, identity drift, physics glitches).\n\n# Context\nSequence concept: **{{sequence_concept}}**.\nTotal length: {{total_length}}. Visual style: {{visual_style}}.\nGenerator: {{video_model}}.\n\n# Task\n## 1. Continuity Bible (consistency anchors)\nDefine fixed descriptions that MUST be copy-pasted verbatim into every shot prompt:\n- CHARACTER anchor(s): face, age, hair, wardrobe, distinctive props (1-2 sentences each).\n- LOCATION anchor: architecture, time of day, weather, key landmarks.\n- LOOK anchor: lens package, color grade, film stock, grain, aspect ratio, frame rate.\n- VFX anchor: the color, shape language and physics of the main effect (e.g. \"the energy is molten gold with black smoke, moves like heavy liquid\").\n\n## 2. Shot List\nA table: shot # / duration / shot size / angle / camera move / action / VFX beat / sound / transition to next / generation method (text-to-video, image-to-video from a still, first-last frame, extend previous clip).\nFollow a dramatic arc: establish calm → first anomaly → escalation → money shot → reaction → aftermath. Keep screen direction consistent; plan match cuts that hide AI clip boundaries (whip pans, flashes, occlusion wipes).\n\n## 3. Per-Shot Prompts\nFor EACH shot, write a ready-to-paste English prompt (80-160 words) with this structure:\n`[Anchors] + [Shot size & lens] + [Camera movement with speed] + [Action timeline by seconds] + [VFX description with physics] + [Lighting] + [Audio] + [Negative]`.\nAlso give a keyframe still prompt (for Nano Banana Pro / GPT-Image) for shots that should use image-to-video.\n\n## 4. Assembly & Fix Plan\n- Edit order, where to use speed ramps, which shots likely need re-rolls and what to change.\n- Compositing fixes: adding lens flares, grain matching, stabilization, upscaling (e.g. Topaz), color matching across clips.\n\n# Constraints\n- Each clip ≤ the model's max duration; split longer beats.\n- Avoid prompts the model handles poorly (fast complex hand interactions, readable text, crowds of identical faces) or give a workaround.\n- Content must be safe: no gore, no real public figures.\n\n# Output Format\nMarkdown: Continuity Bible → Shot table → numbered shot prompts in code blocks → Assembly plan.",
+    "vars": [
+      {
+        "key": "sequence_concept",
+        "label": "段落概念",
+        "default": "a giant crystalline meteor crashes into a calm coastal city at sunrise and awakens a dormant energy creature"
+      },
+      {
+        "key": "total_length",
+        "label": "总时长",
+        "default": "60 seconds, 8-10 shots"
+      },
+      {
+        "key": "visual_style",
+        "label": "视觉风格",
+        "default": "grounded sci-fi blockbuster, anamorphic 2.39:1, warm sunrise vs cold crystal blue"
+      },
+      {
+        "key": "video_model",
+        "label": "视频模型",
+        "default": "Sora 2 (with Veo 3 for shots needing native audio)"
+      }
+    ],
+    "tips": "一致性锚点要逐字复制到每个镜头提示词中，这是抑制角色漂移最有效的手段；用甩镜、闪白、遮挡转场掩盖片段接缝，比追求单镜头长时长更稳。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-021",
+    "category": "vfx",
+    "sub": "合成管线",
+    "title": "Nuke Python 合成自动化工具",
+    "title_en": "Nuke Python Compositing Automation",
+    "desc": "编写 Nuke Python 工具：自动搭建多通道 CG 合成模板、版本管理与批量渲染",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Claude Code",
+      "Nuke"
+    ],
+    "level": "专家",
+    "tags": [
+      "Nuke",
+      "合成",
+      "Python",
+      "AOV"
+    ],
+    "prompt": "# Role\nYou are a senior compositing pipeline TD (Nuke 15, Python 3.10, PySide6). You build tools compositors actually like: fast, undoable, non-destructive, and consistent with studio conventions.\n\n# Context\nStudio pipeline: {{pipeline_context}}.\nCG renders arrive as multichannel EXRs from {{renderer}} with AOVs: {{aov_list}}.\nShot naming: `{show}_{seq}_{shot}_{task}_v###`.\n\n# Task\nBuild a Nuke Python toolset with these features:\n\n## 1. CG Comp Template Builder\nA function `build_cg_comp(read_node)` that:\n- Detects layers in the EXR (`node.channels()` → layer names), and for each light/AOV creates a Shuffle (Shuffle2 node) branch.\n- Rebuilds beauty additively (diffuse + specular + transmission + emission + SSS ...) with a `Merge(plus)` chain, and a check node comparing rebuilt vs original beauty (difference → expression to flag mismatch > threshold).\n- Adds per-AOV Grade nodes inside Backdrops with labels and studio colors; positions nodes on a clean grid (no overlaps, using `xpos/ypos` and `screenWidth()`).\n- Adds utility branches: Cryptomatte keyer node, depth-based ZDefocus setup, Position/Normal relight hook (optional), motion vector based VectorBlur.\n- Wraps everything in an Undo group (`nuke.Undo.begin/end`) so it's one undo step.\n\n## 2. Version & Write Management\n- A Write node factory that builds output paths from the script name (parse with regex), creates directories, sets EXR compression (DWAA for precomps, ZIP for finals), colorspace via OCIO roles (ACEScg working, output per show config).\n- \"Version Up\" for Reads: scan disk for newer versions of the same render and update selected Reads, reporting changes.\n\n## 3. Batch Render\n- A command-line entry `nuke -t batch.py --scripts <glob> --frames 1001-1100` that opens scripts, validates (missing Reads, error nodes, frame range), renders Write nodes in order, and writes a JSON log.\n\n## 4. UI\nA small PySide6 panel registered in the Nuke menu with buttons for the above and a log view.\n\n# Constraints\n- No hard-coded paths; read config from an env var `STUDIO_CONFIG` (YAML/JSON) with sensible defaults.\n- Handle missing layers gracefully; skip and log.\n- Node names must be unique and descriptive (`SHF_diffuse_direct`, `GRD_specular`).\n\n# Output Format\n1. Package layout (menu.py, init.py, module files).\n2. Code blocks per file.\n3. Usage guide for compositors.\n4. Known edge cases (layer naming differences between renderers, premultiplication of AOVs, Cryptomatte manifest).",
+    "vars": [
+      {
+        "key": "pipeline_context",
+        "label": "管线背景",
+        "default": "mid-size VFX studio, ShotGrid tracking, ACES 1.3 OCIO config, Linux render farm"
+      },
+      {
+        "key": "renderer",
+        "label": "渲染器",
+        "default": "Arnold 7 (via Houdini Solaris)"
+      },
+      {
+        "key": "aov_list",
+        "label": "AOV 列表",
+        "default": "diffuse_direct, diffuse_indirect, specular_direct, specular_indirect, sss, transmission, emission, Z, N, P, motionvector, crypto_object"
+      }
+    ],
+    "tips": "重建 beauty 后一定加差值校验节点，AOV 漏项或 premult 错误会在这里暴露；所有节点操作包在 nuke.Undo 中，合成师一键撤销才敢用工具。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-022",
+    "category": "vfx",
+    "sub": "合成管线",
+    "title": "After Effects 脚本批量特效",
+    "title_en": "After Effects ExtendScript Automation",
+    "desc": "生成 AE ExtendScript 脚本：批量创建合成、套用特效预设、替换素材并加入渲染队列",
+    "models": [
+      "GPT-5.x",
+      "Claude Sonnet 4.x",
+      "Cursor",
+      "After Effects"
+    ],
+    "level": "入门",
+    "tags": [
+      "After Effects",
+      "ExtendScript",
+      "批量",
+      "自动化"
+    ],
+    "prompt": "# Role\n你是一名精通 After Effects 脚本（ExtendScript / JSX，ES3 语法）的动态设计技术专家，熟悉 AE 对象模型（app.project、CompItem、AVLayer、Property 路径、renderQueue）。\n\n# Context\n我需要一个 AE 脚本来完成以下批量任务：**{{batch_task}}**。\n素材文件夹：{{footage_folder}}。\nAE 版本：After Effects 2025。\n\n# Task\n编写一个 `.jsx` 脚本，满足：\n1. 弹出 ScriptUI 对话框：选择素材文件夹、输出文件夹、选择模板合成，带进度条。\n2. 遍历文件夹中的素材（按扩展名过滤），为每个素材：\n   - 复制模板合成（`comp.duplicate()`），重命名为素材文件名；\n   - 替换占位图层的素材（`layer.replaceSource`），并按素材时长调整合成时长；\n   - 修改文字图层内容（如标题、日期），文字来源可读取同名 .txt 或 CSV；\n   - 为指定图层添加特效：{{effects_to_apply}}，使用 matchName 添加（如 `ADBE Glo2` 为发光、`ADBE Gaussian Blur 2` 为高斯模糊），并设置关键参数与关键帧。\n3. 把所有新合成加入渲染队列，套用输出模块模板 {{output_template}}，设置输出路径。\n4. 全部操作包在 `app.beginUndoGroup / endUndoGroup` 中；出错时 try/catch 并记录到日志文件，不中断整个批处理。\n\n# Constraints\n- 只用 ES3 语法（不能用 let/const、箭头函数、Array.forEach），兼容 ExtendScript。\n- 用 matchName 而非显示名称访问属性，保证不同语言版本 AE 都能运行。\n- 代码有清晰注释，关键参数集中在脚本顶部的 CONFIG 对象中。\n\n# Output Format\n1. 完整 `.jsx` 代码（一个代码块）。\n2. 使用步骤（File > Scripts > Run Script File）。\n3. 如何查找特效的 matchName 的小技巧。\n4. 常见报错及解决方法（如“undefined is not an object”、素材未找到）。",
+    "vars": [
+      {
+        "key": "batch_task",
+        "label": "批量任务",
+        "default": "为 50 段产品短视频统一套用片头模板、加字幕标题与发光转场效果"
+      },
+      {
+        "key": "footage_folder",
+        "label": "素材文件夹",
+        "default": "D:/Projects/ProductClips/raw"
+      },
+      {
+        "key": "effects_to_apply",
+        "label": "需添加的特效",
+        "default": "Glow (发光) on title layer, Gaussian Blur fade-in on footage layer"
+      },
+      {
+        "key": "output_template",
+        "label": "输出模板",
+        "default": "H.264 - Match Render Settings - 15 Mbps"
+      }
+    ],
+    "tips": "务必用 matchName 访问特效与属性，中文版 AE 的显示名称与英文不同会导致脚本失效；ExtendScript 只支持 ES3，要明确禁止 let/const 和箭头函数。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-023",
+    "category": "vfx",
+    "sub": "合成管线",
+    "title": "USD 资产与镜头管线设计",
+    "title_en": "OpenUSD Asset & Shot Pipeline Design",
+    "desc": "设计基于 OpenUSD 的资产/镜头层级结构、变体、引用与跨 DCC 工作流，并给出 Python 实现",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Houdini",
+      "Blender",
+      "Unreal Engine 5"
+    ],
+    "level": "专家",
+    "tags": [
+      "USD",
+      "管线",
+      "Solaris",
+      "资产管理"
+    ],
+    "prompt": "# Role\nYou are a pipeline architect with deep OpenUSD expertise (composition arcs LIVRPS, layers, variants, payloads, asset resolvers, Hydra) who has shipped USD pipelines across Houdini Solaris, Maya, Blender, Omniverse and Unreal.\n\n# Context\nStudio: {{studio_profile}}.\nDCCs in use: {{dcc_list}}.\nProject type: {{project_type}}.\nStorage: shared NAS, Git LFS for tools, ShotGrid/Ftrack style tracking.\n\n# Task\n## 1. Asset Structure\nDesign the canonical asset layout (directories + layer files) for a component asset, e.g.:\n```\nassets/{type}/{name}/\n  {name}.usd            # asset entry: references/payloads below, variantSets\n  geo/{name}_geo.usd    # model (proxy + render purpose)\n  mtl/{name}_mtl.usd    # UsdShade materials (MaterialX / USDPreviewSurface fallback)\n  rig/ ...  lookdev/ ...\n```\nExplain kind hierarchy (`component`, `assembly`, `group`), `defaultPrim`, purposes (proxy/render/guide), modelVariant/lodVariant/shadingVariant sets, and why payloads are used for heavy geo.\n\n## 2. Shot Structure\nLayer stack per shot (`shot.usda` → sublayers: layout, anim, fx, lighting, with department ownership), using strongest-to-weakest ordering. Show how department overrides don't clobber each other, and how sequence-level layers are shared.\n\n## 3. Asset Resolution & Versioning\nPath strategy (anchored relative paths vs a custom ArResolver with URI like `asset:/char/hero?version=latest`), pinning versions for published shots, and how to avoid breaking references.\n\n## 4. Python Tooling (pxr)\nWrite Python using `pxr.Usd`, `UsdGeom`, `Sdf`, `UsdShade`, `Kind`:\n- `create_asset(name, type)` building the layer skeleton with variantSets and payloads.\n- `create_shot(seq, shot, assets)` building the layer stack and referencing assets into `/World/...` with xforms.\n- `validate_stage(path)`: checks defaultPrim, kind, missing references, unresolved assets, metersPerUnit/upAxis consistency, and reports composition errors (`stage.GetCompositionErrors()` where available).\n\n## 5. DCC Integration\nHow each DCC in the list reads/writes this structure (Solaris LOPs, Blender USD import/export limits, Unreal USD Stage Actor), and known pitfalls (units, up axis, material translation, instancing).\n\n# Constraints\n- Prefer `.usda` for small hand-editable layers, `.usdc` for heavy data; justify.\n- Mark any feature not supported in a listed DCC.\n\n# Output Format\n1. Directory + layer diagrams.\n2. Composition explanation with LIVRPS strength notes.\n3. ```python code blocks.\n4. Validation checklist and migration plan from the current file-based workflow.",
+    "vars": [
+      {
+        "key": "studio_profile",
+        "label": "工作室概况",
+        "default": "40-person animation studio moving from FBX/Alembic to USD"
+      },
+      {
+        "key": "dcc_list",
+        "label": "使用的 DCC",
+        "default": "Houdini 20.5 Solaris, Maya 2025, Blender 4.2, Unreal Engine 5.4"
+      },
+      {
+        "key": "project_type",
+        "label": "项目类型",
+        "default": "a 22-minute stylized animated episode with ~180 shots"
+      }
+    ],
+    "tips": "metersPerUnit 与 upAxis 不一致是跨 DCC 最常见的问题，验证脚本必须检查；重资产几何用 payload，才能在布局阶段按需加载。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "vfx-024",
+    "category": "vfx",
+    "sub": "合成管线",
+    "title": "渲染农场任务提交与监控脚本",
+    "title_en": "Render Farm Submission & Monitoring Script",
+    "desc": "编写 Deadline/Flamenco 渲染农场提交、依赖链、失败重试与通知的自动化脚本",
+    "models": [
+      "Claude Sonnet 4.x",
+      "GPT-5.x",
+      "Codex",
+      "Blender",
+      "Houdini"
+    ],
+    "level": "进阶",
+    "tags": [
+      "渲染农场",
+      "Deadline",
+      "自动化",
+      "Python"
+    ],
+    "prompt": "# Role\n你是一名渲染管线工程师，熟悉 AWS Thinkbox Deadline 10（Deadline Web Service / Standalone Python API、Job Info / Plugin Info 文件）以及 Blender Flamenco 3，擅长编写健壮的渲染提交与监控工具。\n\n# Context\n农场类型：{{farm_type}}。\n需要提交的任务：{{job_description}}。\n通知渠道：{{notify_channel}}。\n\n# Task\n编写 Python 3.10+ 工具 `farmctl`，包含以下功能：\n\n## 1. 提交（submit）\n- 从 CLI 参数或 YAML 读取任务定义（场景文件、帧范围、chunk size、优先级、Pool/Group、输出路径）。\n- 生成 Job Info / Plugin Info（或调用 REST API），支持一次提交一条依赖链：\n  `模拟缓存(Houdini) → 渲染(Karma/Cycles) → 合成(Nuke) → 转码预览(FFmpeg)`，下游任务使用 JobDependencies 依赖上游。\n- 提交前检查：场景文件存在、输出目录可写、帧范围合法、引用的缓存与贴图路径在农场机器上可访问（Windows 盘符 ↔ Linux 挂载路径映射）。\n\n## 2. 监控（watch）\n- 轮询任务状态（间隔可配置，带指数退避），汇总进度、错误帧、平均单帧耗时、预计完成时间。\n- 失败策略：单帧失败自动重试 N 次；同一台机器连续失败则加入黑名单并报告；错误日志中匹配常见错误（显存不足、许可证不可用、文件缺失）并给出分类。\n\n## 3. 通知（notify）\n- 任务完成/失败时推送到通知渠道（Webhook），附带缩略图（用 FFmpeg/OIIO 从中间帧生成）和日志摘要。\n\n## 4. 报告（report）\n- 输出 CSV/JSON：每个任务的耗时、核时（core-hours）、估算成本（可配置每核时单价）。\n\n# Constraints\n- 使用 `argparse` 或 `typer`、`pydantic` 校验配置；`logging` 统一日志；网络请求有超时与重试。\n- 不在代码中硬编码凭据，从环境变量读取。\n- 结构清晰：`config.py / submit.py / watch.py / notify.py / report.py / cli.py`，并为路径映射与依赖链构建编写 pytest 单元测试。\n\n# Output Format\n1. 目录结构。\n2. 每个文件的完整代码。\n3. 示例 YAML 任务定义与命令行用法。\n4. 部署建议（作为服务运行、定时任务、权限）。",
+    "vars": [
+      {
+        "key": "farm_type",
+        "label": "农场类型",
+        "default": "Deadline 10.3 with 30 Linux nodes (RTX 4090) and Windows workstations submitting"
+      },
+      {
+        "key": "job_description",
+        "label": "任务描述",
+        "default": "Houdini pyro sim cache, then Karma XPU render of 240 frames, then Nuke comp and an H.264 review MP4"
+      },
+      {
+        "key": "notify_channel",
+        "label": "通知渠道",
+        "default": "Slack incoming webhook (#render-farm)"
+      }
+    ],
+    "tips": "Windows 提交端与 Linux 渲染节点的路径映射是最常见的失败原因，提交前就要校验；依赖链要用任务依赖而非轮询等待，避免占用农场槽位。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

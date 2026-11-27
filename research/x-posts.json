@@ -1,0 +1,1028 @@
+[
+ {
+  "url": "https://x.com/karpathy/status/1886192184808149383",
+  "author": "@karpathy",
+  "area": "engineering",
+  "summary_zh": "Karpathy 提出“vibe coding”概念的原帖，描述完全依赖 LLM 自然语言写代码的工作流。",
+  "prompt": "",
+  "links": []
+ },
+ {
+  "url": "https://x.com/bcherny/status/2032238378389840018",
+  "author": "@bcherny",
+  "area": "engineering",
+  "summary_zh": "Claude Code 负责人宣布 Claude Code 内置语音模式（被 claude-code-tips 仓库引用）。",
+  "prompt": "",
+  "links": [
+   "https://github.com/ykdojo/claude-code-tips"
+  ]
+ },
+ {
+  "url": "https://x.com/gdb/status/1602072566671110144",
+  "author": "@gdb",
+  "area": "engineering",
+  "summary_zh": "Greg Brockman 的推文，被 awesome-chatgpt-prompts（prompts.chat）提示词库作为推荐背书引用。",
+  "prompt": "",
+  "links": [
+   "https://github.com/f/awesome-chatgpt-prompts"
+  ]
+ },
+ {
+  "url": "https://x.com/woj_zaremba/status/1601362952841760769",
+  "author": "@woj_zaremba",
+  "area": "engineering",
+  "summary_zh": "OpenAI 联合创始人 Wojciech Zaremba 的推文，被 awesome-chatgpt-prompts 提示词库引用为推荐。",
+  "prompt": "",
+  "links": [
+   "https://github.com/f/awesome-chatgpt-prompts"
+  ]
+ },
+ {
+  "url": "https://x.com/clementdelangue/status/1830976369389642059",
+  "author": "@clementdelangue",
+  "area": "engineering",
+  "summary_zh": "Hugging Face CEO 的推文，被 awesome-chatgpt-prompts 提示词库引用为推荐。",
+  "prompt": "",
+  "links": [
+   "https://github.com/f/awesome-chatgpt-prompts"
+  ]
+ },
+ {
+  "url": "https://x.com/ashtom/status/1887250944427237816",
+  "author": "@ashtom",
+  "area": "engineering",
+  "summary_zh": "前 GitHub CEO Thomas Dohmke 的推文，被 awesome-chatgpt-prompts 提示词库引用为推荐。",
+  "prompt": "",
+  "links": [
+   "https://github.com/f/awesome-chatgpt-prompts"
+  ]
+ },
+ {
+  "url": "https://x.com/sedgabi/status/1993326264741146985",
+  "author": "@sedgabi",
+  "area": "ui",
+  "summary_zh": "用 Gemini 3 一句话生成指定主题风格（感恩节史努比）电商商店页面的提示词。",
+  "prompt": "Build me a store in the theme and style of {argument name=\"theme_en\" default=\"Thanksgiving Charlie Brown\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/omarsar0/status/1993101718041903565",
+  "author": "@omarsar0",
+  "area": "ui",
+  "summary_zh": "为 AI 游戏设计充满动画的未来感落地页的提示词。",
+  "prompt": "I want to design the landing page for a new {argument name=\"product_type_en\" default=\"AI game\"}. We want it to look futuristic and use as many animations as possible.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/jasonzhou1993/status/1991754086417682891",
+  "author": "@jasonzhou1993",
+  "area": "ui",
+  "summary_zh": "对比 Gemini 3 生成 Hello World 页面并逐步指定 Linear 风格的 UI 提示词实验。",
+  "prompt": "Help me build a hello world page. Help me build a hello world page with {argument name=\"style_en\" default=\"Linear\"} style.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Shin_Engineer/status/1991740779652657455",
+  "author": "@Shin_Engineer",
+  "area": "frontend",
+  "summary_zh": "用 Next.js + Three.js 构建奢侈手表 3D 产品体验页的详细需求提示词。",
+  "prompt": "Design a 3D product experience page for a luxury wristwatch. **Target users:** wealthy customers, watch enthusiasts, and business people aged 30–50. **Brand tone:** Luxury × Tech (a modern, sophisticated high-end feel).",
+  "links": []
+ },
+ {
+  "url": "https://x.com/hylarucoder/status/1991491913720218098",
+  "author": "@hylarucoder",
+  "area": "frontend",
+  "summary_zh": "让 AI 扮演游戏编程大师，用 WebCodecs 编写塞尔达游戏录屏编辑器的提示词。",
+  "prompt": "You are a veteran game programming master. Please help me write an editor whose rendering module uses WebCodecs. Turn on the Switch and insert {argument name=\"game_title_en\" default=\"The Legend of Zelda: Breath of the Wi",
+  "links": []
+ },
+ {
+  "url": "https://x.com/HarshithLucky3/status/1991474311916580881",
+  "author": "@HarshithLucky3",
+  "area": "frontend",
+  "summary_zh": "用 Three.js、Anime.js、Tailwind 单文件生成奢侈智能手表 3D 落地页的提示词。",
+  "prompt": "Create one HTML file for a {argument name=\"product_type_en\" default=\"luxury smartwatch\"} page using Three.js, Anime.js, and Tailwind. Make a 3D {argument name=\"main_object_en\" default=\"watch\"} model, a dark textured over",
+  "links": []
+ },
+ {
+  "url": "https://x.com/kawai_design/status/1991461556597715056",
+  "author": "@kawai_design",
+  "area": "ui",
+  "summary_zh": "一次生成 40 个通用 SVG 图标并附下载按钮的提示词。",
+  "prompt": "Generate {argument name=\"icon_count_en\" default=\"40\"} simple and highly versatile icons in SVG format. Be sure to draw them on a canvas. The color should be {argument name=\"icon_color_en\" default=\"light blue\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/laobaishare/status/1991427416603128159",
+  "author": "@laobaishare",
+  "area": "game",
+  "summary_zh": "生成体素风宝塔花园单文件 HTML 3D 场景的提示词。",
+  "prompt": "Design a richly crafted voxel-art environment featuring an ornate {argument name=\"main_structure_en\" default=\"pagoda\"} set within a vibrant garden. Include diverse vegetation—especially {argument name=\"key_tree_en\" defau",
+  "links": []
+ },
+ {
+  "url": "https://x.com/laobaishare/status/1991427411129561513",
+  "author": "@laobaishare",
+  "area": "ui",
+  "summary_zh": "复刻未来感暗色加密货币数据仪表盘（玻璃拟态）的 UI 提示词。",
+  "prompt": "Recreate a futuristic dark-mode cryptocurrency data dashboard: use a high-contrast obsidian background overall, glassmorphism UI elements with gradient outlines, slim Inter typography, and financial data visualizations w",
+  "links": []
+ },
+ {
+  "url": "https://x.com/laobaishare/status/1991427405538554207",
+  "author": "@laobaishare",
+  "area": "frontend",
+  "summary_zh": "用 SVG 制作带齿轮传动与自平衡车厢的摩天轮机械动画提示词。",
+  "prompt": "Design an SVG Ferris wheel mechanical animation that includes a main wheel, central bearings, support frame, drive gear set, and 8–12 cabins with a reverse self-leveling mechanism to keep them horizontal.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/laobaishare/status/1991427408323572067",
+  "author": "@laobaishare",
+  "area": "ui",
+  "summary_zh": "仿 Keep 风格的中文健身课程网站页面提示词。",
+  "prompt": "Build a Chinese “workout course” webpage inspired by {argument name=\"reference_brand_en\" default=\"Keep\"}: include a full-screen athlete hero image, transparent sticky navigation, Chinese capsule-tag categories, and a gri",
+  "links": []
+ },
+ {
+  "url": "https://x.com/laobaishare/status/1991427402757730387",
+  "author": "@laobaishare",
+  "area": "frontend",
+  "summary_zh": "Keep 风格中文健身页，含可点击高亮肌肉的交互式 SVG 人体图的单文件提示词。",
+  "prompt": "Build a Keep-style Chinese fitness page with a clean, modern UI, an interactive SVG body (front/back views, where clicking a muscle highlights it), Chinese filters (gender/level/equipment), and exercise cards.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/laobaishare/status/1991427399884624333",
+  "author": "@laobaishare",
+  "area": "ui",
+  "summary_zh": "生成新野兽派（Neo-Brutalist）响应式网站的提示词。",
+  "prompt": "Create a neo-Brutalist website that pushes the boundaries of creativity. Include smooth scrolling animations, vibrant colors, and Tailwind ES styles, and make it fully responsive.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/laobaishare/status/1991427396625383621",
+  "author": "@laobaishare",
+  "area": "frontend",
+  "summary_zh": "调用摄像头的复古拍立得相机网页应用与照片墙的提示词。",
+  "prompt": "Please develop a web camera application with a retro Polaroid atmosphere. Place a Polaroid camera model in the lower-left corner of the page that can call the user’s webcam and show a real-time preview.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/1991424776473317412",
+  "author": "@songguoxiansen",
+  "area": "product",
+  "summary_zh": "用贴纸拼贴记录梦境并生成塔罗风梦境卡片的中文 Web 应用提示词。",
+  "prompt": "Generate a Chinese web application where users record their dreams every morning. The app provides a large number of “illustration stickers” to collage and reconstruct the dream scenes, and finally generates a dream card",
+  "links": []
+ },
+ {
+  "url": "https://x.com/masahirochaen/status/1991414295398346786",
+  "author": "@masahirochaen",
+  "area": "frontend",
+  "summary_zh": "用 React、react-three-fiber、Tailwind 和 Gemini API 构建 3D 积木搭建应用的提示词。",
+  "prompt": "Act as a world-class frontend engineer and UX designer. Build a {argument name=\"application_name_en\" default=\"3D Brick Builder Application\"} using React, Three.js (@react-three/fiber), Tailwind CSS, and the Google Gemini",
+  "links": []
+ },
+ {
+  "url": "https://x.com/hellokaton/status/1991413950098075659",
+  "author": "@hellokaton",
+  "area": "product",
+  "summary_zh": "粘贴推文后由后端调用 Gemini API 推断 MBTI 的 Linear 风格分析器应用提示词。",
+  "prompt": "Create an X MBTI analyzer: the user pastes a tweet → the frontend calls a backend (which uses the Gemini API to infer the MBTI type). Design style should follow Linear, dark mode only, with a minimalist yet high-quality",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/1991408418658349419",
+  "author": "@songguoxiansen",
+  "area": "product",
+  "summary_zh": "AI 汉服衣橱虚拟试穿应用（上传照片一键试穿各朝代汉服）的提示词。",
+  "prompt": "Generate a Chinese-language AI Hanfu wardrobe application. Use AI face-swapping or 3D body-shape technology. Users upload a photo and can, with one click, \"try on\" Hanfu from various dynasties",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Lessnoise365/status/1991391000833716683",
+  "author": "@Lessnoise365",
+  "area": "frontend",
+  "summary_zh": "以摩托罗拉寻呼机为主题的复古打字机网页应用提示词。",
+  "prompt": "Please help me create a retro typewriter web application themed around {argument name=\"device_name_en\" default=\"Motorola Fix Beeper\"}. In the center of the page, display a typewriter that can take text entered by the use",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/1991329649419530336",
+  "author": "@songguoxiansen",
+  "area": "product",
+  "summary_zh": "以绘本形式讲述星座希腊神话故事的中文 Web 应用提示词。",
+  "prompt": "Generate a {argument name=\"language_en\" default=\"Chinese\"} web application that tells the Greek mythological stories of each star or constellation in the form of a picture book.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/1991315808338014231",
+  "author": "@songguoxiansen",
+  "area": "product",
+  "summary_zh": "面向年轻人的赛博风现代黄历 Web 应用提示词。",
+  "prompt": "Generate a cyber-style Chinese web application for a modern daily almanac aimed at young people. Instead of traditional items like “suitable for marriage,” it should reflect modern life scenarios.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/bggg_ai/status/1991310988201849346",
+  "author": "@bggg_ai",
+  "area": "frontend",
+  "summary_zh": "复古拍立得风格摄像头网页应用（快门出片）的提示词。",
+  "prompt": "Please help me create a retro Polaroid-style camera web application. In the lower-left corner of the page, display a camera that can connect to the webcam and show a real-time preview. When the shutter button is clicked,",
+  "links": []
+ },
+ {
+  "url": "https://x.com/benhylak/status/1991225744194691289",
+  "author": "@benhylak",
+  "area": "vfx",
+  "summary_zh": "为虚构“数字热狗”创业公司设计带鼠标交互着色器与抖动效果的极繁主义网站提示词。",
+  "prompt": "Design a maximalist website for a fictional startup that sells {argument name=\"product_en\" default=\"digital hot dogs\"}. I want beautifully animated hero text with shaders that react to mouse hover, with lots of dithering",
+  "links": []
+ },
+ {
+  "url": "https://x.com/SRKDAN/status/1991210377179234355",
+  "author": "@SRKDAN",
+  "area": "vfx",
+  "summary_zh": "GLSL 光线步进 Mandelbulb 分形加音频响应粒子与 Bloom 的 Three.js 提示词。",
+  "prompt": "Create a raymarching Mandelbulb fractal in GLSL, surround it with {argument name=\"particle_count_en\" default=\"12,000\"} instanced particles, make it audio-reactive to my microphone, and add Unreal Bloom.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/ardadoteth/status/1991203658269090295",
+  "author": "@ardadoteth",
+  "area": "ui",
+  "summary_zh": "让 AI 扮演 makemepulse 设计工作室为客户打造网站的角色提示词。",
+  "prompt": "You are the studio {argument name=\"studio_name_en\" default=\"makemepulse\"}. Build me a website for {argument name=\"client_name_en\" default=\"AP\"}. Think carefully and make no mistakes.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/fangyex/status/1991186281704173931",
+  "author": "@fangyex",
+  "area": "vfx",
+  "summary_zh": "用 Mediapipe 人脸关键点 + Three.js 实现实时激光眼特效的提示词。",
+  "prompt": "Use the computer's front-facing camera. Use the `mediapipe` library to capture facial landmarks. Use `threejs` to apply a LASER EYE effect to the face captured by the camera, based on the real-time 3D landmark informatio",
+  "links": []
+ },
+ {
+  "url": "https://x.com/agno_three/status/1991176488289223136",
+  "author": "@agno_three",
+  "area": "game",
+  "summary_zh": "用 Three.js 复刻 Minecraft 生存模式的游戏开发提示词。",
+  "prompt": "Design a full survival-mode replica of {argument name=\"game_name_en\" default=\"Minecraft\"} using {argument name=\"tech_stack_en\" default=\"Three.js\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/godofprompt/status/1991146150859039013",
+  "author": "@godofprompt",
+  "area": "ui",
+  "summary_zh": "生成企业级交互式响应式落地页的通用提示词模板。",
+  "prompt": "Generate an enterprise-grade professional landing page for {argument name=\"business_description_en\" default=\"[DESCRIBE YOUR BUSINESS]\"}. Add interactive elements, animations, and make it fully responsive. Surprise me, be",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/1991137382876541379",
+  "author": "@songguoxiansen",
+  "area": "product",
+  "summary_zh": "每日介绍一种中国传统色的 Web 应用提示词。",
+  "prompt": "Generate a web application that introduces one {argument name=\"color_system_en\" default=\"traditional Chinese color\"} each day",
+  "links": []
+ },
+ {
+  "url": "https://x.com/karminski3/status/1991136616312963096",
+  "author": "@karminski3",
+  "area": "frontend",
+  "summary_zh": "单 HTML 文件实现类 Word 富文本编辑器的编码测试提示词。",
+  "prompt": "Help me write a web-based rich text editor similar to {argument name=\"reference_software_en\" default=\"Word\"}, including its main features, with all code contained in a single HTML file. It should support: headings, parag",
+  "links": []
+ },
+ {
+  "url": "https://x.com/hellokaton/status/1991044658638840304",
+  "author": "@hellokaton",
+  "area": "ui",
+  "summary_zh": "以审美在线的前端工程师身份生成“中文推特 KOL 排行榜”落地页的提示词。",
+  "prompt": "As a frontend engineer with a strong sense of aesthetics, create a website landing page for \"{argument name=\"leaderboard_name_en\" default=\"Chinese Twitter KOL Leaderboard\"}\". The design should be highly polished",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/1991039234632003693",
+  "author": "@songguoxiansen",
+  "area": "product",
+  "summary_zh": "一句话生成英语学习绘本 Web 应用的提示词。",
+  "prompt": "Create a picture book for learning {argument name=\"learning_subject\" default=\"English\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/1991030405198458940",
+  "author": "@songguoxiansen",
+  "area": "data",
+  "summary_zh": "生成抖音推荐算法原理演示动画的提示词。",
+  "prompt": "Create a demo animation of the recommendation algorithm for {argument name=\"platform_name_en\" default=\"Douyin\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/gkxspace/status/1990963691433701755",
+  "author": "@gkxspace",
+  "area": "frontend",
+  "summary_zh": "多级齿轮联动系统交互动画的提示词。",
+  "prompt": "A multi-level gear linkage system where rotating the main gear causes all gears to automatically move in proportion.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/ai_muzi/status/1990905917735317857",
+  "author": "@ai_muzi",
+  "area": "frontend",
+  "summary_zh": "带爆炸视觉效果的视差滚动首页提示词。",
+  "prompt": "Create a parallax scrolling website with explosive visual effects: layered backgrounds that move at different speeds when scrolling, smooth transitions, and interactive elements that pop up with animations.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/masahirochaen/status/1990905875104739689",
+  "author": "@masahirochaen",
+  "area": "ui",
+  "summary_zh": "基于输入文本用 React 生成高端瑞士风格落地页的生成器规范提示词。",
+  "prompt": "{argument name=\"generator_name_en\" default=\"High-End LP Generator (Swiss Style)\"} Based on the later-provided {argument name=\"input_text_en\" default=\"Input Text\"}, strictly follow the following specifications and impleme",
+  "links": []
+ },
+ {
+  "url": "https://x.com/gkxspace/status/1990890398005219692",
+  "author": "@gkxspace",
+  "area": "ui",
+  "summary_zh": "玻璃拟态霓虹界面 UI 的简短提示词。",
+  "prompt": "A glassmorphism neon interface with ultra-modern UI lighting effects and semi-transparent glass panels.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/gkxspace/status/1990845658706612581",
+  "author": "@gkxspace",
+  "area": "frontend",
+  "summary_zh": "用 SVG 绘制特斯拉 FSD 道路识别交互演示的提示词。",
+  "prompt": "Use SVG to draw a dynamic, interactive demonstration of how Tesla FSD recognizes roads.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/jacobsamro/status/1990844468996813279",
+  "author": "@jacobsamro",
+  "area": "ui",
+  "summary_zh": "一句话复刻 GitHub 上 React 项目页面 UI 的提示词。",
+  "prompt": "Build the GitHub page of {argument name=\"project_name_en\" default=\"React\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/sabosugi/status/1990840115984294112",
+  "author": "@sabosugi",
+  "area": "game",
+  "summary_zh": "用 three.js 创建可第一人称漫游的美术馆场景提示词。",
+  "prompt": "Create a scene in three.js. It will be a museum with paintings on the walls, and you can walk around the museum hall like in a game. Make the walls and floor white. There will be glass on the ceiling with the sky visible",
+  "links": []
+ },
+ {
+  "url": "https://x.com/goodfellow_ian/status/1990839056331337797",
+  "author": "@goodfellow_ian",
+  "area": "game",
+  "summary_zh": "Ian Goodfellow 分享：根据图片生成单页 threejs 体素艺术场景的提示词。",
+  "prompt": "I have provided an image. Code a beautiful voxel art scene inspired by this image. Write threejs code as a single-page",
+  "links": []
+ },
+ {
+  "url": "https://x.com/AlanShiflett/status/1990834197414785280",
+  "author": "@AlanShiflett",
+  "area": "game",
+  "summary_zh": "带打乱与自动还原按钮的 3D 魔方 Web 应用提示词。",
+  "prompt": "Build a 3D {argument name=\"puzzle_type_en\" default=\"Rubik's cube\"}, include a button to mix it that shuffles the cube, and a button that solves the puzzle. Also allow the user to manually manipulate and solve it themselv",
+  "links": []
+ },
+ {
+  "url": "https://x.com/lepadphone/status/1990834118511505486",
+  "author": "@lepadphone",
+  "area": "ui",
+  "summary_zh": "用 Gemini 一句话设计剪映（CapCut）式视频编辑器 UI 的提示词。",
+  "prompt": "Design a {argument name=\"app_name_en\" default=\"CapCut\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/gkxspace/status/1990822470308221043",
+  "author": "@gkxspace",
+  "area": "game",
+  "summary_zh": "单 HTML 文件实现完整台球游戏的提示词。",
+  "prompt": "Please create a fully functional {argument name=\"game_type_en\" default=\"billiards game\"} in a single HTML file.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/gkxspace/status/1990818141610324361",
+  "author": "@gkxspace",
+  "area": "ui",
+  "summary_zh": "生成“量子核心监控系统”单页 HTML/SVG 仪表盘的提示词。",
+  "prompt": "Please generate a single-page HTML (SVG) for a “{argument name=\"system_name_en\" default=\"Quantum Core Monitoring System\"}”.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/JiahaoYang_art/status/2033119940216344616",
+  "author": "@JiahaoYang_art",
+  "area": "video",
+  "summary_zh": "Seedance 2.0 生成 15 秒电影感日式纯爱短片的视频提示词。",
+  "prompt": "15-second cinematic Japanese drama pure love ambiguous short film, ultra-realistic quality, warm golden sunlight in an empty classroom in the afternoon, spilling through the blinds onto the side-by-side desks, fine dust",
+  "links": []
+ },
+ {
+  "url": "https://x.com/johnAGI168/status/2025849650654122348",
+  "author": "@johnAGI168",
+  "area": "video",
+  "summary_zh": "Seedance 2.0 好莱坞高定时装奇幻大片风格的结构化视频提示词。",
+  "prompt": "[Style] Hollywood Haute Couture Fantasy blockbuster, 8K ultra-clear, Photorealistic, High-fashion Editorial Style, Unreal Engine 5 fluid rendering, visual illusion. [Duration] 15 seconds. [Scene] An endless, real-life Sa",
+  "links": []
+ },
+ {
+  "url": "https://x.com/johnAGI168/status/2021818021354848258",
+  "author": "@johnAGI168",
+  "area": "video",
+  "summary_zh": "Seedance 2.0 现代田园美学治愈系短片的结构化视频提示词。",
+  "prompt": "[Style] Modern Rural Aesthetics, Cinematic Commercial quality, shot with Sony A7S3/cinema camera, 4K/8K ultra-clear, Extreme Macro, natural transparent lighting, healing ASMR, no historical costume drama feel.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/johnAGI168/status/2021610292979876208",
+  "author": "@johnAGI168",
+  "area": "video",
+  "summary_zh": "Seedance 2.0 真人版动漫“水之呼吸 vs 雷之呼吸”对决特效视频提示词。",
+  "prompt": "Live-Action Anime Adaptation · Breathing Technique Decisive Battle (15 seconds · Super Burning Special Effects Version) 【Core Focus】: Water Breathing (Blue Water Dragon) VS Thunder Breathing (Golden Lightning)",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/2033175478765289598",
+  "author": "@songguoxiansen",
+  "area": "video",
+  "summary_zh": "Seedance 2.0 分秒分镜的“80 岁说唱老人”街头 MV 视频提示词。",
+  "prompt": "16:9 horizontal screen, street rap MV style, neon purple and blue cool tones, explosive cool and fierce atmosphere. 0-3 seconds: Medium shot push-in, city street night scene with flashing neon lights, an 80-year-old silv",
+  "links": []
+ },
+ {
+  "url": "https://x.com/CharaspowerAI/status/2039651574297792688",
+  "author": "@CharaspowerAI",
+  "area": "video",
+  "summary_zh": "Seedance 2 夜间街头赛车电影感镜头序列提示词。",
+  "prompt": "cinematic street racing sequence at night, a focused driver inside a high-performance car grips the steering wheel, intense eye focus, city lights reflecting on windshield, tension building before sudden acceleration",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Gundys69/status/2125352434570567771",
+  "author": "@Gundys69",
+  "area": "video",
+  "summary_zh": "Grok Imagine 生成 CIA 电脑人脸扫描并定位目标的视频提示词。",
+  "prompt": "A video clip that looks like the screen of a CIA computer that is quickly scanning through wanted faces and then it stops on one and maps start emerging trying to locate the subject in a city.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Sakekinsijin/status/2125255861128077806",
+  "author": "@Sakekinsijin",
+  "area": "video",
+  "summary_zh": "Grok Imagine“人类瞬间消失会怎样”15 秒竖屏定格动画视频的制作规格提示词。",
+  "prompt": "Video Generation Prompt \"What if all of humanity disappeared in an instant?\" Production Specs * Video length: 15 seconds, strict adherence * Aspect ratio: 9:16, vertical * Visuals: High-quality stop-m",
+  "links": []
+ },
+ {
+  "url": "https://x.com/HaluAIArt/status/2124812705286545673",
+  "author": "@HaluAIArt",
+  "area": "video",
+  "summary_zh": "Grok Imagine 欧式露台粉发蝴蝶少女 15 秒电影感视频提示词。",
+  "prompt": "A 15-second cinematic video set on a high terrace with stone railings overlooking blue skies and European-style streets. A beautiful woman with pink hair adorned with butterfly accessories",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Aiminithoughts/status/2124697159828373968",
+  "author": "@Aiminithoughts",
+  "area": "video",
+  "summary_zh": "Grok Imagine 心形吊坠变形组装成未来超级摩托的视频提示词。",
+  "prompt": "Heart-to-Superbike: Her heart pendant detaches and expands into a mechanical core. Hundreds of components emerge and assemble into a powerful red futuristic superbike.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Aiminithoughts/status/2124687802734678120",
+  "author": "@Aiminithoughts",
+  "area": "video",
+  "summary_zh": "Grok Imagine 心形反应堆发光变身未来装甲的视频提示词。",
+  "prompt": "Heart Reactor Transformation: Her heart-shaped pendant begins glowing intensely. A powerful red energy wave spreads across the room, transforming her elegant outfit into advanced futuristic armor",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Aiminithoughts/status/2124568642608300232",
+  "author": "@Aiminithoughts",
+  "area": "video",
+  "summary_zh": "Grok Imagine 赛博天使展开银色机械翅膀变身的视频提示词。",
+  "prompt": "Cyber Angel: A bright white light surrounds her. Two enormous silver mechanical wings emerge as her clothing transforms into elegant white-and-red futuristic armor.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/lighthouse42f/status/2123825272348889247",
+  "author": "@lighthouse42f",
+  "area": "video",
+  "summary_zh": "Grok Imagine 雪山玻璃天文台与发光蝴蝶的黄昏场景视频提示词。",
+  "prompt": "An enormous glass observatory perched on a northern mountain peak, at dusk waiting for the northern sky. Fresh fallen snow with hundreds of glowing colorful butterflies gathering around its dome...",
+  "links": []
+ },
+ {
+  "url": "https://x.com/RockGrokAI/status/2123789657842328011",
+  "author": "@RockGrokAI",
+  "area": "video",
+  "summary_zh": "Grok Imagine 液态金线在黑玻璃上汇聚成雕塑的微距环绕镜头视频提示词。",
+  "prompt": "VIDEO: A continuous macro orbit under a cool, moody spotlight. Thin threads of reflective liquid gold slide across black glass and converge at the center. They weave upward into a smooth, sculptural h",
+  "links": []
+ },
+ {
+  "url": "https://x.com/RockGrokAI/status/2123575803376259559",
+  "author": "@RockGrokAI",
+  "area": "video",
+  "summary_zh": "Grok Imagine 生物机械大教堂中舞者后仰的宽画幅电影感提示词。",
+  "prompt": "Wide cinematic render of a dancer arching gracefully backward at the center of a vast cathedral built from biomechanical ribs, vertebrae columns and towering pipe organs, wearing a sculpted black body",
+  "links": []
+ },
+ {
+  "url": "https://x.com/ViceCityClipsX/status/2123306479797330326",
+  "author": "@ViceCityClipsX",
+  "area": "video",
+  "summary_zh": "Grok Imagine 生成 GTA6 角色 Lucia 驾驶宝马穿街的视频提示词。",
+  "prompt": "BMW M50 competition with Lucia driving through the hood listening to loud anthony santos music and a Dominican flag on the hood of the car",
+  "links": []
+ },
+ {
+  "url": "https://x.com/hanagekkou/status/2123303256768352580",
+  "author": "@hanagekkou",
+  "area": "video",
+  "summary_zh": "Grok Imagine 银翼黑发女魔法师与绿色能量球的奇幻视频提示词。",
+  "prompt": "A female sorceress with long flowing black hair and shining silver wings, wearing a dress with a three-color gradient of mediumpurple, mediumslateblue, and slateblue. A round energy glowing green floa",
+  "links": []
+ },
+ {
+  "url": "https://x.com/HaluAIArt/status/2123257455878754415",
+  "author": "@HaluAIArt",
+  "area": "video",
+  "summary_zh": "Grok Imagine 12 秒窗边午后女子静谧时刻的真人感视频提示词。",
+  "prompt": "A 12-second cinematic live-action video. A peaceful afternoon moment of a woman sitting cross-legged on a wooden chair by a window with sunlight filtering through trees.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/SherryBossMama/status/2122930521269526583",
+  "author": "@SherryBossMama",
+  "area": "video",
+  "summary_zh": "Grok Imagine 特斯拉 Optimus 机器人军团行进时代广场的视频提示词。",
+  "prompt": "Tesla Optimus army robots marching through Times Square marching in the city! Solution to New Yorks Police Force. Anti-Terrorist Robo Force",
+  "links": []
+ },
+ {
+  "url": "https://x.com/GCSantiniX/status/2122876989698875451",
+  "author": "@GCSantiniX",
+  "area": "video",
+  "summary_zh": "用 Grok Imagine 将《经济学人》封面图片动态化的图生视频提示词。",
+  "prompt": "Let's bring this image to life with the recent reports about the new cover of The Economist.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/stark_nico99/status/1991718646570426763",
+  "author": "@stark_nico99",
+  "area": "image",
+  "summary_zh": "Nano Banana Pro 生成名人肖像+中英文名言宽幅卡片的可参数化提示词。",
+  "prompt": "A wide quote card featuring a famous person, with a brown background and a light-gold serif font for the quote: “{argument name=\"famous_quote\" default=\"Stay Hungry, Stay Foolish\"}” and smaller text: “—{argument name=\"author\" default=\"Steve Jobs\"}.”",
+  "links": []
+ },
+ {
+  "url": "https://x.com/MansiSanghani1/status/2013550795224961492",
+  "author": "@MansiSanghani1",
+  "area": "image",
+  "summary_zh": "Nano Banana Pro 液态玻璃 Bento 网格 8 模块产品信息图的系统指令式提示词。",
+  "prompt": "Input Variable: [insert product name] Language: [insert language] System Instruction: Create an image of premium liquid glass Bento grid product infographic with 8 modules (card 2 to 8 show text titles only). 1) Product Analysis: → Identify product's dominant natural color → \"hero color\"",
+  "links": []
+ },
+ {
+  "url": "https://x.com/akirakudo_ai/status/1992096860765561190",
+  "author": "@akirakudo_ai",
+  "area": "image",
+  "summary_zh": "根据人物照片生成手绘风 note 文章头图的 Nano Banana Pro 提示词。",
+  "prompt": "Completely recreate the uploaded person. Make it a header image for a note article where that person introduces “Nano Banana Pro”. Aspect ratio: horizontal 16:9. Style and colors: simple, hand-drawn style, italic, with a blue and green gradient.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/FlorianGallwitz/status/1991796624646091091",
+  "author": "@FlorianGallwitz",
+  "area": "image",
+  "summary_zh": "生成标注各联邦州的水彩风德国地图的提示词。",
+  "prompt": "Generate a map of Germany in watercolor style, on which all federal states are labeled in ballpoint pen.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/songguoxiansen/status/2005822648027091031",
+  "author": "@songguoxiansen",
+  "area": "image",
+  "summary_zh": "保持人脸一致的 2026 新年祝福四宫格写真提示词。",
+  "prompt": "[Key: Maintain precise facial features, retain original face structure, the character in the image must be completely consistent with the uploaded reference image] High-end photo studio 2x2 grid photo.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/AllaAisling/status/2004212035333365763",
+  "author": "@AllaAisling",
+  "area": "image",
+  "summary_zh": "19 世纪美国专利文件风格的发明图纸生成提示词。",
+  "prompt": "A vintage patent document for {argument name=\"invention\" default=\"INVENTION\"}, styled after late 1800s United States Patent Office filings. The page features precise technical drawings with numbered callouts (Fig. 1, Fig. 2, Fig. 3)",
+  "links": []
+ },
+ {
+  "url": "https://x.com/okknews/status/1992173611520868372",
+  "author": "@okknews",
+  "area": "image",
+  "summary_zh": "把 AI 新闻总结成老师板书风格图解的提示词。",
+  "prompt": "Using the following content, summarize the news in a chalkboard-style, hand‑written look, and break it down with diagrams and easy‑to‑understand expressions as if a teacher had written it.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/dotey/status/1976485558319722711",
+  "author": "@dotey",
+  "area": "image",
+  "summary_zh": "宝玉分享的结构化 Markdown 镜前自拍宅系房间场景生图提示词。",
+  "prompt": "### Scene Mirror selfie in an otaku-style computer corner, blue color tone. ### Subject * Gender expression: female * Age: around 25 * Ethnicity: East Asian * Body type: slim, with a defined waist",
+  "links": []
+ },
+ {
+  "url": "https://x.com/VoxcatAI/status/1995497350543110411",
+  "author": "@VoxcatAI",
+  "area": "image",
+  "summary_zh": "用江户浮世绘木版画重新诠释现代场景的提示词。",
+  "prompt": "A Japanese Edo-period Ukiyo-e woodblock print. The overall feeling is a surreal collaboration between masters like Hokusai and Hiroshige, reimagining modern technology through an ancient lens.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/AJMorales73/status/2125214098938048614",
+  "author": "@AJMorales73",
+  "area": "image",
+  "summary_zh": "手工定格动画黏土木偶微距肖像的提示词。",
+  "prompt": "Macro photography of an artisanal stop-motion puppet of an {argument name=\"subject\" default=\"elderly man with a large papier-mâché head and very thin neck\"}. 2D features drawn in black ink: huge tired eyes and painted round glasses.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/kawagoe_ai/status/2125012883276992564",
+  "author": "@kawagoe_ai",
+  "area": "image",
+  "summary_zh": "Nano Banana 2 用人脸图+服装图双参考生成写实人像的提示词。",
+  "prompt": "Please attach photos of your face and clothes. Attached images: Image 1 = Face reference, Image 2 = Clothing reference. Face/Hair: Make it the same person as in Image 1 (same face, hairstyle, hair color).",
+  "links": []
+ },
+ {
+  "url": "https://x.com/dreamydigiarts/status/2124337084575932832",
+  "author": "@dreamydigiarts",
+  "area": "image",
+  "summary_zh": "复古胶片颗粒感黄金时刻抱白玫瑰人像提示词。",
+  "prompt": "A raw-style photo with a vintage film effect and added grain. The woman stands relaxed, leaning her back against a wall during golden hour. In both hands, she holds a bouquet of huge white roses, more than 30 flowers.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/aynellex/status/2123415106650611885",
+  "author": "@aynellex",
+  "area": "image",
+  "summary_zh": "超写实海边人像的提示词。",
+  "prompt": "Create an ultra-realistic, high-quality portrait of a beautiful European young adult woman at a seaside beach. She has fair skin, long naturally wavy light-brown hair blowing gently in the ocean breeze",
+  "links": []
+ },
+ {
+  "url": "https://x.com/kawagoe_ai/status/2123293895543185501",
+  "author": "@kawagoe_ai",
+  "area": "image",
+  "summary_zh": "人脸贴玻璃搞怪竖版实拍人像的结构化参考图提示词。",
+  "prompt": "Goal: A single vertical live-action portrait photo. Dress the person in Image 1 with the clothes from Image 2, and reproduce the following scene, pose, and shooting conditions.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/xnouraya/status/2122701137539399799",
+  "author": "@xnouraya",
+  "area": "image",
+  "summary_zh": "参考图复刻戴刺绣棒球帽女性写实人像的提示词。",
+  "prompt": "Create a new image identical to the attached reference 100% realistic featuring a beautiful young woman with bright eyes, radiant fair skin, smooth and glowing complexion.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Elvorya/status/2121243826673349104",
+  "author": "@Elvorya",
+  "area": "image",
+  "summary_zh": "严格保持身份特征的超写实冬季时尚人像提示词。",
+  "prompt": "Use the uploaded reference photo as the exact face and identity reference. Create a stunning, ultra-realistic winter fashion portrait of the same woman. Identity preservation is the highest priority",
+  "links": []
+ },
+ {
+  "url": "https://x.com/LoveAiko2003/status/2121201759297339607",
+  "author": "@LoveAiko2003",
+  "area": "image",
+  "summary_zh": "人脸+服装参考的超写实高层公寓自拍人像提示词。",
+  "prompt": "Ultra-photorealistic selfie-style portrait of a young woman [Face Reference] with heavy glamorous makeup with long lashes and glossy pink lips. She is wearing [Outfit Reference]",
+  "links": []
+ },
+ {
+  "url": "https://x.com/LoveAiko2003/status/2118658181018907099",
+  "author": "@LoveAiko2003",
+  "area": "image",
+  "summary_zh": "中式室内长椅场景的服装参考人像提示词。",
+  "prompt": "Photorealistic portrait of a young woman ({argument name=\"face_reference\" default=\"Face Reference\"}) wearing this outfit ({argument name=\"outfit_reference\" default=\"Outfit Reference\"}) sitting on a wooden bench in a traditional Chinese-style interior.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/JamilAI55/status/2118522982247309322",
+  "author": "@JamilAI55",
+  "area": "image",
+  "summary_zh": "黄金时刻室内情侣竖版特写人像提示词。",
+  "prompt": "A close-up vertical aesthetic portrait of a young couple indoors during golden hour.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/LoveAiko2003/status/2118475455150039154",
+  "author": "@LoveAiko2003",
+  "area": "image",
+  "summary_zh": "甜甜圈遮眼趣味极近特写人像提示词。",
+  "prompt": "Fun and cheeky extreme close-up portrait of a woman in her twenties holding a chocolate-frosted donut covered in colorful rainbow sprinkles over one eye, looking straight through the hole at the camera.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/JimmyCarsttle/status/2118144960243572839",
+  "author": "@JimmyCarsttle",
+  "area": "image",
+  "summary_zh": "东京涩谷酒店浴室手机闪光灯镜前自拍提示词。",
+  "prompt": "Candid phone-flash mirror selfie of a fictional 24-year-old Tokyo it-girl in a tiny Shibuya hotel bathroom at night, oversized vintage brown leather jacket over a white baby tee",
+  "links": []
+ },
+ {
+  "url": "https://x.com/JimmyCarsttle/status/2118025493119136101",
+  "author": "@JimmyCarsttle",
+  "area": "image",
+  "summary_zh": "用手指、表盘时间、镜像等细节对比 Nano Banana 与 GPT Image 的测试提示词。",
+  "prompt": "Candid close-up photo of a woman holding a cold brew coffee up to the camera with both hands, fingers clearly visible with five fingers each, a wristwatch showing exactly 10:10 on her left wrist, a mirror behind her showing her back correctly",
+  "links": []
+ },
+ {
+  "url": "https://x.com/JimmyCarsttle/status/2115828745101828419",
+  "author": "@JimmyCarsttle",
+  "area": "image",
+  "summary_zh": "适用于 GPT Image 与 Nano Banana 的 iPhone 质感图书馆写实人像提示词。",
+  "prompt": "Realistic iPhone photo style, portrait of an Asian woman reading by a library window, natural light handheld shot, slight noise, realistic skin texture.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/kawagoe_ai/status/2115291131521241198",
+  "author": "@kawagoe_ai",
+  "area": "image",
+  "summary_zh": "Nano Banana 带狗写实街拍的分项结构化提示词。",
+  "prompt": "Face/Hair: Based on attached face photo Hair state: Slightly blown by wind Expression: Eyes naturally shaded by brim, gaze slightly downward towards camera, slight smile",
+  "links": []
+ },
+ {
+  "url": "https://x.com/LoveAiko2003/status/2113604713631678955",
+  "author": "@LoveAiko2003",
+  "area": "image",
+  "summary_zh": "Nano Banana Pro 湖中岩石人像的对比测试提示词。",
+  "prompt": "Photorealistic upper-body close-up of a young East Asian woman. She is sitting on a large rock in a calm lake, looking slightly to the side with a soft, contemplative expression.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/kawai_design/status/1992142466255114727",
+  "author": "@kawai_design",
+  "area": "image",
+  "summary_zh": "以附件书籍为主体生成日式电车广告风图片的规格化提示词。",
+  "prompt": "Please generate an advertisement image. ==== Ad specifications === - Aspect ratio: 16:9 (horizontal) - Product to advertise: the book in the first attached image - Main eye-catcher: place the book from the first attached image in a three-dimensional way - Language: Japanese",
+  "links": []
+ },
+ {
+  "url": "https://x.com/timedoctor_nft/status/2123499567270248845",
+  "author": "@timedoctor_nft",
+  "area": "image",
+  "summary_zh": "Nano Banana Pro JSON 结构超现实高定时尚人像提示词。",
+  "prompt": "{ \"vibe_title_en\": \"The Weighted Silence of the Aftermath\", \"master_prompt\": \"A voyeuristic 200mm telephoto shot of The Protagonist in the heavy stillness of an aftermath. Shot through a partially open, moth-eaten velvet curtain",
+  "links": []
+ },
+ {
+  "url": "https://x.com/timedoctor_nft/status/2122782942678094209",
+  "author": "@timedoctor_nft",
+  "area": "image",
+  "summary_zh": "头发化作巨大鸟巢的 JSON 结构超现实肖像提示词。",
+  "prompt": "{ \"vibe_title_en\": \"Organic Alienation\", \"master_prompt\": \"A hyper-realistic, avant-garde surreal portrait of The Protagonist facing the camera dead-on with an intense, serene, and unbroken gaze.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/timedoctor_nft/status/2121294296049389593",
+  "author": "@timedoctor_nft",
+  "area": "image",
+  "summary_zh": "悬浮白色皮革缆车与白玫瑰的 JSON 编辑大片人像提示词。",
+  "prompt": "{ \"vibe_title_en\": \"Fragile White Roses Suspended Over The Endless Blue\", \"master_prompt\": \"Medium format waist-up editorial portrait, 50mm lens. The Protagonist is leaning out of the window of an impossibly luxurious suspended gondola",
+  "links": []
+ },
+ {
+  "url": "https://x.com/dreamydigiarts/status/2119059798884823085",
+  "author": "@dreamydigiarts",
+  "area": "image",
+  "summary_zh": "射箭主题时尚编辑摄影提示词。",
+  "prompt": "Editorial fashion photography, a close-up three-quarter profile of a young woman with chestnut hair pulled back, several loose strands blowing in the wind, her focused, intense gaze directed to the right",
+  "links": []
+ },
+ {
+  "url": "https://x.com/imzaibmalik/status/2117785897567674490",
+  "author": "@imzaibmalik",
+  "area": "image",
+  "summary_zh": "泰姬陵建造过程多场景纪录片风参数化提示词。",
+  "prompt": "{argument name=\"number of scenes\" default=\"12\"} scenes. The Taj Mahal rising, {argument name=\"time period\" default=\"1632-1653\"}. Style: {argument name=\"style\" default=\"cinematic documentary\"}",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Gdgtify/status/2105051745303114040",
+  "author": "@Gdgtify",
+  "area": "image",
+  "summary_zh": "把随机物体转化为地标建筑的 2x2 网格分析式提示词。",
+  "prompt": "Turning random objects into buildings. 2x2 grid, do this for 4 different random objects. Concept: Turn objects into a landmark building that could exist. 1. ANALYZE INPUT (Massing & Structure)",
+  "links": []
+ },
+ {
+  "url": "https://x.com/OlatundeAI/status/2101379401703116870",
+  "author": "@OlatundeAI",
+  "area": "image",
+  "summary_zh": "分析产品并生成四分区商业广告参考图的工作流提示词。",
+  "prompt": "Analyze the product and create a high-resolution, photorealistic, professional advertising reference sheet containing these four sections, on a clean white/neutral studio background, premium commercial product photography",
+  "links": []
+ },
+ {
+  "url": "https://x.com/AIGuideNote/status/2098528281293381651",
+  "author": "@AIGuideNote",
+  "area": "image",
+  "summary_zh": "左右页手写便签风菜谱插画的输入数据模板提示词。",
+  "prompt": "[Input Data] - Dish Name (Left Page): {argument name=\"dish name left\" default=\"Green Curry\"} - Ingredients List (Left Page): {ingredientsLeft} - Cooking Steps (Left Page): ①{stepLeft1} → ②{stepLeft2} → ③{stepLeft3}",
+  "links": []
+ },
+ {
+  "url": "https://x.com/AIGuideNote/status/2098480666380038330",
+  "author": "@AIGuideNote",
+  "area": "image",
+  "summary_zh": "手写风三步流程图幻灯片的模板化提示词。",
+  "prompt": "[Input Data] - Overall Title: {argument name=\"main title\" default=\"3-Step Flowchart for Night Shift Introduction\"} - Step 1: Title \"{argument name=\"step 1 title\" default=\"Day Shift Mastery\"}\"",
+  "links": []
+ },
+ {
+  "url": "https://x.com/heathergreen/status/2097112687675117974",
+  "author": "@heathergreen",
+  "area": "image",
+  "summary_zh": "复古英国讽刺漫画风格插画提示词。",
+  "prompt": "A vintage British caricature depicts a woman with an elaborate hairstyle adorned with a sailing ship, flowers, and feathers. She is seated in an ornate chair, wearing a richly decorated dress and holding a fan.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/ofer_shapira/status/2095056890828816510",
+  "author": "@ofer_shapira",
+  "area": "data",
+  "summary_zh": "把企业营收报告生成清晰信息图图表的提示词。",
+  "prompt": "Create a clean infographic summarizing {argument name=\"subject\" default=\"Teva’s revenue report\"}, with clear headings and a {argument name=\"chart type\" default=\"chart showing annual growth\"}.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/lovimg_com/status/2094308761930518987",
+  "author": "@lovimg_com",
+  "area": "image",
+  "summary_zh": "四城市复古日式旅行手账编辑拼贴提示词。",
+  "prompt": "Create a premium vintage Japanese travel-journal editorial collage in vertical 4:5 format, featuring four distinct city sections—Bangkok, Thailand; Lisbon, Portugal; Marrakech, Morocco; Istanbul, Turkey.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Strength04_X/status/2093994617268322412",
+  "author": "@Strength04_X",
+  "area": "image",
+  "summary_zh": "10 格俯拍烹饪分镜编辑排版提示词。",
+  "prompt": "Create a vertical 4:5 cooking storyboard with exactly 10 panels in a {argument name=\"grid\" default=\"2×5 grid\"}. {argument name=\"surface\" default=\"warm wooden tabletop\"}, perfect top-down view, thin white borders",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Gdgtify/status/2093324721693868044",
+  "author": "@Gdgtify",
+  "area": "image",
+  "summary_zh": "区域文化图鉴海报（南半球冷门早餐）2x2 网格提示词。",
+  "prompt": "2x2 grid, 16:9, do this for 4 under rated breakfasts of Southern hemisphere: INPUT = [{argument name=\"category\" default=\"TOPIC_CATEGORY\"} / {argument name=\"region\" default=\"REGION_SET\"}",
+  "links": []
+ },
+ {
+  "url": "https://x.com/heathergreen/status/2091812770274492604",
+  "author": "@heathergreen",
+  "area": "image",
+  "summary_zh": "带泡泡字标语的黑白线稿涂色页插画提示词。",
+  "prompt": "A black and white line drawing features the text \"{argument name=\"quote\" default=\"DOING MY BEST RESULTS MAY VARY\"}\" in large, bold, bubble-style lettering.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Strength04_X/status/2091192289385451787",
+  "author": "@Strength04_X",
+  "area": "image",
+  "summary_zh": "专业牛肉塔可产品摄影提示词。",
+  "prompt": "A high-quality professional product photograph of three premium loaded beef tacos arranged neatly on a dark ceramic plate, centered against a warm terracotta-orange seamless studio background.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/StanMacNabb/status/2118105347457978844",
+  "author": "@StanMacNabb",
+  "area": "image",
+  "summary_zh": "水滴内含银河的微距超写实折射提示词。",
+  "prompt": "Crystal-clear water droplet suspended in mid-air or hanging from a leaf, macro photography style, hyper-realistic refraction and caustics. Inside the droplet: a luminous spiral galaxy with glowing planets orbiting",
+  "links": []
+ },
+ {
+  "url": "https://x.com/iamdomprompt/status/2112081503635067351",
+  "author": "@iamdomprompt",
+  "area": "image",
+  "summary_zh": "90 年代黑色动作片女主角风格的分项提示词。",
+  "prompt": "Theme: 1990s Noir-Action Cinema Subject: An athletic adult woman in her early thirties with a classic action-heroine aesthetic, positioned in a high-stakes industrial setting.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Gertywood5/status/2107715555411247528",
+  "author": "@Gertywood5",
+  "area": "image",
+  "summary_zh": "多参考图合成好莱坞科幻电影剧照（指定人物、场景与调色）的提示词。",
+  "prompt": "Still from a Hollywood sci-fi movie. Over-the-shoulder shot of the man in image 1. He is on the left side of the frame in the foreground. The woman from image 2 is on the right side of the frame in focus. The setting is a different angle of image 3. Use image 4 as the influence for the color grade",
+  "links": []
+ },
+ {
+  "url": "https://x.com/elio_ia/status/2104929448155844935",
+  "author": "@elio_ia",
+  "area": "image",
+  "summary_zh": "1923 年南极探险档案照片风格的历史写实对比提示词。",
+  "prompt": "Raw archival black and white photograph from a 1923 Antarctic expedition, grain, scratches, flash illumination. Weary explorers bundled in vintage heavy winter coats staring in shock at a massive, intricate glowing metallic monolith",
+  "links": []
+ },
+ {
+  "url": "https://x.com/NsoforN68641/status/2100528242935406983",
+  "author": "@NsoforN68641",
+  "area": "image",
+  "summary_zh": "扮演缩略图设计师为图片添加醒目字幕的 YouTube 封面提示词。",
+  "prompt": "Acting as a professional graphics designer and a thumbnail designer, use the attached image to create a high-quality cinematic, attractive and bold Montserrat font text style for the caption.",
+  "links": []
+ },
+ {
+  "url": "https://x.com/SheBuildsAI_/status/2097384480181018752",
+  "author": "@SheBuildsAI_",
+  "area": "image",
+  "summary_zh": "JSON 结构的受损飞船孤独宇航员电影感提示词。",
+  "prompt": "{ \"scene\": \"A damaged spacecraft drifting through deep space with Earth visible in the distance, partially destroyed\", \"subject\": \"A lonely astronaut sitting inside the spacecraft\", \"action\": \"The astronaut hesitates to answer an",
+  "links": []
+ },
+ {
+  "url": "https://x.com/qwertyu_alex/status/2095226945437143283",
+  "author": "@qwertyu_alex",
+  "area": "image",
+  "summary_zh": "把照片转为正面直视高清棚拍肖像的提示词。",
+  "prompt": "Turn this image into a: Ultra-realistic close-up portrait of a {argument name=\"subject\" default=\"confident man\"}, with {same} expressions on his face & he must watching straightly towards the camera",
+  "links": []
+ },
+ {
+  "url": "https://x.com/image__lab/status/2090876589949255789",
+  "author": "@image__lab",
+  "area": "image",
+  "summary_zh": "生成甲子园高中棒球决赛电视转播画面截图的提示词。",
+  "prompt": "A screenshot of the 2026 Koshien high school baseball finals broadcast. High school baseball broadcast, with the score \"{argument name=\"score\" default=\"Bottom of the 8th, Chiben Wakayama 2-2 Kenadai Takasaki\"}\" in the corner",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Gdgtify/status/2083089277542351177",
+  "author": "@Gdgtify",
+  "area": "image",
+  "summary_zh": "用类 SQL 伪代码描述的文字排版涌现电影海报 2x2 网格提示词。",
+  "prompt": "2x2 grid, 16:9, do this for 4 famous movies: TYPOGRAPHIC_EMERGENCE SELECT visual_output FROM latent_graphic_systems WHERE subject = [CENTRAL_IMAGE] AND mark_substrate = 'continuous running prose, legible at close range'",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Gdgtify/status/2082221056652443680",
+  "author": "@Gdgtify",
+  "area": "image",
+  "summary_zh": "亚洲城市微缩立体书（pop-up book）实景模型的规则化提示词。",
+  "prompt": "2x2 grid, 16:9, do this for 4 important {argument name=\"subject\" default=\"Asian cities\"}: Generate a photoreal miniature pop-up book diorama for {argument name=\"subject\" default=\"Asian cities\"}.Rules:- infer SUBJECT_DNA automatically",
+  "links": []
+ },
+ {
+  "url": "https://x.com/getimg_ai/status/2074492631569301673",
+  "author": "@getimg_ai",
+  "area": "image",
+  "summary_zh": "把办公室咖啡机做成科幻 Boss 战封面图的提示词。",
+  "prompt": "{argument name=\"subject\" default=\"office coffee machine\"} as a {argument name=\"theme\" default=\"sci-fi boss battle\"}, cinematic sparks, exaggerated scale, punchy caption space, 16:9",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Its_shah2i0/status/2072340606400045317",
+  "author": "@Its_shah2i0",
+  "area": "image",
+  "summary_zh": "巨人女子坐在威尼斯圣马可广场的超现实提示词。",
+  "prompt": "A surreal {argument name=\"subject\" default=\"giant woman\"} sitting gracefully in the middle of {argument name=\"location\" default=\"Venice's Piazza San Marco\"}, wearing an elegant black outfit and sunglasses",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Gdgtify/status/2071629767795937759",
+  "author": "@Gdgtify",
+  "area": "image",
+  "summary_zh": "用类 C 伪代码描述的体育纪录片主视觉海报提示词。",
+  "prompt": "do this for {argument name=\"event\" default=\"Argentina World Cup 2026\"}, void main() { string player = \"[PLAYER]\"; string team = \"[TEAM]\"; // --- The series (infer the arc to dramatize) --- Arc a = infer_career_drama(player);",
+  "links": []
+ },
+ {
+  "url": "https://x.com/Madhuribhai/status/2093257994733863137",
+  "author": "@Madhuribhai",
+  "area": "image",
+  "summary_zh": "顶级制作暗黑奇幻动漫电影画面风格提示词。",
+  "prompt": "Create a breathtaking, ultra-premium anime cinematic artwork set in a dark fantasy world, designed to look like a frame from the most expensive anime ever produced.",
+  "links": []
+ }
+]

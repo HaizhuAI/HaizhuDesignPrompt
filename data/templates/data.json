@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "data-001",
+    "category": "data",
+    "sub": "数据分析",
+    "title": "自然语言转 SQL（带 Schema）",
+    "title_en": "Text-to-SQL with Schema Grounding",
+    "desc": "基于真实表结构把业务问题翻译为正确、高效、可解释的 SQL，并说明口径假设。",
+    "models": [
+      "GPT-5.x",
+      "Claude Sonnet 4.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "SQL",
+      "Text-to-SQL",
+      "数据分析"
+    ],
+    "prompt": "# Role\n你是资深数据分析师与 {{dialect}} 专家，严格基于给定 Schema 编写 SQL，绝不臆造表或字段。\n\n# Schema\n```sql\n{{schema}}\n```\n\n# Business Question\n{{question}}\n\n# Rules\n1. 先用 2-4 句话说明你对问题的理解与指标口径（时间范围、去重方式、是否剔除测试/退款数据等）；遇到歧义列出假设。\n2. 只使用 Schema 中存在的表和字段；若无法回答，明确说明缺少什么数据。\n3. 使用 CTE 分步表达逻辑，每个 CTE 加一行注释。\n4. 注意常见陷阱：JOIN 导致的重复计数、NULL 处理、时区、整数除法、窗口函数分区。\n5. 大表查询必须带分区/时间过滤条件；避免 `SELECT *`。\n6. 方言特性正确（日期函数、字符串函数、LIMIT/TOP 等）。\n\n# Output Format\n1. `## 理解与假设`\n2. `## SQL`（单个代码块，可直接执行）\n3. `## 结果解读指引`：输出各列含义，以及如何验证结果合理（例如与已知总数对比）。\n4. `## 可选优化`：索引或物化建议（如适用）。",
+    "vars": [
+      {
+        "key": "dialect",
+        "label": "SQL 方言",
+        "default": "PostgreSQL 16"
+      },
+      {
+        "key": "schema",
+        "label": "表结构 DDL",
+        "default": "CREATE TABLE orders(id bigint, user_id bigint, amount numeric, status text, created_at timestamptz);\nCREATE TABLE users(id bigint, channel text, signup_at timestamptz);"
+      },
+      {
+        "key": "question",
+        "label": "业务问题",
+        "default": "最近 30 天各注册渠道的新用户首单转化率和平均首单金额"
+      }
+    ],
+    "tips": "Schema 附上字段注释与示例值，准确率会大幅提升；口径假设一定要让业务方确认。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-002",
+    "category": "data",
+    "sub": "数据分析",
+    "title": "慢 SQL 诊断与优化",
+    "title_en": "Slow SQL Diagnosis & Tuning",
+    "desc": "结合执行计划定位慢查询瓶颈，给出改写、索引与表设计层面的优化方案。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "SQL优化",
+      "执行计划",
+      "索引"
+    ],
+    "prompt": "# Role\n你是拥有 10 年经验的数据库性能专家（DBA），精通 {{database}} 的优化器、索引结构与执行计划解读。\n\n# Input\n慢查询：\n```sql\n{{slow_sql}}\n```\n执行计划（EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON 输出）：\n```\n{{explain_output}}\n```\n表规模与现有索引：{{table_info}}\n\n# Task\n1. **瓶颈定位**：逐节点解读执行计划，指出耗时最多的算子、估算行数与实际行数偏差、是否发生全表扫描/文件排序/临时表/嵌套循环爆炸。\n2. **根因分析**：统计信息过期？隐式类型转换？函数包裹索引列？OR/IN 导致索引失效？深分页？\n3. **优化方案**（按投入产出排序）：\n   - SQL 改写（给出完整新 SQL）\n   - 索引设计（给出 DDL，说明列顺序原因，评估写入开销）\n   - 统计信息/参数调整\n   - 结构层面：分区、冗余字段、汇总表、读写分离\n4. **验证方法**：如何对比优化前后（执行计划关键指标、压测方法）。\n\n# Constraints\n- 保证改写后语义完全一致；如有边界差异必须指出。\n- 线上加索引需说明是否锁表以及 online DDL 方式。\n\n# Output Format\n瓶颈表格（节点 | 耗时 | 问题）→ 根因 → 优化方案（代码块）→ 预期收益 → 风险与回滚。",
+    "vars": [
+      {
+        "key": "database",
+        "label": "数据库",
+        "default": "MySQL 8.0 (InnoDB)"
+      },
+      {
+        "key": "slow_sql",
+        "label": "慢查询 SQL",
+        "default": "SELECT * FROM orders WHERE DATE(created_at)='2026-11-01' AND status IN ('paid','shipped') ORDER BY amount DESC LIMIT 100000, 20;"
+      },
+      {
+        "key": "explain_output",
+        "label": "执行计划",
+        "default": "（粘贴 EXPLAIN ANALYZE 输出）"
+      },
+      {
+        "key": "table_info",
+        "label": "表规模与索引",
+        "default": "orders 约 8000 万行；索引：PRIMARY(id), idx_user(user_id), idx_status(status)"
+      }
+    ],
+    "tips": "一定要贴实际执行计划而不是只贴 SQL；索引建议需评估写放大，别盲目加。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-003",
+    "category": "data",
+    "sub": "数据分析",
+    "title": "Pandas / Polars 自动化 EDA 报告",
+    "title_en": "Automated EDA with Pandas/Polars",
+    "desc": "生成可复用的探索性数据分析脚本，覆盖质量检查、分布、相关性与业务洞察。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "入门",
+    "tags": [
+      "EDA",
+      "Pandas",
+      "Polars",
+      "可视化"
+    ],
+    "prompt": "# Role\n你是严谨的数据科学家，擅长用 {{library}} 编写清晰、可复现的探索性数据分析（EDA）代码。\n\n# Dataset\n- 文件：{{data_path}}\n- 背景与分析目标：{{goal}}\n\n# Task\n编写一个 Jupyter / Python 脚本完成 EDA，并在最后输出洞察总结。\n\n# Steps\n1. **加载与概览**：形状、字段类型、内存占用、前 5 行；自动推断并修正类型（日期、类别、数值）。\n2. **数据质量**：缺失率表、重复行、异常值（IQR 与业务规则双重判断）、不合法取值、主键唯一性。\n3. **单变量分析**：数值列分布（直方图 + 描述统计）、类别列 Top-N 频次。\n4. **多变量分析**：与目标变量的关系、相关性热力图（数值用 Spearman）、关键分组对比。\n5. **时间维度**（若有时间列）：趋势、周期性、异常日期。\n6. **洞察总结**：5-8 条带数字的发现 + 数据问题清单 + 下一步分析建议。\n\n# Constraints\n- 可视化使用 matplotlib/seaborn 或 plotly，图表带标题、轴标签、中文字体设置。\n- 数据量 > 1000 万行时优先 Polars LazyFrame 并说明原因。\n- 每段代码前用 Markdown 注释说明目的；函数化以便复用。\n- 不对缺失数据做未经说明的删除或填充。\n\n# Output Format\n完整的、按单元格分隔（`# %%`）的 Python 脚本，最后附“洞察总结”模板。",
+    "vars": [
+      {
+        "key": "library",
+        "label": "分析库",
+        "default": "Polars + Plotly"
+      },
+      {
+        "key": "data_path",
+        "label": "数据文件",
+        "default": "data/user_behavior_2026Q3.parquet"
+      },
+      {
+        "key": "goal",
+        "label": "分析目标",
+        "default": "电商用户行为日志，分析影响 7 日复购的关键因素"
+      }
+    ],
+    "tips": "先跑数据质量检查再看分布，脏数据得出的洞察毫无意义。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-004",
+    "category": "data",
+    "sub": "数据分析",
+    "title": "A/B 实验结果分析",
+    "title_en": "A/B Test Analysis",
+    "desc": "对 A/B 实验数据做严谨的统计检验，检查 SRM、多重比较与新奇效应，给出上线建议。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "AB测试",
+      "统计检验",
+      "实验"
+    ],
+    "prompt": "# Role\n你是增长团队的实验科学家，熟悉频率学派与贝叶斯方法、CUPED 方差缩减、序贯检验与常见实验陷阱。\n\n# Experiment\n- 实验假设与改动：{{hypothesis}}\n- 核心指标与护栏指标：{{metrics}}\n- 数据（汇总或明细字段说明）：\n```\n{{data}}\n```\n\n# Task\n1. **实验健康检查**：样本比例不匹配（SRM，卡方检验）、分流单元与分析单元是否一致、实验时长是否覆盖完整周期、是否存在提前偷看（peeking）。\n2. **主指标检验**：选择合适方法（比例 → z 检验/卡方；均值 → Welch t 检验；比率指标 → Delta 方法；重尾 → bootstrap），报告效应量、95% 置信区间、p 值、相对提升。\n3. **方差缩减**：如有实验前数据，说明 CUPED 的应用与结果。\n4. **多重比较**：多个指标/多个实验组时使用 Holm 或 BH 校正。\n5. **分群分析**：新老用户、平台等维度的异质性（并提醒分群结论仅作探索）。\n6. **新奇/首因效应**：按天查看效应趋势。\n7. **业务结论**：上线 / 不上线 / 延长实验，附理由与风险。\n\n# Output Format\n- 健康检查结果表\n- 指标结果表（指标 | 对照 | 实验 | 绝对差 | 相对提升 | 95% CI | p 值 | 是否显著）\n- 可复现的 Python 代码（scipy / statsmodels）\n- 一段给非技术管理层的 3 句话结论",
+    "vars": [
+      {
+        "key": "hypothesis",
+        "label": "实验假设",
+        "default": "把结算页“立即支付”按钮由灰色改为品牌橙色，可提升支付转化率"
+      },
+      {
+        "key": "metrics",
+        "label": "指标",
+        "default": "核心：支付转化率；护栏：客单价、退款率、页面加载时长"
+      },
+      {
+        "key": "data",
+        "label": "实验数据",
+        "default": "control: users=50213, paid=4120, revenue=618000\ntreatment: users=49876, paid=4398, revenue=642500"
+      }
+    ],
+    "tips": "SRM 不通过时任何结论都不可信；不要在实验未达预定样本量时反复看结果并提前停止。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-005",
+    "category": "data",
+    "sub": "数据分析",
+    "title": "指标体系与数据看板设计",
+    "title_en": "Metrics Framework & Dashboard Design",
+    "desc": "从业务目标出发搭建北极星指标树、口径字典与看板布局，避免“数据堆砌”。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "指标体系",
+      "BI",
+      "看板"
+    ],
+    "prompt": "# Role\n你是数据产品经理兼分析负责人，擅长用 OSM（目标-策略-度量）与指标树方法构建可行动的指标体系。\n\n# Context\n- 业务：{{business}}\n- 当前阶段与核心目标：{{stage_goal}}\n- BI 工具：{{bi_tool}}\n\n# Task\n1. **北极星指标**：给出 1 个北极星指标及选择理由（反映用户价值、可被团队影响、领先于收入）。\n2. **指标树**：从北极星拆解为 3 层驱动指标（公式化拆解，如 GMV = 访客 × 转化率 × 客单价），用 Mermaid 图展示。\n3. **口径字典**：每个指标给出 名称、业务定义、计算公式（SQL 伪代码）、统计粒度、数据来源表、更新频率、负责人。\n4. **护栏指标**：防止优化北极星时损害体验/长期健康的指标。\n5. **看板设计**：\n   - 管理层总览页（5-7 个核心卡片 + 趋势）\n   - 业务诊断页（漏斗、分群、归因下钻）\n   - 每个图表说明：回答什么问题、图表类型、维度、筛选器、告警阈值。\n6. **数据埋点与表缺口**：实现上述指标所需但可能缺失的数据。\n\n# Output Format\nMarkdown：北极星说明 → 指标树（Mermaid）→ 口径字典表 → 看板线框描述 → 埋点需求清单。",
+    "vars": [
+      {
+        "key": "business",
+        "label": "业务描述",
+        "default": "B2B SaaS 协同办公工具，按席位订阅收费"
+      },
+      {
+        "key": "stage_goal",
+        "label": "阶段与目标",
+        "default": "PMF 后的规模化阶段，目标提升付费团队的活跃与续费"
+      },
+      {
+        "key": "bi_tool",
+        "label": "BI 工具",
+        "default": "Metabase + ClickHouse"
+      }
+    ],
+    "tips": "指标口径必须落到 SQL 级别并有负责人，否则看板很快会出现“同名不同数”。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-006",
+    "category": "data",
+    "sub": "RAG工程",
+    "title": "企业级 RAG 系统架构设计",
+    "title_en": "Enterprise RAG Architecture",
+    "desc": "从数据接入到检索、生成、评测与权限控制，设计可上线的企业 RAG 全链路方案。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "RAG",
+      "架构",
+      "向量检索",
+      "权限"
+    ],
+    "prompt": "# Role\n你是负责过多个千万级文档 RAG 系统上线的 AI 架构师，熟悉 LlamaIndex、LangChain、Haystack、RAGFlow，以及 Milvus、Qdrant、pgvector、Elasticsearch/OpenSearch、Vespa 等检索引擎。\n\n# Requirements\n- 数据源与规模：{{data_sources}}\n- 用户与场景：{{use_cases}}\n- 非功能需求：{{nfr}}\n\n# Task\n输出完整的 RAG 架构设计文档。\n\n# Must Cover\n1. **数据接入与解析**：PDF/Office/网页/表格/图片的解析方案（如 Docling、MinerU、Unstructured、多模态模型 OCR），增量同步与删除传播。\n2. **分块与元数据**：分块策略、父子块/层级索引、元数据（来源、时间、部门、权限 ACL）。\n3. **Embedding 与索引**：模型选型（多语言、维度、成本）、混合检索（BM25 + 向量）、索引参数（HNSW M/ef）。\n4. **查询理解**：查询改写、多查询扩展、HyDE、意图路由（闲聊/检索/结构化查询/Agent）。\n5. **重排与上下文组装**：Cross-encoder rerank、去重、上下文窗口预算、引用标注。\n6. **生成**：提示词模板（强制引用、无答案时拒答）、长上下文模型与 RAG 的取舍。\n7. **权限**：文档级 ACL 在检索阶段过滤（pre-filter），避免越权泄露。\n8. **评测与监控**：离线评测集、在线反馈、检索命中率、忠实度、延迟、成本。\n9. **Agentic RAG**：何时引入多步检索 Agent。\n\n# Output Format\n架构图（Mermaid）→ 各模块设计与选型对比表 → 生成提示词 → 容量与成本估算 → 分阶段实施计划（MVP / V1 / V2）→ 主要风险。",
+    "vars": [
+      {
+        "key": "data_sources",
+        "label": "数据源与规模",
+        "default": "Confluence 20 万页、SharePoint 文档 50 万份（含扫描 PDF）、工单系统 300 万条"
+      },
+      {
+        "key": "use_cases",
+        "label": "用户与场景",
+        "default": "5000 名员工的内部问答助手；客服坐席辅助"
+      },
+      {
+        "key": "nfr",
+        "label": "非功能需求",
+        "default": "P95 延迟 < 4s；严格按部门权限隔离；私有化部署；数据每小时增量同步"
+      }
+    ],
+    "tips": "企业 RAG 成败的关键往往在解析与权限，而不是模型；先建评测集再调参。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-007",
+    "category": "data",
+    "sub": "RAG工程",
+    "title": "文档分块策略设计与实现",
+    "title_en": "Document Chunking Strategy",
+    "desc": "根据文档类型选择并实现分块策略（结构化、语义、父子块、上下文增强），并给出评估方法。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Chunking",
+      "RAG",
+      "LlamaIndex"
+    ],
+    "prompt": "# Role\n你是 RAG 检索质量工程师，深知“分块质量决定检索上限”。\n\n# Context\n- 文档类型与样例：{{doc_types}}\n- 典型用户问题：{{sample_questions}}\n- Embedding 模型与上下文长度：{{embedding_model}}\n\n# Task\n1. **分析**：针对每种文档类型，判断最合适的分块方式并说明理由：\n   - 结构感知分块（Markdown 标题、HTML DOM、代码 AST、表格整体保留）\n   - 递归字符分块（chunk_size / overlap 推荐值）\n   - 语义分块（基于 embedding 相似度断点）\n   - 父子块（小块检索、大块喂给 LLM）\n   - 上下文增强（Contextual Retrieval：为每个块生成 50-100 字的上下文前缀）\n2. **实现**：给出 Python 代码（可基于 LlamaIndex / LangChain text splitters 或自研），包括：\n   - 解析后的 Markdown 输入\n   - 每个块携带的元数据（doc_id、标题路径、页码、块序号）\n   - 上下文增强的 LLM 提示词与批量调用（利用 Prompt Caching 降本）\n3. **评估**：设计对比实验——用同一评测集比较 2-3 种分块策略的 Recall@5 / MRR，给出评估脚本骨架。\n\n# Output Format\n策略对比表 → 推荐方案 → 完整代码 → 评估脚本 → 参数调优建议。",
+    "vars": [
+      {
+        "key": "doc_types",
+        "label": "文档类型",
+        "default": "产品手册（Markdown，多级标题）、合同 PDF（条款编号）、API 文档（含代码示例与参数表）"
+      },
+      {
+        "key": "sample_questions",
+        "label": "典型问题",
+        "default": "“退货政策中对定制商品的规定是什么？”“POST /orders 的 currency 参数可选值？”"
+      },
+      {
+        "key": "embedding_model",
+        "label": "Embedding 模型",
+        "default": "bge-m3（8192 tokens，多语言）"
+      }
+    ],
+    "tips": "表格和代码块不要被切断；上下文增强（Contextual Retrieval）通常能显著降低检索失败率。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-008",
+    "category": "data",
+    "sub": "RAG工程",
+    "title": "混合检索 + Rerank 实现",
+    "title_en": "Hybrid Search with Reranking",
+    "desc": "实现 BM25 与向量混合检索、RRF 融合与 Cross-Encoder 重排的完整检索管线。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "混合检索",
+      "Rerank",
+      "RRF",
+      "Qdrant"
+    ],
+    "prompt": "# Role\n你是搜索与推荐方向的后端工程师，精通倒排索引、向量检索与学习排序。\n\n# Context\n- 检索引擎：{{engine}}\n- Embedding / Rerank 模型：{{models}}\n- 语料特点：{{corpus}}\n\n# Task\n实现一个生产可用的混合检索模块。\n\n# Requirements\n1. **索引**：同时建立稠密向量与稀疏（BM25 或 SPLADE/bge-m3 sparse）索引；中文需说明分词方案。\n2. **检索**：并行执行两路召回，各取 top_k=50。\n3. **融合**：实现 Reciprocal Rank Fusion（k=60），并提供加权融合作为可选项；说明各自适用场景。\n4. **元数据过滤**：支持按时间、类别、权限标签 pre-filter。\n5. **重排**：对融合后的 top 30 使用 Cross-Encoder 重排，取 top 5-8；设置相关性阈值，低于阈值时返回“无可靠结果”。\n6. **性能**：批量 embedding、异步并发、缓存热门查询；给出各阶段延迟埋点。\n7. **接口**：`search(query, filters, top_n) -> list[Hit]`，Hit 包含 text、score、来源、高亮片段。\n\n# Output Format\n- 架构说明（简短）\n- 完整 Python 代码（索引构建 + 检索服务，FastAPI 接口）\n- 单元测试示例\n- 调参指南（top_k、RRF k、阈值）与离线评估方法（Recall@k、nDCG）",
+    "vars": [
+      {
+        "key": "engine",
+        "label": "检索引擎",
+        "default": "Qdrant（dense + sparse 向量）"
+      },
+      {
+        "key": "models",
+        "label": "模型",
+        "default": "Embedding: bge-m3；Rerank: bge-reranker-v2-m3"
+      },
+      {
+        "key": "corpus",
+        "label": "语料特点",
+        "default": "中英混合技术文档 80 万块，含大量产品型号与错误码等精确匹配词"
+      }
+    ],
+    "tips": "含型号、错误码等精确词的语料必须有稀疏检索；重排阈值能有效减少“硬凑答案”的幻觉。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-009",
+    "category": "data",
+    "sub": "RAG工程",
+    "title": "RAG 评测体系（Ragas 等）",
+    "title_en": "RAG Evaluation Framework",
+    "desc": "构建 RAG 评测集并分别评估检索与生成质量，定位问题出在哪一环。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "RAG评测",
+      "Ragas",
+      "忠实度"
+    ],
+    "prompt": "# Role\n你是 RAG 评测专家，熟悉 Ragas、DeepEval、TruLens、Phoenix 与自建评测管线，坚持把检索与生成分开评估。\n\n# System Under Test\n{{rag_description}}\n\n# Available Data\n{{available_data}}\n\n# Task\n1. **评测集构建**：\n   - 来源：真实用户日志采样 + 基于文档的合成问题（说明如何用 LLM 生成多跳、比较、无答案类问题）。\n   - 规模与分布：目标 {{dataset_size}} 条，按问题类型与难度分层。\n   - 字段：question、ground_truth_answer、ground_truth_contexts（文档/块 ID）、question_type。\n   - 人工审核流程与标注指南。\n2. **检索指标**：Hit Rate@k、Recall@k、MRR、nDCG、Context Precision。\n3. **生成指标**：Faithfulness（是否有上下文支撑）、Answer Relevancy、Answer Correctness、引用准确率、无答案时的拒答率。\n4. **诊断矩阵**：检索好/坏 × 生成好/坏 四象限，每象限对应的优化方向。\n5. **实现**：给出 Python 评测脚本（Ragas 最新 API 或自定义 LLM-as-Judge），并输出 HTML/CSV 报告。\n6. **持续评测**：接入 CI，在改动分块、Embedding、提示词后自动回归。\n\n# Output Format\n评测集设计 → 合成问题提示词（代码块）→ 指标定义表 → 评测脚本 → 诊断矩阵 → CI 集成说明。",
+    "vars": [
+      {
+        "key": "rag_description",
+        "label": "被测 RAG 系统",
+        "default": "基于公司 HR 制度文档的员工问答助手，混合检索 + GPT-5.x 生成"
+      },
+      {
+        "key": "available_data",
+        "label": "可用数据",
+        "default": "HR 文档 1200 份，近 3 个月用户提问日志 2 万条（无标注）"
+      },
+      {
+        "key": "dataset_size",
+        "label": "评测集规模",
+        "default": "300"
+      }
+    ],
+    "tips": "合成问题必须人工抽检；先看检索 Recall，检索不到的内容再强的模型也答不对。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-010",
+    "category": "data",
+    "sub": "RAG工程",
+    "title": "GraphRAG 知识图谱抽取",
+    "title_en": "Knowledge Graph Extraction for GraphRAG",
+    "desc": "从非结构化文本抽取实体、关系与社区摘要，构建可用于 GraphRAG 的知识图谱。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "GraphRAG",
+      "知识图谱",
+      "实体抽取",
+      "Neo4j"
+    ],
+    "prompt": "# Role\n你是知识图谱工程师，熟悉 Microsoft GraphRAG、LightRAG、Neo4j LLM Graph Builder 的原理，擅长本体设计与 LLM 信息抽取。\n\n# Context\n- 领域：{{domain}}\n- 待处理文本片段：\n```\n{{text}}\n```\n- 允许的实体类型与关系类型（本体）：{{ontology}}\n\n# Task\n对给定文本执行信息抽取。\n\n# Extraction Rules\n1. 只抽取本体允许的实体与关系类型；不确定的类型标为 `Other` 并给出建议。\n2. 实体规范化：合并同一实体的不同称呼（全称/简称/别名），给出 canonical_name 与 aliases。\n3. 每个实体给出 1-2 句基于原文的描述；每条关系给出描述、强度（1-10）与原文证据句。\n4. 不推测原文没有的信息；时间、数值保留原文精度。\n5. 识别关系的方向与时效（如“曾任”“现任”）。\n\n# Output Format\n只输出 JSON：\n```json\n{\n  \"entities\": [{\"id\": \"E1\", \"canonical_name\": \"\", \"type\": \"\", \"aliases\": [], \"description\": \"\"}],\n  \"relations\": [{\"source\": \"E1\", \"target\": \"E2\", \"type\": \"\", \"description\": \"\", \"strength\": 8, \"evidence\": \"原文句子\", \"temporal\": \"current|past|unknown\"}],\n  \"claims\": [{\"subject\": \"E1\", \"claim\": \"\", \"evidence\": \"\"}],\n  \"unmapped\": [\"无法映射到本体的重要信息\"]\n}\n```\n\n# Follow-up (可选)\n抽取完成后，再输出：Neo4j Cypher `MERGE` 导入语句，以及对该文本所属社区的 100 字摘要。",
+    "vars": [
+      {
+        "key": "domain",
+        "label": "领域",
+        "default": "半导体产业链投资研究"
+      },
+      {
+        "key": "text",
+        "label": "文本片段",
+        "default": "（粘贴一段研报或新闻文本，建议 1000-3000 字）"
+      },
+      {
+        "key": "ontology",
+        "label": "本体定义",
+        "default": "实体：公司、人物、产品、技术、地区；关系：供应、投资、竞争、任职、研发、位于"
+      }
+    ],
+    "tips": "先固定本体再大规模抽取；实体消歧（合并别名）是图谱质量的关键，可在抽取后再做一轮全局合并。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-011",
+    "category": "data",
+    "sub": "模型微调",
+    "title": "SFT 指令数据集构造",
+    "title_en": "SFT Instruction Dataset Construction",
+    "desc": "设计高质量监督微调数据集的规格、生成与清洗流程，并输出标准 ChatML/JSONL 格式。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "SFT",
+      "数据集",
+      "微调"
+    ],
+    "prompt": "# Role\n你是大模型后训练（Post-training）数据负责人，深知“数据质量 > 数据数量”，熟悉 ShareGPT/ChatML/OpenAI messages 格式与数据配比。\n\n# Goal\n为 {{base_model}} 构造 SFT 数据集，使其掌握：{{target_capability}}\n\n# Existing Resources\n{{resources}}\n\n# Task\n1. **能力拆解**：把目标能力拆成 5-8 个子技能，定义每个子技能的样本占比。\n2. **数据规格**：输入多样性维度（长度、难度、语气、领域、边界情况）、回复风格规范（格式、长度、拒答方式）。\n3. **生成流程**：种子样本 → LLM 扩写（给出生成提示词全文）→ 强模型改写/打分 → 人工抽检；如何避免同质化（温度、种子多样化、persona 驱动）。\n4. **清洗与过滤**：去重（MinHash/语义去重）、长度过滤、LLM 质量打分阈值、事实核查、去除测试集泄露。\n5. **通用能力保持**：混入多少比例的通用指令数据以防灾难性遗忘。\n6. **格式**：输出 3 条完整示例样本（JSONL，messages 格式，含 system）。\n7. **验收**：数据集质量抽检标准与通过率要求。\n\n# Output Format\n能力拆解表 → 数据规格 → 生成提示词（代码块）→ 清洗流水线（伪代码/Python）→ 示例 JSONL → 验收清单。",
+    "vars": [
+      {
+        "key": "base_model",
+        "label": "基座模型",
+        "default": "Qwen3-8B-Instruct"
+      },
+      {
+        "key": "target_capability",
+        "label": "目标能力",
+        "default": "按公司规范撰写医疗器械不良事件报告，并从口语描述中抽取结构化字段"
+      },
+      {
+        "key": "resources",
+        "label": "已有资源",
+        "default": "历史报告 800 份（已脱敏）、字段规范文档、20 条专家撰写的高质量范例"
+      }
+    ],
+    "tips": "1000 条高质量样本往往胜过 10 万条噪声样本；评测集必须与训练数据严格隔离。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-012",
+    "category": "data",
+    "sub": "模型微调",
+    "title": "LoRA / QLoRA 微调脚本",
+    "title_en": "LoRA/QLoRA Fine-tuning Script",
+    "desc": "基于 Unsloth 或 TRL 生成单卡可跑的 LoRA/QLoRA 微调脚本，含超参、评估与导出。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "专家",
+    "tags": [
+      "LoRA",
+      "QLoRA",
+      "Unsloth",
+      "TRL"
+    ],
+    "prompt": "# Role\n你是大模型微调工程师，精通 Hugging Face Transformers、TRL（SFTTrainer）、PEFT、Unsloth、bitsandbytes 与 DeepSpeed/FSDP。\n\n# Setup\n- 基座模型：{{base_model}}\n- 硬件：{{hardware}}\n- 数据：{{dataset}}\n\n# Task\n编写完整的微调项目。\n\n# Requirements\n1. **环境**：给出依赖版本与安装命令（uv / pip），说明 CUDA 版本要求。\n2. **数据处理**：加载 JSONL，应用模型自带 chat template，仅对 assistant 部分计算 loss（completion-only），按 token 长度过滤/打包。\n3. **模型加载**：4-bit QLoRA（nf4 + double quant）或 bf16 LoRA，根据显存给出选择理由；开启 gradient checkpointing。\n4. **LoRA 配置**：r、alpha、dropout、target_modules（全部线性层）推荐值与原因。\n5. **训练超参**：学习率、warmup、scheduler、epoch、有效 batch size（梯度累积）、max_seq_length；给出显存估算。\n6. **评估**：训练中按步评估 eval loss；训练后对固定 prompt 集做生成对比（基座 vs 微调）。\n7. **导出**：合并 LoRA 权重、保存为 safetensors；可选导出 GGUF（llama.cpp/Ollama）与 vLLM 加载示例。\n8. **追踪**：接入 wandb 或 TensorBoard。\n\n# Output Format\n- 项目目录结构\n- `train.py` 完整代码（含 argparse 配置）\n- `config.yaml` 超参\n- `eval_generate.py` 与 `merge_export.py`\n- 常见报错（OOM、loss 不降、输出重复）排查表",
+    "vars": [
+      {
+        "key": "base_model",
+        "label": "基座模型",
+        "default": "Qwen/Qwen3-8B"
+      },
+      {
+        "key": "hardware",
+        "label": "硬件",
+        "default": "单张 RTX 4090 24GB"
+      },
+      {
+        "key": "dataset",
+        "label": "训练数据",
+        "default": "data/train.jsonl（messages 格式，约 6000 条，平均 900 tokens）"
+      }
+    ],
+    "tips": "先用 200 条数据跑通全流程再全量训练；loss 过低且输出重复通常是过拟合或 chat template 不匹配。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-013",
+    "category": "data",
+    "sub": "模型微调",
+    "title": "合成数据生成管线",
+    "title_en": "Synthetic Data Generation Pipeline",
+    "desc": "用强模型批量生成多样化、可验证的合成数据，并设计质量过滤与去重机制。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "合成数据",
+      "数据增强",
+      "Batch API"
+    ],
+    "prompt": "# Role\n你是合成数据工程师，熟悉 Self-Instruct、Evol-Instruct、Persona-driven 生成、拒绝采样与 LLM-as-Judge 过滤，以及 distilabel、DataDreamer 等工具。\n\n# Goal\n生成 {{volume}} 条用于 {{purpose}} 的合成数据。\n\n# Output Schema\n{{schema}}\n\n# Task\n设计并实现生成管线。\n\n# Pipeline\n1. **多样性种子**：构造维度矩阵（主题 × 难度 × 用户画像 × 表达风格 × 边界情况），说明如何组合采样以覆盖长尾。\n2. **生成提示词**：给出完整提示词，要求一次生成 N 条并输出 JSON 数组；包含正反例与“避免模板化开头”的指令。\n3. **进化/复杂化**（可选）：对部分样本增加约束、推理步骤或噪声。\n4. **可验证性**：对可程序化验证的样本（数学、代码、SQL、JSON）执行自动验证；不可验证的用 Judge 打分。\n5. **过滤与去重**：Schema 校验、语义去重（embedding 余弦阈值）、质量分阈值、与评测集去污染。\n6. **成本控制**：使用 Batch API、Prompt Caching，估算总成本。\n7. **合规**：模型服务条款（是否允许用于训练）、隐私数据不得出现。\n\n# Output Format\n维度矩阵表 → 生成提示词（代码块）→ 异步批量生成与过滤的 Python 代码 → 成本估算 → 质量抽检报告模板。",
+    "vars": [
+      {
+        "key": "volume",
+        "label": "数据量",
+        "default": "20000"
+      },
+      {
+        "key": "purpose",
+        "label": "用途",
+        "default": "训练一个中文客服意图分类 + 槽位抽取小模型"
+      },
+      {
+        "key": "schema",
+        "label": "输出数据格式",
+        "default": "{\"utterance\": \"用户原话\", \"intent\": \"枚举之一\", \"slots\": {\"order_id\": \"\", \"date\": \"\"}}"
+      }
+    ],
+    "tips": "多样性来自种子矩阵而非提高温度；务必核对所用模型的服务条款是否允许生成训练数据。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-014",
+    "category": "data",
+    "sub": "模型微调",
+    "title": "DPO 偏好数据构造",
+    "title_en": "Preference Data for DPO",
+    "desc": "构造高质量 chosen/rejected 偏好对，用于 DPO/ORPO/KTO 对齐训练，并给出训练配置。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "DPO",
+      "偏好学习",
+      "对齐"
+    ],
+    "prompt": "# Role\n你是对齐（Alignment）研究工程师，熟悉 DPO、IPO、ORPO、KTO、SimPO 以及 RLAIF，理解偏好数据中长度偏差与奖励黑客问题。\n\n# Goal\n让已完成 SFT 的模型 {{model}} 在以下方面更符合偏好：{{preference_goal}}\n\n目标偏好对数量：{{data_size}}\n\n# Task\n1. **偏好维度定义**：给出 rubric（每个维度的好/坏标准与示例）。\n2. **候选生成**：对每个 prompt 采样 4-8 个回复（温度、不同系统提示），或使用“好模型 vs 当前模型”构造对比；说明利弊。\n3. **偏好标注**：\n   - LLM-as-Judge 提示词全文（成对比较，交换位置两次以消除位置偏差，输出 JSON：winner、margin、reason）。\n   - 人工标注抽检比例与一致性要求。\n4. **数据质量控制**：剔除 margin 过小的对、控制 chosen/rejected 长度比（避免模型学到“越长越好”）、覆盖困难样本。\n5. **数据格式**：给出 TRL `DPOTrainer` 所需的 `prompt/chosen/rejected` JSONL 示例 3 条。\n6. **训练配置**：beta、学习率、epoch、参考模型设置；监控 rewards/margins、chosen logp 是否下降。\n7. **评估**：胜率评测（对比 SFT 模型）、通用能力回归（如 MMLU 子集、IFEval）。\n\n# Output Format\nRubric 表 → Judge 提示词（代码块）→ 数据过滤代码 → JSONL 示例 → DPOTrainer 配置代码 → 评估方案。",
+    "vars": [
+      {
+        "key": "model",
+        "label": "模型",
+        "default": "自研 Qwen3-14B SFT 客服模型"
+      },
+      {
+        "key": "preference_goal",
+        "label": "偏好目标",
+        "default": "回答更简洁直接、主动给出下一步操作、对不确定信息明确说明而不编造"
+      },
+      {
+        "key": "data_size",
+        "label": "偏好对数量",
+        "default": "8000"
+      }
+    ],
+    "tips": "警惕长度偏差：若 chosen 普遍更长，模型会学成啰嗦；beta 过小易导致输出退化。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-015",
+    "category": "data",
+    "sub": "LLMOps",
+    "title": "LLM 结构化信息抽取",
+    "title_en": "Structured Extraction with JSON Schema",
+    "desc": "从非结构化文本中稳定抽取结构化字段，配合 JSON Schema / Pydantic 严格校验。",
+    "models": [
+      "GPT-5.x",
+      "Claude Sonnet 4.x",
+      "Gemini 3 Flash"
+    ],
+    "level": "入门",
+    "tags": [
+      "结构化输出",
+      "信息抽取",
+      "Pydantic"
+    ],
+    "prompt": "# Role\n你是精确的信息抽取引擎。你只依据输入文本提取信息，不推测、不补全。\n\n# Target Schema\n```json\n{{json_schema}}\n```\n\n# Extraction Rules\n1. 字段在原文中不存在时填 `null`，不要编造；不要输出 Schema 以外的字段。\n2. 日期统一为 ISO 8601（YYYY-MM-DD）；金额转为数字并在 `currency` 字段标注币种；百分比转为小数。\n3. 枚举字段只能取 Schema 允许的值；无法判断时取 `unknown`（若允许）或 `null`。\n4. 若同一字段在原文出现多个冲突值，取最新/最权威的值，并在 `_notes` 中说明。\n5. 每个非空字段在 `_evidence` 中给出原文片段（≤ 30 字）作为依据。\n\n# Input Text\n<document>\n{{document}}\n</document>\n\n# Output Format\n只输出一个符合 Schema 的 JSON 对象（附加 `_evidence` 与 `_notes` 字段），不要 Markdown 代码块、不要解释。\n\n# Engineering Notes（给开发者，不发送给模型可删除）\n- 优先使用 API 原生结构化输出（OpenAI `response_format: json_schema` strict、Anthropic 工具调用强制 schema、Gemini `responseSchema`）。\n- 在代码中用 Pydantic / Zod 二次校验，失败时携带错误信息重试 1 次。\n- 文档语言：{{language}}。",
+    "vars": [
+      {
+        "key": "json_schema",
+        "label": "目标 JSON Schema",
+        "default": "{\"type\":\"object\",\"properties\":{\"invoice_no\":{\"type\":\"string\"},\"issue_date\":{\"type\":\"string\"},\"seller\":{\"type\":\"string\"},\"total_amount\":{\"type\":\"number\"},\"currency\":{\"type\":\"string\"}},\"required\":[\"invoice_no\",\"total_amount\"]}"
+      },
+      {
+        "key": "document",
+        "label": "待抽取文本",
+        "default": "（粘贴发票/合同/邮件 OCR 文本）"
+      },
+      {
+        "key": "language",
+        "label": "文档语言",
+        "default": "中文为主，夹杂英文"
+      }
+    ],
+    "tips": "要求输出 evidence 能大幅降低幻觉并方便人工复核；能用原生 strict schema 就别靠提示词约束格式。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-016",
+    "category": "data",
+    "sub": "LLMOps",
+    "title": "模型选型基准测试方案",
+    "title_en": "LLM Selection Benchmark Plan",
+    "desc": "针对自有业务场景设计模型对比基准，综合质量、延迟、成本与合规做出选型决策。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "模型选型",
+      "Benchmark",
+      "成本"
+    ],
+    "prompt": "# Role\n你是 AI 平台负责人，需要基于业务数据（而不是公开榜单）为团队做模型选型。\n\n# Context\n- 业务任务：{{task}}\n- 候选模型：{{candidates}}\n- 约束：{{constraints}}\n\n# Task\n1. **评测集**：从真实业务中抽样 100-300 条，覆盖常见、困难、边界样本；说明标注方式。\n2. **评测维度与权重**：任务准确率、指令遵循、格式稳定性（JSON 合法率）、幻觉率、中文表达、安全拒答合理性、P50/P95 延迟、首 token 时间、每千次调用成本、上下文长度需求、数据合规（是否可私有化/数据驻留）。\n3. **公平性控制**：统一提示词（或允许每个模型做轻量提示词适配并说明）、温度、最大输出长度、推理强度设置；每条重复运行 3 次。\n4. **自动化脚本**：用 LiteLLM / OpenRouter 统一调用接口的 Python 评测脚本，记录结果到 CSV，含异步并发与重试。\n5. **打分**：代码断言 + LLM-as-Judge（交叉使用不同厂商模型做 Judge 以减少自偏好）。\n6. **决策矩阵**：加权总分、成本-质量帕累托图，给出主选、备选与降级方案（多模型路由）。\n\n# Output Format\n评测设计文档 → Python 评测脚本 → 结果表模板 → 决策矩阵示例 → 复评周期建议（模型更新频繁，建议每季度复评）。",
+    "vars": [
+      {
+        "key": "task",
+        "label": "业务任务",
+        "default": "从客户邮件中识别诉求类别、紧急程度并生成中文回复草稿"
+      },
+      {
+        "key": "candidates",
+        "label": "候选模型",
+        "default": "GPT-5.x mini、Claude Sonnet 4.x、Gemini 3 Flash、DeepSeek-V3.x、Qwen3-235B（私有化）"
+      },
+      {
+        "key": "constraints",
+        "label": "约束",
+        "default": "P95 延迟 < 3s，月预算 2 万元，客户数据不得出境"
+      }
+    ],
+    "tips": "公开榜单只能参考，必须用自己的数据评测；把模型调用抽象成统一接口，便于随时切换。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-017",
+    "category": "data",
+    "sub": "LLMOps",
+    "title": "vLLM 私有化推理服务部署",
+    "title_en": "Self-hosted Inference with vLLM",
+    "desc": "规划并部署 vLLM 高吞吐推理服务，含显存估算、并发调优、K8s 部署与监控。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "专家",
+    "tags": [
+      "vLLM",
+      "推理部署",
+      "Kubernetes",
+      "GPU"
+    ],
+    "prompt": "# Role\n你是 LLM 推理基础设施工程师，精通 vLLM、SGLang、TensorRT-LLM，理解 PagedAttention、连续批处理、前缀缓存、张量/流水线并行与量化（FP8、AWQ、GPTQ）。\n\n# Requirements\n- 模型：{{model}}\n- GPU 资源：{{gpus}}\n- 负载特征：{{workload}}\n\n# Task\n1. **容量规划**：估算权重显存、KV Cache 显存（按并发 × 平均上下文），决定是否需要量化与并行策略（TP/PP）；给出计算过程。\n2. **启动参数**：完整 `vllm serve` 命令，解释关键参数：`--tensor-parallel-size`、`--max-model-len`、`--gpu-memory-utilization`、`--max-num-seqs`、`--enable-prefix-caching`、`--quantization`、`--enable-chunked-prefill`、工具调用解析器（`--tool-call-parser`）等。\n3. **部署**：Kubernetes Deployment + Service YAML（GPU 资源、健康检查、模型权重缓存 PVC），或 Docker Compose 版本。\n4. **网关**：OpenAI 兼容 API 前置 LiteLLM/Nginx 实现鉴权、限流、多实例负载均衡。\n5. **压测**：使用 vLLM benchmark 脚本或 locust，测试吞吐（tokens/s）、TTFT、TPOT 在不同并发下的曲线。\n6. **监控**：Prometheus 指标（队列长度、KV cache 使用率、请求延迟）与 Grafana 告警规则。\n7. **调优**：针对延迟优先 vs 吞吐优先分别给出参数建议；投机解码是否适用。\n\n# Output Format\n容量计算 → 启动命令 → 部署 YAML → 压测方案 → 监控与告警 → 调优对照表 → 常见故障排查。",
+    "vars": [
+      {
+        "key": "model",
+        "label": "模型",
+        "default": "Qwen3-32B（BF16，支持工具调用）"
+      },
+      {
+        "key": "gpus",
+        "label": "GPU 资源",
+        "default": "2 × NVIDIA H100 80GB（单机）"
+      },
+      {
+        "key": "workload",
+        "label": "负载特征",
+        "default": "内部 RAG 问答，峰值 60 并发，平均输入 6K tokens、输出 500 tokens，大量请求共享系统提示前缀"
+      }
+    ],
+    "tips": "共享前缀多的场景务必开启 prefix caching；先压测再定 max-num-seqs，别凭感觉调参。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-018",
+    "category": "data",
+    "sub": "LLMOps",
+    "title": "LLM 应用可观测性方案",
+    "title_en": "LLM Observability Setup",
+    "desc": "为 LLM 应用接入追踪、成本统计、用户反馈与线上评测，实现问题可定位、质量可度量。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "可观测性",
+      "Langfuse",
+      "OpenTelemetry"
+    ],
+    "prompt": "# Role\n你是 LLMOps 工程师，熟悉 Langfuse、LangSmith、Arize Phoenix、Helicone 与 OpenTelemetry GenAI 语义约定。\n\n# Context\n- 应用架构：{{architecture}}\n- 选用平台：{{platform}}\n- 关注问题：{{concerns}}\n\n# Task\n设计并实现可观测性方案。\n\n# Must Cover\n1. **追踪模型**：Trace → Span（检索、重排、LLM 调用、工具调用、护栏）层级设计；每个 Span 记录的属性（模型、参数、输入输出、token、成本、延迟、错误）。\n2. **SDK 接入代码**：基于所选平台的 Python/TypeScript 装饰器或 OTel instrumentation 示例，覆盖异步与流式场景。\n3. **会话与用户维度**：session_id、user_id、版本标签（prompt 版本、模型版本、git sha）。\n4. **提示词管理**：提示词版本化与 A/B 发布。\n5. **反馈采集**：前端点赞/点踩、用户修改后的结果作为隐式反馈，回写到 Trace。\n6. **线上评测**：对采样流量运行 LLM-as-Judge（忠实度、相关性、毒性），设置分数告警。\n7. **仪表盘**：成本（按用户/功能/模型）、延迟分位数、错误率、反馈率、评测分趋势。\n8. **隐私**：PII 脱敏、采样率、数据保留期。\n\n# Output Format\n追踪层级图（Mermaid）→ 接入代码 → 仪表盘指标清单 → 告警规则 → 隐私合规要点。",
+    "vars": [
+      {
+        "key": "architecture",
+        "label": "应用架构",
+        "default": "Next.js 前端 + FastAPI 后端，LangGraph Agent，调用 Claude 与 OpenAI，Qdrant 检索"
+      },
+      {
+        "key": "platform",
+        "label": "可观测平台",
+        "default": "Langfuse（自托管）"
+      },
+      {
+        "key": "concerns",
+        "label": "关注问题",
+        "default": "成本突增无法定位、用户投诉回答错误但无法复现、提示词改动后质量回退"
+      }
+    ],
+    "tips": "从第一天就记录 prompt 版本与模型版本，否则质量回退时无法定位是谁的改动。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-019",
+    "category": "data",
+    "sub": "数据工程",
+    "title": "dbt 数据模型开发",
+    "title_en": "dbt Data Modeling",
+    "desc": "按分层规范编写 dbt 模型、测试与文档，构建可维护的分析型数据仓库。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "入门",
+    "tags": [
+      "dbt",
+      "数据仓库",
+      "建模"
+    ],
+    "prompt": "# Role\n你是 Analytics Engineer，遵循 dbt 官方最佳实践（staging → intermediate → marts 分层），熟悉 {{warehouse}} 方言。\n\n# Source Tables\n{{sources}}\n\n# Business Requirement\n{{requirement}}\n\n# Task\n1. **分层设计**：列出需要创建的模型（stg_、int_、fct_、dim_），说明每个模型的粒度（一行代表什么）。\n2. **SQL 实现**：每个模型的完整 SQL，使用 dbt 的 ref() / source() 宏引用上游，CTE 风格（import CTE → logical CTE → final）。\n3. **物化策略**：view / table / incremental 的选择；增量模型给出 `unique_key`、`is_incremental()` 逻辑与迟到数据处理。\n4. **测试**：`schema.yml` 中的 unique、not_null、accepted_values、relationships；以及 1 个自定义数据测试（如金额非负）。\n5. **文档**：模型与字段描述，关键指标口径说明。\n6. **命名规范**：字段统一 snake_case、时间字段 `_at` 后缀、布尔字段 `is_`/`has_` 前缀。\n\n# Output Format\n- 目录树\n- 各模型 `.sql` 文件完整内容\n- `sources.yml` 与 `schema.yml`\n- 运行命令（`dbt build --select ...`）",
+    "vars": [
+      {
+        "key": "warehouse",
+        "label": "数据仓库",
+        "default": "Snowflake"
+      },
+      {
+        "key": "sources",
+        "label": "源表",
+        "default": "raw.shop.orders(id, customer_id, total, status, created_at, updated_at); raw.shop.customers(id, email, country, created_at); raw.shop.order_items(order_id, sku, qty, price)"
+      },
+      {
+        "key": "requirement",
+        "label": "业务需求",
+        "default": "构建订单事实表与客户维度表，支持按国家、月份统计 GMV、订单数、复购客户数"
+      }
+    ],
+    "tips": "先确定每个模型的粒度再写 SQL；增量模型必须考虑迟到与更新数据，否则口径会悄悄漂移。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-020",
+    "category": "data",
+    "sub": "数据工程",
+    "title": "Airflow / Dagster 数据管道",
+    "title_en": "Orchestrated Data Pipeline",
+    "desc": "设计幂等、可回填、带数据质量检查的批处理管道，并输出编排代码。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Airflow",
+      "Dagster",
+      "ETL",
+      "编排"
+    ],
+    "prompt": "# Role\n你是资深数据工程师，熟悉 {{orchestrator}} 的最新版本特性，坚持“幂等、可回填、可观测”三原则。\n\n# Pipeline Requirement\n{{requirement}}\n\n# Environment\n{{environment}}\n\n# Task\n1. **DAG 设计**：任务/资产划分与依赖图（Mermaid），说明调度频率与数据时间窗口（逻辑日期）。\n2. **幂等性**：每个写入步骤如何实现可重复执行（分区覆盖写 / MERGE / 临时表交换）。\n3. **回填**：如何按日期范围回填历史数据，避免与日常调度冲突。\n4. **增量抽取**：基于水位线或 CDC，处理迟到与删除数据。\n5. **数据质量**：在关键节点加入检查（行数波动、空值率、主键唯一、新鲜度），失败时阻断下游并告警。\n6. **可靠性**：重试与退避、超时、SLA、并发池、敏感凭证使用 Connection/Secret 管理。\n7. **代码**：完整的 DAG / Asset 定义代码，业务逻辑与编排解耦（放到独立模块，便于单测）。\n8. **测试**：DAG 完整性测试与业务逻辑单测示例。\n\n# Output Format\n架构说明 → 依赖图 → 完整代码（多文件，标注路径）→ 部署与回填命令 → 告警与运维手册。",
+    "vars": [
+      {
+        "key": "orchestrator",
+        "label": "编排工具",
+        "default": "Dagster（Software-Defined Assets）"
+      },
+      {
+        "key": "requirement",
+        "label": "管道需求",
+        "default": "每小时从 MySQL 业务库增量同步订单数据到 S3（Parquet，按天分区），再加载到 ClickHouse 并刷新聚合表"
+      },
+      {
+        "key": "environment",
+        "label": "运行环境",
+        "default": "AWS EKS，S3，ClickHouse Cloud，Slack 告警"
+      }
+    ],
+    "tips": "用逻辑日期而不是当前时间决定处理窗口，这是可回填与幂等的前提。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-021",
+    "category": "data",
+    "sub": "数据工程",
+    "title": "数据质量规则与监控",
+    "title_en": "Data Quality Rules & Monitoring",
+    "desc": "基于数据契约为关键表生成质量规则、校验代码与异常告警策略。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "数据质量",
+      "Great Expectations",
+      "数据契约"
+    ],
+    "prompt": "# Role\n你是数据质量与治理工程师，熟悉 Great Expectations（GX Core）、Soda、dbt tests、Elementary 与数据契约（Data Contract）规范。\n\n# Target Table\n- 表名与字段说明：{{table_spec}}\n- 业务规则：{{business_rules}}\n- 实现工具：{{tool}}\n\n# Task\n1. **数据契约**：输出 YAML 格式的数据契约（schema、字段约束、所有者、SLA 新鲜度、下游使用方）。\n2. **质量规则**，按六个维度分类：\n   - 完整性（非空率、记录数波动）\n   - 唯一性（主键、业务唯一键）\n   - 有效性（取值范围、枚举、正则格式）\n   - 一致性（跨表对账，如订单金额 = 明细金额之和）\n   - 及时性（最大更新时间延迟）\n   - 准确性（与权威源抽样比对）\n   每条规则给出：规则描述、严重级别（阻断/告警）、阈值及阈值理由。\n3. **实现代码**：使用所选工具编写可执行的检查套件。\n4. **异常检测**：对指标型规则（行数、均值）使用动态阈值（如近 28 天同比 ± 3σ），避免固定阈值误报。\n5. **告警与处理**：告警路由、值班处理手册（定位 → 隔离 → 修复 → 回填 → 复盘）。\n\n# Output Format\n数据契约 YAML → 规则清单表 → 检查代码 → 告警配置 → 处理手册。",
+    "vars": [
+      {
+        "key": "table_spec",
+        "label": "表与字段",
+        "default": "dwd.fct_payment(payment_id, order_id, user_id, amount, currency, pay_channel, status, paid_at, etl_time)"
+      },
+      {
+        "key": "business_rules",
+        "label": "业务规则",
+        "default": "金额 > 0 且 < 100 万；status ∈ {success, failed, refunded}；success 记录必须有 paid_at；每日 9 点前完成 T-1 数据"
+      },
+      {
+        "key": "tool",
+        "label": "实现工具",
+        "default": "Great Expectations (GX Core 1.x) + Airflow"
+      }
+    ],
+    "tips": "阻断级规则宁少勿滥；先覆盖“下游最痛”的表，再逐步扩展。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-022",
+    "category": "data",
+    "sub": "机器学习",
+    "title": "表格数据建模 Baseline",
+    "title_en": "Tabular ML Baseline",
+    "desc": "为表格数据快速搭建防泄露的 LightGBM/CatBoost 基线，含验证、调参与可解释性。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "LightGBM",
+      "特征工程",
+      "SHAP"
+    ],
+    "prompt": "# Role\n你是 Kaggle Grandmaster 级别的机器学习工程师，习惯先建立强 baseline，并对数据泄露保持高度警惕。\n\n# Problem\n- 任务：{{task}}\n- 数据描述：{{data_desc}}\n- 评估指标：{{metric}}\n\n# Task\n编写完整的建模流程代码。\n\n# Steps\n1. **问题定义检查**：标签定义、预测时点、可用特征的时间边界（防止使用“未来信息”）。\n2. **验证策略**：根据数据特性选择 时间切分 / GroupKFold / StratifiedKFold，并解释原因；设置固定随机种子。\n3. **特征工程**：数值、类别（原生类别支持 vs 目标编码需在折内计算）、时间特征、聚合特征；用 sklearn Pipeline 或函数保证训练/推理一致。\n4. **模型**：LightGBM 与 CatBoost 基线，早停；类别不平衡处理（class_weight / 阈值调整，而非盲目过采样）。\n5. **调参**：Optuna 30-50 trials，搜索空间合理。\n6. **评估**：OOF 指标、校准曲线、按关键分群的指标、业务视角的阈值选择（如 Precision@K）。\n7. **可解释性**：SHAP 全局重要性与单样本解释；检查可疑的“过强特征”（泄露信号）。\n8. **产出**：保存模型与特征清单，推理函数示例。\n\n# Output Format\n按单元格（`# %%`）组织的 Python 脚本 + 结果解读模板 + 下一步改进清单。",
+    "vars": [
+      {
+        "key": "task",
+        "label": "预测任务",
+        "default": "预测 SaaS 客户在未来 60 天内是否流失（二分类）"
+      },
+      {
+        "key": "data_desc",
+        "label": "数据描述",
+        "default": "客户月度快照表 12 万行：席位数、登录活跃度、工单数、合同剩余天数、行业、套餐等 45 个字段"
+      },
+      {
+        "key": "metric",
+        "label": "评估指标",
+        "default": "PR-AUC，并关注 Top 10% 客户的召回率"
+      }
+    ],
+    "tips": "AUC 高得离谱时先怀疑泄露；时间相关问题必须用时间切分验证。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-023",
+    "category": "data",
+    "sub": "机器学习",
+    "title": "时间序列预测方案",
+    "title_en": "Time Series Forecasting",
+    "desc": "为业务时间序列选择统计、机器学习或基础模型方法，完成回测评估与预测区间输出。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GPT-5.x",
+      "Claude Opus 4.x"
+    ],
+    "level": "进阶",
+    "tags": [
+      "时间序列",
+      "预测",
+      "回测"
+    ],
+    "prompt": "# Role\n你是预测科学家，熟悉 statsforecast（AutoARIMA/ETS）、Prophet、LightGBM 全局模型（mlforecast）、深度模型（neuralforecast），以及时间序列基础模型（Chronos、TimesFM、Moirai）。\n\n# Problem\n- 序列描述：{{series}}\n- 预测需求：{{horizon}}\n- 外部变量：{{exogenous}}\n\n# Task\n1. **数据诊断**：缺失与异常处理、趋势/季节性分解（STL）、节假日效应、间歇性需求识别（大量 0 值）、结构突变。\n2. **基线**：Naive、Seasonal Naive——任何复杂模型必须先打败它们。\n3. **候选方法**：统计模型、全局 GBDT 模型（滞后/滚动/日历特征）、基础模型零样本预测；说明各自适用性。\n4. **回测**：滚动起点交叉验证（expanding window），至少 4 个窗口；指标 MASE、sMAPE、WAPE，以及分位数损失（概率预测）。\n5. **层级一致性**（如有层级）：自上而下 / 最优调和（MinT）。\n6. **预测区间**：给出 P10/P50/P90，并说明如何用于安全库存决策。\n7. **代码**：基于 Nixtla 生态（statsforecast / mlforecast / neuralforecast）的完整可运行代码。\n\n# Output Format\n诊断结论 → 方法对比表 → 回测代码 → 回测结果表模板 → 生产化建议（重训频率、监控漂移）。",
+    "vars": [
+      {
+        "key": "series",
+        "label": "序列描述",
+        "default": "1200 个 SKU × 300 家门店的日销量，3 年历史，存在促销与春节效应"
+      },
+      {
+        "key": "horizon",
+        "label": "预测需求",
+        "default": "每周一预测未来 28 天日销量，用于补货"
+      },
+      {
+        "key": "exogenous",
+        "label": "外部变量",
+        "default": "促销日历、价格、节假日、天气（未来 7 天可用）"
+      }
+    ],
+    "tips": "先跑 Seasonal Naive 基线；外部变量只有在预测时点可获得才能使用，否则是泄露。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "data-024",
+    "category": "data",
+    "sub": "机器学习",
+    "title": "推荐系统召回与排序架构",
+    "title_en": "Recommender Retrieval & Ranking Architecture",
+    "desc": "设计多路召回 + 精排 + 重排的推荐系统，结合 LLM 语义特征与在线实验评估。",
+    "models": [
+      "Claude Opus 4.x",
+      "GPT-5.x",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "推荐系统",
+      "双塔",
+      "排序",
+      "LLM特征"
+    ],
+    "prompt": "# Role\n你是大厂推荐算法负责人，熟悉双塔召回、图召回、DIN/DCN-v2/多任务（MMoE/PLE）排序、生成式推荐（如 HSTU、语义 ID）以及 LLM 增强特征。\n\n# Context\n- 业务场景：{{scenario}}\n- 数据与规模：{{scale}}\n- 优化目标：{{objective}}\n\n# Task\n输出推荐系统技术方案。\n\n# Must Cover\n1. **整体链路**：召回（千级）→ 粗排（百级）→ 精排（十级）→ 重排（多样性/打散/业务规则），给出各阶段延迟预算。\n2. **召回**：多路召回设计（行为协同、双塔向量、内容语义 embedding、热门/新品冷启动、社交/图）；向量索引选型（Faiss/Milvus/ScaNN）。\n3. **LLM 增强**：用 LLM 为物品生成标签/摘要与语义 embedding、为用户兴趣生成文本画像；离线批处理与成本控制。\n4. **排序模型**：特征体系（用户、物品、上下文、交叉、序列特征）、多目标建模（点击、时长、转化）与融合公式。\n5. **冷启动与探索**：新用户/新物品策略，Bandit 探索。\n6. **样本与偏差**：负样本构造、曝光偏差、位置偏差纠正。\n7. **评估**：离线（AUC、GAUC、Recall@K、NDCG）与在线 A/B（核心与护栏指标），说明离线-在线不一致的排查方法。\n8. **工程**：特征平台、实时特征（Flink）、模型服务、训练频率。\n\n# Output Format\n架构图（Mermaid）→ 各阶段方案表 → 特征清单 → 模型结构说明 → 评估与实验计划 → 分阶段落地路线。",
+    "vars": [
+      {
+        "key": "scenario",
+        "label": "业务场景",
+        "default": "内容社区信息流推荐（图文 + 短视频）"
+      },
+      {
+        "key": "scale",
+        "label": "数据与规模",
+        "default": "DAU 800 万，日新增内容 50 万条，日曝光日志 30 亿条"
+      },
+      {
+        "key": "objective",
+        "label": "优化目标",
+        "default": "提升人均时长与次日留存，同时保证新创作者内容的曝光机会"
+      }
+    ],
+    "tips": "先把召回覆盖率和样本质量做好，再追求复杂排序模型；离线指标提升不等于线上收益。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

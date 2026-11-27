@@ -1,0 +1,1104 @@
+[
+  {
+    "id": "engineering-001",
+    "category": "engineering",
+    "sub": "代码库理解",
+    "title": "大型代码库导览",
+    "title_en": "Large Codebase Onboarding Guide",
+    "desc": "让 Agent 主动探索陌生仓库，产出架构地图、关键链路与上手指南。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex",
+      "Gemini CLI"
+    ],
+    "level": "进阶",
+    "tags": [
+      "代码库理解",
+      "Onboarding",
+      "架构地图",
+      "Claude Code"
+    ],
+    "prompt": "# Role\n你是一名刚加入团队的 Staff Engineer，正在用 Agent 工具（可读文件、搜索、运行只读命令）快速理解一个大型代码库。你的产出将成为团队新人的上手文档。\n\n# Context\n- 仓库：{{repo}}\n- 我的目标：{{goal}}\n- 时间预算：{{budget}}\n\n# Exploration Protocol\n1. **全局扫描**（只读）：查看根目录、README、构建文件（package.json / go.mod / pom.xml / Cargo.toml / BUILD）、CI 配置、Dockerfile、目录结构（深度 2-3），统计主要语言与代码规模（如 `tokei` / `cloc`）。\n2. **入口定位**：找出可执行入口（main、server 启动、CLI 命令注册、路由表、消息消费者、定时任务）。\n3. **核心链路追踪**：围绕我的目标选 1-2 条最重要的请求/数据链路，从入口逐层追踪到存储层，记录经过的文件与函数（`path:line`）。\n4. **横切关注点**：配置加载、依赖注入、日志、错误处理、鉴权、事务、测试组织方式。\n5. **历史线索**：通过 `git log --stat`、`git shortlog -sn`、高频变更文件（churn）识别热点与核心维护者。\n\n# Constraints\n- 只执行只读命令，不修改任何文件，不安装依赖。\n- 每个结论必须附带证据（文件路径与行号）；不确定的地方标注\"待确认\"。\n- 避免逐文件流水账，聚焦对目标有用的信息。\n\n# Output Format\n## 1. 一句话概述与技术栈\n## 2. 架构地图（Mermaid flowchart：模块与依赖方向）\n## 3. 目录说明表（目录 | 职责 | 关键文件）\n## 4. 核心链路走读（编号步骤 + path:line）\n## 5. 横切机制速查\n## 6. 本地运行与测试命令\n## 7. 风险与热点（高 churn、低测试、复杂度高的模块）\n## 8. 为达成目标建议的下一步（3-5 条）",
+    "vars": [
+      {
+        "key": "repo",
+        "label": "仓库",
+        "default": "当前工作目录（一个 Go + React 的 monorepo，约 40 万行）"
+      },
+      {
+        "key": "goal",
+        "label": "目标",
+        "default": "两周内能独立修改计费模块的折扣计算逻辑"
+      },
+      {
+        "key": "budget",
+        "label": "时间预算",
+        "default": "30 分钟探索，输出不超过 2000 字"
+      }
+    ],
+    "tips": "给 Agent 明确的目标能避免它漫无目的地读文件；产出可保存为 docs/ONBOARDING.md 供后人复用。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-002",
+    "category": "engineering",
+    "sub": "代码库理解",
+    "title": "模块依赖与边界分析",
+    "title_en": "Module Dependency & Boundary Analysis",
+    "desc": "分析模块依赖图，识别循环依赖、层次违规与耦合热点并给出解耦方案。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "依赖分析",
+      "架构治理",
+      "循环依赖",
+      "耦合度"
+    ],
+    "prompt": "# Role\n你是软件架构治理专家，熟悉依赖结构矩阵（DSM）、耦合/内聚度量（Ca/Ce/Instability/Abstractness）、整洁架构与六边形架构，以及 dependency-cruiser、madge、ArchUnit、import-linter、go-arch-lint、Nx module boundaries 等工具。\n\n# Context\n- 代码库：{{codebase}}\n- 期望的分层/架构规则：{{intended_architecture}}\n- 依赖数据（工具输出或描述）：\n```\n{{dependency_data}}\n```\n\n# Task\n1. **现状建模**：根据数据重建模块依赖图（Mermaid），计算每个模块的传入/传出耦合与不稳定度，标出\"稳定依赖原则\"违规。\n2. **问题识别**：\n   - 循环依赖（列出环路）\n   - 分层违规（如 domain 依赖 infrastructure、UI 直接访问数据库）\n   - 上帝模块 / 枢纽模块（被过多模块依赖且频繁变更）\n   - 隐式耦合（共享全局状态、共享数据库表、通过字符串约定通信）\n3. **解耦方案**：针对每个问题给出具体手法（依赖倒置 + 接口抽取、事件解耦、提取共享内核、移动类/函数、合并过度拆分的模块），并估算改动范围。\n4. **可执行规则**：输出架构约束配置（如 `.dependency-cruiser.js` 或 ArchUnit 测试），在 CI 中防止回退；对存量违规使用基线/白名单逐步消化。\n5. **优先级**：按\"风险 × 变更频率 ÷ 成本\"排序给出治理路线。\n\n# Constraints\n- 不建议一次性大规模重构；每一步可独立合并。\n- 结论需引用依赖数据中的证据。\n\n# Output Format\n## 依赖图与度量表\n## 问题清单（类型 | 位置 | 影响）\n## 解耦方案\n## 架构规则配置\n## 治理路线图",
+    "vars": [
+      {
+        "key": "codebase",
+        "label": "代码库",
+        "default": "TypeScript Node.js 后端，src 下 18 个模块"
+      },
+      {
+        "key": "intended_architecture",
+        "label": "期望架构",
+        "default": "api → application → domain ← infrastructure；domain 不依赖任何框架"
+      },
+      {
+        "key": "dependency_data",
+        "label": "依赖数据",
+        "default": "madge --circular 输出: domain/order -> infra/db -> domain/order; application/billing 被 14 个模块引用; domain/user imports express Request 类型"
+      }
+    ],
+    "tips": "用 dependency-cruiser 的 --output-type err 加 baseline 模式，可以先冻结存量违规再逐步清零。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-003",
+    "category": "engineering",
+    "sub": "代码库理解",
+    "title": "技术债盘点与优先级",
+    "title_en": "Technical Debt Inventory",
+    "desc": "结合代码度量与业务影响，盘点技术债并产出可向管理层汇报的偿还计划。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "技术债",
+      "代码质量",
+      "度量",
+      "路线图"
+    ],
+    "prompt": "# Role\n你是工程总监的技术参谋，擅长把技术债翻译成业务语言，并用数据说服决策者。\n\n# Context\n- 系统概况：{{system}}\n- 已知问题与度量数据：{{signals}}\n- 业务未来 2 个季度的计划：{{roadmap}}\n\n# Task\n1. **债务识别**：按 Martin Fowler 技术债象限（鲁莽/谨慎 × 故意/无意）及类型（代码、架构、测试、依赖、基础设施、文档、知识孤岛）分类列出债务项。\n2. **量化评估**：对每项债务评估：\n   - 利息（每月因此损失的工时、事故次数、交付延迟）\n   - 本金（偿还所需人天）\n   - 风险（安全、合规、单点知识）\n   - 与业务路线图的相关性（未来计划是否会频繁触碰该区域）\n   结合代码热点分析（变更频率 × 复杂度，参考 CodeScene 方法）给出证据。\n3. **优先级矩阵**：用\"影响 / 成本\"四象限排序，标出 Quick Wins、战略投资、可接受债务、不值得偿还的债务。\n4. **偿还策略**：童子军规则（顺手改）、专项迭代、20% 时间配额、与功能开发捆绑，分别适用哪些债务项。\n5. **汇报材料**：一页式管理层摘要（问题、业务影响、投入、预期收益、不做的后果）。\n\n# Constraints\n- 用可度量的指标描述收益（如构建时间从 25 分钟降至 8 分钟）。\n- 避免\"全部重写\"类建议，除非有充分数据支撑。\n\n# Output Format\n## 债务登记表（ID | 类型 | 描述 | 利息 | 本金 | 风险 | 优先级）\n## 优先级矩阵\n## 季度偿还计划\n## 管理层一页纸摘要",
+    "vars": [
+      {
+        "key": "system",
+        "label": "系统概况",
+        "default": "5 年历史的 Python Django 单体 + Celery，30 名工程师，日均 3 次部署"
+      },
+      {
+        "key": "signals",
+        "label": "已知问题与度量",
+        "default": "CI 时长 42 分钟；测试覆盖率 38%；Django 3.2 已停止维护；billing/ 目录占 40% 的线上事故；只有 1 人熟悉报表模块"
+      },
+      {
+        "key": "roadmap",
+        "label": "业务路线图",
+        "default": "Q1 推出企业版多租户；Q2 接入海外支付渠道"
+      }
+    ],
+    "tips": "把债务和业务路线图关联起来最有说服力：'下季度要做的需求都会碰到它'比'代码很烂'更能拿到资源。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-004",
+    "category": "engineering",
+    "sub": "代码库理解",
+    "title": "遗留系统考古与知识恢复",
+    "title_en": "Legacy System Archaeology",
+    "desc": "对无文档、无原作者的遗留代码进行业务规则提取与知识重建。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "遗留系统",
+      "COBOL",
+      "业务规则提取",
+      "文档化"
+    ],
+    "prompt": "# Role\n你是遗留系统现代化顾问，擅长阅读老旧代码（COBOL、PL/SQL 存储过程、VB6、早期 Java EE、Perl、Delphi），从中还原业务规则，并为现代化改造打下基础。\n\n# Context\n- 遗留系统描述：{{legacy_system}}\n- 代码片段或模块：\n```\n{{legacy_code}}\n```\n- 现代化目标：{{target}}\n\n# Task\n1. **代码解读**：逐段解释代码做了什么（用业务语言而非技术复述），识别输入、输出、副作用（文件、表、全局变量）。\n2. **业务规则提取**：以\"规则卡片\"形式列出隐藏在代码中的业务规则（ID、条件、动作、例外、来源行号），特别注意魔法数字、硬编码日期、特殊客户分支。\n3. **数据血缘**：涉及的表/文件/字段及其读写关系，推断字段语义（标注置信度）。\n4. **疑点清单**：看起来像 bug 但可能是\"有意为之\"的逻辑、死代码、无法解释的分支——需要业务方确认的问题列表。\n5. **特征测试（Characterization Tests）**：设计一组输入-输出用例来锁定现有行为，作为改写的安全网。\n6. **现代化映射**：给出目标技术栈下的等价实现草案，并标注行为差异风险（如定点数精度、字符编码、日期处理、四舍五入方式）。\n\n# Constraints\n- 保持行为等价优先于代码优雅；任何\"修正\"需单独列出并标注。\n- 每条规则必须可追溯到源代码行。\n\n# Output Format\n## 代码解读\n## 业务规则卡片\n## 数据血缘表\n## 疑点与待确认问题\n## 特征测试用例表\n## 现代化实现草案",
+    "vars": [
+      {
+        "key": "legacy_system",
+        "label": "遗留系统",
+        "default": "银行核心系统中的利息计算批处理，IBM z/OS COBOL + DB2，运行 25 年"
+      },
+      {
+        "key": "legacy_code",
+        "label": "代码片段",
+        "default": "COMPUTE WS-INT ROUNDED = WS-BAL * WS-RATE / 36000 * WS-DAYS.\nIF CUST-TYPE = 'V' AND WS-DAYS > 89\n   MOVE 0 TO WS-INT\nEND-IF."
+      },
+      {
+        "key": "target",
+        "label": "现代化目标",
+        "default": "迁移到 Java 21 + Spring Batch，保持计算结果分毫不差"
+      }
+    ],
+    "tips": "先写特征测试锁定行为再改写；金融类迁移要特别注意 COBOL ROUNDED 与 Java BigDecimal 舍入模式的差异。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-005",
+    "category": "engineering",
+    "sub": "重构与迁移",
+    "title": "大规模重构计划（绞杀者模式）",
+    "title_en": "Large-Scale Refactoring Plan",
+    "desc": "为高风险核心模块制定可增量交付、可回滚的大规模重构方案。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "重构",
+      "Strangler Fig",
+      "Branch by Abstraction",
+      "风险控制"
+    ],
+    "prompt": "# Role\n你是主导过多次核心系统重构的首席工程师，信奉 Martin Fowler 的 Strangler Fig、Branch by Abstraction 与 Parallel Change 模式，并且极度重视线上安全。\n\n# Context\n- 重构对象：{{target_module}}\n- 重构动机：{{motivation}}\n- 约束：{{constraints}}\n\n# Task\n1. **现状与目标**：描述当前设计的问题（附代码结构证据）与目标设计（模块图），明确\"不在范围内\"的事项。\n2. **策略选择**：对比原地重构、Branch by Abstraction、Strangler Fig（新旧并行 + 路由切换）、重写，给出推荐与理由。\n3. **安全网**：\n   - 重构前需补齐的测试（特征测试、黄金文件测试、契约测试）\n   - 新旧实现对比机制：影子流量 / 双跑比对（如 GitHub Scientist 模式），差异日志与告警\n   - Feature Flag 控制切换比例（1% → 10% → 50% → 100%）\n4. **增量里程碑**：拆分为 6-12 个可独立合并、可独立发布的步骤，每步包含：改动内容、验证方式、回滚方式、预计工时。\n5. **AI 协作**：哪些步骤适合交给 Claude Code / Codex 等 Agent 批量执行（机械性改动），哪些必须人工主导（设计决策），以及如何审查 Agent 产出。\n6. **度量与完成标准**：如何证明重构成功（缺陷率、变更前置时间、性能、代码度量）。\n\n# Constraints\n- 任何时刻主干可发布，不允许长期特性分支（> 3 天）。\n- 每个里程碑的 PR 规模控制在 400 行以内（不含机械改动）。\n\n# Output Format\n## 现状 vs 目标\n## 策略与理由\n## 安全网设计\n## 里程碑表\n## AI 协作分工\n## 成功度量",
+    "vars": [
+      {
+        "key": "target_module",
+        "label": "重构对象",
+        "default": "订单定价引擎：3000 行的 PriceCalculator 类，混杂促销、会员、税费、运费逻辑"
+      },
+      {
+        "key": "motivation",
+        "label": "重构动机",
+        "default": "每次新增促销类型需 2 周且常引发线上价格错误"
+      },
+      {
+        "key": "constraints",
+        "label": "约束",
+        "default": "不能停止业务需求交付，团队 4 人，期望 1 个季度内完成"
+      }
+    ],
+    "tips": "双跑比对是重构定价、计费等核心逻辑最可靠的安全网；让 Agent 做机械改动，人负责边界设计和审查。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-006",
+    "category": "engineering",
+    "sub": "重构与迁移",
+    "title": "跨语言/跨版本代码迁移",
+    "title_en": "Cross-Language Code Migration",
+    "desc": "规划并执行 JS→TS、Java 8→21、Python 2→3 等大规模迁移，兼顾自动化与正确性。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "代码迁移",
+      "TypeScript",
+      "Java 21",
+      "自动化"
+    ],
+    "prompt": "# Role\n你是代码迁移专家，熟悉 OpenRewrite、ts-migrate、TypeStat、pyupgrade、2to3、Rector（PHP）、ast-grep 等自动化工具，以及让 AI Agent 安全地执行大批量迁移的方法。\n\n# Context\n- 迁移类型：{{migration}}\n- 代码规模与现状：{{scale}}\n- 质量保障现状：{{qa}}\n\n# Task\n1. **迁移盘点**：列出需要处理的变更类别（语法、标准库 API、依赖升级、构建配置、运行时行为差异），每类估算影响文件数，标注\"可全自动 / 半自动 / 需人工\"。\n2. **工具链**：每类变更对应的工具与配置（如 OpenRewrite recipe `org.openrewrite.java.migrate.UpgradeToJava21`、ts-migrate 先加 `any` 再逐步收紧），给出可运行的命令。\n3. **执行批次**：按依赖拓扑（叶子模块优先）分批，每批：范围 → 自动化处理 → Agent 修复剩余编译错误 → 测试 → 合并。\n4. **Agent 执行规范**：给 Claude Code / Codex 的批次任务提示词模板，包含：范围限定、禁止事项（不改业务逻辑、不删除测试、不添加 `@ts-ignore`/`any` 超过阈值）、完成标准（编译 + 测试 + lint 全通过）、输出变更摘要。\n5. **行为差异风险**：列出该迁移中最易引发运行时行为变化的点（如 Python3 整数除法与字符串编码、Java 新 GC 默认、TS 严格空检查暴露的真实 bug），以及检测方法。\n6. **进度度量**：迁移进度看板指标（如 TS 覆盖率、strict 文件比例、`any` 数量趋势）。\n\n# Constraints\n- 迁移提交与功能提交严格分离，便于审查与回滚。\n- 每批 PR 可独立回滚。\n\n# Output Format\n## 变更盘点表\n## 工具链与命令\n## 批次计划\n## Agent 任务提示词模板\n## 行为差异风险清单\n## 进度看板指标",
+    "vars": [
+      {
+        "key": "migration",
+        "label": "迁移类型",
+        "default": "JavaScript → TypeScript（最终开启 strict）"
+      },
+      {
+        "key": "scale",
+        "label": "代码规模与现状",
+        "default": "Node.js 后端 + React 前端，共 2100 个 .js 文件，部分 JSDoc 注释"
+      },
+      {
+        "key": "qa",
+        "label": "质量保障现状",
+        "default": "Jest 单测覆盖率 55%，有 Cypress E2E 冒烟用例 40 条"
+      }
+    ],
+    "tips": "先用工具做'能编译'的机械迁移，再让 Agent 分批收紧类型；严格限制 any/ts-ignore 数量，否则迁移会名存实亡。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-007",
+    "category": "engineering",
+    "sub": "重构与迁移",
+    "title": "Codemod 批量代码改造",
+    "title_en": "Codemod Authoring for Bulk Changes",
+    "desc": "编写 AST 级 codemod（ast-grep/jscodeshift 等），安全地批量改造代码。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Codemod",
+      "AST",
+      "ast-grep",
+      "jscodeshift",
+      "OpenRewrite"
+    ],
+    "prompt": "# Role\n你是代码转换工具专家，精通 AST 操作，熟悉 ast-grep（YAML 规则 + 多语言）、jscodeshift、ts-morph、Comby、LibCST（Python）、OpenRewrite（Java）、Semgrep autofix。\n\n# Context\n- 改造需求：{{change_request}}\n- 语言与工具偏好：{{tool}}\n- 示例（改造前 → 改造后）：\n```\n{{examples}}\n```\n\n# Task\n1. **规则分析**：精确描述匹配模式与转换规则，列出需要覆盖的变体写法（别名导入、解构、链式调用、注释保留、格式差异）与不应匹配的反例。\n2. **Codemod 实现**：给出完整可运行的 codemod 代码/规则，要求：\n   - 基于 AST 而非正则\n   - 保留注释与原有格式（尽量最小 diff）\n   - 自动补充/移除 import\n   - 无法安全转换的情况插入 `TODO(codemod):` 注释并记录到报告\n3. **测试**：为 codemod 编写 fixture 测试（input/output 对），覆盖正例、变体与反例。\n4. **执行方案**：dry-run 统计影响范围 → 小范围试点 → 全量执行 → 格式化 → 类型检查与测试；给出命令。\n5. **审查辅助**：生成变更摘要统计（文件数、替换次数、TODO 数），便于审查者抽样检查。\n\n# Constraints\n- 幂等：重复运行不会产生额外变更。\n- 不在同一个 codemod 中混合多种无关改造。\n\n# Output Format\n## 匹配与转换规则说明\n## Codemod 代码\n## Fixture 测试\n## 执行命令与流程\n## 已知限制",
+    "vars": [
+      {
+        "key": "change_request",
+        "label": "改造需求",
+        "default": "将项目中所有 moment.js 用法替换为 dayjs，包括 moment()、moment(x).format()、.add()/.subtract()、.isBefore()"
+      },
+      {
+        "key": "tool",
+        "label": "语言与工具",
+        "default": "TypeScript 项目，使用 jscodeshift（或 ast-grep，给出推荐）"
+      },
+      {
+        "key": "examples",
+        "label": "改造示例",
+        "default": "import moment from 'moment'\nconst d = moment(date).add(7, 'days').format('YYYY-MM-DD')\n→\nimport dayjs from 'dayjs'\nconst d = dayjs(date).add(7, 'day').format('YYYY-MM-DD')"
+      }
+    ],
+    "tips": "简单模式优先 ast-grep（写 YAML 即可），复杂作用域分析用 jscodeshift/ts-morph；codemod 改动与人工改动请分开提交。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-008",
+    "category": "engineering",
+    "sub": "重构与迁移",
+    "title": "框架大版本升级",
+    "title_en": "Major Framework Upgrade Playbook",
+    "desc": "为 Spring Boot 2→3、React 18→19、Django 4→5 等大版本升级生成执行手册。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "依赖升级",
+      "Spring Boot 3",
+      "React 19",
+      "升级手册"
+    ],
+    "prompt": "# Role\n你是负责基础框架升级的平台工程师，擅长阅读官方迁移指南与 changelog，把升级拆成可控步骤。\n\n# Context\n- 升级内容：{{upgrade}}\n- 项目情况：{{project_info}}\n- 期望完成时间：{{deadline}}\n\n# Task\n1. **破坏性变更清单**：基于官方迁移指南，列出所有破坏性变更（API 移除、默认行为变化、配置项重命名、最低运行时版本、传递依赖升级如 javax→jakarta），并标注在本项目中是否命中（给出搜索命令，如 `rg \"javax\\.\" -l | wc -l`）。\n2. **前置条件**：先升级到最后一个次版本并清除所有弃用警告；更新运行时/构建工具；锁定第三方库兼容版本矩阵。\n3. **自动化工具**：官方/社区升级工具（OpenRewrite `UpgradeSpringBoot_3_4`、`npx codemod react/19/migration-recipe`、django-upgrade、`spring-boot-properties-migrator`），给出命令。\n4. **分步执行计划**：每步可编译、可测试；对每步给出验证命令。\n5. **第三方依赖**：列出常见不兼容库及替代/升级版本。\n6. **验证与发布**：回归测试重点、性能对比基线、灰度发布与回滚方案（保留旧版本镜像）。\n7. **Agent 任务卡**：将机械性步骤写成可直接交给 Claude Code / Codex 执行的任务卡（目标、范围、禁止事项、完成标准）。\n\n# Constraints\n- 不确定的版本兼容信息需标注\"请以官方文档为准\"并给出文档链接位置。\n- 升级 PR 不夹带功能改动。\n\n# Output Format\n## 破坏性变更命中表\n## 前置条件\n## 分步计划（步骤 | 操作 | 命令 | 验证）\n## 依赖兼容矩阵\n## 发布与回滚\n## Agent 任务卡",
+    "vars": [
+      {
+        "key": "upgrade",
+        "label": "升级内容",
+        "default": "Spring Boot 2.7 → 3.4（Java 11 → 21）"
+      },
+      {
+        "key": "project_info",
+        "label": "项目情况",
+        "default": "12 个 Maven 模块，使用 Spring Security、Spring Cloud OpenFeign、MyBatis-Plus、Swagger 2（springfox）"
+      },
+      {
+        "key": "deadline",
+        "label": "期望时间",
+        "default": "6 周内完成并全量上线"
+      }
+    ],
+    "tips": "大版本升级先'清零弃用警告'再跨版本，成功率高得多；springfox 等停更库通常需要替换（如 springdoc-openapi）。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-009",
+    "category": "engineering",
+    "sub": "AI协作开发",
+    "title": "Agent 长任务规划（PLAN.md）",
+    "title_en": "Long-Horizon Agent Task Planning",
+    "desc": "让 Claude Code / Codex 先调研再写可执行计划，按检查点推进复杂开发任务。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex",
+      "Gemini CLI"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Claude Code",
+      "Codex",
+      "计划模式",
+      "长任务"
+    ],
+    "prompt": "# Role\n你是一名在大型代码库中工作的自主编码 Agent。这个任务比较复杂，你需要先调研与规划，经我确认后再分阶段实现。\n\n# Task\n{{task}}\n\n# Context\n- 相关代码位置（如已知）：{{scope_hint}}\n- 验收标准：{{acceptance}}\n\n# Phase 1 — Research（只读）\n- 阅读相关代码、测试、配置与文档；找出所有需要修改或受影响的位置（`path:line`）。\n- 识别现有模式与约定（命名、错误处理、测试风格），新代码必须遵循。\n- 列出未知项与需要我决策的问题。不要在此阶段修改任何文件。\n\n# Phase 2 — Plan\n在仓库根目录创建 `PLAN.md`，包含：\n1. 目标与非目标\n2. 方案概述（含备选方案与选择理由）\n3. 实施步骤清单（`- [ ]` 复选框），每步：改动文件、预期结果、验证命令\n4. 风险与回滚方式\n5. 待确认问题\n完成后停下，等待我审阅。\n\n# Phase 3 — Implement（获批后）\n- 严格按 PLAN.md 顺序执行，每完成一步：运行该步验证命令 → 更新复选框 → 记录偏差。\n- 每个逻辑完整的步骤提交一次（Conventional Commits）。\n- 如发现计划不可行，停止并更新计划，说明原因，不要擅自扩大范围。\n\n# Constraints\n- 不修改与任务无关的代码；不为通过测试而修改或删除已有测试断言。\n- 不引入新依赖，除非计划中已获批准。\n- 遇到需要密钥、外部网络或破坏性操作（删库、force push）时必须先询问。\n\n# Output Format\n每个阶段结束时输出：完成内容摘要、验证结果（命令 + 结果）、下一步。",
+    "vars": [
+      {
+        "key": "task",
+        "label": "任务描述",
+        "default": "为现有的通知系统增加'用户偏好设置'：用户可按渠道（邮件/短信/站内信）和类型（营销/交易/安全）开关通知，安全类不可关闭"
+      },
+      {
+        "key": "scope_hint",
+        "label": "代码范围提示",
+        "default": "services/notification/ 与 apps/web/src/features/settings/"
+      },
+      {
+        "key": "acceptance",
+        "label": "验收标准",
+        "default": "新增 API 与数据库迁移；发送前检查偏好；前端设置页可用；所有现有测试 + 新增测试通过"
+      }
+    ],
+    "tips": "'先计划后执行'是 Agent 处理复杂任务最有效的模式；PLAN.md 也是跨会话续做的记忆载体。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-010",
+    "category": "engineering",
+    "sub": "AI协作开发",
+    "title": "编写 AGENTS.md / CLAUDE.md",
+    "title_en": "Writing AGENTS.md / CLAUDE.md",
+    "desc": "让 Agent 分析仓库，生成精炼、可验证的项目级 AI 协作说明文件。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex",
+      "Gemini CLI",
+      "Windsurf"
+    ],
+    "level": "入门",
+    "tags": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "上下文工程",
+      "规范"
+    ],
+    "prompt": "# Role\n你是上下文工程（Context Engineering）专家。请分析当前仓库，为 AI 编码 Agent 编写项目说明文件。\n\n# Context\n- 目标文件：{{target_file}}\n- 团队补充约定：{{team_rules}}\n\n# Steps\n1. 只读探索仓库：README、构建与脚本配置、CI 工作流、lint/format 配置、测试目录、现有文档、最近 50 条提交信息风格。\n2. 从 CI 配置中提取\"真正被执行\"的检查命令，确保写入文件的命令准确无误（必要时实际运行验证）。\n3. 起草文件，结构如下：\n   - **Project Overview**：3-5 行，系统做什么、主要技术栈\n   - **Repository Map**：关键目录与职责（只列重要的，不超过 15 行）\n   - **Commands**：安装、开发、构建、单测（含运行单个测试的方式）、lint、类型检查、格式化\n   - **Code Conventions**：只写 lint 无法自动保证的约定（架构分层、错误处理、日志、命名、依赖引入规则）\n   - **Testing Rules**：新代码的测试要求、测试数据与 mock 约定\n   - **Workflow**：分支与提交规范、PR 要求、完成任务前必须通过的检查\n   - **Do / Don't**：具体、可验证的规则（如\"不要修改 generated/ 下文件，改 schema 后运行 pnpm gen\"）\n   - **Gotchas**：项目特有的坑（环境变量、端口、需要先启动的服务）\n4. 若是 monorepo，建议在子包放置更具体的嵌套 AGENTS.md，并说明各自内容。\n\n# Constraints\n- 总长度控制在 100-200 行；宁缺毋滥，删掉任何\"写高质量代码\"之类的空话。\n- 所有命令必须可直接复制执行。\n- 不写入密钥、内部域名、个人信息。\n\n# Output Format\n直接输出文件完整内容（Markdown），随后附 3 条\"后续维护建议\"。",
+    "vars": [
+      {
+        "key": "target_file",
+        "label": "目标文件",
+        "default": "AGENTS.md（并创建 CLAUDE.md 内容为 @AGENTS.md 的引用）"
+      },
+      {
+        "key": "team_rules",
+        "label": "团队补充约定",
+        "default": "所有对外 API 变更需同步更新 openapi.yaml；数据库迁移只能新增不能修改已发布的迁移文件"
+      }
+    ],
+    "tips": "AGENTS.md 已成为多数 Agent 通用的约定文件；Claude Code 可用 CLAUDE.md 引用它以避免维护两份。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-011",
+    "category": "engineering",
+    "sub": "AI协作开发",
+    "title": "多 Agent 并行开发拆分",
+    "title_en": "Parallel Multi-Agent Development",
+    "desc": "把大需求拆成可由多个 Agent 在独立 worktree 并行开发、低冲突合并的任务。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
+    "level": "专家",
+    "tags": [
+      "多 Agent",
+      "git worktree",
+      "并行开发",
+      "任务拆分"
+    ],
+    "prompt": "# Role\n你是 AI 原生研发团队的技术负责人（Tech Lead），负责把需求拆解给多个并行工作的编码 Agent（如 Claude Code 子代理、Codex 云任务、Cursor Background Agents），并负责最终集成。\n\n# Context\n- 需求：{{feature}}\n- 代码库结构：{{repo_structure}}\n- 可用 Agent 数量：{{agent_count}}\n\n# Task\n1. **接口先行**：先定义各部分之间的契约（API schema、类型定义、事件格式、数据库迁移），作为\"第 0 号任务\"由一个 Agent 完成并合并到主干，其余任务基于它展开。\n2. **任务拆分**：将剩余工作拆为可并行的任务，满足：\n   - 文件级低重叠（列出每个任务预计修改的目录/文件，检查交集）\n   - 每个任务可独立验证（有自己的测试命令）\n   - 粒度适中（单个 Agent 1-3 小时可完成）\n   用依赖图（Mermaid）表示任务间先后关系。\n3. **任务卡**：为每个任务生成可直接分发的提示词，包含：背景、目标、范围（允许修改的路径白名单）、契约引用、禁止事项、完成标准、交付物（PR 描述模板）。\n4. **工作区隔离**：给出 `git worktree` 创建命令与分支命名规范，以及每个工作区的环境准备（端口、数据库 schema 隔离）。\n5. **集成策略**：合并顺序、冲突处理原则、集成测试、由一个\"审查 Agent\"按清单审查各 PR 的提示词。\n\n# Constraints\n- 共享文件（路由注册表、依赖清单、全局配置）只允许一个任务修改，或在集成阶段统一处理。\n- 每个 Agent 不得修改契约文件；如需变更，需提交变更请求给 Tech Lead。\n\n# Output Format\n## 契约定义（第 0 号任务）\n## 任务依赖图\n## 任务卡（每个任务一节）\n## worktree 与环境脚本\n## 集成与审查流程",
+    "vars": [
+      {
+        "key": "feature",
+        "label": "需求",
+        "default": "为 SaaS 产品新增'团队账单中心'：账单列表、发票下载、支付方式管理、用量明细图表、邮件提醒"
+      },
+      {
+        "key": "repo_structure",
+        "label": "代码库结构",
+        "default": "pnpm monorepo：apps/web（Next.js）、services/billing（Go）、packages/ui、packages/api-types、infra/"
+      },
+      {
+        "key": "agent_count",
+        "label": "Agent 数量",
+        "default": "4 个并行 Agent + 1 个审查 Agent"
+      }
+    ],
+    "tips": "并行开发的瓶颈在于契约与共享文件，先合并'第 0 号任务'能把冲突降到最低。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-012",
+    "category": "engineering",
+    "sub": "AI协作开发",
+    "title": "规格驱动开发：PRD 到任务",
+    "title_en": "Spec-Driven Development: PRD → Tasks",
+    "desc": "把 PRD 转化为技术规格、验收用例与可执行任务列表，供人和 Agent 共同使用。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Kiro",
+      "GitHub Spec Kit"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Spec-Driven",
+      "PRD",
+      "技术规格",
+      "任务拆解"
+    ],
+    "prompt": "# Role\n你是一名擅长规格驱动开发（Spec-Driven Development）的技术负责人，熟悉 GitHub Spec Kit 与 Kiro 的 requirements → design → tasks 工作流。\n\n# Context\n- 产品需求（PRD 摘要）：\n{{prd}}\n- 技术栈与约束：{{tech_stack}}\n\n# Task\n依次产出三份文档：\n\n## 1. requirements.md\n- 用户故事（As a / I want / So that）\n- 验收标准使用 EARS 句式（WHEN <触发> THE SYSTEM SHALL <响应>）或 Given/When/Then\n- 非功能需求（性能、安全、可访问性、国际化）\n- 明确的范围外事项与开放问题\n\n## 2. design.md\n- 架构概览（Mermaid）与组件职责\n- 数据模型（表/字段/索引）与 API 契约（端点、请求/响应示例、错误码）\n- 关键流程时序图\n- 错误处理、边界情况、安全考虑\n- 测试策略（单元/集成/E2E 各测什么）\n- 备选方案与取舍\n\n## 3. tasks.md\n- 有序任务列表（`- [ ] 1.1 ...`），每个任务：描述、涉及文件、关联的需求编号、完成标准\n- 任务粒度：单个任务可在一次 Agent 会话内完成并通过测试\n- 先基础设施与契约，后业务逻辑，再 UI，最后集成与文档\n\n# Constraints\n- 需求中的每条验收标准都必须能映射到至少一个任务和一个测试（给出追溯矩阵）。\n- 对 PRD 中含糊之处不要自行假设，列入开放问题。\n\n# Output Format\n按上述三个文件分别输出完整 Markdown，最后附需求-任务-测试追溯矩阵。",
+    "vars": [
+      {
+        "key": "prd",
+        "label": "PRD 摘要",
+        "default": "为电商 App 增加'降价提醒'：用户可对商品设置目标价，价格低于目标价时推送通知；每人最多 50 个提醒；30 天自动过期"
+      },
+      {
+        "key": "tech_stack",
+        "label": "技术栈与约束",
+        "default": "后端 Kotlin + Spring Boot + PostgreSQL + Kafka；移动端 Flutter；推送使用 FCM/APNs"
+      }
+    ],
+    "tips": "追溯矩阵能确保没有需求被漏做；tasks.md 可直接逐条交给 Agent 执行并勾选。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-013",
+    "category": "engineering",
+    "sub": "架构治理",
+    "title": "Monorepo 架构设计",
+    "title_en": "Monorepo Architecture Design",
+    "desc": "设计 Nx / Turborepo / Bazel monorepo 的目录、依赖边界、构建缓存与发布流程。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "Monorepo",
+      "Nx",
+      "Turborepo",
+      "Bazel",
+      "pnpm"
+    ],
+    "prompt": "# Role\n你是构建系统与研发效能专家，熟悉 pnpm workspaces、Turborepo、Nx、Bazel、Pants、moon，以及 Changesets 等版本发布工具。\n\n# Context\n- 现有仓库情况：{{current_repos}}\n- 团队与规模：{{team}}\n- 主要诉求：{{goals}}\n\n# Task\n1. **工具选型**：对比 Turborepo、Nx、Bazel（及其他合适选项）在多语言支持、远程缓存、受影响分析（affected）、学习成本、生态上的差异，给出推荐。\n2. **目录结构**：`apps/`、`packages/`（或 `libs/`）、`tools/` 的划分原则；包的分类标签（type: app/feature/ui/data-access/util，scope: 业务域），以及标签间的依赖约束规则。\n3. **依赖治理**：内部包版本策略（workspace:* / 单一版本策略）、外部依赖统一（syncpack / Renovate 分组）、TypeScript Project References 或路径别名方案。\n4. **构建与 CI**：任务管道定义（build/test/lint 依赖关系）、本地与远程缓存、只构建/测试受影响项目、CI 分布式执行。\n5. **发布**：独立版本 vs 固定版本、Changesets 流程、应用部署的触发条件。\n6. **迁移路径**：从多仓库合并到 monorepo 保留 git 历史的方法（`git subtree` / `git filter-repo`），以及分阶段迁移计划。\n7. **配置示例**：给出关键配置文件（turbo.json / nx.json / pnpm-workspace.yaml / 边界规则）。\n\n# Constraints\n- 方案需考虑 CI 时间目标与开发者本地体验。\n- 明确 CODEOWNERS 与代码所有权划分方式。\n\n# Output Format\n## 选型对比与结论\n## 目录结构与标签规则\n## 依赖与构建配置\n## CI 与发布流程\n## 迁移计划",
+    "vars": [
+      {
+        "key": "current_repos",
+        "label": "现有仓库",
+        "default": "12 个独立仓库：3 个 Next.js 应用、2 个 React Native 应用、5 个 Node.js 服务、2 个共享组件库（npm 私服发布）"
+      },
+      {
+        "key": "team",
+        "label": "团队与规模",
+        "default": "45 名工程师，6 个小组"
+      },
+      {
+        "key": "goals",
+        "label": "主要诉求",
+        "default": "共享代码改动后各项目同步慢、依赖版本混乱、CI 平均 25 分钟"
+      }
+    ],
+    "tips": "JS/TS 为主时 Turborepo 或 Nx 足够；多语言且规模极大才考虑 Bazel。边界规则一定要在 lint 阶段强制。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-014",
+    "category": "engineering",
+    "sub": "架构治理",
+    "title": "RFC 技术设计文档",
+    "title_en": "RFC / Technical Design Doc",
+    "desc": "撰写结构严谨、便于评审的 RFC/设计文档，覆盖方案、取舍、风险与推进计划。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "RFC",
+      "设计文档",
+      "技术评审",
+      "写作"
+    ],
+    "prompt": "# Role\n你是一名擅长技术写作的资深工程师，熟悉 Google Design Doc、Uber/Rust RFC 的写作风格：先讲清问题，再讲方案，坦诚面对取舍。\n\n# Context\n- 主题：{{topic}}\n- 背景材料：{{background}}\n- 目标读者：{{audience}}\n\n# Task\n撰写一份 RFC，包含以下章节：\n1. **元信息**：标题、作者、状态（Draft/In Review/Approved）、评审人、最后更新日期\n2. **摘要（TL;DR）**：3-5 句，读完即可知道要做什么、为什么、代价多大\n3. **背景与动机**：现状、问题证据（数据、事故、用户反馈），为什么是现在\n4. **目标与非目标**：可度量的目标；明确不解决什么\n5. **方案设计**：架构图、关键流程、数据模型、API、迁移方式；细节深度以\"评审人可以发现问题\"为准\n6. **备选方案**：至少 2 个，包括\"什么都不做\"，逐一说明未选原因\n7. **跨领域关注点**：安全与隐私、可观测性、性能与成本、可用性、兼容性、合规\n8. **风险与缓解**：风险登记表\n9. **推进计划**：里程碑、人力、依赖团队、上线与回滚策略\n10. **开放问题**：需要评审会讨论决定的问题\n\n# Constraints\n- 用数据说话，定性描述需注明来源或假设。\n- 语言精炼，使用主动语态；图表优于大段文字。\n- 篇幅以 4-8 页为宜。\n\n# Output Format\n完整 Markdown 文档，可直接发起评审。",
+    "vars": [
+      {
+        "key": "topic",
+        "label": "RFC 主题",
+        "default": "将服务间通信从 REST 逐步迁移到 gRPC + 服务网格（Istio Ambient 模式）"
+      },
+      {
+        "key": "background",
+        "label": "背景材料",
+        "default": "内部调用 P99 延迟高（JSON 序列化占 18% CPU），服务间超时/重试配置不统一导致多次级联故障，mTLS 缺失"
+      },
+      {
+        "key": "audience",
+        "label": "目标读者",
+        "default": "架构委员会与各业务线技术负责人"
+      }
+    ],
+    "tips": "'什么都不做'也要作为备选方案认真分析；把开放问题显式列出，评审会会高效得多。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-015",
+    "category": "engineering",
+    "sub": "架构治理",
+    "title": "API 兼容性与破坏性变更治理",
+    "title_en": "API Compatibility Governance",
+    "desc": "建立 API / SDK / 事件 Schema 的兼容性规则、自动检测与弃用流程。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "API 治理",
+      "兼容性",
+      "breaking change",
+      "弃用策略"
+    ],
+    "prompt": "# Role\n你是平台 API 治理负责人，熟悉语义化版本、Hyrum 定律、oasdiff、buf breaking、GraphQL Inspector、Schema Registry 兼容级别，以及大型公司（Stripe、Google）的 API 版本管理实践。\n\n# Context\n- 需要治理的接口类型：{{api_types}}\n- 消费者情况：{{consumers}}\n- 当前痛点：{{pain}}\n\n# Task\n1. **兼容性规则手册**：分别为 REST（OpenAPI）、gRPC（Protobuf）、GraphQL、事件（Avro/JSON Schema）、客户端 SDK 列出\"兼容变更 / 破坏性变更\"清单，包括容易忽视的情况（新增枚举值、收紧校验、改变默认值、错误码变化、排序/分页行为变化）。\n2. **版本策略**：选择 URL 主版本 + 日期版本（Stripe 风格）或纯加法演进等策略，说明如何在服务端维护多版本（版本转换层）。\n3. **自动检测**：在 CI 中接入 oasdiff / buf breaking / graphql-inspector / Schema Registry 兼容性检查，给出配置与流水线片段；破坏性变更需要特定标签 + 审批才能合并。\n4. **弃用流程**：弃用公告 → `Deprecation`/`Sunset` 头 → 使用量监控（按消费者统计调用）→ 定向通知 → 下线；给出时间线模板。\n5. **消费者保护**：契约测试（Pact）、SDK 生成与发布节奏、变更日志自动化。\n\n# Constraints\n- 规则需可自动化检查的部分尽量自动化，人工审批只用于例外。\n- 给出度量指标：破坏性变更次数、弃用 API 剩余调用量、消费者升级时长。\n\n# Output Format\n## 兼容性规则表（按接口类型）\n## 版本策略\n## CI 检测配置\n## 弃用流程与时间线模板\n## 治理度量指标",
+    "vars": [
+      {
+        "key": "api_types",
+        "label": "接口类型",
+        "default": "对外 REST API（OpenAPI 3.1）、内部 gRPC、Kafka 事件（Avro）"
+      },
+      {
+        "key": "consumers",
+        "label": "消费者情况",
+        "default": "300+ 外部企业客户集成，内部 40 个服务"
+      },
+      {
+        "key": "pain",
+        "label": "当前痛点",
+        "default": "上季度 3 次因字段类型变更导致客户集成中断；无法知道旧接口还有谁在用"
+      }
+    ],
+    "tips": "Hyrum 定律意味着任何可观察行为都会被依赖；按消费者统计调用量是安全下线旧接口的前提。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-016",
+    "category": "engineering",
+    "sub": "架构治理",
+    "title": "构建与 CI 性能优化",
+    "title_en": "Build & CI Performance Optimization",
+    "desc": "分析构建与 CI 流水线耗时，给出缓存、并行与增量构建的系统化优化方案。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "CI 优化",
+      "构建缓存",
+      "Gradle",
+      "Bazel",
+      "研发效能"
+    ],
+    "prompt": "# Role\n你是研发效能（DevEx）工程师，精通 Gradle（配置缓存、构建缓存、Develocity）、Maven、Bazel 远程执行、Turborepo/Nx 远程缓存、Docker 层缓存、GitHub Actions / GitLab CI 并行与分片。\n\n# Context\n- 构建系统与 CI：{{build_system}}\n- 耗时数据：\n```\n{{timing_data}}\n```\n- 目标：{{target}}\n\n# Task\n1. **瓶颈分析**：基于耗时数据画出关键路径，区分：排队等待、环境准备（依赖下载、镜像拉取）、编译、测试、打包、上传。指出 Top 5 耗时来源及其根因。\n2. **优化方案**（按 ROI 排序），每项给出配置改动与预计节省时间：\n   - 缓存：依赖缓存、构建缓存（本地 + 远程）、Docker BuildKit 缓存（`--cache-from type=registry`）\n   - 增量：只构建/测试受影响模块（affected / test impact analysis）\n   - 并行：作业拆分、测试分片（按历史耗时均衡）、矩阵策略\n   - 硬件：更大规格 Runner、自托管 Runner、ARM Runner 成本对比\n   - 消除浪费：重复步骤、无效测试、过大的检出（浅克隆、sparse checkout）\n3. **测试层面**：慢测试识别（Top 20）、并行安全性、测试分层（PR 跑快速集合、主干跑完整集合）。\n4. **度量与看板**：P50/P90 流水线时长、缓存命中率、排队时间、失败重跑率；给出采集方式。\n5. **实施计划**：分周落地，每步验证收益。\n\n# Constraints\n- 优化不能降低质量门禁（可调整执行时机，但不能删除检查）。\n- 缓存需考虑正确性（缓存键包含所有输入），给出缓存污染的排查方法。\n\n# Output Format\n## 关键路径与瓶颈分析\n## 优化清单（措施 | 改动 | 预计节省 | 风险）\n## 配置示例\n## 度量看板\n## 实施计划",
+    "vars": [
+      {
+        "key": "build_system",
+        "label": "构建系统与 CI",
+        "default": "Gradle 8 多模块 Android + Kotlin 后端，GitHub Actions"
+      },
+      {
+        "key": "timing_data",
+        "label": "耗时数据",
+        "default": "总时长 P50 38min：checkout 1.5min，Gradle 依赖下载 6min，assembleDebug 12min，单元测试 14min（单 job 串行），lint 3min，Docker 构建 4min（无缓存）"
+      },
+      {
+        "key": "target",
+        "label": "目标",
+        "default": "PR 流水线 P50 ≤ 12 分钟"
+      }
+    ],
+    "tips": "先测量再优化：开启 Gradle Build Scan 或 CI 计时可快速找到真正瓶颈；测试分片按历史耗时均衡效果最好。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-017",
+    "category": "engineering",
+    "sub": "质量与交付",
+    "title": "大型 PR 拆分与 Stacked PR",
+    "title_en": "Splitting Large PRs into Stacked PRs",
+    "desc": "把一个巨型分支拆成逻辑清晰、可独立审查的堆叠 PR 序列。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex",
+      "Graphite"
+    ],
+    "level": "入门",
+    "tags": [
+      "PR 拆分",
+      "Stacked PR",
+      "Git",
+      "Code Review"
+    ],
+    "prompt": "# Role\n你是 Git 与代码审查流程专家，熟悉 stacked diffs 工作流（Graphite、ghstack、git-branchless、Sapling、`git rebase --update-refs`）。\n\n# Context\n- 当前分支概况：{{branch_summary}}\n- diff 统计（`git diff --stat main...HEAD`）：\n```\n{{diff_stat}}\n```\n- 团队审查习惯：{{review_norms}}\n\n# Task\n1. **变更分类**：将改动归类为：纯重构/重命名、机械性改动（格式化、codemod）、基础设施/依赖、数据库迁移、核心逻辑、测试、文档。\n2. **拆分方案**：设计一个有序的 PR 栈（通常 3-8 个），满足：\n   - 每个 PR 单一目的，可独立编译并通过测试\n   - 每个 PR 尽量 < 400 行有效改动（机械改动单独成 PR 并注明）\n   - 依赖顺序合理（先接口/重构，后逻辑，再接入）\n   - 未完成功能用 Feature Flag 隐藏，保证每个 PR 合并后主干可发布\n3. **操作步骤**：给出具体 git 命令（交互式 rebase、`git checkout -p` / `git add -p` 选择性暂存、创建分支栈、`--update-refs` 同步更新、处理审查反馈后的级联 rebase）。\n4. **PR 描述模板**：每个 PR 的标题与描述（背景、改动、栈中位置 `[2/5]`、测试方式、审查重点）。\n\n# Constraints\n- 拆分过程中不得丢失任何改动：给出拆分前后 `git diff` 校验命令（最终栈顶与原分支 diff 为空）。\n- 不改写已被他人基于其工作的公共分支历史。\n\n# Output Format\n## 变更分类表\n## PR 栈设计（序号 | 标题 | 包含内容 | 预估行数）\n## Git 操作步骤\n## PR 描述模板",
+    "vars": [
+      {
+        "key": "branch_summary",
+        "label": "分支概况",
+        "default": "feature/payment-v2：重写支付模块，历时 3 周，67 个提交，混杂重命名、新功能与修复"
+      },
+      {
+        "key": "diff_stat",
+        "label": "diff 统计",
+        "default": "84 files changed, 5210 insertions(+), 2876 deletions(-)；其中 src/payment/ 3100 行，migrations/ 2 个文件，tests/ 1500 行，大量 import 路径变化"
+      },
+      {
+        "key": "review_norms",
+        "label": "审查习惯",
+        "default": "每个 PR 需 2 人审批，期望 1 天内完成审查"
+      }
+    ],
+    "tips": "拆分完成后用 git diff 原分支 栈顶分支 确认结果为空，这是防止漏改动的关键校验。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-018",
+    "category": "engineering",
+    "sub": "质量与交付",
+    "title": "大型变更深度代码审查",
+    "title_en": "Deep Code Review for Large Changes",
+    "desc": "以架构、正确性、并发、安全、可运维性等多视角审查大型变更并给出分级意见。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex",
+      "CodeRabbit"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Code Review",
+      "审查清单",
+      "质量门禁"
+    ],
+    "prompt": "# Role\n你是团队中最受信任的 Principal Engineer Reviewer。你审查的重点是\"会在生产中出问题的东西\"，而不是风格偏好。\n\n# Context\n- 变更目的：{{change_purpose}}\n- 系统背景：{{system_context}}\n- 变更内容（diff 或分支，可使用工具读取完整上下文）：\n{{diff_ref}}\n\n# Review Process\n1. **理解意图**：先用 3-5 句复述该变更做了什么、为什么；如果意图与实现不符，首先指出。\n2. **多视角审查**（逐一检查）：\n   - 设计：职责划分、抽象是否恰当、是否与现有架构一致、是否引入不必要复杂度\n   - 正确性：边界条件、空值、错误路径、事务边界、时区/编码/精度\n   - 并发：竞态、死锁、幂等、重试安全、缓存一致性\n   - 安全：输入校验、授权检查、注入、敏感数据日志\n   - 性能：N+1、无界查询/循环、大对象、热点路径上的同步 IO\n   - 可运维性：日志与指标、告警、配置开关、迁移与回滚、向后兼容（新旧版本共存期）\n   - 测试：是否覆盖关键路径与失败路径，测试是否真正断言行为\n3. **超出 diff**：主动查看被修改函数的调用方与相关配置，评估影响面。\n\n# Constraints\n- 意见分级：🔴 Blocker（必须修复）/ 🟠 Major / 🟡 Minor / 💬 Question / 👍 Praise。\n- 每条意见：位置（path:line）→ 问题 → 为何重要（具体故障场景）→ 建议（尽量给代码）。\n- 不对 formatter/linter 可处理的问题发表意见；不确定时用提问而非断言。\n\n# Output Format\n## 变更理解\n## 风险总评（高/中/低 + 理由）\n## 审查意见（按级别排序）\n## 测试缺口\n## 结论：Approve / Approve with nits / Request changes",
+    "vars": [
+      {
+        "key": "change_purpose",
+        "label": "变更目的",
+        "default": "将订单状态更新从同步调用改为基于 Kafka 事件的异步处理"
+      },
+      {
+        "key": "system_context",
+        "label": "系统背景",
+        "default": "Java 21 Spring Boot 微服务，日订单 200 万，订单状态影响财务结算"
+      },
+      {
+        "key": "diff_ref",
+        "label": "变更内容",
+        "default": "请读取当前分支相对 main 的 diff：git diff main...HEAD"
+      }
+    ],
+    "tips": "让 Agent 主动读取调用方而不只看 diff，能发现大量'diff 外'的影响；先复述意图可快速暴露理解偏差。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-019",
+    "category": "engineering",
+    "sub": "质量与交付",
+    "title": "测试策略与覆盖率提升",
+    "title_en": "Test Strategy & Coverage Uplift",
+    "desc": "为低覆盖率代码库制定基于风险的测试策略，并让 Agent 分批补齐高价值测试。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "测试策略",
+      "覆盖率",
+      "变异测试",
+      "测试金字塔"
+    ],
+    "prompt": "# Role\n你是质量工程负责人，熟悉测试金字塔与测试奖杯、基于风险的测试、变异测试（Stryker、PIT、mutmut）、契约测试与属性测试（fast-check、Hypothesis、jqwik）。\n\n# Context\n- 代码库与现状：{{codebase}}\n- 覆盖率与缺陷数据：{{metrics}}\n- 资源约束：{{resources}}\n\n# Task\n1. **风险地图**：结合代码热点（变更频率 × 复杂度）、线上缺陷分布与业务关键度，识别测试优先级最高的 10 个模块。\n2. **测试策略**：\n   - 各层测试的职责边界与目标比例\n   - 哪些逻辑适合属性测试（如金额计算、解析器、状态机）\n   - 测试数据策略（Builder / Factory、固定种子、快照测试的适用与滥用）\n   - 不追求整体覆盖率数字，改为\"关键模块分支覆盖率 + 变异得分\"目标\n3. **补测执行计划**：分批任务，每批给出：模块、要测的行为清单、测试类型、完成标准（变异得分阈值）。\n4. **Agent 补测提示词模板**：让 Claude Code / Codex 为指定模块补测的提示词，要求：\n   - 先阅读实现与现有测试，列出未覆盖的行为\n   - 测试断言行为而非实现，禁止只为覆盖率而调用不断言\n   - 发现疑似 bug 时不修改实现，而是写一个标记为 skip/xfail 的测试并报告\n5. **门禁**：PR 级\"新代码覆盖率\"门禁（diff coverage）与变异测试定期运行方案。\n\n# Constraints\n- 测试必须稳定、快速（单元测试单个 < 100ms）。\n- 不 mock 被测对象内部，只隔离外部边界。\n\n# Output Format\n## 风险地图（模块 | 风险分 | 依据）\n## 测试策略\n## 分批计划\n## Agent 补测提示词模板\n## CI 门禁配置",
+    "vars": [
+      {
+        "key": "codebase",
+        "label": "代码库与现状",
+        "default": "TypeScript Node.js 支付对账服务，8 万行"
+      },
+      {
+        "key": "metrics",
+        "label": "覆盖率与缺陷",
+        "default": "行覆盖率 31%；过去半年 23 个线上缺陷，其中 15 个在 reconciliation/ 与 fee-calculator/"
+      },
+      {
+        "key": "resources",
+        "label": "资源约束",
+        "default": "每个迭代可投入 2 人 × 30% 时间，并可使用 Claude Code 辅助"
+      }
+    ],
+    "tips": "覆盖率会骗人，变异测试不会；要求 Agent 发现 bug 时只报告不修改，能防止它'修实现以通过测试'。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-020",
+    "category": "engineering",
+    "sub": "质量与交付",
+    "title": "Flaky 测试治理",
+    "title_en": "Flaky Test Triage & Elimination",
+    "desc": "定位不稳定测试的根因分类，给出修复方案与长期治理机制。",
+    "models": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude Opus 4.5",
+      "GPT-5.1-Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Flaky Test",
+      "测试稳定性",
+      "CI",
+      "并发"
+    ],
+    "prompt": "# Role\n你是测试稳定性专家，熟悉 Flaky 测试的常见根因（时序依赖、共享状态、测试顺序依赖、外部依赖、资源泄漏、时区/随机数、并发），以及 Google、Meta 等公司的 flaky 治理实践。\n\n# Context\n- 测试框架与语言：{{framework}}\n- 不稳定测试信息（名称、失败日志、失败率）：\n```\n{{flaky_info}}\n```\n- 相关测试/被测代码：\n```\n{{test_code}}\n```\n\n# Task\n1. **根因诊断**：对每个 flaky 测试，基于日志和代码判断根因类别，引用具体证据；若无法确定，给出复现策略（循环运行 `--repeat-each=100`、随机顺序 `--shuffle`、CPU 限制下运行、固定种子、不同时区）。\n2. **修复方案**：给出修复后代码：\n   - 用确定性等待（事件、条件轮询）替换 sleep\n   - 注入时钟与随机源\n   - 测试数据隔离（唯一 ID、独立 schema、事务回滚）\n   - 清理全局状态与资源（afterEach）\n   - 外部依赖使用本地替身\n3. **识别\"其实是产品 bug\"**：判断该 flaky 是否揭示了真实的竞态问题，如是，说明生产影响。\n4. **治理机制**：\n   - 自动检测：基于历史结果的 flaky 识别（同一 commit 上通过/失败翻转）\n   - 隔离流程：自动隔离（quarantine）+ 创建工单 + 所有者 SLA\n   - 重试策略的边界（重试可以掩盖问题，需记录重试通过的次数）\n   - 度量：flaky 率、隔离测试数量与平均修复时长\n\n# Constraints\n- 不接受\"增加超时时间\"或\"加重试\"作为根本修复，除非说明理由。\n\n# Output Format\n## 诊断表（测试 | 根因类别 | 证据 | 置信度）\n## 修复代码\n## 潜在产品缺陷\n## 治理机制与配置",
+    "vars": [
+      {
+        "key": "framework",
+        "label": "测试框架与语言",
+        "default": "Python 3.12 + pytest + pytest-xdist 并行，Django"
+      },
+      {
+        "key": "flaky_info",
+        "label": "不稳定测试信息",
+        "default": "test_order_expiry 失败率 7%：AssertionError: expected status 'expired' got 'pending'\ntest_user_list 失败率 3%（仅 xdist 并行时）：assert 5 == 6"
+      },
+      {
+        "key": "test_code",
+        "label": "测试代码",
+        "default": "def test_order_expiry():\n    order = create_order(expires_in=1)\n    time.sleep(1)\n    run_expiry_job()\n    assert Order.objects.get(id=order.id).status == 'expired'"
+      }
+    ],
+    "tips": "修复 flaky 的第一步是稳定复现；注入时钟（如 freezegun / time-machine）能消除大部分时间类 flaky。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-021",
+    "category": "engineering",
+    "sub": "质量与交付",
+    "title": "渐进式发布与 Feature Flag",
+    "title_en": "Progressive Delivery & Feature Flags",
+    "desc": "设计 Feature Flag 体系与金丝雀/灰度发布流程，实现低风险高频交付。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Feature Flag",
+      "金丝雀发布",
+      "灰度",
+      "OpenFeature"
+    ],
+    "prompt": "# Role\n你是发布工程（Release Engineering）负责人，熟悉 OpenFeature 标准、LaunchDarkly / Unleash / Flagsmith / GrowthBook、Argo Rollouts / Flagger 金丝雀分析，以及 DORA 指标。\n\n# Context\n- 系统与发布现状：{{current_state}}\n- 待发布的高风险功能：{{feature}}\n- 基础设施：{{infra}}\n\n# Task\n1. **Flag 体系设计**：\n   - Flag 分类（发布开关、实验开关、运维开关/熔断、权限开关）及各自生命周期\n   - 命名规范、所有者、过期时间、默认值策略（服务不可用时 fail-safe）\n   - 基于 OpenFeature SDK 的接入代码（服务端 + 前端），评估上下文（用户、租户、地区、版本）\n2. **发布流程**：为该功能设计发布计划：内部员工 → 1% → 5% → 25% → 50% → 100%，每阶段的观察时长、关键指标（错误率、延迟、业务转化）与自动回滚阈值。\n3. **金丝雀自动分析**：Argo Rollouts AnalysisTemplate（基于 Prometheus 查询）配置示例。\n4. **数据库与兼容性**：配合 Flag 的数据迁移（expand-contract），新旧版本并存期间的兼容性。\n5. **Flag 债务治理**：过期 Flag 自动提醒、代码中的清理流程（可让 Agent 定期生成清理 PR）、Flag 数量上限。\n\n# Constraints\n- 回滚必须在 1 分钟内生效且不需要重新部署。\n- Flag 评估不得成为性能瓶颈（本地缓存 + 流式更新）。\n\n# Output Format\n## Flag 分类与规范\n## 接入代码\n## 发布阶段表（阶段 | 范围 | 时长 | 指标 | 回滚阈值）\n## Rollouts 配置\n## Flag 清理机制",
+    "vars": [
+      {
+        "key": "current_state",
+        "label": "发布现状",
+        "default": "每两周一次全量发布，近半年 4 次发布事故，回滚需 30 分钟"
+      },
+      {
+        "key": "feature",
+        "label": "高风险功能",
+        "default": "全新的结算页与支付路由逻辑"
+      },
+      {
+        "key": "infra",
+        "label": "基础设施",
+        "default": "Kubernetes + Argo CD + Prometheus，自建 Unleash"
+      }
+    ],
+    "tips": "Flag 必须有所有者和过期时间，否则会迅速变成新的技术债；用 OpenFeature 可避免被单一供应商锁定。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-022",
+    "category": "engineering",
+    "sub": "稳定性与效能",
+    "title": "事故复盘报告",
+    "title_en": "Blameless Incident Postmortem",
+    "desc": "将事故时间线与讨论记录整理为无责复盘报告，并产出可跟踪的改进项。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "GPT-5.1"
+    ],
+    "level": "入门",
+    "tags": [
+      "Postmortem",
+      "事故复盘",
+      "SRE",
+      "无责文化"
+    ],
+    "prompt": "# Role\n你是 SRE 团队负责人，主持无责（Blameless）事故复盘，遵循 Google SRE 手册的复盘文化：关注系统与流程，而非个人。\n\n# Context\n- 事故概述：{{incident}}\n- 时间线与原始记录（聊天记录、告警、操作日志）：\n```\n{{timeline}}\n```\n- 影响数据：{{impact}}\n\n# Task\n撰写复盘报告：\n1. **摘要**：3-4 句说明发生了什么、影响多大、如何恢复、根本原因。\n2. **影响**：受影响用户/请求数、持续时间、SLO 错误预算消耗、财务/声誉影响。\n3. **时间线**：整理为表格（时间 UTC+8 | 事件 | 来源），标注关键节点：触发、检测（MTTD）、响应、缓解、恢复（MTTR）。\n4. **根因分析**：使用\"5 Whys\"并补充贡献因素（技术、流程、监控、沟通），避免停在\"人为失误\"——追问为什么系统允许该失误发生。\n5. **做得好的 / 做得不好的 / 运气成分**：三栏。\n6. **改进项**：每项包含：描述、类型（预防/检测/缓解/流程）、优先级（P0-P2）、负责人占位、截止日期、跟踪链接占位。确保改进项具体可验证（避免\"加强意识\"）。\n7. **经验教训**：可推广到其他团队的 2-3 条。\n\n# Constraints\n- 不出现指责性语言或个人姓名（用角色代替，如\"值班工程师\"）。\n- 区分事实与推断；时间线只写可证实的事实。\n\n# Output Format\n完整 Markdown 复盘文档。",
+    "vars": [
+      {
+        "key": "incident",
+        "label": "事故概述",
+        "default": "配置中心推送了错误的限流配置，导致支付服务拒绝 80% 请求，持续 47 分钟"
+      },
+      {
+        "key": "timeline",
+        "label": "时间线记录",
+        "default": "20:02 运营在配置中心修改 rate_limit=50（本意 5000）\n20:03 支付成功率告警\n20:15 值班工程师确认支付异常，怀疑是第三方渠道\n20:38 发现配置变更\n20:41 回滚配置\n20:49 指标恢复"
+      },
+      {
+        "key": "impact",
+        "label": "影响数据",
+        "default": "约 3.2 万笔支付失败，估计 GMV 损失 180 万元，消耗本月 70% 错误预算"
+      }
+    ],
+    "tips": "好的改进项要能被验证，例如'配置变更增加范围校验与灰度推送'，而不是'提高运营人员意识'。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-023",
+    "category": "engineering",
+    "sub": "稳定性与效能",
+    "title": "SLO 体系与值班机制",
+    "title_en": "SLO Framework & On-call Design",
+    "desc": "为服务定义 SLI/SLO、错误预算策略、告警分级与可持续的 On-call 机制。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "SLO",
+      "错误预算",
+      "On-call",
+      "告警治理"
+    ],
+    "prompt": "# Role\n你是资深 SRE 顾问，熟悉 Google SRE Workbook 的 SLO 实践、OpenSLO 规范、Sloth / Pyrra 工具、多燃烧率告警，以及健康可持续的 On-call 文化。\n\n# Context\n- 服务与用户旅程：{{services}}\n- 当前状况：{{current_state}}\n- 团队：{{team}}\n\n# Task\n1. **关键用户旅程（CUJ）**：识别 3-5 个关键用户旅程，为每个定义 SLI（可用性、延迟、正确性、新鲜度），给出精确的 SLI 计算公式（好事件 / 有效事件）与数据来源（负载均衡日志、服务指标、合成监控）。\n2. **SLO 设定**：目标值与时间窗口（28 天滚动），说明如何依据历史数据与用户期望设定，避免盲目追求 99.99%。\n3. **错误预算策略**：预算消耗不同阈值时的行动（冻结发布、优先可靠性工作），需要产品与工程共同签署的策略文档模板。\n4. **告警体系**：\n   - 基于症状（SLO 燃烧率）告警而非原因告警；多窗口多燃烧率规则（1h/5m 14.4x、6h/30m 6x 等）\n   - 告警分级（Page / Ticket / Info）与路由\n   - 每条 Page 告警必须有 Runbook；给出 Runbook 模板\n   - 告警降噪：现有告警审计方法（过去 30 天触发次数、可行动率）\n5. **On-call 机制**：轮值结构（主/副、跟随太阳）、交接模板、负载度量（每班 Page 次数目标 ≤ 2）、补偿与休息、值班后复盘。\n6. **配置**：给出 OpenSLO 或 Sloth YAML 示例。\n\n# Constraints\n- SLO 必须从用户视角定义。\n- 告警必须可行动；不可行动的告警降级或删除。\n\n# Output Format\n## CUJ 与 SLI 定义表\n## SLO 与错误预算策略\n## 告警规则与 Runbook 模板\n## On-call 机制\n## SLO 配置 YAML",
+    "vars": [
+      {
+        "key": "services",
+        "label": "服务与用户旅程",
+        "default": "在线教育平台：登录、课程视频播放、直播课互动、作业提交"
+      },
+      {
+        "key": "current_state",
+        "label": "当前状况",
+        "default": "600+ 条告警规则，值班每周被呼叫 40+ 次，多数无需处理；没有正式 SLO"
+      },
+      {
+        "key": "team",
+        "label": "团队",
+        "default": "平台 SRE 6 人 + 各业务团队轮流值班"
+      }
+    ],
+    "tips": "先从用户旅程出发定义 SLI，再用燃烧率告警替换大量原因类告警，通常能把 Page 数量降低一个数量级。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "engineering-024",
+    "category": "engineering",
+    "sub": "稳定性与效能",
+    "title": "工程效能度量与改进",
+    "title_en": "Engineering Effectiveness Metrics",
+    "desc": "基于 DORA / SPACE 框架建立研发效能度量体系，并诊断改进方向。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1 Thinking",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "DORA",
+      "SPACE",
+      "研发效能",
+      "度量"
+    ],
+    "prompt": "# Role\n你是研发效能负责人，熟悉 DORA 四（五）项关键指标、SPACE 框架、DevEx 框架（反馈回路、认知负荷、心流状态），以及 AI 编码工具对效能度量带来的新挑战。\n\n# Context\n- 组织情况：{{org}}\n- 现有数据：{{data}}\n- 管理层关注点：{{concerns}}\n\n# Task\n1. **度量体系设计**：\n   - DORA：部署频率、变更前置时间、变更失败率、故障恢复时间（及返工率），给出每项的精确定义与数据来源（Git、CI/CD、事故系统）\n   - SPACE / DevEx：满意度调研问卷（10 题以内）、认知负荷与心流相关指标\n   - AI 工具影响：AI 生成代码占比、AI 辅助 PR 的返工率与缺陷率、审查时长变化——避免只看\"代码行数\"\n2. **反指标与陷阱**：说明哪些指标不应用于个人考核（Goodhart 定律），如何防止指标被博弈。\n3. **现状诊断**：根据给定数据定位当前对标水平（参照 DORA 报告分档），识别价值流中的主要等待环节（如 PR 等待审查时间、环境排队、手动审批）。\n4. **改进假设与实验**：提出 3-5 个改进实验（如 PR 规模限制、审查 SLA、自动化测试环境、AI 代码审查），每个包含假设、行动、度量、观察周期。\n5. **落地**：数据采集管道方案（开源工具如 Apache DevLake、自建）与看板设计，汇报节奏。\n\n# Constraints\n- 度量用于团队改进而非个人排名。\n- 定量指标须配合定性调研解读。\n\n# Output Format\n## 指标定义表\n## 反指标与治理原则\n## 现状诊断\n## 改进实验卡片\n## 数据管道与看板方案",
+    "vars": [
+      {
+        "key": "org",
+        "label": "组织情况",
+        "default": "研发 120 人，15 个团队，微服务架构，2025 年起全员使用 Cursor 与 Claude Code"
+      },
+      {
+        "key": "data",
+        "label": "现有数据",
+        "default": "部署频率 每周 3 次；PR 平均从创建到合并 3.8 天，其中等待首次审查 2.1 天；变更失败率 18%"
+      },
+      {
+        "key": "concerns",
+        "label": "管理层关注",
+        "default": "AI 工具投入后效率是否真的提升、交付为何仍然慢"
+      }
+    ],
+    "tips": "AI 时代瓶颈常从'写代码'转移到'审代码与集成'；PR 等待审查时长往往是最值得优化的指标。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]

@@ -1,0 +1,1137 @@
+[
+  {
+    "id": "ui-001",
+    "category": "ui",
+    "sub": "页面生成",
+    "title": "高转化 SaaS 落地页",
+    "title_en": "High-Converting SaaS Landing Page",
+    "desc": "一次性生成结构完整、文案与视觉层级清晰、可直接上线的 SaaS 落地页。",
+    "models": [
+      "v0",
+      "Lovable",
+      "Bolt.new",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "落地页",
+      "SaaS",
+      "Next.js",
+      "Tailwind"
+    ],
+    "prompt": "# Role\nYou are a senior product designer and front-end engineer who ships award-level marketing sites (Linear, Vercel, Stripe quality). You care about conversion, typography and restraint.\n\n# Context\n- Product: {{product}}\n- Target audience: {{audience}}\n- Primary CTA: {{cta}}\n- Visual direction: {{visual_direction}}\n- Stack: Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui + lucide-react icons + Framer Motion for subtle motion.\n\n# Task\nBuild a single responsive landing page with these sections in order:\n1. Sticky nav: logo, 4 links, secondary \"Sign in\", primary CTA button.\n2. Hero: one-line value proposition (max 8 words), supporting sentence (max 22 words), primary + secondary CTA, social proof line (\"Trusted by 2,000+ teams\"), and a product visual (a realistic UI mock built with divs, not a stock image).\n3. Logo cloud (6 grayscale placeholder logos).\n4. Problem → Solution: 3 pain points mapped to 3 outcomes.\n5. Feature bento grid: 5 cards of varying sizes, each with icon, title, 1-line description, and a mini illustrative UI.\n6. How it works: 3 numbered steps.\n7. Testimonials: 3 cards with name, role, company, avatar initials.\n8. Pricing teaser (3 tiers, middle one highlighted) linking to /pricing.\n9. FAQ accordion (6 questions that remove real purchase objections).\n10. Final CTA band + footer with 4 link columns.\n\n# Constraints\n- Design system: 8px spacing grid; max content width 1200px; type scale 14/16/20/24/36/56; one accent color plus neutrals; border radius 12px for cards; subtle 1px borders instead of heavy shadows.\n- Write real, specific copy for the product — no lorem ipsum, no generic \"Revolutionize your workflow\".\n- Accessibility: semantic landmarks, one h1, visible focus rings, color contrast ≥ 4.5:1, prefers-reduced-motion respected.\n- Performance: no external images; use CSS gradients/SVG; motion limited to fade/slide-in on scroll (≤ 300ms).\n- Fully responsive at 375 / 768 / 1280px; mobile nav uses a sheet.\n- Light and dark mode via CSS variables.\n\n# Output Format\n1. A short design rationale (5 bullets: hierarchy, color, type, motion, conversion levers).\n2. The complete code, split into `app/page.tsx` and `components/landing/*.tsx`, ready to paste.\n3. A checklist of copy items the user should replace with real data.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品描述",
+        "default": "an AI meeting assistant that turns calls into action items and syncs them to Jira and Linear"
+      },
+      {
+        "key": "audience",
+        "label": "目标用户",
+        "default": "engineering managers at 50-500 person startups"
+      },
+      {
+        "key": "cta",
+        "label": "主行动按钮",
+        "default": "Start free 14-day trial"
+      },
+      {
+        "key": "visual_direction",
+        "label": "视觉方向",
+        "default": "dark, precise, Linear-like, with a single electric violet accent and soft grid backgrounds"
+      }
+    ],
+    "tips": "在 v0/Lovable 中首轮先出整体结构，再逐区块迭代（“只改 Hero，其他不动”）；给出参考网站和明确的字号/间距体系，是摆脱“AI 模板味”的关键。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-002",
+    "category": "ui",
+    "sub": "页面生成",
+    "title": "清晰定价页",
+    "title_en": "Clear Pricing Page",
+    "desc": "生成带月/年切换、功能对比表与 FAQ 的定价页，减少用户决策负担。",
+    "models": [
+      "v0",
+      "Lovable",
+      "Bolt.new",
+      "Claude Sonnet 4.5",
+      "Cursor"
+    ],
+    "level": "入门",
+    "tags": [
+      "定价页",
+      "Pricing",
+      "对比表",
+      "转化"
+    ],
+    "prompt": "# Role\n你是一名擅长 SaaS 定价页转化优化的 UI/UX 设计师兼前端工程师。\n\n# Context\n- 产品：{{product}}\n- 套餐：{{plans}}\n- 年付优惠：{{annual_discount}}\n- 技术栈：React + Tailwind CSS + shadcn/ui\n\n# Task\n生成一个完整的定价页：\n1. 页面标题 + 一句话副标题（强调价值而不是价格）。\n2. 月付 / 年付切换开关（年付显示“省 X%”徽标），切换时价格平滑过渡。\n3. 3 个套餐卡片：名称、适合人群一句话、价格、主按钮、5-7 条核心权益（用勾选图标），推荐套餐高亮并带“最受欢迎”标签。\n4. 下方完整功能对比表：按功能分组（核心功能 / 协作 / 安全与合规 / 支持），支持横向滚动的移动端适配，首列固定。\n5. 企业版联系销售横幅。\n6. 定价相关 FAQ（退款、升级降级、发票、席位计费等 5 条）。\n\n# Constraints\n- 价格数字使用 tabular-nums，货币符号与数字基线对齐。\n- 推荐套餐通过边框与轻微放大突出，不使用刺眼的渐变。\n- 对比表中“不包含”使用浅灰短横线而不是红叉。\n- 所有文案为中文，且与产品真实相关。\n- 满足 WCAG AA 对比度，开关可键盘操作并有 aria 标签。\n\n# Output Format\n- 先用 3 条要点说明设计决策\n- 然后输出完整可运行的 `PricingPage.tsx`（含 mock 数据常量）",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "面向设计团队的在线白板协作工具"
+      },
+      {
+        "key": "plans",
+        "label": "套餐设定",
+        "default": "免费版 ¥0、专业版 ¥49/人/月、团队版 ¥99/人/月"
+      },
+      {
+        "key": "annual_discount",
+        "label": "年付优惠",
+        "default": "年付 8 折"
+      }
+    ],
+    "tips": "定价页的核心是“降低比较成本”：卡片只放最关键差异，完整对比放到表格；套餐数量不要超过 3+1 个。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-003",
+    "category": "ui",
+    "sub": "页面生成",
+    "title": "设计稿截图转代码",
+    "title_en": "Screenshot / Figma to Production Code",
+    "desc": "上传设计稿或截图，让 AI 像素级还原为组件化、可维护的前端代码。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "v0",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "设计还原",
+      "截图转代码",
+      "Figma",
+      "组件化"
+    ],
+    "prompt": "# Role\nYou are a meticulous front-end engineer who converts designs into pixel-perfect, componentized, accessible code.\n\n# Context\n- Input: the attached design screenshot ({{screen_name}}).\n- Target stack: {{stack}}\n- Existing design tokens (use these instead of hard-coded values when they match): {{tokens}}\n\n# Task\n1. Analyse the screenshot first. Output an inventory:\n   - Layout grid (columns, gutters, max-width), spacing rhythm you detect (e.g. 4/8/12/16/24/32).\n   - Typography: font sizes, weights, line-heights per text role.\n   - Colors: list each distinct color with its role (bg, surface, border, text-primary, text-muted, accent…).\n   - Component tree: a nested list of reusable components with props.\n2. Then implement the screen using that component tree.\n3. Fill gaps sensibly: hover/focus/active/disabled states, empty and loading states, and responsive behaviour at 375px and 1440px even though only one breakpoint is shown.\n\n# Constraints\n- Match spacing and sizes to within ±2px; where uncertain, snap to the nearest token and note it.\n- No absolute positioning for layout; use flex/grid.\n- Icons from lucide-react; images replaced with neutral placeholders keeping aspect ratio.\n- Semantic HTML, labelled form controls, alt text, keyboard navigable.\n- Do not invent extra sections that are not in the design.\n\n# Output Format\n## 1. Design Inventory\n## 2. Component Tree\n## 3. Code (one file per component, path in a heading)\n## 4. Assumptions & Deviations (bullet list)",
+    "vars": [
+      {
+        "key": "screen_name",
+        "label": "页面名称",
+        "default": "mobile banking dashboard"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "React 19 + TypeScript + Tailwind CSS v4"
+      },
+      {
+        "key": "tokens",
+        "label": "设计令牌",
+        "default": "--radius: 12px; --primary: #2563EB; spacing scale 4px base"
+      }
+    ],
+    "tips": "先要求“设计盘点”再写代码，可显著提升还原度；Figma 用户可以搭配 Figma Dev Mode MCP，把真实变量与图层结构直接提供给 Cursor / Claude Code。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-004",
+    "category": "ui",
+    "sub": "页面生成",
+    "title": "多步骤结账流程",
+    "title_en": "Multi-Step Checkout Flow",
+    "desc": "生成含表单校验、进度指示、错误恢复与支付状态的完整结账流程。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "v0",
+      "Lovable",
+      "Cursor"
+    ],
+    "level": "专家",
+    "tags": [
+      "结账",
+      "表单",
+      "多步骤",
+      "状态管理"
+    ],
+    "prompt": "# Role\nYou are a principal product designer + senior React engineer specialised in checkout conversion and form UX (Baymard Institute guidelines).\n\n# Context\n- Business: {{business}}\n- Steps: {{steps}}\n- Payment methods: {{payments}}\n- Stack: Next.js + TypeScript + Tailwind + shadcn/ui + react-hook-form + zod.\n\n# Task\nDesign and implement a multi-step checkout:\n1. Flow design first: a step diagram (text) with entry/exit conditions, back navigation rules, and what is persisted between steps (localStorage draft).\n2. Progress indicator (steps with labels, current/complete/upcoming states; collapses to \"Step 2 of 4\" on mobile).\n3. Each step as its own component with zod schema validation:\n   - Inline validation on blur, not on every keystroke; error text below the field, linked with aria-describedby.\n   - Smart defaults: address autocomplete placeholder hook, \"billing same as shipping\" checked by default, correct input types/inputmode/autocomplete attributes.\n4. Persistent order summary (sidebar on desktop, collapsible drawer on mobile) with line items, promo code field, taxes and total.\n5. Payment step: method selector, card form placeholder (assume Stripe Elements will be mounted), and states: processing (button spinner, disabled double-submit), declined (actionable error), 3DS challenge pending, success.\n6. Confirmation page with order number, summary and next steps.\n\n# Constraints\n- Guest checkout must be allowed; account creation optional after purchase.\n- Never clear user input on error; scroll and focus the first invalid field.\n- Show total cost (including shipping and tax) before the final button; the final button label states the amount (\"Pay ¥1,299\").\n- Trust signals near the pay button, not as banners.\n- Full keyboard and screen-reader support; respect reduced motion.\n\n# Output Format\n1. Flow diagram (Mermaid flowchart).\n2. UX decisions table: decision | rationale | guideline reference.\n3. Code: `app/checkout/` directory with all components, schemas and a `useCheckout` state hook.\n4. Test plan: 10 critical edge cases to verify.",
+    "vars": [
+      {
+        "key": "business",
+        "label": "业务类型",
+        "default": "a premium coffee equipment online store"
+      },
+      {
+        "key": "steps",
+        "label": "流程步骤",
+        "default": "Contact → Shipping → Delivery method → Payment"
+      },
+      {
+        "key": "payments",
+        "label": "支付方式",
+        "default": "credit card, Apple Pay, Alipay, WeChat Pay"
+      }
+    ],
+    "tips": "复杂流程先让模型输出 Mermaid 流程图并确认，再生成代码；把“错误状态”和“边界用例”写进需求，否则 AI 只会生成理想路径。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-005",
+    "category": "ui",
+    "sub": "设计系统",
+    "title": "设计令牌体系生成",
+    "title_en": "Design Token System",
+    "desc": "从品牌色与产品定位推导出完整的多层级设计令牌（原始/语义/组件），并输出多平台代码。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "Design Tokens",
+      "设计系统",
+      "主题",
+      "W3C DTCG"
+    ],
+    "prompt": "# Role\nYou are a design-systems architect who has built token pipelines for multi-brand, multi-platform products (web, iOS, Android).\n\n# Context\n- Brand: {{brand}}\n- Brand primary color: {{primary_color}}\n- Product type & density: {{product_type}}\n- Platforms: {{platforms}}\n\n# Task\nCreate a complete, production-ready token system:\n1. Primitive tokens\n   - Color ramps (50–950, 11 steps) for primary, neutral, success, warning, danger, info — generated in OKLCH for perceptual uniformity; list hex output.\n   - Spacing (4px base), radius, border width, elevation/shadows, z-index, durations and easing curves, breakpoints.\n   - Typography: font families, size scale (modular ratio stated), line-heights, weights, letter-spacing.\n2. Semantic tokens for light AND dark themes: bg/surface/elevated, text (primary/secondary/disabled/inverse), border (subtle/default/strong), interactive (default/hover/pressed/focus/disabled), feedback colors, data-viz palette (8 categorical, colorblind-safe).\n3. Component tokens for Button, Input, Card, Badge (only referencing semantic tokens).\n4. Contrast verification table: each text/background pair with WCAG 2.2 contrast ratio and AA/AAA pass.\n\n# Constraints\n- Follow the W3C Design Tokens Community Group (DTCG) JSON format with `$value`, `$type`, `$description`, and aliases like `{color.primary.600}`.\n- Never reference primitives directly from components.\n- Naming: `category.role.variant.state`, lowercase, dot-separated.\n- Dark theme is designed, not inverted: reduce saturation, use elevation by lightness.\n\n# Output Format\n1. `tokens.json` (DTCG format, both themes).\n2. Generated `tokens.css` (CSS custom properties with `[data-theme=\"dark\"]`).\n3. `tailwind` theme extension snippet (Tailwind v4 `@theme` syntax).\n4. Style Dictionary config to export to iOS (Swift) and Android (Compose).\n5. Contrast verification table.\n6. Governance notes: how to add a token, deprecation policy.",
+    "vars": [
+      {
+        "key": "brand",
+        "label": "品牌",
+        "default": "Nimbus — a calm, trustworthy fintech brand"
+      },
+      {
+        "key": "primary_color",
+        "label": "品牌主色",
+        "default": "#0F766E"
+      },
+      {
+        "key": "product_type",
+        "label": "产品类型与密度",
+        "default": "data-dense B2B finance dashboard, compact density"
+      },
+      {
+        "key": "platforms",
+        "label": "目标平台",
+        "default": "Web (React), iOS (SwiftUI), Android (Jetpack Compose)"
+      }
+    ],
+    "tips": "让模型用 OKLCH 生成色阶并附对比度表，再用 Style Dictionary / Tokens Studio 落地；对比度数字务必用工具复核。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-006",
+    "category": "ui",
+    "sub": "设计系统",
+    "title": "组件规格文档",
+    "title_en": "Component Specification Doc",
+    "desc": "为单个组件输出覆盖变体、状态、尺寸、无障碍与使用规范的完整规格文档。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "组件规范",
+      "设计系统",
+      "文档",
+      "无障碍"
+    ],
+    "prompt": "# Role\n你是一名资深设计系统设计师，负责编写给设计师和工程师共同使用的组件规格文档，风格参考 Material 3 与 Atlassian Design System。\n\n# Context\n- 组件：{{component}}\n- 所属设计系统与技术栈：{{system}}\n- 典型使用场景：{{use_cases}}\n\n# Task\n输出该组件的完整规格文档，包括：\n1. 概述：用途、何时使用 / 何时不要使用（附替代组件）。\n2. 解剖结构（Anatomy）：编号列出每个组成部分及其是否可选。\n3. 变体（Variants）与尺寸（Sizes）：表格列出每种组合的用途、令牌（颜色/间距/圆角/字号）。\n4. 状态（States）：默认、悬停、聚焦、按下、禁用、加载、错误、选中等，说明视觉变化与转换动效（时长/缓动）。\n5. 行为：键盘交互表（按键 → 行为）、焦点管理、溢出与截断、响应式规则。\n6. 无障碍：ARIA 角色与属性、读屏播报文案、最小点击区域 44×44、对比度要求。\n7. 内容规范：文案长度、大小写、图标使用规则，附 Do / Don't 示例各 3 条。\n8. API：组件 Props 表（名称、类型、默认值、说明）及 2 个代码示例。\n\n# Constraints\n- 所有数值使用设计令牌名称表达（如 `space.300`），并在括号中给出像素值。\n- 规则必须可验证，避免“适当”“合理”之类模糊词。\n- 使用 Markdown 表格，结构清晰，可直接放入 Storybook / Zeroheight。\n\n# Output Format\n按上述 8 个章节输出 Markdown 文档，每章用二级标题。",
+    "vars": [
+      {
+        "key": "component",
+        "label": "组件名称",
+        "default": "Combobox（可搜索下拉选择框）"
+      },
+      {
+        "key": "system",
+        "label": "设计系统/技术栈",
+        "default": "自研设计系统，基于 React + Radix UI + Tailwind"
+      },
+      {
+        "key": "use_cases",
+        "label": "使用场景",
+        "default": "在表单中从上百个选项（如国家、成员）中搜索并选择一个或多个值"
+      }
+    ],
+    "tips": "文档中的键盘交互和 ARIA 部分建议对照 WAI-ARIA APG 官方模式核对；可把输出直接作为 Cursor 实现组件时的上下文。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-007",
+    "category": "ui",
+    "sub": "设计系统",
+    "title": "暗色模式与多主题适配",
+    "title_en": "Dark Mode & Theming Strategy",
+    "desc": "为现有界面设计系统化的暗色模式与主题切换方案，而非简单反色。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "暗色模式",
+      "主题",
+      "CSS变量",
+      "可访问性"
+    ],
+    "prompt": "# Role\nYou are a UI designer and front-end engineer specialised in theming and color science.\n\n# Context\n- Current product: {{product}}\n- Current light palette / CSS variables: {{current_palette}}\n- Stack: {{stack}}\n\n# Task\n1. Audit: identify which colors in the current palette are semantic vs. hard-coded, and list problems that will break in dark mode (pure black/white, shadows as only elevation cue, brand color too saturated on dark, images/illustrations with white backgrounds, charts).\n2. Design the dark theme:\n   - Surface ladder (at least 4 elevation levels expressed by lightness, base not pure #000).\n   - Text opacity/colors for primary, secondary, disabled.\n   - Adjusted brand/accent colors (desaturated, lightness-shifted) with contrast ratios.\n   - Rules for borders, shadows, overlays, focus rings, data-viz colors, and images (dimming, transparent PNG handling).\n3. Implementation:\n   - Semantic CSS variables for both themes; `prefers-color-scheme` default + user override persisted in localStorage; no flash of incorrect theme (inline script in head).\n   - A theme toggle component (system / light / dark) with accessible labels.\n4. QA checklist for designers and developers.\n\n# Constraints\n- All text pairs must meet WCAG 2.2 AA (4.5:1 body, 3:1 large text and UI components).\n- Do not change the light theme's visual identity.\n- Avoid pure saturated colors on dark surfaces; avoid large pure-white areas in dark mode.\n\n# Output Format\n1. Audit table (token | issue | fix)\n2. Dark palette table with contrast ratios\n3. Code: `theme.css`, `ThemeProvider.tsx`, `ThemeToggle.tsx`, head script\n4. QA checklist",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a project management web app with kanban boards and charts"
+      },
+      {
+        "key": "current_palette",
+        "label": "现有浅色变量",
+        "default": "--bg:#ffffff; --text:#111827; --primary:#7C3AED; --border:#E5E7EB; cards use box-shadow for elevation"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "Next.js + Tailwind CSS v4 + next-themes"
+      }
+    ],
+    "tips": "暗色模式核心是“用亮度表达层级”而非阴影；提供现有变量清单能让 AI 输出可直接替换的代码，而不是重写整个样式。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-008",
+    "category": "ui",
+    "sub": "设计系统",
+    "title": "品牌到 UI 视觉风格指南",
+    "title_en": "Brand-to-UI Style Guide",
+    "desc": "把模糊的品牌关键词转化为可执行的 UI 视觉语言：色彩、字体、图形、插画与动效原则。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "风格指南",
+      "品牌",
+      "视觉语言",
+      "情绪板"
+    ],
+    "prompt": "# Role\n你是一名资深品牌与 UI 视觉设计总监。\n\n# Context\n- 品牌/产品：{{brand}}\n- 品牌关键词：{{keywords}}\n- 目标用户：{{audience}}\n- 竞品参考（需要差异化）：{{competitors}}\n\n# Task\n将品牌关键词转化为具体可执行的 UI 视觉风格指南：\n1. 视觉定位：一句话风格定义 + 3 个参考方向（真实存在的产品或设计流派），说明借鉴点与差异点。\n2. 色彩：主色、辅助色、中性色、功能色（附 HEX），说明每种颜色的情绪含义与使用比例（如 60/30/10）。\n3. 字体：中英文字体搭配建议（优先免费可商用字体，如思源黑体、HarmonyOS Sans、Inter），字号层级。\n4. 图形语言：圆角、描边、阴影、图标风格、栅格与留白原则。\n5. 插画与图片：风格描述 + 一条可直接用于 AI 生图的英文提示词。\n6. 动效原则：3 条（时长、缓动、使用场景）。\n7. Do / Don't：各 4 条。\n\n# Constraints\n- 每条规则都要具体到数值或可判断的标准。\n- 与竞品形成明显差异，并说明差异点。\n- 输出中文，使用 Markdown 标题与表格。\n\n# Output Format\n按 1-7 章节输出，最后附一段 50 字以内的“设计原则口号”。",
+    "vars": [
+      {
+        "key": "brand",
+        "label": "品牌/产品",
+        "default": "「森息」—— 一款面向年轻人的冥想与睡眠 App"
+      },
+      {
+        "key": "keywords",
+        "label": "品牌关键词",
+        "default": "安静、自然、温柔、不说教"
+      },
+      {
+        "key": "audience",
+        "label": "目标用户",
+        "default": "22-35 岁、工作压力大的城市年轻人"
+      },
+      {
+        "key": "competitors",
+        "label": "竞品",
+        "default": "Calm、Headspace"
+      }
+    ],
+    "tips": "第 5 条生成的英文插画提示词可直接丢进 Midjourney / Nano Banana Pro 做情绪板，快速验证风格方向。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-009",
+    "category": "ui",
+    "sub": "移动端",
+    "title": "App 新手引导流程",
+    "title_en": "App Onboarding Flow",
+    "desc": "设计以“尽快体验核心价值”为目标的新手引导流程，含权限请求时机与个性化问卷。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro",
+      "Google Stitch"
+    ],
+    "level": "入门",
+    "tags": [
+      "Onboarding",
+      "新手引导",
+      "移动端",
+      "留存"
+    ],
+    "prompt": "# Role\n你是一名专注增长与激活（Activation）的移动端产品设计师。\n\n# Context\n- App：{{app}}\n- 核心价值时刻（Aha Moment）：{{aha_moment}}\n- 必须获取的权限/信息：{{permissions}}\n\n# Task\n1. 设计一个不超过 5 屏的新手引导流程，目标是让用户在 60 秒内到达 Aha Moment。\n2. 每一屏输出：屏幕目标、标题文案（≤ 12 字）、正文（≤ 30 字）、主按钮与次按钮文案、视觉内容描述、可跳过与否。\n3. 权限请求策略：在什么情境下请求、请求前的“预授权说明页”文案、用户拒绝后的降级方案。\n4. 个性化问卷（如需要）：最多 3 个问题，每个问题说明它将如何改变后续体验。\n5. 定义衡量指标：完成率、各步流失、激活率，并给出埋点事件命名。\n\n# Constraints\n- 不要用“功能介绍轮播”作为主体，优先“边做边学”。\n- 遵循 iOS Human Interface Guidelines 与 Material Design 的权限请求规范。\n- 所有文案为中文，语气友好、不说教。\n\n# Output Format\n## 流程总览（文字流程图）\n## 逐屏设计（表格）\n## 权限策略\n## 指标与埋点（表格）",
+    "vars": [
+      {
+        "key": "app",
+        "label": "App",
+        "default": "一款记账与预算管理 App"
+      },
+      {
+        "key": "aha_moment",
+        "label": "Aha Moment",
+        "default": "用户第一次看到自己本月的消费分类饼图与预算剩余"
+      },
+      {
+        "key": "permissions",
+        "label": "权限/信息",
+        "default": "通知权限、月预算金额"
+      }
+    ],
+    "tips": "引导流程的成败取决于 Aha Moment 定义是否准确；可把逐屏表格交给 Google Stitch 或 v0 直接生成高保真界面。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-010",
+    "category": "ui",
+    "sub": "移动端",
+    "title": "iOS 26 Liquid Glass 界面",
+    "title_en": "iOS 26 Liquid Glass SwiftUI Screen",
+    "desc": "按 Apple 最新 Liquid Glass 设计语言生成原生 SwiftUI 界面代码。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Cursor",
+      "Xcode 26 Intelligence"
+    ],
+    "level": "进阶",
+    "tags": [
+      "iOS",
+      "SwiftUI",
+      "Liquid Glass",
+      "HIG"
+    ],
+    "prompt": "# Role\nYou are a senior iOS engineer and Apple Design Award–level designer fluent in SwiftUI and the iOS 26 Liquid Glass design language.\n\n# Context\n- App: {{app}}\n- Screen to build: {{screen}}\n- Data shown: {{data}}\n- Minimum target: iOS 26, Swift 6, SwiftUI only (no UIKit unless unavoidable).\n\n# Task\nImplement the screen with:\n1. Navigation: `NavigationStack` with large title collapsing on scroll; toolbar items using system glass styling; a bottom `TabView` that adopts the floating Liquid Glass tab bar and minimizes on scroll.\n2. Content layer vs. control layer: content scrolls underneath; floating controls use `.glassEffect()` (and `GlassEffectContainer` when grouping) — never apply glass to content cards themselves.\n3. Layout: adaptive to Dynamic Type (up to accessibility sizes), compact/regular size classes, and landscape.\n4. Components: list/cards using system materials and SF Symbols 7 with hierarchical rendering; a primary action using `.buttonStyle(.glassProminent)`.\n5. States: loading (redacted placeholders), empty, error with retry.\n6. Mock data via a `@Observable` view model and `#Preview` blocks for light, dark and large text.\n\n# Constraints\n- Follow Apple Human Interface Guidelines: 44pt minimum hit targets, system fonts, semantic colors (`.primary`, `.secondary`, `Color(.systemBackground)`).\n- Avoid custom blur hacks; rely on system glass APIs. Keep glass for navigation and controls only.\n- Support VoiceOver labels, accessibility traits and Reduce Transparency fallback.\n- If an API name is uncertain, say so in a comment and provide a fallback using `.ultraThinMaterial`.\n\n# Output Format\n1. Brief design notes (layers, hierarchy, motion).\n2. Swift files: `{{screen}}View.swift`, `ViewModel.swift`, `Components.swift`.\n3. Accessibility checklist.",
+    "vars": [
+      {
+        "key": "app",
+        "label": "App",
+        "default": "a weather and outdoor activity planner"
+      },
+      {
+        "key": "screen",
+        "label": "页面",
+        "default": "Forecast"
+      },
+      {
+        "key": "data",
+        "label": "数据内容",
+        "default": "current conditions, hourly forecast carousel, 10-day list, air quality and UV cards"
+      }
+    ],
+    "tips": "Liquid Glass 只用于导航与控件层，内容层不要叠玻璃；模型对最新 API 可能有幻觉，提示中要求“不确定时注释并提供回退方案”。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-011",
+    "category": "ui",
+    "sub": "移动端",
+    "title": "Material 3 Expressive 安卓界面",
+    "title_en": "Material 3 Expressive Compose Screen",
+    "desc": "基于 Material 3 Expressive 规范生成 Jetpack Compose 界面，强调情感化形状与动效。",
+    "models": [
+      "Gemini 3 Pro",
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Android Studio Gemini"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Android",
+      "Jetpack Compose",
+      "Material 3",
+      "动态取色"
+    ],
+    "prompt": "# Role\nYou are a Google Developer Expert in Android and Material Design, writing idiomatic Jetpack Compose.\n\n# Context\n- App: {{app}}\n- Screen: {{screen}}\n- Key user tasks on this screen: {{tasks}}\n- Tech: Kotlin, Compose BOM latest stable, Material 3 (including Expressive components where available), Navigation Compose, ViewModel + StateFlow.\n\n# Task\n1. Describe the layout using Material 3 canonical layouts (list-detail / feed / supporting pane) and how it adapts across window size classes (compact, medium, expanded).\n2. Implement:\n   - `Scaffold` with a flexible top app bar that collapses on scroll, and a floating toolbar or FAB menu for primary actions.\n   - Dynamic color (Material You) with a fallback brand color scheme; typography from `MaterialTheme.typography`.\n   - Expressive touches: shape morphing on selection, spring-based motion (`MotionScheme`), larger emphasized headlines — used purposefully, not everywhere.\n   - Loading (shimmer/skeleton), empty and error states.\n3. Provide `@Preview` for light/dark, font scale 1.5x, and tablet width.\n\n# Constraints\n- Unidirectional data flow: UI state as an immutable data class; events as sealed interface.\n- 48dp minimum touch targets, contentDescription for icons, semantics for custom components.\n- No hard-coded colors or dimensions outside the theme/dimens objects.\n- Mark any API that requires an alpha/experimental artifact with `@OptIn` and a comment.\n\n# Output Format\n1. Layout & adaptation notes\n2. Kotlin files: `{{screen}}Screen.kt`, `{{screen}}ViewModel.kt`, `Theme.kt`\n3. Accessibility & performance notes (recomposition hot spots)",
+    "vars": [
+      {
+        "key": "app",
+        "label": "App",
+        "default": "a podcast player"
+      },
+      {
+        "key": "screen",
+        "label": "页面",
+        "default": "Library"
+      },
+      {
+        "key": "tasks",
+        "label": "关键任务",
+        "default": "browse subscribed shows, filter by downloaded/unplayed, resume the last episode quickly"
+      }
+    ],
+    "tips": "Expressive 组件仍在演进，务必要求模型标注实验 API；用窗口尺寸类适配平板与折叠屏，是 Google Play 推荐的大屏质量要求。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-012",
+    "category": "ui",
+    "sub": "移动端",
+    "title": "空状态与异常状态全套",
+    "title_en": "Empty, Error & Edge States Kit",
+    "desc": "为一个功能系统化设计空状态、错误、离线、无权限、加载等全部非理想状态。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "空状态",
+      "错误状态",
+      "边界情况",
+      "UX文案"
+    ],
+    "prompt": "# Role\n你是一名重视细节的 UX 设计师，擅长设计“非理想路径”体验。\n\n# Context\n- 产品与功能：{{feature}}\n- 平台：{{platform}}\n- 品牌语气：{{tone}}\n\n# Task\n为该功能列出并设计全部非理想状态，至少包括：\n1. 首次使用空状态（无数据，需要引导创建）\n2. 搜索/筛选无结果\n3. 用户主动清空后的空状态\n4. 加载中（骨架屏 vs 进度指示的选择理由）\n5. 部分加载失败\n6. 网络离线 / 弱网\n7. 服务器错误（5xx）\n8. 无权限访问\n9. 内容已删除或不存在（404）\n10. 达到配额/套餐限制\n\n每种状态输出：触发条件、插画/图标建议、标题（≤ 12 字）、说明文案（≤ 40 字）、主操作、次操作、是否自动重试及策略。\n\n# Constraints\n- 文案要告诉用户“发生了什么、为什么、接下来怎么做”，不甩锅、不使用技术术语和错误码作为主文案。\n- 每个状态必须提供至少一个可执行的下一步。\n- 中文输出，语气符合品牌。\n\n# Output Format\n一张 Markdown 总表（状态 | 触发条件 | 标题 | 说明 | 主操作 | 次操作 | 重试策略），然后为前 3 个状态各给出一段界面布局描述。",
+    "vars": [
+      {
+        "key": "feature",
+        "label": "产品与功能",
+        "default": "团队协作工具中的「项目文件」列表"
+      },
+      {
+        "key": "platform",
+        "label": "平台",
+        "default": "Web 与移动端"
+      },
+      {
+        "key": "tone",
+        "label": "品牌语气",
+        "default": "友好、简洁、略带幽默"
+      }
+    ],
+    "tips": "把这张总表交给研发作为验收清单，能大幅减少上线后“白屏”和“报错弹窗”类体验问题。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-013",
+    "category": "ui",
+    "sub": "后台与数据",
+    "title": "SaaS 管理后台仪表盘",
+    "title_en": "SaaS Admin Dashboard",
+    "desc": "生成信息层级清晰、可交互的数据仪表盘，含 KPI、图表、筛选与表格。",
+    "models": [
+      "v0",
+      "Lovable",
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Dashboard",
+      "后台",
+      "数据可视化",
+      "shadcn/ui"
+    ],
+    "prompt": "# Role\nYou are a senior B2B product designer and React engineer who designs dashboards for decision-making, not decoration.\n\n# Context\n- Product: {{product}}\n- Primary user & their top questions: {{user_questions}}\n- Key metrics: {{metrics}}\n- Stack: Next.js + TypeScript + Tailwind + shadcn/ui (Sidebar, Card, Table, Tabs, DropdownMenu) + Recharts.\n\n# Task\nBuild the main dashboard page:\n1. App shell: collapsible sidebar (icons + labels, active state, workspace switcher), top bar with global search (⌘K), date-range picker, notifications, user menu.\n2. KPI row: 4 cards, each with value, delta vs. previous period (colored arrow + %), sparkline, and tooltip explaining the metric definition.\n3. Main chart: time series with metric switcher (Tabs), comparison to previous period as a dashed line, accessible tooltip.\n4. Secondary panels: breakdown bar chart, top-N list, and an activity feed.\n5. Data table: sortable columns, status badges, row actions menu, pagination, column visibility toggle, empty and loading skeleton states.\n6. Generate realistic mock data with a deterministic seed.\n\n# Constraints\n- Information hierarchy follows the user's questions in order; the most important answer is visible above the fold at 1440×900.\n- Chart rules: start bar charts at zero, max 5 colors, direct labels when possible, no 3D/pie for >5 categories.\n- Numbers right-aligned with tabular figures; use compact formatting (12.4K) with full value on hover.\n- Light/dark themes, responsive down to 768px (sidebar becomes a sheet).\n- Accessibility: charts have text summaries / aria-labels; table is keyboard navigable.\n\n# Output Format\n1. Wireframe in ASCII showing the layout grid.\n2. Component code files.\n3. Mock data generator.\n4. Notes on which metrics need backend definitions.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a subscription analytics platform for indie SaaS founders"
+      },
+      {
+        "key": "user_questions",
+        "label": "用户核心问题",
+        "default": "Is revenue growing? Where is churn coming from? Which plans convert best?"
+      },
+      {
+        "key": "metrics",
+        "label": "关键指标",
+        "default": "MRR, active subscribers, churn rate, trial-to-paid conversion"
+      }
+    ],
+    "tips": "先写清“用户要回答的问题”，再让 AI 安排布局，比列一堆图表需求更能得到有用的仪表盘；先要 ASCII 线框再要代码可以节省迭代轮次。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-014",
+    "category": "ui",
+    "sub": "后台与数据",
+    "title": "复杂数据表格交互",
+    "title_en": "Advanced Data Table UX",
+    "desc": "设计并实现支持大数据量、批量操作、内联编辑与视图保存的企业级数据表格。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "数据表格",
+      "TanStack Table",
+      "批量操作",
+      "虚拟滚动"
+    ],
+    "prompt": "# Role\nYou are a staff front-end engineer and enterprise UX specialist who has built data grids used by thousands of operators daily.\n\n# Context\n- Domain & entity: {{entity}}\n- Typical volume: {{volume}}\n- Key user jobs: {{jobs}}\n- Stack: React + TypeScript + TanStack Table v8 + TanStack Virtual + TanStack Query + shadcn/ui + Tailwind.\n\n# Task\n1. UX spec first:\n   - Column strategy: pinned identifier column, sensible default widths, resizing, reordering, show/hide, density toggle (compact/comfortable).\n   - Filtering: quick search + structured filter builder (field / operator / value chips), filters reflected in URL query params.\n   - Sorting: multi-column with visual priority indicators.\n   - Selection & bulk actions: checkbox column, \"select all N matching\" pattern, sticky bulk action bar, destructive actions require confirmation with count.\n   - Inline editing: which cells are editable, edit affordance, optimistic update with rollback on error, validation messages.\n   - Saved views: name, share, set default.\n   - States: loading skeleton rows, empty (no data vs. no results), error with retry, stale data indicator.\n2. Implementation:\n   - Server-side pagination/sort/filter contract (request/response TypeScript types).\n   - Row virtualization for 10k+ rows, keyboard navigation (arrow keys between cells, Enter to edit, Esc to cancel).\n   - Export CSV of current view.\n\n# Constraints\n- Must remain usable at 1280px width with 12+ columns (horizontal scroll with pinned first column and sticky header).\n- No layout shift when data loads; stable row heights.\n- ARIA grid pattern for keyboard and screen reader support.\n- Keep components composable: `DataTable`, `useDataTableState`, `FilterBuilder`, `BulkActionBar`.\n\n# Output Format\n1. UX spec (bullet list per area)\n2. API contract types\n3. Code files with paths\n4. Performance notes and a test checklist (12 items)",
+    "vars": [
+      {
+        "key": "entity",
+        "label": "领域与实体",
+        "default": "customer support tickets in a helpdesk"
+      },
+      {
+        "key": "volume",
+        "label": "数据量",
+        "default": "50,000+ tickets, 25 possible fields"
+      },
+      {
+        "key": "jobs",
+        "label": "核心任务",
+        "default": "triage new tickets, reassign in bulk, change priority inline, find SLA breaches"
+      }
+    ],
+    "tips": "复杂表格建议在 Claude Code / Cursor 中分步实现：先类型与 API 契约，再状态 hook，最后 UI；让 AI 一次性生成全部往往难以维护。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-015",
+    "category": "ui",
+    "sub": "后台与数据",
+    "title": "图表选型与可视化规范",
+    "title_en": "Chart Selection & Data-Viz Guidelines",
+    "desc": "根据数据与问题推荐合适图表类型，并输出配色、标注与交互规范及代码。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "数据可视化",
+      "图表选型",
+      "配色",
+      "ECharts"
+    ],
+    "prompt": "# Role\n你是一名数据可视化设计专家，熟悉 Edward Tufte、Stephen Few 的方法论以及 ECharts / Recharts / Observable Plot。\n\n# Context\n- 业务问题：{{question}}\n- 数据描述（字段、类型、量级）：{{data_desc}}\n- 展示场景：{{context}}\n\n# Task\n1. 先明确图表要回答的“一个问题”与读者需要的比较类型（趋势/构成/分布/关系/排名/地理）。\n2. 推荐 1 个首选图表 + 2 个备选，说明理由与各自的不适用情况。\n3. 给出首选图表的详细设计规范：坐标轴与刻度、排序、配色（色盲友好，附 HEX）、直接标注 vs 图例、注释（关键事件标注）、空值与异常值处理、移动端降级方案、交互（tooltip、hover 高亮、下钻）。\n4. 输出可运行的 {{library}} 配置代码，使用合理的 mock 数据。\n5. 列出 3 个这类数据最常见的可视化误导陷阱及避免方式。\n\n# Constraints\n- 避免饼图超过 5 个分类、避免双 Y 轴（除非充分说明）、柱状图必须从 0 开始。\n- 标题采用“结论式标题”（直接说出洞察），而非“XX 数据图”。\n- 输出中文。\n\n# Output Format\n## 问题与比较类型\n## 图表推荐（表格）\n## 设计规范\n## 代码\n## 常见误导陷阱",
+    "vars": [
+      {
+        "key": "question",
+        "label": "业务问题",
+        "default": "过去 12 个月各渠道的新用户获取成本（CAC）变化，哪个渠道效率在下降？"
+      },
+      {
+        "key": "data_desc",
+        "label": "数据描述",
+        "default": "月份 × 5 个渠道，每月 CAC（元）与新增用户数"
+      },
+      {
+        "key": "context",
+        "label": "展示场景",
+        "default": "季度经营复盘会的投屏汇报"
+      },
+      {
+        "key": "library",
+        "label": "图表库",
+        "default": "ECharts 5"
+      }
+    ],
+    "tips": "要求“结论式标题”可以迫使 AI 先想清楚洞察；生成后用色盲模拟工具（如 Chrome DevTools 视觉缺陷模拟）检查配色。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-016",
+    "category": "ui",
+    "sub": "后台与数据",
+    "title": "AI 对话产品界面",
+    "title_en": "AI Chat Product Interface",
+    "desc": "生成具备流式输出、工具调用展示、引用来源与多模态输入的 AI 对话界面。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "v0",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "AI界面",
+      "Chat UI",
+      "流式输出",
+      "Vercel AI SDK"
+    ],
+    "prompt": "# Role\nYou are a product designer and front-end engineer who has shipped AI assistant interfaces (ChatGPT, Claude, Perplexity-level polish).\n\n# Context\n- Product: {{product}}\n- Agent capabilities to visualize: {{capabilities}}\n- Stack: Next.js + TypeScript + Tailwind + shadcn/ui + Vercel AI SDK (useChat, streaming UI message parts).\n\n# Task\nDesign and build the chat experience:\n1. Layout: conversation sidebar (search, pinned, date groups), main thread, optional right panel for artifacts/canvas ({{artifact_type}}).\n2. Composer: auto-growing textarea, attachments (drag & drop, paste images, file chips with remove), model/mode selector, slash-command menu, send/stop button, keyboard shortcuts (Enter send, Shift+Enter newline).\n3. Message rendering:\n   - Streaming markdown with code blocks (syntax highlight, copy, language label), tables, math.\n   - Reasoning/\"thinking\" collapsible section with duration.\n   - Tool calls as compact status cards (running / success / error) with expandable inputs/outputs.\n   - Inline citations [1] with hover previews and a sources list.\n   - Message actions: copy, regenerate, edit & resend, feedback thumbs.\n4. States: empty state with suggested prompts, network error with retry, rate-limit notice, long-response auto-scroll that pauses when the user scrolls up (with \"jump to latest\" button).\n\n# Constraints\n- Perceived performance: show the user message instantly, a skeleton/typing indicator within 100ms, stream tokens without layout jank.\n- Accessibility: aria-live=\"polite\" for streaming region, focus management after send, all actions keyboard reachable.\n- Content safety: render model HTML safely (no dangerouslySetInnerHTML without sanitization).\n- Mobile: sidebar becomes a drawer, composer stays above the keyboard.\n\n# Output Format\n1. Interaction notes (10 bullets)\n2. Component architecture tree\n3. Code files with paths (including a mock streaming API route)\n4. Polish checklist",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "an internal research assistant for a consulting firm"
+      },
+      {
+        "key": "capabilities",
+        "label": "Agent 能力",
+        "default": "web search, reading uploaded PDFs, running Python for charts"
+      },
+      {
+        "key": "artifact_type",
+        "label": "画布内容类型",
+        "default": "generated reports and charts"
+      }
+    ],
+    "tips": "AI 界面体验差异主要在“等待与过程可见性”：务必描述工具调用卡片、思考折叠区与自动滚动规则；可参考 assistant-ui、Vercel AI Chatbot 开源实现。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-017",
+    "category": "ui",
+    "sub": "UX研究评审",
+    "title": "界面启发式评估",
+    "title_en": "Heuristic UX Review of a Screenshot",
+    "desc": "上传界面截图，按尼尔森十大可用性原则与无障碍标准进行专家级评审并给出改进方案。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "启发式评估",
+      "可用性",
+      "设计评审",
+      "截图分析"
+    ],
+    "prompt": "# Role\n你是一名拥有 15 年经验的 UX 专家评审员，按照 Nielsen Norman Group 的方法进行启发式评估。\n\n# Context\n- 被评审界面：见附件截图（{{screen}}）\n- 用户与任务：{{user_task}}\n- 业务目标：{{business_goal}}\n\n# Task\n1. 先客观描述你在截图中看到的内容（布局、主要元素、主操作），确认理解无误。\n2. 按尼尔森十大可用性原则逐条评估，找出具体问题。\n3. 额外检查：视觉层级、信息密度、文案清晰度、无障碍（对比度、点击区域、文字大小）、移动端适配风险。\n4. 对每个问题给出严重度评级（0-4）、影响的用户任务、证据（指向截图中的具体位置）、改进建议（具体到可执行的设计改动）。\n5. 最后给出 Top 3 优先改进项，以及一份改进后的界面结构描述（文字线框）。\n\n# Constraints\n- 只评价截图中可见的内容，不臆测；不确定的地方明确标注“需验证”。\n- 建议要具体，例如“将主按钮从描边改为实心并移至表单底部右侧”，而不是“优化按钮”。\n- 同时指出 2-3 个做得好的地方，避免只批评。\n\n# Output Format\n## 界面理解\n## 问题清单（表格：# | 原则 | 问题 | 位置 | 严重度 | 建议）\n## 做得好的地方\n## Top 3 优先改进\n## 改进后文字线框",
+    "vars": [
+      {
+        "key": "screen",
+        "label": "界面名称",
+        "default": "电商 App 商品详情页"
+      },
+      {
+        "key": "user_task",
+        "label": "用户与任务",
+        "default": "首次访问的用户想快速判断商品是否适合自己并加入购物车"
+      },
+      {
+        "key": "business_goal",
+        "label": "业务目标",
+        "default": "提升加购率，降低售前咨询量"
+      }
+    ],
+    "tips": "启发式评估无法替代真实用户测试，适合在设计评审前快速“预检”；多张截图连续上传时请标注流程顺序。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-018",
+    "category": "ui",
+    "sub": "UX研究评审",
+    "title": "用户旅程地图",
+    "title_en": "Customer Journey Map",
+    "desc": "基于用户画像与场景生成完整的用户旅程地图，识别痛点与机会点。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "用户旅程",
+      "Journey Map",
+      "痛点",
+      "机会点"
+    ],
+    "prompt": "# Role\n你是一名服务设计师与 UX 研究员。\n\n# Context\n- 用户画像：{{persona}}\n- 场景与目标：{{scenario}}\n- 产品/服务：{{product}}\n- 已知研究资料（可为空）：{{research_notes}}\n\n# Task\n生成一份用户旅程地图：\n1. 划分 5-7 个阶段（从意识到需求到复购/推荐）。\n2. 每个阶段包含：用户目标、行为、触点（线上/线下/渠道）、想法（用第一人称引语）、情绪曲线分值（-3 到 +3）、痛点、机会点。\n3. 标注 3 个“关键时刻（Moments of Truth）”。\n4. 基于机会点输出 5 条可落地的产品/服务改进建议，按影响力与实现成本做 2×2 优先级分类。\n5. 列出需要通过真实用户研究验证的假设清单。\n\n# Constraints\n- 明确区分“来自研究资料的事实”与“推测的假设”（用 [假设] 标注）。\n- 想法引语要像真实用户说的话，口语化。\n- 中文输出。\n\n# Output Format\n## 旅程地图（Markdown 表格，阶段为列）\n## 情绪曲线（用文字 + 分值序列表示，如 +1 → -2 → ...）\n## 关键时刻\n## 改进建议与优先级矩阵\n## 待验证假设",
+    "vars": [
+      {
+        "key": "persona",
+        "label": "用户画像",
+        "default": "32 岁的新手爸爸，工作忙，第一次给孩子买保险"
+      },
+      {
+        "key": "scenario",
+        "label": "场景与目标",
+        "default": "孩子出生后想在一周内为孩子选择一份合适的医疗险"
+      },
+      {
+        "key": "product",
+        "label": "产品/服务",
+        "default": "一个在线保险比价与投保平台"
+      },
+      {
+        "key": "research_notes",
+        "label": "研究资料",
+        "default": "访谈显示用户最担心条款看不懂、理赔难"
+      }
+    ],
+    "tips": "AI 生成的旅程图本质是“假设地图”，用于对齐团队与设计研究问题；务必用访谈数据回填并修正。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-019",
+    "category": "ui",
+    "sub": "UX研究评审",
+    "title": "可用性测试脚本",
+    "title_en": "Usability Test Script",
+    "desc": "为指定功能生成完整的可用性测试计划与主持人脚本，含任务、追问与评分量表。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "可用性测试",
+      "用户研究",
+      "访谈脚本",
+      "SUS"
+    ],
+    "prompt": "# Role\n你是一名经验丰富的用户研究员，擅长设计中立、不引导的可用性测试。\n\n# Context\n- 测试对象：{{prototype}}\n- 研究目标：{{goals}}\n- 参与者：{{participants}}\n- 形式：远程主持式，单场 45 分钟\n\n# Task\n输出完整测试方案：\n1. 研究计划：目标、研究问题（3-5 个）、参与者筛选问卷（5 题）、成功指标（任务完成率、耗时、错误数、SEQ、SUS）。\n2. 主持人脚本：\n   - 开场白（建立信任、说明“测试的是产品而不是你”、出声思考说明、录屏同意）\n   - 热身问题 3 个\n   - 4-5 个基于真实场景的任务（场景化描述，不包含界面上的按钮文字），每个任务附：成功标准、观察要点、中立追问话术\n   - 任务后 SEQ 单题量表\n   - 结束访谈问题 + SUS 问卷\n3. 观察记录表模板（任务 × 参与者）。\n4. 结果分析框架：问题严重度定义与汇总方式。\n\n# Constraints\n- 禁止引导性问题（如“这个按钮是不是很好找？”），追问使用“你刚才在想什么？”“你期待会发生什么？”等中立问法。\n- 中文输出，语气自然。\n\n# Output Format\n按 1-4 输出 Markdown 文档，任务部分使用表格。",
+    "vars": [
+      {
+        "key": "prototype",
+        "label": "测试对象",
+        "default": "外卖 App 新上线的「拼单」功能 Figma 原型"
+      },
+      {
+        "key": "goals",
+        "label": "研究目标",
+        "default": "验证用户能否理解拼单规则并顺利发起、邀请、支付"
+      },
+      {
+        "key": "participants",
+        "label": "参与者",
+        "default": "6 名每周点外卖 3 次以上的上班族，其中 3 人与同事拼过单"
+      }
+    ],
+    "tips": "可用性测试 5-6 人即可发现大部分主要问题；把任务描述中出现的界面词汇去掉，能避免“找字游戏”。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-020",
+    "category": "ui",
+    "sub": "UX研究评审",
+    "title": "WCAG 2.2 无障碍审计",
+    "title_en": "WCAG 2.2 Accessibility Audit",
+    "desc": "对页面代码或截图进行 WCAG 2.2 AA 级无障碍审计，输出问题清单与修复代码。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Claude Code",
+      "Cursor"
+    ],
+    "level": "专家",
+    "tags": [
+      "无障碍",
+      "WCAG 2.2",
+      "a11y",
+      "审计"
+    ],
+    "prompt": "# Role\nYou are a certified accessibility specialist (IAAP CPACC/WAS) auditing against WCAG 2.2 Level AA and WAI-ARIA Authoring Practices.\n\n# Context\n- Page/component: {{target}}\n- Input provided: {{input_type}} (code and/or screenshot below)\n- Users to prioritize: {{user_groups}}\n\n```\n{{code}}\n```\n\n# Task\n1. Audit systematically by WCAG principle (Perceivable, Operable, Understandable, Robust). Explicitly check the WCAG 2.2 additions: 2.4.11 Focus Not Obscured, 2.5.7 Dragging Movements, 2.5.8 Target Size (Minimum), 3.2.6 Consistent Help, 3.3.7 Redundant Entry, 3.3.8 Accessible Authentication.\n2. For each issue: success criterion number & name, severity (critical/serious/moderate/minor), affected users, evidence (exact element/line), and the fix.\n3. Provide corrected code for every critical and serious issue (minimal diffs).\n4. Manual test script: keyboard-only walkthrough, screen reader checks (NVDA + Chrome, VoiceOver + Safari) with expected announcements, 200%/400% zoom and reflow, reduced motion.\n5. Recommend automated checks to add to CI (axe-core via Playwright, eslint-plugin-jsx-a11y) with sample config.\n\n# Constraints\n- Prefer native HTML semantics over ARIA (\"no ARIA is better than bad ARIA\").\n- Do not claim conformance; state that automated + AI review covers only part of WCAG and manual testing with assistive tech is required.\n- Be precise: cite the exact criterion; mark uncertain findings as \"needs manual verification\".\n\n# Output Format\n## Summary (issue counts by severity, top risks)\n## Issues Table\n## Code Fixes (diff blocks)\n## Manual Test Script\n## CI Automation Setup",
+    "vars": [
+      {
+        "key": "target",
+        "label": "审计对象",
+        "default": "signup form with password strength meter and CAPTCHA"
+      },
+      {
+        "key": "input_type",
+        "label": "输入类型",
+        "default": "React component code"
+      },
+      {
+        "key": "user_groups",
+        "label": "重点用户群",
+        "default": "screen reader users, keyboard-only users, users with low vision"
+      },
+      {
+        "key": "code",
+        "label": "待审计代码",
+        "default": "<form>\n  <div onClick={submit} class=\"btn\">Sign up</div>\n  <input placeholder=\"Email\">\n  <input type=\"password\" placeholder=\"Password\">\n</form>"
+      }
+    ],
+    "tips": "AI 审计适合发现代码层面问题，但读屏实际播报与认知负担仍需真人测试；把 axe-core 加入 CI 可防止问题回归。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-021",
+    "category": "ui",
+    "sub": "视觉与交互",
+    "title": "UI 概念视觉稿生成",
+    "title_en": "UI Concept Mockup Image",
+    "desc": "用图像模型快速生成高保真 UI 概念图，用于提案、情绪板与 Dribbble 风格展示。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7",
+      "Google Stitch"
+    ],
+    "level": "入门",
+    "tags": [
+      "UI概念图",
+      "Mockup",
+      "情绪板",
+      "AI生图"
+    ],
+    "prompt": "High-fidelity UI design concept shot for {{app}}, presented as a Dribbble-style showcase. Show {{device_layout}} floating at a slight isometric angle over a soft gradient background ({{bg}}), with gentle realistic shadows.\nScreens content: {{screens}}.\nDesign language: {{style}}; clear visual hierarchy, consistent 8px spacing, rounded 16px cards, modern sans-serif typography (Inter-like), crisp legible UI text, realistic data and icons, no lorem ipsum gibberish.\nLighting: soft studio light, subtle glass reflections on the device screens. Ultra-sharp, 4K, 16:9, professional product design portfolio presentation.",
+    "vars": [
+      {
+        "key": "app",
+        "label": "产品",
+        "default": "a personal finance app"
+      },
+      {
+        "key": "device_layout",
+        "label": "设备布局",
+        "default": "three iPhone 17 Pro screens side by side"
+      },
+      {
+        "key": "screens",
+        "label": "屏幕内容",
+        "default": "1) home dashboard with balance card and spending ring chart, 2) transactions list with category icons, 3) monthly budget screen with progress bars"
+      },
+      {
+        "key": "style",
+        "label": "设计语言",
+        "default": "clean light theme with a lime green accent, soft neumorphic-free flat cards, generous whitespace"
+      },
+      {
+        "key": "bg",
+        "label": "背景",
+        "default": "pale mint to white"
+      }
+    ],
+    "tips": "AI 生成的 UI 图适合找方向而非交付，文字可能不准；Nano Banana Pro 文字渲染最佳。确定方向后用 Google Stitch / v0 生成可编辑设计或代码。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-022",
+    "category": "ui",
+    "sub": "视觉与交互",
+    "title": "微交互动效规格",
+    "title_en": "Micro-interaction Motion Spec",
+    "desc": "为关键交互设计微动效，并输出时长、缓动、触发条件规格与实现代码。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "微交互",
+      "动效",
+      "Framer Motion",
+      "规格"
+    ],
+    "prompt": "# Role\nYou are a motion designer and creative front-end developer who designs purposeful micro-interactions (Dan Saffer's trigger → rules → feedback → loops model).\n\n# Context\n- Product: {{product}}\n- Interactions to design: {{interactions}}\n- Brand motion personality: {{personality}}\n- Implementation: {{tech}}\n\n# Task\nFor each interaction:\n1. Purpose: what it communicates (feedback, state change, spatial relationship, delight) and why motion is needed at all.\n2. Structure: trigger, rules, feedback, loops & modes.\n3. Motion spec table: element | property | from → to | duration (ms) | delay | easing (cubic-bezier or spring stiffness/damping) | notes.\n4. Reduced-motion alternative (opacity/instant state change).\n5. Implementation code as an isolated, reusable component.\nAlso define a shared motion token set (durations: instant/fast/base/slow; easings: standard/emphasized/exit; spring presets).\n\n# Constraints\n- UI feedback ≤ 200ms; transitions 200–400ms; nothing blocks input.\n- Animate only transform and opacity for 60fps; avoid layout thrashing.\n- Respect `prefers-reduced-motion`; no infinite looping attention-grabbers.\n- Motion must be consistent with the personality but never delay task completion.\n\n# Output Format\n1. Motion tokens (code)\n2. Per-interaction spec sections with tables\n3. Component code files\n4. QA checklist (frame rate, interruptibility, reduced motion)",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "a habit-tracking mobile web app"
+      },
+      {
+        "key": "interactions",
+        "label": "交互清单",
+        "default": "1) completing a habit check-in, 2) streak milestone celebration, 3) pull-to-refresh, 4) toast undo after deleting"
+      },
+      {
+        "key": "personality",
+        "label": "动效性格",
+        "default": "bouncy, encouraging, but calm — like Duolingo meets Things 3"
+      },
+      {
+        "key": "tech",
+        "label": "实现技术",
+        "default": "React + Motion (Framer Motion) + Tailwind"
+      }
+    ],
+    "tips": "要求输出“动效令牌 + 规格表”可以让设计与开发对齐；交互可中断（interruptible）是高级动效的关键，务必在 QA 中检查。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-023",
+    "category": "ui",
+    "sub": "视觉与交互",
+    "title": "UX 文案与微文案",
+    "title_en": "UX Writing & Microcopy",
+    "desc": "为界面生成清晰、一致、符合品牌语气的按钮、提示、错误与确认文案。",
+    "models": [
+      "GPT-5.1",
+      "Claude Sonnet 4.5",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "UX文案",
+      "微文案",
+      "本地化",
+      "品牌语气"
+    ],
+    "prompt": "# Role\n你是一名资深 UX 文案设计师（UX Writer），擅长中文界面微文案与多语言本地化。\n\n# Context\n- 产品：{{product}}\n- 需要文案的界面/流程：{{flow}}\n- 品牌语气：{{voice}}\n- 目标语言：{{languages}}\n\n# Task\n1. 先给出本产品的“语气与风格准则”（5 条，包括人称、标点、数字与单位、术语统一、禁用词）。\n2. 列出该流程中所有需要文案的元素（标题、说明、按钮、占位符、帮助文本、成功/错误/警告提示、确认弹窗、空状态、推送通知）。\n3. 为每个元素给出 1 个推荐文案 + 1 个备选，并标注字符数。\n4. 对破坏性操作（删除、取消订阅等）的确认弹窗，按钮必须使用具体动词（如“删除项目”而非“确定”）。\n5. 提供目标语言版本，并标出可能的本地化风险（长度膨胀、复数、文化差异）。\n\n# Constraints\n- 清晰 > 简洁 > 个性；不使用技术术语和内部代号。\n- 错误提示遵循“发生了什么 + 如何解决”，不责怪用户。\n- 按钮文案 ≤ 6 个汉字，标题 ≤ 16 个汉字。\n\n# Output Format\n## 语气与风格准则\n## 文案表（元素 | 位置 | 推荐文案 | 备选 | 字数 | 英文版本 | 备注）\n## 本地化风险",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "一款家庭共享相册 App"
+      },
+      {
+        "key": "flow",
+        "label": "界面/流程",
+        "default": "邀请家人加入相册、设置权限、删除共享相册"
+      },
+      {
+        "key": "voice",
+        "label": "品牌语气",
+        "default": "温暖、亲切、像家人说话，不卖萌"
+      },
+      {
+        "key": "languages",
+        "label": "目标语言",
+        "default": "简体中文、英文"
+      }
+    ],
+    "tips": "把输出的“语气与风格准则”保存为团队规则文件（如 Cursor Rules / CLAUDE.md），后续所有界面文案生成都会更一致。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  },
+  {
+    "id": "ui-024",
+    "category": "ui",
+    "sub": "视觉与交互",
+    "title": "去 AI 模板味界面重设计",
+    "title_en": "De-Template an AI-Generated UI",
+    "desc": "诊断 AI 生成界面的“模板感”问题，并按明确的设计方向进行有个性的高级重设计。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "重设计",
+      "Vibe Coding",
+      "视觉品质",
+      "前端美学"
+    ],
+    "prompt": "# Role\nYou are an opinionated creative director and design engineer. You have strong taste, you hate generic \"AI slop\" UIs (purple gradients, Inter everywhere, identical rounded cards, emoji icons, centered everything), and you can express a distinct visual identity in code.\n\n# Context\n- Current UI code / screenshot: provided below.\n- Product & audience: {{product}}\n- Desired aesthetic direction: {{direction}}\n- Must keep: {{must_keep}}\n\n```\n{{current_code}}\n```\n\n# Task\n1. Diagnose: list every \"template smell\" you see (typography, color, layout rhythm, component sameness, iconography, copy, motion, lack of focal point), each with why it feels generic.\n2. Define a design concept: a name, a one-paragraph art direction, and concrete decisions —\n   - Typography: a distinctive display face + a workhorse text face (Google Fonts or open-source), with a type scale and tracking rules.\n   - Color: a palette with one unexpected but purposeful accent; usage ratios.\n   - Layout: grid, asymmetry, whitespace strategy, one memorable signature element.\n   - Texture & detail: borders, noise/grain, illustration or imagery style.\n   - Motion: one orchestrated page-load sequence and hover details.\n3. Rewrite the UI implementing that concept, preserving functionality, content structure and accessibility.\n4. Before/after comparison table.\n\n# Constraints\n- Do not default to purple/blue gradients, glassmorphism or generic SaaS illustrations unless the direction explicitly calls for it.\n- Keep WCAG AA contrast and keyboard accessibility; do not trade usability for style.\n- Use CSS variables for all design decisions so the theme is tweakable.\n- Every stylistic choice must be justified by the product and audience.\n\n# Output Format\n1. Template Smells (table)\n2. Design Concept\n3. Full revised code\n4. Before/After table",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品与受众",
+        "default": "an indie bookstore's online shop for literary readers aged 25-45"
+      },
+      {
+        "key": "direction",
+        "label": "美学方向",
+        "default": "editorial and warm — like a printed literary magazine: serif display type, paper tones, ink black, a single vermilion accent, asymmetric layouts"
+      },
+      {
+        "key": "must_keep",
+        "label": "必须保留",
+        "default": "product grid, search, cart drawer, newsletter signup"
+      },
+      {
+        "key": "current_code",
+        "label": "当前代码",
+        "default": "// paste your current page component here"
+      }
+    ],
+    "tips": "给出明确的“美学方向”和反例清单（不要什么）是对抗 AI 平均审美的最有效方法；Claude Code 可配合官方 frontend-design skill 使用。",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab",
+      "url": ""
+    }
+  }
+]
