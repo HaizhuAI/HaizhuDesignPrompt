@@ -11,7 +11,8 @@
 | README 深度读取（Top 1200） | **1187** 个，共 13,129 个代码/提示词块 |
 | 站点星图收录（≥80★） | 3,600 |
 | X 社区帖子 | **127** 篇（含提示词正文 121 篇） |
-| 沉淀提示词模板 | **3,728** 条（原创精编 300 · X 社区 121 · GitHub 开源 3,307） |
+| AI 设计资源站调研 | **18** 个站点 → 沉淀 **90** 条专项模板 + 完整设计词汇/字体库 |
+| 沉淀提示词模板 | **3,818** 条（原创精编与图例 300 · 设计站衍生 90 · X 社区 121 · GitHub 开源 3,307） |
 
 ## 领域分布
 
@@ -309,6 +310,32 @@
 | 13 | [Mouseww/anything-analyzer](https://github.com/Mouseww/anything-analyzer) | 3,921 | TypeScript | 全能协议分析工具：浏览器抓包 + MITM 代理 + 指纹伪装 + AI 分析 + MCP Server 无缝对接 AI Agent/IDE   \|  All-in-one protocol analysis tool |
 | 14 | [Yue-Yang/ChatGPT-Siri](https://github.com/Yue-Yang/ChatGPT-Siri) | 3,658 | — | Shortcuts for Siri using ChatGPT API, supports continuous conversations, configure the API key & save chat rec |
 | 15 | [oxylabs/chatgpt-scraper](https://github.com/oxylabs/chatgpt-scraper) | 3,361 | Java | Easily collect responses from ChatGPT scraper by providing a prompt along with valid Web Scraper API credentia |
+
+
+## AI 设计资源站调研（18 站）
+
+| # | 站点 | 分类 | 定位 | 采集词汇/事实 | 沉淀模板 |
+| ---: | --- | --- | --- | --- | ---: |
+| 1 | [Modulify](https://modulify.ai) | AI 建站 | 最好用的 vibe coding 工具 | capabilities(3) | 5 |
+| 2 | [Modulify Templates](https://modulify.ai/templates) | 模板库 | 免费模板 | template_names(60) | 5 |
+| 3 | [Landdding](https://landdding.com) | 落地页灵感 | 顶级落地页 | categories(40)、colors(27)、tags(60) | 5 |
+| 4 | [Motion](https://motionin.design) | 交互区块 | 1 条提示词，1 个网站 | 公开说明/付费边界 | 5 |
+| 5 | [Iconly](https://iconly.design) | App 图标 | 最好的图标 | categories(40)、colors(11) | 5 |
+| 6 | [Font In Logo](https://fontinlogo.com) | 品牌字体 | 品牌使用的字体 | brand_fonts(80)、fonts(60)、industries(29) | 5 |
+| 7 | [on.design](https://on.design) | 设计社区 | 设计社区 | feeds(8) | 5 |
+| 8 | [Godly](https://godly.website) | 网站灵感 | 获奖网站 | 公开说明/付费边界 | 5 |
+| 9 | [60fps](https://60fps.design) | 移动动效 | 移动端 UI 动画 | interaction_glossary(60)、shot_examples(60) | 5 |
+| 10 | [Footer](https://footer.design) | 页脚 | 页脚设计灵感 | types(60)、styles(36) | 5 |
+| 11 | [Recent](https://recent.design) | 设计灵感 | 超高水准的设计 | design_items(60) | 5 |
+| 12 | [Backgrounds Supply](https://backgrounds.supply) | 背景素材 | 背景 | wallpapers(53)、public_prompt_examples(1) | 5 |
+| 13 | [posts.design](https://posts.design) | 社媒视觉 | 大品牌的帖子 | categories(22)、subjects(23) | 5 |
+| 14 | [beUI](https://beui.dev) | 动画组件 | 带动画的组件 | motion(60)、blocks(24)、agents(19)、mcp_example_prompt(1) | 5 |
+| 15 | [Wonderlist](https://wonderlist.design) | Figma 模板 | Figma 设计稿 | categories(16) | 5 |
+| 16 | [Mobbin](https://mobbin.com) | 真实界面 | 真实应用界面 | ui_glossary(59)、research_posts(10) | 5 |
+| 17 | [Logo To Use](https://logotouse.com) | Logo 素材 | 高端标志 | logos(60)、public_prompt_examples(1) | 5 |
+| 18 | [Paper Animation](https://paperanimation.ai) | 纸片动画 | 纸张动画 | words(38) | 5 |
+
+> 说明：仅在遵守 `robots.txt` 前提下采集公开页面元数据、分类体系、公开示例提示词与公开字体事实；`motionin.design` 等付费提示词内容不予抓取，仅学习其「Prompt + Spec File」工程方法并编写原创模板。`landddding.com` 经核实实际可访问域名为 `landdding.com`。
 
 ## X 社区帖子索引
 

@@ -1,0 +1,2043 @@
+[
+  {
+    "id": "dz-footer-01",
+    "category": "ui",
+    "sub": "页脚",
+    "title": "类型 × 风格 精准页脚方案生成器",
+    "title_en": "Type × Style Precision Footer Generator",
+    "desc": "套用 footer.design 的 81 种站点类型与 36 种风格标签，一次生成 3 套差异化页脚方案。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Lovable",
+      "Cursor"
+    ],
+    "level": "入门",
+    "tags": [
+      "footer.design",
+      "页脚设计",
+      "Footer",
+      "信息架构"
+    ],
+    "prompt": "# Role\nYou are a detail-obsessed web designer who believes the footer is a website's lasting signature (inspired by the curated taxonomy on footer.design).\n\n# Context\n- Site Type (footer.design types): {{site_type}}\n- Visual Style (footer.design styles): {{footer_style}}\n- Brand Name & Essential Links: {{brand_links}}\n- Extra Utility Element: {{utility_el}}\n\n# Task\nDesign and implement a production-ready responsive footer matching `{{site_type}}` × `{{footer_style}}`:\n1. Establish clear information hierarchy: Brand anchor + concise positioning line, logically grouped navigation columns (max 4–5 columns, ≤ 6 links per column), `{{utility_el}}`, and clean legal/copyright baseline.\n2. Express `{{footer_style}}` faithfully (e.g., `large type` → edge-to-edge brand wordmark; `bento box` → hairline-framed modular tiles; `minimal` → quiet single-row/two-row grid; `brutalist` → sharp 2px rules & bold uppercase index; `dark` → obsidian canvas with subtle top glow).\n3. Ensure effortless mobile stacking (390px): convert dense link columns cleanly into balanced 2-column grids or collapsible accordions without bloated vertical height.\n\n# Constraints\n- Contrast ≥ 4.5:1 for muted legal/footer links; clear keyboard focus rings.\n- Zero broken placeholder links; include semantic `<footer>`, `<nav aria-label=\"Footer\">`, and accessible form labels if newsletter input is included.\n\n# Output Format\n1. Layout & Hierarchy Rationale (3 bullets).\n2. Complete responsive React + Tailwind / CSS footer code.",
+    "vars": [
+      {
+        "key": "site_type",
+        "label": "站点类型（footer.design）",
+        "default": "ai / saas (可选: agency, architecture, ecommerce, editorial, studio, portfolio, web3, robotics)"
+      },
+      {
+        "key": "footer_style",
+        "label": "页脚风格（footer.design）",
+        "default": "large type + dark + minimal (可选: bento box, brutalist, cards, grid, gradient, interactive, typographic, gsap)"
+      },
+      {
+        "key": "brand_links",
+        "label": "品牌与核心栏目",
+        "default": "Spectra · Product (Library, Playground, Changelog), Resources (Tutorials, Blog, Research), Company (About, Careers), Legal (Privacy, Terms)"
+      },
+      {
+        "key": "utility_el",
+        "label": "附加功能模块",
+        "default": "minimal newsletter email subscribe input with inline submit arrow + live system status dot"
+      }
+    ],
+    "tips": "先在 footer.design 按你的行业 type 和偏好的 style（如 large type / bento box）挑 2 个案例，再把组合填进本模板。",
+    "source": {
+      "type": "web",
+      "name": "footer.design",
+      "url": "https://footer.design"
+    }
+  },
+  {
+    "id": "dz-footer-02",
+    "category": "ui",
+    "sub": "页脚",
+    "title": "巨型全宽字标（Large Type / Typographic）页脚",
+    "title_en": "Oversized Full-Bleed Wordmark Footer",
+    "desc": "用撑满屏幕宽度的巨型品牌字标收尾页面，兼顾多列导航、订阅框与移动端比例控制。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "footer.design",
+      "大字号页脚",
+      "Typographic",
+      "品牌收尾"
+    ],
+    "prompt": "# Role\nYou are an editorial web designer crafting a dramatic `large type` / `typographic` footer inspired by top showcases on footer.design.\n\n# Context\n- Brand Wordmark Text: {{wordmark}}\n- Upper Footer Content: {{upper_content}}\n- Colorway & Finish: {{colorway}}\n\n# Task\nBuild a striking 2-tier editorial footer:\n1. **Top Utility Grid**: crisp hairline-separated layout containing `{{upper_content}}`, live local studio clock (optional), and compact social/contact links.\n2. **Bottom Full-Bleed Wordmark**: scale `{{wordmark}}` edge-to-edge across the full viewport width using responsive SVG `<text>` or fluid `clamp()` (`vw`-based sizing with tight tracking `-0.05em` and `line-height: 0.82`) so it never wraps or triggers horizontal overflow at any viewport from 320px to 2560px.\n3. Add a subtle interactive finish: gradient mask or gentle upward letter-stagger reveal when scrolling into view (respecting `prefers-reduced-motion`).\n\n# Constraints\n- Zero horizontal scrollbars (`overflow: hidden` on the wordmark band).\n- Keep bottom safe padding crisp and readable legal micro-line aligned cleanly with the grid.\n\n# Output Format\nComplete self-contained HTML/CSS (or React + Tailwind) footer component.",
+    "vars": [
+      {
+        "key": "wordmark",
+        "label": "巨型字标文字",
+        "default": "ATELIER"
+      },
+      {
+        "key": "upper_content",
+        "label": "上半区内容",
+        "default": "Left: 1-line manifesto + newsletter form; Right: 3 link columns (Work, Studio, Connect)"
+      },
+      {
+        "key": "colorway",
+        "label": "配色与质感",
+        "default": "matte obsidian #08080B background, subtle silver-to-void vertical gradient wordmark, hairline white/10 dividers"
+      }
+    ],
+    "tips": "巨型字标最容易在不同屏幕宽度下换行或撑出横向滚动条：用 SVG viewBox 或 `clamp()` + `overflow: hidden` 最稳。",
+    "source": {
+      "type": "web",
+      "name": "footer.design",
+      "url": "https://footer.design"
+    }
+  },
+  {
+    "id": "dz-footer-03",
+    "category": "ui",
+    "sub": "页脚",
+    "title": "Bento Box 卡片式高交互页脚",
+    "title_en": "Bento Box Modular Interactive Footer",
+    "desc": "把页脚做成由 CTA 卡、动态更新卡、链接网格与社交磁贴组成的 Bento 模块化结构。",
+    "models": [
+      "v0",
+      "Lovable",
+      "Claude Sonnet 4.5"
+    ],
+    "level": "进阶",
+    "tags": [
+      "footer.design",
+      "Bento Box",
+      "交互页脚",
+      "模块化"
+    ],
+    "prompt": "# Role\nYou are a UI designer building a modular `bento box` + `cards` + `interactive` footer inspired by modern SaaS & studio footers on footer.design.\n\n# Context\n- Product / Studio: {{product_name}}\n- Bento Footer Tiles (4–5): {{bento_tiles}}\n- Visual Direction: {{visual_direction}}\n\n# Task\nImplement a 12-column Bento Box footer layout:\n1. Row 1: Primary Closing CTA Tile (span 7) with crisp headline + action button + subtle ambient hover spotlight; Newsletter / Quick Demo Tile (span 5).\n2. Row 2: Structured Navigation Links Tile (span 6), Latest Release / Changelog Mini-Card (span 3), and Social / Community Icon Grid Tile (span 3) where each icon tile responds crisply on hover.\n3. Bottom Legal Strip: copyright, privacy/terms, and a clean \"Back to top ↑\" smooth-scroll button.\n\n# Constraints\n- Consistent inner padding, shared border radius (`16px`–`20px`), and crisp 1px borders.\n- Clean 1-column/2-column stack on mobile with comfortable touch targets.\n\n# Output Format\nComplete React + Tailwind component with accessible keyboard navigation and smooth back-to-top.",
+    "vars": [
+      {
+        "key": "product_name",
+        "label": "产品或工作室",
+        "default": "PrismKit — interactive design engineering toolkit"
+      },
+      {
+        "key": "bento_tiles",
+        "label": "Bento 卡片构成",
+        "default": "CTA card, Newsletter card, Sitemap links card, Latest v2.4 Changelog tile, Social/GitHub/X icon grid"
+      },
+      {
+        "key": "visual_direction",
+        "label": "视觉方向",
+        "default": "warm gallery off-white #F6F5F1 with crisp white tiles, 1px stone borders, ink #141416"
+      }
+    ],
+    "tips": "Bento 页脚特别适合功能丰富但不想让页脚显得像「枯燥文本墓地」的 SaaS 和工具站。",
+    "source": {
+      "type": "web",
+      "name": "footer.design",
+      "url": "https://footer.design"
+    }
+  },
+  {
+    "id": "dz-footer-04",
+    "category": "frontend",
+    "sub": "页脚",
+    "title": "视差幕布揭幕（Parallax / GSAP）沉浸式页脚",
+    "title_en": "Parallax Curtain Reveal Footer",
+    "desc": "实现随滚动从主页面下方缓缓揭开的粘性幕布页脚，附带移动端与低动效优雅降级。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "GSAP"
+    ],
+    "level": "专家",
+    "tags": [
+      "footer.design",
+      "Parallax",
+      "GSAP",
+      "揭幕动效"
+    ],
+    "prompt": "# Role\nYou are a creative frontend developer specializing in `parallax` + `gsap` + `transitions` curtain-reveal footers seen in award-winning showcases on footer.design.\n\n# Context\n- Footer Height & Content: {{footer_content}}\n- Reveal Effect Style: {{reveal_style}}\n- Framework: {{framework}}\n\n# Task\nBuild a rock-solid curtain-reveal footer:\n1. Structure `<main>` with a solid background and elevated `z-index` sitting cleanly over a `position: sticky; bottom: 0; z-index: 0` footer (or GSAP ScrollTrigger scrubbed `yPercent` parallax) so scrolling to the end smoothly unveils the footer underneath.\n2. Add subtle parallax depth inside the footer (`yPercent: -25 → 0` + `opacity: 0.4 → 1` scrubbed to scroll progress) for `{{reveal_style}}`.\n3. Automatically disable the sticky curtain when the footer height exceeds `85vh` (prevents clipped unreachable links on short viewports or mobile) or when `prefers-reduced-motion: reduce` is active.\n\n# Constraints\n- Never break native scrolling, anchor links, or clickable links inside the revealed footer (`pointer-events` properly layered).\n- Ensure zero flicker on Safari/iOS and clean ResizeObserver height guards.\n\n# Output Format\nComplete runnable layout + footer component showing `<main>` wrapper and curtain `<footer>`.",
+    "vars": [
+      {
+        "key": "footer_content",
+        "label": "页脚内容概况",
+        "default": "Next-project CTA banner + 3 concise link columns + oversized brand mark (~480px desktop height)"
+      },
+      {
+        "key": "reveal_style",
+        "label": "揭幕质感",
+        "default": "smooth parallax lift with subtle scale-in on the closing headline and crisp shadow cast by <main>"
+      },
+      {
+        "key": "framework",
+        "label": "框架",
+        "default": "React + GSAP ScrollTrigger + CSS (or vanilla Vite)"
+      }
+    ],
+    "tips": "幕布揭幕页脚最容易踩的坑是「屏幕太矮时页脚下半截滚不出来」：用 JS 检测 `footer.offsetHeight > window.innerHeight * 0.85` 自动退回普通流就万无一失。",
+    "source": {
+      "type": "web",
+      "name": "footer.design",
+      "url": "https://footer.design"
+    }
+  },
+  {
+    "id": "dz-footer-05",
+    "category": "ui",
+    "sub": "页脚",
+    "title": "高信誉 SaaS 与开发者文档极简页脚",
+    "title_en": "Developer Docs & High-Trust SaaS Footer",
+    "desc": "融合系统状态灯、合规徽章、主题/语言切换与紧凑导航栏的工程级极简页脚。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Cursor"
+    ],
+    "level": "入门",
+    "tags": [
+      "footer.design",
+      "开发者文档",
+      "极简页脚",
+      "信任徽章"
+    ],
+    "prompt": "# Role\nYou are a product designer building a crisp `minimal` + `small type` + `grid` footer for a developer platform or enterprise SaaS product (footer.design `development` / `saas` / `security` benchmark).\n\n# Context\n- Platform Name: {{platform_name}}\n- Navigation Columns: {{nav_cols}}\n- Trust & Utility Controls: {{trust_controls}}\n\n# Task\nBuild an ultra-clean, high-utility developer footer:\n1. Compact 5-column desktop grid (Brand + status badge on left, 4 tight link columns on right).\n2. Interactive utility controls in the bottom bar: `{{trust_controls}}` (e.g., live green \"All systems operational\" link, Segmented Light/Dark/System theme toggle, and optional Language selector).\n3. Clean monospace metadata styling for status, version, and compliance pills (SOC 2 Type II, GDPR, ISO 27001).\n\n# Constraints\n- Maximum height ~320px on desktop — keep it disciplined, scannable, and fast to parse.\n- Theme switcher uses accessible `role=\"radiogroup\"` with crisp active state.\n\n# Output Format\nComplete React + TypeScript + Tailwind component ready to paste.",
+    "vars": [
+      {
+        "key": "platform_name",
+        "label": "平台名称",
+        "default": "VectorGrid Cloud"
+      },
+      {
+        "key": "nav_cols",
+        "label": "导航列",
+        "default": "Product (Engine, SDKs, Pricing, Status), Docs (Quickstart, API Ref, MCP, Guides), Company (About, Security, Blog, Careers), Legal (Privacy, Terms, DPA)"
+      },
+      {
+        "key": "trust_controls",
+        "label": "信任与工具控件",
+        "default": "All systems operational live pill, SOC 2 Type II & GDPR badges, Light/Dark/System 3-way switcher"
+      }
+    ],
+    "tips": "面向开发者的站点页脚不需要花哨动效，把「系统状态灯 + 文档直达 + 合规徽章 + 主题切换」做到精致就是最好的信任背书。",
+    "source": {
+      "type": "web",
+      "name": "footer.design",
+      "url": "https://footer.design"
+    }
+  },
+  {
+    "id": "dz-recent-01",
+    "category": "frontend",
+    "sub": "设计灵感",
+    "title": "超高水准微交互母题（Design Motif）复刻工厂",
+    "title_en": "High-Craft Micro-Interaction Motif Lab",
+    "desc": "借鉴 recent.design 里的招牌微交互母题（槽位滚字、果冻开关、充气按钮、确认删除等），一键实现。",
+    "models": [
+      "Claude Opus 4.5",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "recent.design",
+      "微交互",
+      "创意组件",
+      "FramerMotion"
+    ],
+    "prompt": "# Role\nYou are a playful yet meticulous Design Engineer who turns standout interaction motifs spotted on recent.design (such as `slot text animation`, `inflatable button`, `jelly switch`, `gooey speed dial`, `delete confirm microinteraction`, `lenticular card`, `skewed adjacent hover tabs`) into clean, reusable production components.\n\n# Context\n- Selected Motif: {{motif}}\n- Brand Context & Color: {{brand_context}}\n- Tech Stack: {{stack}}\n\n# Task\nImplement `{{motif}}` as a standalone, drop-in interactive component + mini playground:\n1. Engineer the signature tactile detail cleanly (e.g., for `slot text` → masked vertical character roll on hover with staggered timing; for `jelly switch` → stretch-and-rebound spring thumb; for `delete confirm` → press-and-hold radial progress or 2-step morphing safety confirmation; for `lenticular card` → ribbed optical sheen shift on pointer tilt).\n2. Expose clean props (size, color accent, speed/stiffness, callback handlers) so it works in real products, not just as a CodePen toy.\n3. Build a compact dark-card showcase wrapper with 2–3 interactive parameter sliders so developers can tune the feel live.\n\n# Constraints\n- Strictly accessible (proper button/switch ARIA roles, keyboard Space/Enter trigger, visible focus outline).\n- Respect `prefers-reduced-motion` with crisp non-bouncy state transitions.\n\n# Output Format\n1. Craft Notes (what makes this micro-interaction feel genuinely special).\n2. Complete component + live tuning wrapper code.",
+    "vars": [
+      {
+        "key": "motif",
+        "label": "精选交互母题（recent.design）",
+        "default": "delete confirm microinteraction (可选: slot text animation, inflatable button, jelly switch, gooey speed dial, lenticular card, skewed adjacent hover tabs)"
+      },
+      {
+        "key": "brand_context",
+        "label": "使用场景与配色",
+        "default": "dark developer dashboard · destructive crimson #FF4D6D accent"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "React + TypeScript + Framer Motion + Tailwind CSS"
+      }
+    ],
+    "tips": "逛 recent.design 时看到惊艳的小交互（比如 jelly switch / slot text / delete confirm），把名字和交互细节填进本模板就能直接复现并调参。",
+    "source": {
+      "type": "web",
+      "name": "recent.design",
+      "url": "https://recent.design"
+    }
+  },
+  {
+    "id": "dz-recent-02",
+    "category": "frontend",
+    "sub": "设计灵感",
+    "title": "让人舍不得离开的创意 404 与趣味彩蛋页",
+    "title_en": "Memorable Interactive 404 & Easter Egg Page",
+    "desc": "受 recent.design 趣味 404 案例启发，打造带轻量交互彩蛋的错误页。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0"
+    ],
+    "level": "专家",
+    "tags": [
+      "recent.design",
+      "404页面",
+      "彩蛋交互",
+      "创意前端"
+    ],
+    "prompt": "# Role\nYou are a creative web technologist crafting unforgettable 404 pages and delightful product easter eggs (inspired by recent.design highlights like `morphing 404 robot`, `404 tracing paper page`, `404 chicken flock animation`, and `cookie banner destruction`).\n\n# Context\n- Brand & Tone: {{brand_tone}}\n- Interactive Easter Egg Concept: {{egg_concept}}\n- Helpful Recovery Links: {{recovery_links}}\n\n# Task\nBuild a complete interactive 404 page that balances delight with immediate utility:\n1. Centerpiece interactive toy (`{{egg_concept}}`) built with pure SVG / HTML5 Canvas / CSS physics (e.g., a curious geometric character whose eyes track the cursor and reacts when poked, or translucent tracing-paper layers you can drag aside to uncover the missing page).\n2. Crisp, empathetic headline (\"404 — This page drifted off-grid\") and immediate recovery actions: `{{recovery_links}}` + quick search box.\n3. Keep the easter egg lightweight (< 20KB, zero external assets) and pause animation cleanly when tab is hidden.\n\n# Constraints\n- Recovery navigation must be 100% obvious within 1 second — never hide the \"Back Home\" button behind a puzzle.\n- Full keyboard navigation and calm static fallback under `prefers-reduced-motion`.\n\n# Output Format\nComplete self-contained 404 page component ready to drop into Next.js (`not-found.tsx`) or Vite.",
+    "vars": [
+      {
+        "key": "brand_tone",
+        "label": "品牌与语气",
+        "default": "Spectra Design Lab — witty, minimal, engineering-minded"
+      },
+      {
+        "key": "egg_concept",
+        "label": "彩蛋交互创意",
+        "default": "draggable frosted tracing-paper cards scattered over a giant 404 blueprint that gently magnetize when tossed"
+      },
+      {
+        "key": "recovery_links",
+        "label": "找回路径按钮",
+        "default": "Back to Home, Browse Templates, Open Search (⌘K)"
+      }
+    ],
+    "tips": "在 recent.design 里 404 页面和彩蛋常出神作；原则是「先保证 1 秒内能回首页，再在留白处放一个小而轻的物理玩具」。",
+    "source": {
+      "type": "web",
+      "name": "recent.design",
+      "url": "https://recent.design"
+    }
+  },
+  {
+    "id": "dz-recent-03",
+    "category": "frontend",
+    "sub": "设计灵感",
+    "title": "实验性着色器（Shader / Dither / 粒子）视觉舞台",
+    "title_en": "Experimental Shader & Dither Visual Stage",
+    "desc": "参考 recent.design 着色器与抖动粒子实验，编写轻量可控 WebGL 视觉舞台。",
+    "models": [
+      "Claude Opus 4.5",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "recent.design",
+      "Shader",
+      "WebGL",
+      "Dither"
+    ],
+    "prompt": "# Role\nYou are a creative coder and GLSL shader artist creating refined, low-overhead visual experiments for modern web experiences (inspired by recent.design pieces like `paper app shaders`, `dither helix carousel`, `particle figure descent`, `cyanotype fish vortex`, and `default cursor orb effect`).\n\n# Context\n- Visual Shader Concept: {{shader_concept}}\n- Color Palette (2–4 hex): {{palette}}\n- Pointer / Scroll Reactivity: {{reactivity}}\n\n# Task\nImplement a clean, production-safe interactive shader/canvas stage:\n1. Write a clean GLSL fragment shader (WebGL2 or lightweight Three.js raw ShaderMaterial, or Canvas2D fallback) rendering `{{shader_concept}}` with crisp ordered Bayer dithering or organic tactile paper grain.\n2. Smoothly couple pointer coordinates and time (`u_time`, `u_mouse`, `u_resolution`) with damped interpolation for `{{reactivity}}`.\n3. Provide a minimal floating debug/control pill (optional prop `showControls`) to tweak speed, grain/dither density, and color balance.\n4. Properly handle DPR clamping (`Math.min(devicePixelRatio, 2)`), WebGL context loss, `ResizeObserver`, `IntersectionObserver` off-screen pause, and static frame render on `prefers-reduced-motion`.\n\n# Constraints\n- Zero external texture downloads required (procedural noise/math inside shader).\n- Ensure text placed over the shader remains high-contrast (include a subtle radial scrim option).\n\n# Output Format\n1. Shader math & uniforms overview.\n2. Complete reusable `<VisualStage />` component + GLSL source.",
+    "vars": [
+      {
+        "key": "shader_concept",
+        "label": "着色器视觉概念",
+        "default": "ordered Bayer-dithered fluid contour waves with tactile cyanotype ink paper texture"
+      },
+      {
+        "key": "palette",
+        "label": "色彩配置",
+        "default": "#07070A void, #1E3A8A deep cyanotype blue, #3DC2FF highlight, #ECEBF2 paper white"
+      },
+      {
+        "key": "reactivity",
+        "label": "交互响应方式",
+        "default": "cursor bends contour field smoothly with soft magnetic ripple; gentle autonomous drift when idle"
+      }
+    ],
+    "tips": "网页里加 Shader 一定要记得三件套：DPR 上限设 2、滚出视口停帧、`prefers-reduced-motion` 定格首帧，这样笔记本风扇才不会狂转。",
+    "source": {
+      "type": "web",
+      "name": "recent.design",
+      "url": "https://recent.design"
+    }
+  },
+  {
+    "id": "dz-recent-04",
+    "category": "ui",
+    "sub": "设计灵感",
+    "title": "AI 产品界面精细打磨（生成态 / 语音 / 文档导航）",
+    "title_en": "High-Craft AI Product UI Surfaces",
+    "desc": "参考 recent.design 收录的 AI 生图加载态、实时录音界面与文档导航，打造细腻的工具界面。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "recent.design",
+      "AI界面",
+      "加载态",
+      "工具UI"
+    ],
+    "prompt": "# Role\nYou are a Staff Product Designer specializing in refined AI tool interfaces (inspired by recent.design highlights: `ai image generation loading state`, `live audio recorder ui`, `axiom docs navigation ui`, `dark mode auth screens`, `glass toolbar`, `sidebar design audit`).\n\n# Context\n- Specific AI UI Surface to Build: {{ui_surface}}\n- Brand & Surface Aesthetic: {{aesthetic}}\n- Key States to Cover: {{states}}\n\n# Task\nDesign and implement `{{ui_surface}}` with obsessive attention to edge states and polish:\n1. Build a live interactive preview with a small state switcher bar at the top so the team can inspect every state in `{{states}}` instantly.\n2. Elevate the micro-details: crisp translucent `glass toolbar` edge highlight, thoughtful progressive reveal during AI latency (avoiding boring spinning circles), clear keyboard shortcut hints, and honest error/retry handling.\n3. Ensure zero layout jump when transitioning between idle, streaming/generating, and completed states.\n\n# Constraints\n- Semantic ARIA live regions (`aria-live=\"polite\"`) for status updates.\n- Works cleanly inside both full desktop panels and 390px mobile viewports.\n\n# Output Format\nComplete React + TypeScript + Tailwind + Framer Motion component with interactive state switcher.",
+    "vars": [
+      {
+        "key": "ui_surface",
+        "label": "目标 AI 界面模块",
+        "default": "AI image generation loading state + floating glass editing toolbar (可换: live audio recorder ui / axiom docs navigation ui / dark mode auth screens)"
+      },
+      {
+        "key": "aesthetic",
+        "label": "界面质感",
+        "default": "quiet matte obsidian dark mode, 1px hairline borders, crisp monospace step telemetry, subtle prismatic shimmer"
+      },
+      {
+        "key": "states",
+        "label": "覆盖状态",
+        "default": "Idle Prompt, Queued, Progressive Blur-to-Sharp Generating, Completed with Glass Toolbar, Error & Retry"
+      }
+    ],
+    "tips": "AI 产品的「高级感」往往藏在等待态和工具栏里：用渐进式模糊显影 + 简洁步骤遥测替代千篇一律的转圈圈，体验会好很多。",
+    "source": {
+      "type": "web",
+      "name": "recent.design",
+      "url": "https://recent.design"
+    }
+  },
+  {
+    "id": "dz-recent-05",
+    "category": "image",
+    "sub": "设计灵感",
+    "title": "编辑感系列海报与品牌视觉实验（Poster Series）",
+    "title_en": "Editorial Brand Poster Series Direction",
+    "desc": "参照 recent.design 编辑感双联海报与压纹视觉，生成系列品牌海报。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "recent.design",
+      "系列海报",
+      "平面设计",
+      "视觉识别"
+    ],
+    "prompt": "High-craft contemporary graphic design poster diptych (two coordinated vertical posters side by side) for {{brand_or_event}}, art direction inspired by modern Swiss-editorial & experimental studio posters. Visual motif: {{visual_motif}}. Strict typographic grid layout with bold grotesque display headline \"{{headline_text}}\", small technical monospace index annotations along margins, tactile {{print_finish}} surface finish, restrained palette of {{palette}}. Shot mounted cleanly on a matte architectural gallery wall with subtle soft directional light, museum-grade print curation aesthetic --ar 16:10",
+    "vars": [
+      {
+        "key": "brand_or_event",
+        "label": "品牌或活动",
+        "default": "Arcfront AI Research Symposium 2026"
+      },
+      {
+        "key": "visual_motif",
+        "label": "视觉母题",
+        "default": "embossed iridescent prism typography intersecting crisp monochrome halftone dot-matrix diagrams"
+      },
+      {
+        "key": "headline_text",
+        "label": "海报主文字",
+        "default": "SIGNAL / FORM"
+      },
+      {
+        "key": "print_finish",
+        "label": "印刷工艺质感",
+        "default": "heavy uncoated cotton paper with subtle silver foil embossing"
+      },
+      {
+        "key": "palette",
+        "label": "限定配色",
+        "default": "chalk white, carbon black, and signal vermilion red"
+      }
+    ],
+    "tips": "一次生成「双联海报（diptych）」比单张更容易检验品牌系统是否具备延展性；文字尽量简短（2–4 词）以保证排版精准。",
+    "source": {
+      "type": "web",
+      "name": "recent.design",
+      "url": "https://recent.design"
+    }
+  },
+  {
+    "id": "dz-backgrounds-01",
+    "category": "image",
+    "sub": "背景素材",
+    "title": "【站内公开示例改写】风格预设 × 一句主体背景生成",
+    "title_en": "Style Preset × One-Line Subject Background",
+    "desc": "站内公开示例改写：沿用 backgrounds.supply「固定风格 + 一句主体」写法，快速产出同系列背景。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7",
+      "Flux"
+    ],
+    "level": "入门",
+    "tags": [
+      "backgrounds.supply",
+      "背景生成",
+      "风格预设",
+      "公开示例"
+    ],
+    "prompt": "Atmospheric high-craft background wallpaper generated in the \"{{style_preset}}\" visual style, subject: {{subject}}. Style translation: deep moody twilight atmosphere, velvety tonal transitions, luminous edge glow, subtle analog film grain, generous quiet negative space across the upper/left thirds so UI typography and app cards sit cleanly on top without visual clutter. Editorial digital art direction, ultra-clean composition, zero text, zero logos, zero harsh distracting noise, {{aspect_ratio}} wallpaper --ar {{aspect_ratio}}",
+    "vars": [
+      {
+        "key": "style_preset",
+        "label": "风格预设（backgrounds.supply）",
+        "default": "Nocturne (可选系列: Aether Glow, Bloomhaze, Chromatica, Ember Beam, Glass Halo, Iridescence, Midnight Silk, Prism Bloom, Rust Grain, Velvoura)"
+      },
+      {
+        "key": "subject",
+        "label": "一句主体描述（站内公开示例）",
+        "default": "a lone lighthouse on a rocky coast"
+      },
+      {
+        "key": "aspect_ratio",
+        "label": "画幅比例",
+        "default": "16:9"
+      }
+    ],
+    "tips": "改写自 backgrounds.supply 首页公开的生成器示例（Style: Nocturne + Prompt: a lone lighthouse on a rocky coast）。批量做整站配图时锁死风格词、只换主体，视觉统一性最好。",
+    "source": {
+      "type": "web",
+      "name": "backgrounds.supply",
+      "url": "https://backgrounds.supply"
+    }
+  },
+  {
+    "id": "dz-backgrounds-02",
+    "category": "image",
+    "sub": "背景素材",
+    "title": "网页 Hero 专用弥散渐变与胶片颗粒背景",
+    "title_en": "Mesh Gradient & Fine Grain Web Hero Backdrop",
+    "desc": "参考 Mesh Gradient / Rust Grain 等系列，生成不抢标题的高级网页底图。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "Flux"
+    ],
+    "level": "进阶",
+    "tags": [
+      "backgrounds.supply",
+      "弥散渐变",
+      "Hero背景",
+      "噪点质感"
+    ],
+    "prompt": "Abstract editorial web hero background in the \"{{gradient_style}}\" aesthetic. Flowing organic color fields blending {{color_stops}}, softly diffused optical blur with delicate organic micro-grain texture and subtle light bloom along one edge. Designed specifically as a UI backdrop: smooth low-frequency tonal zones ensuring crisp high contrast for overlaid headlines, zero sharp busy elements in the center, Apple/Linear marketing wallpaper refinement, 4K seamless gradient without color banding, no text --ar 16:9",
+    "vars": [
+      {
+        "key": "gradient_style",
+        "label": "渐变风格（backgrounds.supply）",
+        "default": "High Exposure Gradients / Flow Mesh / Bloomhaze / Aurora / Rust Grain"
+      },
+      {
+        "key": "color_stops",
+        "label": "色彩过渡节点",
+        "default": "deep midnight obsidian #07080D, indigo dusk #222B6B, soft cerulean #4FA8FF, and warm apricot horizon edge #FFB37B"
+      }
+    ],
+    "tips": "背景图放进网页前最容易出现「色带断层（banding）」：加上 fine micro-grain 颗粒既提升杂志质感又能彻底消除渐变色带。",
+    "source": {
+      "type": "web",
+      "name": "backgrounds.supply",
+      "url": "https://backgrounds.supply"
+    }
+  },
+  {
+    "id": "dz-backgrounds-03",
+    "category": "image",
+    "sub": "背景素材",
+    "title": "光学棱镜光束与玻璃光晕（Glass Halo）科技底图",
+    "title_en": "Glass Halo & Prismatic Light Beam Backdrop",
+    "desc": "结合 Glass Halo / Prism Bloom 风格，生成科技发布会级光学背景底图。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "backgrounds.supply",
+      "棱镜光束",
+      "玻璃光晕",
+      "科技背景"
+    ],
+    "prompt": "Abstract optical photography background inspired by \"{{optical_series}}\": clean architectural rays of refracted light passing through fluted frosted crystal glass against a {{canvas_tone}} void. Delicate prismatic dispersion fringes, ethereal volumetric haze, smooth specular falloff, generous dark quiet zones for UI layout placement. Studio optical bench precision, crisp fine grain, no objects, no text, no watermarks, minimalist luxury tech aesthetic --ar 16:9",
+    "vars": [
+      {
+        "key": "optical_series",
+        "label": "光学系列（backgrounds.supply）",
+        "default": "Glass Halo + Prism Bloom (可选: Light Beam, Sky Prism, Edge Glow, Neon Arcs, Spectral, Portals)"
+      },
+      {
+        "key": "canvas_tone",
+        "label": "底色明暗",
+        "default": "deep matte obsidian black (或: crisp sunlit alabaster white)"
+      }
+    ],
+    "tips": "做发布会主图、Deck 封面或暗色产品页 Hero 时，用「棱镜折射 + 压纹毛玻璃 + 大片留暗区」比抽象 3D 球体高级得多。",
+    "source": {
+      "type": "web",
+      "name": "backgrounds.supply",
+      "url": "https://backgrounds.supply"
+    }
+  },
+  {
+    "id": "dz-backgrounds-04",
+    "category": "frontend",
+    "sub": "背景素材",
+    "title": "零图片 CSS / Canvas 实时呼吸流体背景组件",
+    "title_en": "Zero-Image Animated Aura & Grain Background",
+    "desc": "参考 backgrounds.supply 工具思路，用纯代码实现零图片的动态流体背景。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "backgrounds.supply",
+      "动态背景",
+      "CSS渐变",
+      "Canvas"
+    ],
+    "prompt": "# Role\nYou are a frontend creative engineer building lightweight, zero-image animated backgrounds inspired by Backgrounds Supply's generator tools (`animated background`, `aura background generator`, `grain texture generator`, `halftone gradient generator`).\n\n# Context\n- Background Type: {{bg_type}}\n- Color Palette (3–4 hex): {{palette}}\n- Target Use Case: {{use_case}}\n\n# Task\nBuild a drop-in `<AmbientBackground />` React/CSS component:\n1. Render `{{bg_type}}` smoothly using layered CSS radial gradients / lightweight HTML5 Canvas or SVG turbulence grain (zero external image downloads, < 4KB JS).\n2. Add subtle organic slow breathing motion (14–22s cycle) plus optional gentle pointer warmth shift.\n3. Layer an inline SVG fractalNoise grain overlay (`opacity: 0.045`, `mix-blend-mode: overlay`) to prevent 8-bit gradient banding.\n4. Pause automatically off-screen and render a crisp static frame under `prefers-reduced-motion: reduce`.\n\n# Constraints\n- Strictly `pointer-events: none; aria-hidden: true; position: absolute; inset: 0`.\n- GPU-friendly (`transform`/`opacity` only; avoid animating CSS `filter: blur()` directly on every frame).\n\n# Output Format\n1. Usage snippet with configurable props (`palette`, `grainOpacity`, `speed`, `interactive`).\n2. Complete component code.",
+    "vars": [
+      {
+        "key": "bg_type",
+        "label": "背景类型",
+        "default": "flowing aura mesh gradient with subtle halftone dots and fine analog grain"
+      },
+      {
+        "key": "palette",
+        "label": "配色方案",
+        "default": "#09090D base, #3B28CC indigo, #16A394 teal, #FF6B4A warm ember"
+      },
+      {
+        "key": "use_case",
+        "label": "应用场景",
+        "default": "SaaS Hero backdrop and dark pricing card highlight"
+      }
+    ],
+    "tips": "在网页里动态背景用纯代码做，首屏 LCP 更快且高清屏永不糊；切记不要对超大 DOM 实时动画化 `filter: blur()`，容易掉帧。",
+    "source": {
+      "type": "web",
+      "name": "backgrounds.supply",
+      "url": "https://backgrounds.supply"
+    }
+  },
+  {
+    "id": "dz-backgrounds-05",
+    "category": "image",
+    "sub": "背景素材",
+    "title": "多端同源品牌壁纸与演示底图套装规范",
+    "title_en": "Cohesive Multi-Ratio Brand Wallpaper Kit",
+    "desc": "把同一套背景艺术指导无缝延展到桌面 16:9、手机 9:16、OG 封面与 PPT 母版，保证品牌统一。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux"
+    ],
+    "level": "进阶",
+    "tags": [
+      "backgrounds.supply",
+      "品牌壁纸",
+      "多比例",
+      "视觉套装"
+    ],
+    "prompt": "Create a cohesive brand background asset belonging to the \"{{series_name}}\" visual universe, formatted specifically for {{target_format}}. Core visual language: {{visual_dna}}. Composition rule for {{target_format}}: keep the primary text-safe zone ({{safe_zone}}) smooth, calm, and low-contrast while concentrating subtle organic light folds, depth, and texture toward the opposite perimeter. Seamless anti-banding finish, delicate film grain, editorial design quality, zero text, zero UI chrome --ar {{aspect}}",
+    "vars": [
+      {
+        "key": "series_name",
+        "label": "系列名称（backgrounds.supply 风格）",
+        "default": "Midnight Silk / Peony Curtains / Surrealis / Viridian / Contour"
+      },
+      {
+        "key": "target_format",
+        "label": "输出用途",
+        "default": "Keynote / Pitch Deck Cover (可换: Mobile Wallpaper, X Header, Blog OG Cover)"
+      },
+      {
+        "key": "visual_dna",
+        "label": "锁定视觉基因",
+        "default": "flowing translucent dark emerald and champagne silk folds catching soft oblique rim light"
+      },
+      {
+        "key": "safe_zone",
+        "label": "文字安全区",
+        "default": "left 60% of the frame"
+      },
+      {
+        "key": "aspect",
+        "label": "画幅",
+        "default": "16:9"
+      }
+    ],
+    "tips": "一套品牌素材要同时出桌面、手机和 PPT 底图时，把「visual_dna」锁死，只改 `target_format`、`safe_zone` 和 `--ar`，整套出品像同一个设计师做的。",
+    "source": {
+      "type": "web",
+      "name": "backgrounds.supply",
+      "url": "https://backgrounds.supply"
+    }
+  },
+  {
+    "id": "dz-posts-01",
+    "category": "image",
+    "sub": "社媒视觉",
+    "title": "大品牌产品发布（Launch）社媒官宣主视觉",
+    "title_en": "Tech Brand Product Launch Social Post",
+    "desc": "对标 posts.design 科技品牌发布贴审美，生成高传播力社媒官宣主视觉。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram"
+    ],
+    "level": "入门",
+    "tags": [
+      "posts.design",
+      "产品发布",
+      "社媒海报",
+      "Launch"
+    ],
+    "prompt": "High-craft tech brand launch announcement graphic for social media (X / LinkedIn feed), inspired by modern developer & AI brand posts on posts.design (`launch` / `feature` / `mcp` category). Subject sector: {{sector}}. Bold clean editorial layout featuring the crisp display headline \"{{headline}}\", subtle sub-label \"{{sublabel}}\", and a sleek minimalist central product visual ({{product_visual}}). Color direction: {{palette}}. Razor-sharp Swiss grid alignment, refined negative space, zero stock clutter, zero cheesy sparkles, instantly readable on mobile timeline --ar 16:9",
+    "vars": [
+      {
+        "key": "sector",
+        "label": "行业主题（posts.design）",
+        "default": "AI developer tools (可选: design, robotics, payments, productivity, security, video creation)"
+      },
+      {
+        "key": "headline",
+        "label": "官宣大标题",
+        "default": "Introducing v3.0"
+      },
+      {
+        "key": "sublabel",
+        "label": "副标 / 日期",
+        "default": "NOW WITH NATIVE MCP · OPEN SOURCE"
+      },
+      {
+        "key": "product_visual",
+        "label": "中心视觉元素",
+        "default": "a minimalist frosted-glass command bar floating softly over fine geometric grid lines"
+      },
+      {
+        "key": "palette",
+        "label": "底色与强调色",
+        "default": "deep matte carbon #09090C surface with electric cobalt #3D7BFF accent"
+      }
+    ],
+    "tips": "在 posts.design/categories/launch 看顶级 AI 品牌发新版本：字越少、对比越强、留白越足，在信息流里的停驻率越高。",
+    "source": {
+      "type": "web",
+      "name": "posts.design",
+      "url": "https://posts.design"
+    }
+  },
+  {
+    "id": "dz-posts-02",
+    "category": "image",
+    "sub": "社媒视觉",
+    "title": "融资（Funding）与里程碑（Milestone）官宣视觉",
+    "title_en": "Funding & Milestone Announcement Graphic",
+    "desc": "套用 posts.design 融资与里程碑范式，把关键数字做成极简冲击力官宣卡片。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Ideogram"
+    ],
+    "level": "进阶",
+    "tags": [
+      "posts.design",
+      "融资官宣",
+      "里程碑",
+      "数据海报"
+    ],
+    "prompt": "Minimalist prestige tech announcement graphic for a {{announcement_type}} social post. Oversized ultra-crisp centerpiece typographic stat \"{{hero_stat}}\" paired with clean supporting caption \"{{caption}}\" below, set on a tactile {{canvas_style}} backdrop with a subtle architectural light flare or minimalist rising geometric chart line in the background. Restrained institutional elegance (Linear / Stripe / Sequoia caliber), generous outer margins, sharp hierarchy, zero confetti clip-art, mobile-feed legible --ar 16:9",
+    "vars": [
+      {
+        "key": "announcement_type",
+        "label": "官宣类型（posts.design）",
+        "default": "Series A funding announcement (可选: milestone celebration, award win, annual benchmark)"
+      },
+      {
+        "key": "hero_stat",
+        "label": "核心大数字",
+        "default": "$24M Series A"
+      },
+      {
+        "key": "caption",
+        "label": "底部说明文字",
+        "default": "Building the open-source prompt engineering OS · Led by Acme Ventures"
+      },
+      {
+        "key": "canvas_style",
+        "label": "底板风格",
+        "default": "warm textured gallery paper #F5F3EE with deep ink #111111 and emerald #10B981 accent"
+      }
+    ],
+    "tips": "融资和里程碑图最忌讳把投资人 Logo 和长段落全塞在一张图里：只放「1 个核心数字 + 1 行短句」，其余信息放到推文正文。",
+    "source": {
+      "type": "web",
+      "name": "posts.design",
+      "url": "https://posts.design"
+    }
+  },
+  {
+    "id": "dz-posts-03",
+    "category": "image",
+    "sub": "社媒视觉",
+    "title": "高审美招聘（Hiring）与团队文化社媒图",
+    "title_en": "High-Taste Hiring Announcement Social Post",
+    "desc": "借鉴 posts.design 招聘视觉范式，做出让顶尖工程师主动转发的极简招聘图。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro",
+      "Ideogram"
+    ],
+    "level": "入门",
+    "tags": [
+      "posts.design",
+      "招聘海报",
+      "Hiring",
+      "品牌文化"
+    ],
+    "prompt": "Clean, high-taste tech startup hiring post graphic inspired by posts.design's `hiring` showcase. Bold modern Swiss-grid layout on {{bg_style}}: strong editorial headline \"{{headline}}\", crisp structured list of open roles ({{roles}}) styled like clean subtle UI pills or an architectural index ledger, location/mode tag \"{{work_mode}}\", and subtle studio wordmark in the corner. High contrast, generous breathing room, confident understated tone, zero stock office photos, zero generic megaphone icons --ar 4:5",
+    "vars": [
+      {
+        "key": "headline",
+        "label": "主标语",
+        "default": "We're hiring builders."
+      },
+      {
+        "key": "roles",
+        "label": "热招岗位",
+        "default": "Design Engineer · Staff Systems Engineer · Foundational AI Researcher"
+      },
+      {
+        "key": "work_mode",
+        "label": "地点与办公方式",
+        "default": "SAN FRANCISCO · LONDON · REMOTE-FIRST"
+      },
+      {
+        "key": "bg_style",
+        "label": "背景基调",
+        "default": "matte obsidian #0A0A0E with crisp off-white type and lime #C9F23D status dots"
+      }
+    ],
+    "tips": "发在 X / 小红书 / 朋友圈的招聘图，4:5 竖版占屏面积更大；把岗位写成极简索引清单比花哨插画更吸引专业候选人。",
+    "source": {
+      "type": "web",
+      "name": "posts.design",
+      "url": "https://posts.design"
+    }
+  },
+  {
+    "id": "dz-posts-04",
+    "category": "image",
+    "sub": "社媒视觉",
+    "title": "联名合作与生态集成（Brand A × Brand B）视觉",
+    "title_en": "Partnership & Integration Co-Branded Graphic",
+    "desc": "参考 posts.design 联名与生态集成趋势，设计双品牌对称视觉官宣图。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "posts.design",
+      "品牌联名",
+      "生态集成",
+      "Co-branding"
+    ],
+    "prompt": "Sleek co-branded tech partnership social graphic (`Brand A × Brand B` integration announcement, inspired by posts.design `partnership` & `integration` gallery). Centered horizontal lockup featuring two sculptural translucent glass square app-icon tiles representing {{brand_a}} and {{brand_b}}, joined by a luminous subtle connecting filament and a crisp minimal \"×\" symbol in the center. Background: {{backdrop}} with balanced dual-tone soft ambient light blending both brands' signature colors. Below the tiles, clean minimal caption \"{{tagline}}\". High-craft 3D studio render, symmetrical precision, crisp lighting --ar 16:9",
+    "vars": [
+      {
+        "key": "brand_a",
+        "label": "己方品牌意象",
+        "default": "a minimalist geometric prism emblem in cobalt blue"
+      },
+      {
+        "key": "brand_b",
+        "label": "合作品牌意象",
+        "default": "a sleek monochrome terminal prompt glyph in emerald green"
+      },
+      {
+        "key": "backdrop",
+        "label": "背景基调",
+        "default": "dark matte carbon stage with fine architectural dot grid"
+      },
+      {
+        "key": "tagline",
+        "label": "联名副标",
+        "default": "NATIVE INTEGRATION · LIVE TODAY"
+      }
+    ],
+    "tips": "做产品集成或联名官宣时，双玻璃磁贴 + 光丝连接是最稳妥且视觉平衡感最强的构图；注意生成后再用 Figma 替换为官方精准矢量 Logo。",
+    "source": {
+      "type": "web",
+      "name": "posts.design",
+      "url": "https://posts.design"
+    }
+  },
+  {
+    "id": "dz-posts-05",
+    "category": "ui",
+    "sub": "社媒视觉",
+    "title": "动态 OG 图与 X 品牌头图自动化代码模板",
+    "title_en": "Dynamic OG Image & X Header Code Generator",
+    "desc": "对应 posts.design 头图与 OG 专区，用 Satori 自动化生成全站分享图。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "posts.design",
+      "OG图",
+      "X头图",
+      "VercelOG"
+    ],
+    "prompt": "# Role\nYou are a Design Engineer building an automated, brand-consistent Open Graph (`1200×630`) and X Header (`1500×500`) image system (inspired by the crisp OG & X Header collections on posts.design).\n\n# Context\n- Brand Name & Visual Identity: {{brand_identity}}\n- Dynamic OG Variants Needed: {{variants}}\n- Runtime Target: {{runtime}}\n\n# Task\nBuild a complete programmatic OG image generator:\n1. Design a crisp `1200×630` layout grid with safe margins (`64px`), brand mark, dynamic category pill, auto-sized headline (handles 1–3 lines cleanly without clipping), optional author/date/metric footer, and subtle geometric grid/glow backdrop.\n2. Support all requested variants (`{{variants}}`) via URL query params (e.g., `/api/og?type=launch&title=...&tag=...`).\n3. Also output a matching `1500×500` X Profile Header HTML/SVG template respecting the bottom-left circular avatar safe-zone cutout (`x: 0..240px, y: 260..500px`).\n\n# Constraints\n- Strictly obey Satori / `ImageResponse` CSS subset (flexbox only, explicit `display: flex`, loaded `.woff`/`.ttf` font buffers — no unsupported CSS Grid).\n- High legibility even when shrunk to 300px wide inside chat/X previews.\n\n# Output Format\n1. Safe-zone & Typography rules.\n2. Complete Next.js Route Handler (`app/api/og/route.tsx`) + matching X Header SVG template.",
+    "vars": [
+      {
+        "key": "brand_identity",
+        "label": "品牌视觉规范",
+        "default": "Spectra — #07070A void background, hairline white/10 grid, prismatic top bar, Space Grotesk + JetBrains Mono"
+      },
+      {
+        "key": "variants",
+        "label": "需支持的 OG 变体",
+        "default": "default, launch, blog-post, template-detail, changelog"
+      },
+      {
+        "key": "runtime",
+        "label": "运行环境",
+        "default": "Next.js App Router + next/og (Edge runtime)"
+      }
+    ],
+    "tips": "每篇博客、每个模板页面都靠代码自动吐出高水准 OG 图，分享到 X / 微信 / Slack 时点击率会有肉眼可见的提升。",
+    "source": {
+      "type": "web",
+      "name": "posts.design",
+      "url": "https://posts.design"
+    }
+  },
+  {
+    "id": "dz-beui-01",
+    "category": "frontend",
+    "sub": "动画组件",
+    "title": "【站内公开示例改写】MCP / Agent 风格动画组件指令",
+    "title_en": "beUI-Style Animated Component Prompt",
+    "desc": "站内公开示例改写：基于 beUI 官方 MCP 示例指令扩展，精准生成带物理手势的 React 动画组件。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "beUI MCP"
+    ],
+    "level": "入门",
+    "tags": [
+      "beui.dev",
+      "动画组件",
+      "FramerMotion",
+      "公开示例"
+    ],
+    "prompt": "# Role\nYou are a UI motion engineer building clean, open-source-quality animated components in the style of beUI (React / Next.js + Tailwind CSS + Framer Motion + shadcn-compatible API).\n\n# Context\n- Component Request (adapted from beUI's public MCP example): {{component_request}}\n- Catalog Inspiration (real beUI motion components): `animated toast stack`, `before after slider`, `bouncy accordion`, `center morph modal`, `cylinder carousel`, `dock`, `sortable stack`, `tilt card`, `wave reveal`, `wheel picker`\n- Visual Theme & Tokens: {{theme}}\n\n# Task\nImplement the requested component (`{{component_request}}`) inside `components/motion/`:\n1. Provide natural spring physics, gesture support (swipe/drag dismiss or velocity flick where relevant), and smooth layout reflow (`layout` / `AnimatePresence` with `popLayout`) for sibling items.\n2. Keep the component API idiomatic and composable (TypeScript props, `className` override via `cn()`, sensible defaults, headless hook if helpful).\n3. Include a minimal interactive demo trigger so developers can test rapid clicks, stacking, and dismissal immediately.\n\n# Constraints\n- Full keyboard & ARIA accessibility (focus management, live announcements for toasts/alerts).\n- Respect `useReducedMotion()` cleanly.\n- Zero external runtime bloat beyond `framer-motion` / `motion` and `lucide-react`.\n\n# Output Format\n1. Installation/peer-dep note (1 line).\n2. Complete `components/motion/<name>.tsx` + short usage example.",
+    "vars": [
+      {
+        "key": "component_request",
+        "label": "组件需求指令（站内公开示例）",
+        "default": "Add a toast stack that swipes away"
+      },
+      {
+        "key": "theme",
+        "label": "主题风格",
+        "default": "shadcn dark/light semantic tokens (bg-background, border-border, text-foreground)"
+      }
+    ],
+    "tips": "改写自 beui.dev 首页公开的 MCP 示例提示词「Add a toast stack that swipes away」；如果接了 beUI MCP 可直接调用现成组件，没接 MCP 就用本模板手搓同款品质。",
+    "source": {
+      "type": "web",
+      "name": "beui.dev",
+      "url": "https://beui.dev"
+    }
+  },
+  {
+    "id": "dz-beui-02",
+    "category": "frontend",
+    "sub": "动画组件",
+    "title": "AI Agent 对话、思考与工具审批组件套件",
+    "title_en": "AI Agent Conversation & Tool Approval Suite",
+    "desc": "参照 beUI 的 Agent 组件目录，实现流式对话、思考折叠、Diff 与工具审批。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "beui.dev",
+      "AgentUI",
+      "工具审批",
+      "流式对话"
+    ],
+    "prompt": "# Role\nYou are a frontend engineer crafting high-craft AI Agent UI components inspired by beUI's `agents` catalog (`prompt input`, `streaming response`, `agent activity`, `tool approval`, `tool result`, `approval card`, `citations`, `file diff`, `message scroller`, `voice orb`).\n\n# Context\n- Components to Build Together: {{agent_components}}\n- Agent Product Context: {{agent_context}}\n- Stack: {{stack}}\n\n# Task\nBuild a cohesive, realistic AI Agent conversation workbench uniting `{{agent_components}}`:\n1. **Prompt Input**: auto-growing composer with model selector pill, attachment chips, `/` command hint, and smooth submit/stop morphing button.\n2. **Streaming & Reasoning Surface**: collapsible \"Thinking / Agent Activity\" timeline showing live tool steps without jumping the user's scroll position when reading earlier turns (`message scroller` sticky-bottom behavior).\n3. **Human-in-the-Loop Tool Approval Card**: clear action summary, expandable syntax-highlighted `file diff` or JSON args, and crisp `Approve / Reject` buttons with keyboard shortcuts (`⌘↵` / `Esc`).\n4. **Citations & Tool Results**: inline hoverable source pills linking neatly to collapsible result cards.\n\n# Constraints\n- Never yank scroll away when the user scrolls up during streaming; show a smooth floating \"Jump to latest ↓\" button instead.\n- Clean TypeScript discriminated union types for message parts (`text | reasoning | tool-call | approval | diff`).\n\n# Output Format\n1. Message & Tool-State TypeScript schema.\n2. Complete modular React + Tailwind + Motion implementation with simulated streaming demo.",
+    "vars": [
+      {
+        "key": "agent_components",
+        "label": "所需 Agent 组件（beUI 分类）",
+        "default": "prompt input, streaming response, agent activity, tool approval card, file diff, citations, message scroller"
+      },
+      {
+        "key": "agent_context",
+        "label": "Agent 业务场景",
+        "default": "an autonomous coding & repository audit assistant"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "Next.js + React + Tailwind CSS + Framer Motion + lucide-react"
+      }
+    ],
+    "tips": "beui.dev 专门划分了 `components/agents` 分类，痛点非常真实：尤其要处理好「流式输出时用户往上翻聊天记录不能被强行拉回底部」。",
+    "source": {
+      "type": "web",
+      "name": "beui.dev",
+      "url": "https://beui.dev"
+    }
+  },
+  {
+    "id": "dz-beui-03",
+    "category": "frontend",
+    "sub": "动画组件",
+    "title": "复合动效区块（Dynamic Island / 变形搜索 / 卡牌堆）",
+    "title_en": "Composed Animated UI Blocks Implementation",
+    "desc": "借鉴 beUI 的 `blocks` 目录（24 个复合区块），一次实现带共享布局变形的高级复合交互件。",
+    "models": [
+      "Claude Opus 4.5",
+      "Cursor",
+      "v0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "beui.dev",
+      "复合区块",
+      "DynamicIsland",
+      "共享布局"
+    ],
+    "prompt": "# Role\nYou are a UI systems engineer building composed interactive blocks inspired by beUI's `blocks` collection (`dynamic island`, `morphing search`, `morphing tabs`, `command palette`, `notification stack`, `project folder`, `availability scheduler`, `swipeable list`, `wallet card`, `card dealer`).\n\n# Context\n- Chosen Block: {{block_name}}\n- State Transitions Needed: {{states}}\n- Container Constraints: {{constraints}}\n\n# Task\nImplement `{{block_name}}` with shared-layout (`layoutId` / FLIP) fluid morphing:\n1. Model explicit finite states (`{{states}}`) so container width, height, radius, and inner content cross-fade without awkward clipping or text squishing.\n2. Use tuned spring parameters (`type: \"spring\", stiffness: 360, damping: 30`) so rapid state switching remains interruptible and crisp.\n3. Add realistic sample data and a compact state control strip so developers can test every transition path.\n\n# Constraints\n- Prevent content distortion during container resize (use `layout=\"position\"` on inner text nodes or `AnimatePresence mode=\"popLayout\"`).\n- Keyboard navigable and reduced-motion compliant.\n\n# Output Format\nComplete self-contained TypeScript React component + demo wrapper.",
+    "vars": [
+      {
+        "key": "block_name",
+        "label": "目标复合区块（beUI Blocks）",
+        "default": "dynamic island (可选: morphing search, project folder, notification stack, availability scheduler, wallet card, swipeable list)"
+      },
+      {
+        "key": "states",
+        "label": "状态流转",
+        "default": "idle pill → compact active timer → expanded music/task control → success confirmation toast"
+      },
+      {
+        "key": "constraints",
+        "label": "容器约束",
+        "default": "centered floating pill max-width 380px, dark matte obsidian surface with crisp white/12 border"
+      }
+    ],
+    "tips": "做共享布局变形（如 Dynamic Island、Morphing Search）时，给内部文字加 `layout='position'` 能防止容器缩放时字体被拉扁。",
+    "source": {
+      "type": "web",
+      "name": "beui.dev",
+      "url": "https://beui.dev"
+    }
+  },
+  {
+    "id": "dz-beui-04",
+    "category": "frontend",
+    "sub": "动画组件",
+    "title": "跨端动画对齐：Framer Motion 与 Reanimated 双端规范",
+    "title_en": "Dual-Platform Framer Motion & Reanimated Parity",
+    "desc": "参照 beUI 双端架构，把同一交互组件写成 Web 与 React Native 一致动效。",
+    "models": [
+      "Claude Opus 4.5",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "beui.dev",
+      "ReactNative",
+      "Reanimated",
+      "跨端动效"
+    ],
+    "prompt": "# Role\nYou are a cross-platform Design Engineer shipping identical tactile motion across Web (Next.js + Framer Motion + Tailwind) and Native (React Native + Reanimated 3 + Gesture Handler), mirroring beUI's dual-target library design.\n\n# Context\n- Component to Dual-Implement: {{component_name}}\n- Shared Interaction Behavior: {{behavior}}\n- Shared Physics Target: {{physics_target}}\n\n# Task\nDeliver parity implementations for both Web and React Native:\n1. Define a shared platform-agnostic `motionConfig.ts` (spring stiffness/damping/mass, gesture thresholds, and timing constants).\n2. Implement **Web version** (`Component.web.tsx`) using Framer Motion + Tailwind CSS.\n3. Implement **Native version** (`Component.native.tsx`) using `react-native-reanimated` (`useSharedValue`, `withSpring`, `useAnimatedStyle`) + `react-native-gesture-handler` running 100% on the UI thread worklet.\n4. Highlight any platform-specific nuance (pointer capture vs. PanGesture, CSS shadow vs. native elevation, haptic hook).\n\n# Constraints\n- Identical TypeScript prop interface on both platforms so product code imports cleanly without branching.\n- Honor OS reduced-motion settings on both Web (`useReducedMotion`) and Native (`useReducedMotion` from Reanimated).\n\n# Output Format\n1. Shared `motionConfig.ts` & Prop Interface.\n2. `Component.web.tsx` and `Component.native.tsx`.\n3. Parity verification notes.",
+    "vars": [
+      {
+        "key": "component_name",
+        "label": "跨端组件名称",
+        "default": "SwipeableActionRow / BottomSheet"
+      },
+      {
+        "key": "behavior",
+        "label": "共同交互行为",
+        "default": "smooth horizontal swipe revealing Archive/Delete actions with full-swipe commit threshold and elastic spring snap-back"
+      },
+      {
+        "key": "physics_target",
+        "label": "物理手感基准",
+        "default": "stiffness: 320, damping: 28, mass: 0.9, velocity threshold: 500px/s"
+      }
+    ],
+    "tips": "Web 和 App 团队常出现「网页丝滑、App 僵硬」或反过来；把弹簧参数抽到共享配置里，两端手感才能真正统一。",
+    "source": {
+      "type": "web",
+      "name": "beui.dev",
+      "url": "https://beui.dev"
+    }
+  },
+  {
+    "id": "dz-beui-05",
+    "category": "frontend",
+    "sub": "动画组件",
+    "title": "搭建 shadcn CLI + MCP 可发现的私有动效组件库",
+    "title_en": "Shadcn CLI & MCP-Ready Motion Registry",
+    "desc": "学习 beUI「shadcn CLI 一键安装 + MCP 供 AI 搜索安装」的现代组件分发模式，搭建团队组件注册表。",
+    "models": [
+      "Claude Opus 4.5",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "beui.dev",
+      "shadcnRegistry",
+      "MCP",
+      "组件库工程"
+    ],
+    "prompt": "# Role\nYou are a Frontend Platform Architect building a modern open-source or internal animated component registry modeled on beUI's distribution architecture (shadcn CLI registry JSON + MCP server so Claude Code, Cursor, and Codex can search and install components directly).\n\n# Context\n- Registry Name & Scope: {{registry_name}}\n- Initial Component Categories: {{categories}}\n- Hosting Target: {{hosting}}\n\n# Task\nDesign and scaffold the registry pipeline:\n1. **shadcn Registry Schema**: define `registry.json` and the build script generating per-component `/r/<slug>.json` payloads (dependencies, registryDependencies, files, Tailwind tokens).\n2. **Component Metadata Spec**: define frontmatter/manifest fields (props, motion tokens used, preview snippet, keywords) optimized for AI agent retrieval.\n3. **Minimal MCP Server**: implement a lightweight TypeScript MCP server exposing 3 tools: `search_components(query, category)`, `get_component_code(slug)`, and `get_install_command(slug)` returning the exact `npx shadcn@latest add <url>` command.\n\n# Constraints\n- Zero hardcoded secrets; strict input validation on component slugs to prevent path traversal.\n- Keep components copy-paste ownable (no locked black-box npm runtime).\n\n# Output Format\n1. Directory architecture tree.\n2. `registry.json` schema + build script.\n3. Minimal runnable MCP server (`mcp/server.ts`).",
+    "vars": [
+      {
+        "key": "registry_name",
+        "label": "组件库名称",
+        "default": "Acme Motion UI"
+      },
+      {
+        "key": "categories",
+        "label": "组件分类",
+        "default": "motion (primitives), blocks (flows), agents (AI chat & tool UI)"
+      },
+      {
+        "key": "hosting",
+        "label": "托管方式",
+        "default": "static GitHub Pages / Vercel hosting under /r/*.json"
+      }
+    ],
+    "tips": "2026 年的组件库不仅给人看文档，更要给 Coding Agent 搜着用：同时提供 shadcn registry JSON 和只读 MCP 是目前最高效的分发形态。",
+    "source": {
+      "type": "web",
+      "name": "beui.dev",
+      "url": "https://beui.dev"
+    }
+  },
+  {
+    "id": "dz-wonderlist-01",
+    "category": "ui",
+    "sub": "Figma 模板",
+    "title": "商业级 Figma 整站线框与信息架构规划",
+    "title_en": "Commercial Figma Website IA & Wireframe Spec",
+    "desc": "按 Wonderlist 16 大行业模板标准，在打开 Figma 画图前先输出完整整站页面与区块规格。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "wonderlist.design",
+      "Figma模板",
+      "信息架构",
+      "线框图"
+    ],
+    "prompt": "# Role\nYou are a Principal Web Designer who architects commercial Figma website templates across SaaS, Agency, Portfolio, Finance, Architecture, Real Estate, and Wellness categories (Wonderlist benchmark).\n\n# Context\n- Industry Category (Wonderlist taxonomy): {{industry}}\n- Target Buyer / Business Profile: {{business_profile}}\n- Pages in the Kit: {{pages}}\n\n# Task\nProduce a complete Figma Production Blueprint ready to build frame-by-frame:\n1. **Design System Page (`00 Tokens`)**: exact Color Variables (Light/Dark modes), Text Styles (Desktop 1440px & Mobile 390px), 12-column Desktop / 4-column Mobile Layout Grids, and 8px Spacing Scale.\n2. **Section-by-Section Wireframe Map**: for every page in `{{pages}}`, list each Auto-Layout section with height budget, column split, exact real copy slots, primary CTA, and interactive states.\n3. **Reusable Component Matrix**: exact Figma Component Sets & Variants needed (Navbar, Button, PricingCard, Testimonial, FAQItem, FormField, Footer) so customizing one variable re-themes the entire template.\n\n# Constraints\n- Every layout must use strict Auto Layout (Hug / Fill / Fixed explicitly specified) — zero manually nudged loose layers.\n- Real, persuasive industry copy throughout; no lorem ipsum.\n\n# Output Format\n1. Figma File Structure & Variables Specification Table.\n2. Page-by-Page Auto-Layout Blueprint.\n3. Component Variants Checklist.",
+    "vars": [
+      {
+        "key": "industry",
+        "label": "行业分类（Wonderlist）",
+        "default": "saas (可选: agency, portfolio, architecture construction, beauty wellness, finance, real estate, food drink, education, travel)"
+      },
+      {
+        "key": "business_profile",
+        "label": "目标业务画像",
+        "default": "a modern B2B climate-accounting SaaS selling to European mid-market CFOs"
+      },
+      {
+        "key": "pages",
+        "label": "模板页面清单",
+        "default": "Home, Features, Pricing, About, Case Study Detail, Blog, Contact"
+      }
+    ],
+    "tips": "在 wonderlist.design 浏览对应行业的页面编排，再用本模板先拉齐 Figma Variables 和 Auto Layout 规范，画稿速度和转代码精度都会翻倍。",
+    "source": {
+      "type": "web",
+      "name": "wonderlist.design",
+      "url": "https://wonderlist.design"
+    }
+  },
+  {
+    "id": "dz-wonderlist-02",
+    "category": "frontend",
+    "sub": "Figma 模板",
+    "title": "Figma MCP 商业设计稿高保真转生产代码",
+    "title_en": "Figma MCP Commercial Template to Code",
+    "desc": "配合 Figma MCP 读取商业整站模板节点，抽离设计令牌并输出语义化、响应式前端代码。",
+    "models": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "Figma MCP"
+    ],
+    "level": "进阶",
+    "tags": [
+      "wonderlist.design",
+      "FigmaMCP",
+      "设计转代码",
+      "高保真还原"
+    ],
+    "prompt": "# Role\nYou are a Senior Design Engineer converting a high-craft Figma website template (accessed via Figma MCP or exported specs/screenshots) into clean, maintainable production frontend code.\n\n# Context\n- Figma Frame / Section Reference: {{figma_ref}}\n- Target Stack: {{stack}}\n- Token Reuse Policy: {{token_policy}}\n\n# Task\nExecute a disciplined Figma-to-Code conversion workflow:\n1. **Inspect & Extract First**: read the frame's Auto Layout hierarchy, Variables (colors, radii, spacing), Typography styles, and asset nodes — map them to CSS variables / Tailwind theme tokens BEFORE writing JSX.\n2. **Semantic Refactor**: translate generic Figma frame names (`Frame 1428`, `Group 12`) into clean semantic HTML (`<header>`, `<section>`, `<article>`, `<button>`) and meaningful component names.\n3. **Responsive Inference**: even if only the 1440px Desktop Figma frame is supplied, implement natural responsive adaptations for 768px tablet and 390px mobile.\n4. **Interactive Polish**: wire up real interactive states (hover, focus-visible, mobile drawer, tabs/accordions, form validation) that static Figma frames only imply.\n\n# Constraints\n- Never hardcode fixed pixel widths/heights on text containers that break when copy length changes.\n- Verify visual alignment within ±2px of the source frame while keeping DOM nesting shallow.\n\n# Output Format\n1. Extracted Design Tokens (`tokens.css` / Tailwind config).\n2. Component hierarchy + complete production code.\n3. Parity & Responsive QA checklist.",
+    "vars": [
+      {
+        "key": "figma_ref",
+        "label": "Figma 节点或链接描述",
+        "default": "Wonderlist SaaS-04 Homepage Hero, Logo Strip, Feature Split, Pricing, and Footer frames"
+      },
+      {
+        "key": "stack",
+        "label": "目标技术栈",
+        "default": "Next.js 15 + TypeScript + Tailwind CSS v4"
+      },
+      {
+        "key": "token_policy",
+        "label": "令牌策略",
+        "default": "map all Figma colors/fonts to CSS custom properties in globals.css; zero arbitrary hex literals inside JSX"
+      }
+    ],
+    "tips": "用 Figma MCP 转商业模板时，一定要按「先抽 Tokens → 再按区块分批转代码」的顺序跑，一次塞整页 10 个区块很容易丢失细节。",
+    "source": {
+      "type": "web",
+      "name": "wonderlist.design",
+      "url": "https://wonderlist.design"
+    }
+  },
+  {
+    "id": "dz-wonderlist-03",
+    "category": "ui",
+    "sub": "Figma 模板",
+    "title": "Figma 设计稿交付 AI 编码前的规范化自检清单",
+    "title_en": "Figma AI-Handoff Readiness Audit",
+    "desc": "自检 Figma 命名、Auto Layout 与变量规范，让 Figma MCP 读取零失真。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "wonderlist.design",
+      "Figma规范",
+      "AutoLayout",
+      "AI交付"
+    ],
+    "prompt": "# Role\nYou are a DesignOps Lead auditing Figma website designs to make sure they translate cleanly into code via Figma MCP, v0, or engineering handoff.\n\n# Context\n- Figma File Summary / Layer Export: {{file_summary}}\n- Target Engineering Stack: {{stack}}\n\n# Task\nGenerate a tailored **AI-Handoff Readiness Audit & Cleanup Guide**:\n1. **Layer & Component Hygiene**: flag unnamed frames, detached instances, inconsistent icon bounding boxes (should be uniform 20px/24px frames), and rasterized text.\n2. **Auto Layout & Constraints**: identify places where fixed widths/absolute overlaps will cause AI tools to generate brittle `position: absolute` CSS.\n3. **Variables & Semantic Naming**: recommend renaming raw color tokens (`Blue 500`) into semantic roles (`surface/primary`, `ink/muted`, `accent/default`, `border/subtle`) matching `{{stack}}`.\n4. **Missing Engineering States**: list states typically forgotten in Figma templates (hover, focus ring, error message, loading skeleton, long text overflow, 390px mobile nav).\n\n# Constraints\n- Keep recommendations actionable inside Figma's exact UI terms (Variables, Auto Layout Fill/Hug, Component Properties, Dev Mode).\n\n# Output Format\n1. Readiness Score & Top 5 Blockers.\n2. Step-by-Step Figma Cleanup Checklist (grouped by Priority).\n3. Recommended Semantic Variable Naming Table.",
+    "vars": [
+      {
+        "key": "file_summary",
+        "label": "Figma 文件现状描述",
+        "default": "Desktop-only 1440px agency site with 18 sections, mixed absolute groups, hardcoded hex fills, and 3 different icon libraries"
+      },
+      {
+        "key": "stack",
+        "label": "目标工程栈",
+        "default": "React + Tailwind CSS + shadcn/ui"
+      }
+    ],
+    "tips": "AI 读 Figma 翻车 80% 是因为稿子本身没开 Auto Layout 或图层全叫 Frame 231；交付前花 15 分钟跑完这份清单能省半天返工。",
+    "source": {
+      "type": "web",
+      "name": "wonderlist.design",
+      "url": "https://wonderlist.design"
+    }
+  },
+  {
+    "id": "dz-wonderlist-04",
+    "category": "ui",
+    "sub": "Figma 模板",
+    "title": "高成单 SaaS / 代理商（Agency）官网视觉改版",
+    "title_en": "High-Selling SaaS & Agency Site Redesign",
+    "desc": "结合 Wonderlist 的高成交 SaaS 与 Agency 模板经验，重构旧网站的信息说服力与视觉档次。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Lovable"
+    ],
+    "level": "进阶",
+    "tags": [
+      "wonderlist.design",
+      "SaaS改版",
+      "代理商官网",
+      "转化设计"
+    ],
+    "prompt": "# Role\nYou are a conversion-oriented web designer specializing in redesigning SaaS and creative agency websites that reliably close high-ticket leads (inspired by Wonderlist's `designing saas websites that sell` and `saas`/`agency` collections).\n\n# Context\n- Current Business & Offer: {{business_offer}}\n- Deal Size & Sales Motion: {{sales_motion}}\n- Top 3 Reasons Prospects Hesitate: {{hesitations}}\n\n# Task\nDesign a complete redesign architecture and implement the key persuasion sections:\n1. **Positioning Rewrite**: turn generic capability lists into outcome-led headlines tailored to `{{sales_motion}}`.\n2. **Proof-Dense Case Study Strip**: show measurable before/after metrics, client quote, and concise scope tags instead of vague logo parades.\n3. **Transparent Engagement / Pricing Model**: remove buyer anxiety by clearly framing timelines, deliverables, or tier structure.\n4. **Low-Friction Booking / Trial Section**: direct calendar/intake experience addressing `{{hesitations}}` right beside the CTA.\n\n# Constraints\n- Calm executive aesthetic — zero countdown gimmicks or shouty sales funnels.\n- Fast scannability: bold metric anchors (`tabular-nums`), concise 2-line paragraphs, clean visual rhythm.\n\n# Output Format\n1. Redesign Strategy & Copy Transformation (Before → After).\n2. Complete responsive React + Tailwind implementation of the core conversion flow.",
+    "vars": [
+      {
+        "key": "business_offer",
+        "label": "业务与服务",
+        "default": "a 12-person product design & engineering studio specializing in fintech 0→1 launches"
+      },
+      {
+        "key": "sales_motion",
+        "label": "客单价与成交方式",
+        "default": "$40k–$120k fixed-scope sprints · founder-led discovery calls"
+      },
+      {
+        "key": "hesitations",
+        "label": "客户最常见的 3 个顾虑",
+        "default": "1) Do they understand compliance-heavy fintech UX? 2) Will senior designers actually do the work? 3) What happens after handoff?"
+      }
+    ],
+    "tips": "高客单 SaaS 和 Agency 站点不是靠炫技成单，而是把「客户犹豫的那 3 个问题」提前用真实案例和清晰流程回答掉。",
+    "source": {
+      "type": "web",
+      "name": "wonderlist.design",
+      "url": "https://wonderlist.design"
+    }
+  },
+  {
+    "id": "dz-wonderlist-05",
+    "category": "product",
+    "sub": "Figma 模板",
+    "title": "设计师个人作品集网站内容与案例叙事脚本",
+    "title_en": "Designer Portfolio Content & Case Study Script",
+    "desc": "针对 Wonderlist 的作品集指南，避开常见失误，写清个人定位、案例叙事与可落地页面结构。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "v0"
+    ],
+    "level": "入门",
+    "tags": [
+      "wonderlist.design",
+      "作品集",
+      "案例叙事",
+      "求职转化"
+    ],
+    "prompt": "# Role\nYou are a Hiring Design Manager and Portfolio Mentor helping designers craft sharp, job-landing portfolio websites (aligned with Wonderlist's `portfolio` templates and `costly portfolio mistakes to avoid`).\n\n# Context\n- Designer Role & Level: {{role_level}}\n- Signature Strength / Niche: {{strength}}\n- 3 Projects to Feature (rough notes): {{projects_raw}}\n- Target Companies / Clients: {{target_audience}}\n\n# Task\nTurn the rough notes into a complete, persuasive portfolio content & layout script:\n1. **Hero Positioning (≤ 25 words)**: crisp, memorable introduction stating craft, impact, and current availability — zero clichés like \"passionate pixel perfectionist\".\n2. **3 Case Study Narratives**: structure each project using a scannable executive arc: `Outcome First (TL;DR Metric) → The Real Problem → Key Design Trade-offs (2–3 decisions) → Craft Details → Measurable Result`.\n3. **Visual Artifact Plan**: specify the exact 4–5 screenshots/prototypes/before-after visuals to show per case study (eliminating walls of text and generic sticky-note photos).\n4. **About & Contact Section**: human, concise bio + frictionless email copy button.\n\n# Constraints\n- Hiring managers spend < 90 seconds on a first scan: every case study must communicate its impact from headings and visuals alone.\n\n# Output Format\n1. Portfolio Homepage Copy & Layout Wireframe.\n2. Complete Scannable Script for all 3 Case Studies.\n3. \"5 Mistakes Avoided\" quick check.",
+    "vars": [
+      {
+        "key": "role_level",
+        "label": "职位与资历",
+        "default": "Senior Product Designer (6 years, Design Systems + AI Workflows)"
+      },
+      {
+        "key": "strength",
+        "label": "核心强项",
+        "default": "turning complex developer/data workflows into calm, keyboard-first interfaces"
+      },
+      {
+        "key": "projects_raw",
+        "label": "3 个项目的粗略素材",
+        "default": "1) Redesigned CI/CD debugging view (-38% triage time), 2) Built multi-theme Figma+React design system for 40 engineers, 3) 0→1 AI SQL notebook"
+      },
+      {
+        "key": "target_audience",
+        "label": "目标公司或客户",
+        "default": "Series A–C AI developer tools and high-craft product startups"
+      }
+    ],
+    "tips": "招人方的第一遍浏览通常不到 90 秒：千万别把结果藏在文章最底端，首屏就用「核心成果 + 前后对比图」先抓住注意力。",
+    "source": {
+      "type": "web",
+      "name": "wonderlist.design",
+      "url": "https://wonderlist.design"
+    }
+  },
+  {
+    "id": "dz-mobbin-01",
+    "category": "ui",
+    "sub": "真实界面",
+    "title": "用 Mobbin 标准 UI 组件术语精准生成应用界面",
+    "title_en": "Precision App Screen via Mobbin UI Glossary",
+    "desc": "直接采用 Mobbin 的 59 个标准 UI 组件术语描述界面，彻底消除自然语言沟通歧义。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "Lovable"
+    ],
+    "level": "进阶",
+    "tags": [
+      "mobbin.com",
+      "UI术语表",
+      "移动端界面",
+      "组件精准描述"
+    ],
+    "prompt": "# Role\nYou are a Senior Product Designer and Frontend Engineer who communicates and builds interfaces using exact industry-standard UI component taxonomy (Mobbin's 59-term UI Glossary).\n\n# Context\n- Screen Goal & App Domain: {{screen_goal}}\n- Platform: {{platform}}\n- Required UI Patterns (Mobbin glossary terms): {{ui_terms}}\n- Edge States Required: {{edge_states}}\n\n# Task\nDesign and implement this production app screen using EVERY pattern specified in `{{ui_terms}}` accurately:\n1. Build the exact anatomical structure of each named component (e.g., `top navigation bar` with back/title/actions, `segmented control` for crisp view switching, `stacked list` with leading `avatar` + trailing `badge`/`status dot`, `bottom sheet` or `action sheet` for contextual options, `floating action button` for primary create, `toast` for undoable confirmation).\n2. Implement all edge states (`{{edge_states}}`), including realistic `skeleton` loaders and helpful `empty state` guidance.\n3. Ensure native-feeling spacing, typography hierarchy, and safe-area margins for `{{platform}}`.\n\n# Constraints\n- Follow platform conventions strictly (iOS HIG / Material 3 / Modern Web App) without mixing conflicting paradigms.\n- Every interactive control must have proper ARIA role, keyboard support, and ≥ 44px touch target.\n\n# Output Format\n1. Component Anatomy Checklist (mapping each Mobbin term → implemented element).\n2. Complete runnable screen code with state toggles (Loaded / Skeleton / Empty / Bottom Sheet Open).",
+    "vars": [
+      {
+        "key": "screen_goal",
+        "label": "页面目标与所属应用",
+        "default": "Team Expense Approvals inbox inside a modern mobile fintech app"
+      },
+      {
+        "key": "platform",
+        "label": "目标平台",
+        "default": "iOS Mobile App (390×844 viewport preview in React + Tailwind)"
+      },
+      {
+        "key": "ui_terms",
+        "label": "选用的标准 UI 术语（Mobbin 词典）",
+        "default": "top navigation bar, search bar, segmented control, chip, stacked list, avatar, status dot, bottom sheet, toast, skeleton, empty state"
+      },
+      {
+        "key": "edge_states",
+        "label": "需覆盖的边界态",
+        "default": "Loading skeleton, Filtered empty state, Approval bottom sheet with receipt preview, Undoable toast"
+      }
+    ],
+    "tips": "在 mobbin.com/glossary 用精确组件名（如 `segmented control`、`action sheet`、`combobox`、`stacked list`）替代模糊的「上面那个切换栏」，AI 生成结构准确率暴涨。",
+    "source": {
+      "type": "web",
+      "name": "mobbin.com",
+      "url": "https://mobbin.com"
+    }
+  },
+  {
+    "id": "dz-mobbin-02",
+    "category": "ui",
+    "sub": "真实界面",
+    "title": "高留存长流程 Onboarding 状态机与分步界面",
+    "title_en": "High-Retention Multi-Step Onboarding Flow",
+    "desc": "基于 Mobbin 对 1,460 个真实应用引导流程的研究，设计循序渐进、先给价值再付费的新手引导。",
+    "models": [
+      "Claude Opus 4.5",
+      "v0",
+      "Lovable",
+      "Cursor"
+    ],
+    "level": "专家",
+    "tags": [
+      "mobbin.com",
+      "Onboarding",
+      "留存设计",
+      "用户流程"
+    ],
+    "prompt": "# Role\nYou are a Staff Growth Product Designer crafting a conversion-tested multi-step onboarding flow (informed by Mobbin's research study \"The Long Onboarding: A Study of 1,460 Flows\").\n\n# Context\n- App Name & Category: {{app_category}}\n- User Goal / Personalization Inputs: {{personalization}}\n- Monetization / Activation Moment: {{activation}}\n\n# Task\nArchitect and build a 6-step mobile onboarding flow that earns user trust at every screen:\n1. **Value-First Welcome**: sharp promise + frictionless \"Get Started\" (delay heavy account creation until value is felt).\n2. **Progressive Profiling (2–3 crisp tap-only steps)**: collect `{{personalization}}` via single-tap selectable cards/chips (zero tedious typing) with instant micro-affirmation.\n3. **Personalized Plan / \"Aha\" Preview**: reflect the user's own inputs back into a tailored preview before asking for signup or payment (`{{activation}}`).\n4. **Trust & Friction Controls**: clear segmented `progress indicator`, instant back navigation, honest \"Skip for now\" where appropriate, and transparent trial/cancel terms on any paywall step.\n\n# Constraints\n- One single question or decision per screen — never stack 5 form fields on one mobile step.\n- Smooth directional transitions and persisted state across steps.\n\n# Output Format\n1. Flow State Machine & Drop-Off Mitigation Notes (table of all 6 steps).\n2. Complete interactive 6-step onboarding prototype code.",
+    "vars": [
+      {
+        "key": "app_category",
+        "label": "应用与品类",
+        "default": "Tempo — adaptive AI marathon & 10K running coach"
+      },
+      {
+        "key": "personalization",
+        "label": "个性化采集项",
+        "default": "Target race distance, current weekly mileage, available training days, injury sensitivity"
+      },
+      {
+        "key": "activation",
+        "label": "激活与转化节点",
+        "default": "custom 12-week calendar preview → 1-tap Apple/Google sign-in → transparent 7-day free trial timeline"
+      }
+    ],
+    "tips": "Mobbin 统计了 1,460 个真实引导流后的核心洞察：用户不怕步骤多，怕的是「每一步都太费劲」和「填完没看到个性化的价值回馈」。",
+    "source": {
+      "type": "web",
+      "name": "mobbin.com",
+      "url": "https://mobbin.com"
+    }
+  },
+  {
+    "id": "dz-mobbin-03",
+    "category": "product",
+    "sub": "真实界面",
+    "title": "连续打卡（Streak）与非惩罚性防流失激励界面",
+    "title_en": "Loss-Aware Streak & Habit Retention System",
+    "desc": "参考 Mobbin 对 859 个连续打卡机制的研究，设计既具损失厌恶张力又带容错保护的留存组件。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "v0",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "mobbin.com",
+      "Streak打卡",
+      "防流失",
+      "习惯养成"
+    ],
+    "prompt": "# Role\nYou are a Retention Product Designer designing a habit streak system (informed by Mobbin's benchmark study \"Streaks Are About Losing: A Study of 859 Streak Designs\").\n\n# Context\n- Core Daily/Weekly Action: {{core_action}}\n- Target Cadence & Forgiveness Rule: {{cadence_forgiveness}}\n- Brand Emotional Tone: {{tone}}\n\n# Task\nDesign and implement the complete Streak UI kit covering all 4 psychological states:\n1. **Active Momentum Card**: prominent tabular streak counter, 7-day calendar pill strip (completed / today-pending / upcoming), and clear \"Next milestone\" progress bar.\n2. **At-Risk Gentle Urgency State**: subtle amber visual cue when today's window is closing without feeling spammy or guilt-tripping.\n3. **Streak Freeze / Protection State**: visual ice/shield indicator showing `{{cadence_forgiveness}}` saved the user's streak after a missed day.\n4. **Compassionate Recovery State**: if a streak actually resets, celebrate \"Best Streak\" / \"Total Active Days\" so the user doesn't churn out of frustration.\n\n# Constraints\n- Include a top state switcher in the code output to preview Active / At-Risk / Frozen / Recovery states side by side.\n- Accessible color coding (never rely on color alone — pair icons + clear text labels).\n\n# Output Format\n1. Behavioral Design Rationale (4 states).\n2. Complete interactive React + Tailwind Streak UI Kit.",
+    "vars": [
+      {
+        "key": "core_action",
+        "label": "核心打卡动作",
+        "default": "completing 1 focused 15-minute language or reading session"
+      },
+      {
+        "key": "cadence_forgiveness",
+        "label": "频率与容错保护",
+        "default": "5 days/week target OR 2 automatic monthly Streak Freezes"
+      },
+      {
+        "key": "tone",
+        "label": "情绪基调",
+        "default": "warm, encouraging, Apple Fitness / Gentler Streak calm polish"
+      }
+    ],
+    "tips": "Mobbin 调研 859 个打卡设计得出的精髓是「打卡一旦断掉最容易直接卸载」：务必把「冻结保护（Freeze）」和「历史累计天数」一起做进界面。",
+    "source": {
+      "type": "web",
+      "name": "mobbin.com",
+      "url": "https://mobbin.com"
+    }
+  },
+  {
+    "id": "dz-mobbin-04",
+    "category": "ui",
+    "sub": "真实界面",
+    "title": "高信息密度业务看板（Dashboard）专业布局规范",
+    "title_en": "High-Signal SaaS Dashboard Layout System",
+    "desc": "遵循 Mobbin 的「优秀 Dashboard 设计原则」，平衡 KPI 概览、多维筛选、图表与数据表格。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "mobbin.com",
+      "Dashboard",
+      "数据看板",
+      "B端设计"
+    ],
+    "prompt": "# Role\nYou are a Staff Enterprise UI Designer creating calm, high-signal dashboards (aligned with Mobbin's \"What Good Dashboard Design Looks Like\" guide).\n\n# Context\n- Dashboard Domain & User Role: {{domain_role}}\n- Top 4 KPI Metrics: {{kpis}}\n- Primary Chart & Actionable Table: {{chart_table}}\n\n# Task\nBuild a complete responsive workspace dashboard:\n1. **Collapsible Sidebar + Top Utility Bar**: crisp workspace switcher, global `search bar` (`⌘K`), date-range `select`, and primary action button.\n2. **KPI Summary Row**: 4 compact cards with `tabular-nums`, period-over-period delta pill, and subtle sparkline (zero noisy background gradients).\n3. **Analytical Mid-Tier**: 1 primary interactive chart + 1 contextual breakdown card (`{{chart_table}}`) with synchronized time-range filter.\n4. **Actionable Data Table**: sticky header, status `badge` with `status dot`, search/filter `chip` bar, row click opening a slide-over detail `drawer`, plus clean `skeleton` and `empty state` toggles.\n\n# Constraints\n- Enforce visual hierarchy through neutral surface contrast and crisp 1px borders — reserve vivid colors strictly for data series and semantic status.\n- Responsive down to 390px mobile (sidebar converts to drawer; table scrolls smoothly horizontally with pinned first column).\n\n# Output Format\nComplete React + TypeScript + Tailwind dashboard implementation with realistic mock dataset.",
+    "vars": [
+      {
+        "key": "domain_role",
+        "label": "看板领域与角色",
+        "default": "API Usage & Billing Operations for engineering leads"
+      },
+      {
+        "key": "kpis",
+        "label": "顶部 4 个核心指标",
+        "default": "Total Requests (14.2M, +12.4%), P95 Latency (142ms, -8%), Error Rate (0.04%), Est. Monthly Spend ($4,820)"
+      },
+      {
+        "key": "chart_table",
+        "label": "主图表与明细表",
+        "default": "30-day request volume vs. error area chart + Endpoint Performance table with latency breakdown drawer"
+      }
+    ],
+    "tips": "好看板的核心是「先给结论（KPI）→ 再给趋势（Chart）→ 最后给可操作的明细行（Table + Drawer）」，切忌把 12 个五颜六色的饼图堆满一屏。",
+    "source": {
+      "type": "web",
+      "name": "mobbin.com",
+      "url": "https://mobbin.com"
+    }
+  },
+  {
+    "id": "dz-mobbin-05",
+    "category": "ui",
+    "sub": "真实界面",
+    "title": "多款真实竞品界面综合拆解与方案合成（MCP/截图）",
+    "title_en": "Multi-App Reference Synthesis Spec (Mobbin MCP)",
+    "desc": "把从 Mobbin MCP 或真实应用截图中收集的 3–5 个流程参考，综合成不抄袭的原创交互规范。",
+    "models": [
+      "Claude Opus 4.5",
+      "Claude Code",
+      "Cursor",
+      "Mobbin MCP"
+    ],
+    "level": "进阶",
+    "tags": [
+      "mobbin.com",
+      "竞品拆解",
+      "MobbinMCP",
+      "交互合成"
+    ],
+    "prompt": "# Role\nYou are a Lead UX Architect who synthesizes best-in-class real-world app patterns (sourced via Mobbin MCP or curated reference screenshots) into original, cohesive interaction specifications tailored to a specific product.\n\n# Context\n- Flow Being Designed: {{target_flow}}\n- Reference Apps & Patterns Observed (3–5): {{reference_apps}}\n- Our Product's Unique Constraints: {{constraints}}\n\n# Task\nSynthesize the references into one original design specification (never a patchwork clone):\n1. **Comparative Pattern Matrix**: compare how each reference app handles Information Hierarchy, Primary Gesture/Trigger, Edge Cases, and Visual Density — identify what works and what would fail under `{{constraints}}`.\n2. **Synthesized Original Flow**: combine the strongest structural mechanics into a screen-by-screen flow custom-fit for our users, naming every component using Mobbin standard UI glossary terms.\n3. **Interactive Prototype Code**: implement the key pivotal screen of the synthesized flow ready for usability testing.\n\n# Constraints\n- Strictly borrow structural UX ergonomics — NEVER copy brand copy, proprietary illustrations, or exact visual identity from reference apps.\n\n# Output Format\n1. Comparative Pattern Matrix (Markdown table).\n2. Original Screen-by-Screen UX Spec.\n3. Runnable Prototype of the core screen.",
+    "vars": [
+      {
+        "key": "target_flow",
+        "label": "目标设计流程",
+        "default": "In-app Workspace Switching + Role Permissions Invite Flow"
+      },
+      {
+        "key": "reference_apps",
+        "label": "3–5 个参考应用观察",
+        "default": "1) Linear (keyboard-first switcher + crisp role dropdown), 2) Slack (multi-workspace rail), 3) Notion (link invite + granular page access), 4) Stripe (audit-ready role descriptions)"
+      },
+      {
+        "key": "constraints",
+        "label": "自身产品的独特约束",
+        "default": "mobile-first field operations teams with occasional offline access and strict admin/member separation"
+      }
+    ],
+    "tips": "无论是用 Mobbin MCP 还是手动贴截图，多给 AI 3 个不同产品的做法并让它先做对比矩阵，产出的交互方案比照搬单一 App 合理得多。",
+    "source": {
+      "type": "web",
+      "name": "mobbin.com",
+      "url": "https://mobbin.com"
+    }
+  },
+  {
+    "id": "dz-logotouse-01",
+    "category": "image",
+    "sub": "Logo 素材",
+    "title": "【站内公开示例改写】品类 × 城市气质一句话 Logo 生成",
+    "title_en": "One-Line Category × City Brand Logo Prompt",
+    "desc": "站内公开示例改写：沿用 logotouse.com「品类 + 城市气质」短句生成法，输出极简商用级标志。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "logotouse.com",
+      "Logo生成",
+      "极简标志",
+      "公开示例"
+    ],
+    "prompt": "Minimalist high-craft brand logo design for \"{{business_brief}}\". Clean vector emblem paired with balanced modern typography lockup on a solid pure {{bg_color}} background. Visual language: timeless geometric reduction, clever subtle negative space evoking the craft and regional soul of {{business_brief}}, strictly limited to {{color_limit}}. Flat 2D graphic design, crisp clean vector edges, optically balanced proportions, immediately usable at 24px favicon size and large storefront signage, zero photorealism, zero 3D mockups, zero gradients, zero clutter --ar 1:1",
+    "vars": [
+      {
+        "key": "business_brief",
+        "label": "一句话品牌描述（站内公开示例）",
+        "default": "A speciality coffee roaster in Lisbon"
+      },
+      {
+        "key": "bg_color",
+        "label": "展示底色",
+        "default": "warm off-white #FAF8F4"
+      },
+      {
+        "key": "color_limit",
+        "label": "色彩限制",
+        "default": "deep espresso #1C1613 and muted Lisbon terracotta #C45335 (2 colors max)"
+      }
+    ],
+    "tips": "改写自 logotouse.com 首页公开示例「A speciality coffee roaster in Lisbon」：写清「细分品类 + 地理/文化气质 + 最多两色 + 纯平面矢量」，出图成功率最高。",
+    "source": {
+      "type": "web",
+      "name": "logotouse.com",
+      "url": "https://logotouse.com"
+    }
+  },
+  {
+    "id": "dz-logotouse-02",
+    "category": "image",
+    "sub": "Logo 素材",
+    "title": "高端品牌双版本标志卡（纯图标 + 图文组合）",
+    "title_en": "Dual-Lockup Brand Logo Sheet (Mark + Wordmark)",
+    "desc": "参照 Logo To Use「带文字 / 无文字双版本、可直接用于样机」标准，一次生成完整品牌标志卡。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "logotouse.com",
+      "图文组合",
+      "品牌标志",
+      "视觉系统"
+    ],
+    "prompt": "Clean brand identity logo presentation sheet for \"{{brand_name}}\" ({{brand_sector}}), arranged neatly in a 2x2 architectural grid:\n- Top-left: standalone geometric symbol mark only on light background (#F9F9F7).\n- Top-right: horizontal lockup (symbol mark + crisp wordmark \"{{brand_name}}\") on light background.\n- Bottom-left: inverted monochrome white symbol mark on deep charcoal (#101014).\n- Bottom-right: brand accent colorway ({{accent_color}}) horizontal lockup on deep charcoal.\nSymbol concept: {{symbol_concept}}. Flat clean Swiss vector geometry, consistent stroke weight across all four quadrants, crisp alignment, Figma-ready minimalist logo kit aesthetic, no extra annotations --ar 16:9",
+    "vars": [
+      {
+        "key": "brand_name",
+        "label": "品牌名称",
+        "default": "AURORA"
+      },
+      {
+        "key": "brand_sector",
+        "label": "行业定位",
+        "default": "clean-energy microgrid software"
+      },
+      {
+        "key": "symbol_concept",
+        "label": "图形概念",
+        "default": "two interlocking minimal curved light arcs forming an abstract horizon loop"
+      },
+      {
+        "key": "accent_color",
+        "label": "品牌强调色",
+        "default": "crisp emerald #10B981"
+      }
+    ],
+    "tips": "Logo To Use 的标志之所以好用，是因为同时具备「纯图标 + 横版图文 + 黑白反色」；用四宫格一次验收 4 种状态，避免单张好看但反白就糊。",
+    "source": {
+      "type": "web",
+      "name": "logotouse.com",
+      "url": "https://logotouse.com"
+    }
+  },
+  {
+    "id": "dz-logotouse-03",
+    "category": "image",
+    "sub": "Logo 素材",
+    "title": "现代科技与 SaaS 几何单色徽标（Monogram）",
+    "title_en": "Modern Tech & SaaS Geometric Symbol Mark",
+    "desc": "借鉴 Logo To Use 极简几何科技标系列，提炼黑白同样耐看的高记忆符号。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "logotouse.com",
+      "几何徽标",
+      "科技Logo",
+      "Monogram"
+    ],
+    "prompt": "Iconic ultra-minimal geometric logo symbol mark representing \"{{concept}}\" for a modern technology brand, inspired by contemporary European geometric brand marks (Swiss / Nordic modernist precision). Constructed from {{geometric_primitives}} on a disciplined invisible circular/square grid, bold positive-negative space interplay, uniform optical stroke balance. Solid pure black #0B0B0D mark centered on pure white #FFFFFF background with generous 30% margin. Strictly flat 2D vector, zero text, zero gradients, zero drop shadows, timeless tech identity --ar 1:1",
+    "vars": [
+      {
+        "key": "concept",
+        "label": "抽象概念",
+        "default": "modular speed, seamless connection, and clarity"
+      },
+      {
+        "key": "geometric_primitives",
+        "label": "几何构成元素",
+        "default": "three overlapping angled parallelograms with clean negative-space gaps forming an abstract letter or prism"
+      }
+    ],
+    "tips": "先在纯黑白（#0B0B0D on #FFFFFF）状态下验证几何辨识度——黑白都不耐看的 Logo，加再多渐变色也救不回来。",
+    "source": {
+      "type": "web",
+      "name": "logotouse.com",
+      "url": "https://logotouse.com"
+    }
+  },
+  {
+    "id": "dz-logotouse-04",
+    "category": "frontend",
+    "sub": "Logo 素材",
+    "title": "可直接粘贴进 Figma 的纯代码几何 SVG Logo",
+    "title_en": "Figma-Editable Clean Geometric SVG Logo",
+    "desc": "绕过位图描摹的烦恼：直接生成路径极简、网格对齐、可复制到 Figma 二次编辑的纯矢量 SVG。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "logotouse.com",
+      "SVG",
+      "Figma可编辑",
+      "纯代码Logo"
+    ],
+    "prompt": "# Role\nYou are a precision vector logo engineer who writes clean, mathematically exact, Figma-ready inline `<svg>` brand marks (inspired by Logo To Use's clean editable geometric logos).\n\n# Context\n- Brand Name & Concept: {{brand_concept}}\n- Desired Geometric Style: {{geo_style}}\n- Color Variants: {{colors}}\n\n# Task\nGenerate 3 distinct geometric logo mark concepts as clean, self-contained `<svg viewBox=\"0 0 128 128\">` code snippets:\n1. Build each mark using clean geometric primitives (`<path>`, `<rect>`, `<circle>`, `<polygon>`) aligned to an explicit 8px coordinate grid with rounded coordinates (max 1 decimal place) and symmetrical/golden-ratio proportions.\n2. Ensure every mark uses `fill=\"currentColor\"` or clean named palette variables so switching light/dark/brand themes takes 1 CSS line.\n3. Also provide a quick HTML preview sheet displaying all 3 marks at `128px`, `48px`, and `20px` (favicon test) on both light and dark backgrounds, plus a 1-click \"Copy SVG (Paste into Figma)\" button.\n\n# Constraints\n- Strictly clean vector paths (≤ 10 primitives per logo); zero embedded base64 rasters, zero `<filter>` hacks, zero external fonts.\n- Paths must be visually verified by coordinate math so shapes align accurately without unintended gaps or overlaps.\n\n# Output Format\n1. Geometry & Grid Rationale for all 3 concepts.\n2. Complete HTML preview file containing the 3 clean copyable `<svg>` logos.",
+    "vars": [
+      {
+        "key": "brand_concept",
+        "label": "品牌与寓意",
+        "default": "KubePulse — lightweight edge container telemetry"
+      },
+      {
+        "key": "geo_style",
+        "label": "几何风格",
+        "default": "isometric hexagon / notched square / interlocking modular bars"
+      },
+      {
+        "key": "colors",
+        "label": "配色变体",
+        "default": "Monochrome Black/White + Brand Electric Cobalt #2563EB"
+      }
+    ],
+    "tips": "拿到生成的 `<svg>` 代码直接复制，在 Figma 画布里 `Ctrl+V` 就能变成完全可编辑的矢量图层，特别适合快速做项目原型和主题模板。",
+    "source": {
+      "type": "web",
+      "name": "logotouse.com",
+      "url": "https://logotouse.com"
+    }
+  },
+  {
+    "id": "dz-logotouse-05",
+    "category": "image",
+    "sub": "Logo 素材",
+    "title": "Logo 多场景商业样机（Mockup）一键延展",
+    "title_en": "Multi-Touchpoint Logo Mockup Presentation",
+    "desc": "上传已有 Logo 参考图，一次性生成应用图标、网页导航、压纹名片与实体周边 4 合一样机图。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "logotouse.com",
+      "品牌样机",
+      "Mockup",
+      "提案展示"
+    ],
+    "prompt": "Using the attached logo faithfully (preserving exact geometry, proportions, and colors without distorting any letter or stroke), create a refined 4-panel editorial brand mockup collage showing real-world applications for {{brand_context}}:\n1. Top-left: crisp dark-mode laptop screen displaying the logo cleanly in a minimalist website navigation bar.\n2. Top-right: tactile debossed matte heavyweight cotton business card resting on {{surface}}.\n3. Bottom-left: glossy smartphone home screen highlighting the logo cleanly as a standalone iOS app icon.\n4. Bottom-right: subtle real-world brand touchpoint ({{physical_item}}).\nUnified soft architectural studio lighting, cohesive {{mood}} color grading, agency pitch-deck quality, no distorted text --ar 16:10",
+    "vars": [
+      {
+        "key": "brand_context",
+        "label": "品牌背景",
+        "default": "a specialty coffee roaster & lifestyle brand"
+      },
+      {
+        "key": "surface",
+        "label": "名片台面材质",
+        "default": "warm brushed limestone"
+      },
+      {
+        "key": "physical_item",
+        "label": "第四格实体物料",
+        "default": "minimalist matte ceramic coffee cup and kraft paper bag"
+      },
+      {
+        "key": "mood",
+        "label": "整体影调",
+        "default": "warm understated European editorial"
+      }
+    ],
+    "tips": "给客户或团队提案时，把平面 Logo 图作为参考图传给 GPT-Image / Nano Banana Pro 跑一次四联样机，落地效果一目了然。",
+    "source": {
+      "type": "web",
+      "name": "logotouse.com",
+      "url": "https://logotouse.com"
+    }
+  },
+  {
+    "id": "dz-paperanimation-01",
+    "category": "video",
+    "sub": "纸片动画",
+    "title": "手工撕纸定格动画（Paper Cutout Stop-Motion）短视频",
+    "title_en": "Handcrafted Paper Cutout Stop-Motion Clip",
+    "desc": "融合 Paper Animation 热门爆款词条与 12fps 撕纸定格质感，生成高完播率社媒视觉短片。",
+    "models": [
+      "Veo 3.1",
+      "Kling 2.5",
+      "Sora 2",
+      "Seedance",
+      "Paper Animation"
+    ],
+    "level": "入门",
+    "tags": [
+      "paperanimation.ai",
+      "纸片动画",
+      "定格动画",
+      "短视频"
+    ],
+    "prompt": "Tactile handcrafted stop-motion paper cutout animation, 12fps authentic jerky frame rhythm, vertical {{aspect}} format. A crumpled sheet of {{paper_texture}} unfolds rapidly on a sunlit wooden/cutting-mat studio desk, tearing and layering into cutout paper collages around the bold magazine-cutout word \"{{keyword}}\" and a hand-cut paper silhouette of {{hero_object}}. Crisp white hand-torn deckle paper edges, realistic soft top-down studio contact shadows, rapid playful collage texture swaps (newspaper print, halftone dots, masking tape strips, subtle pencil scribbles). Camera: locked overhead macro flat-lay with subtle hand-animated paper wiggle, 5 seconds. Audio feel: crisp paper crinkle, rip, and snappy cardboard pop.",
+    "vars": [
+      {
+        "key": "keyword",
+        "label": "热门关键词（Paper Animation 词条）",
+        "default": "LAUNCH (可选: BREAKING NEWS, CONGRATS, COMEBACK, EXCLUSIVE, VIRAL, REVIEW, PODCAST, SALE, NEW)"
+      },
+      {
+        "key": "hero_object",
+        "label": "主体纸片物件",
+        "default": "a sleek silver smartphone bursting with colorful paper lightning bolts and speech bubbles"
+      },
+      {
+        "key": "paper_texture",
+        "label": "纸张材质",
+        "default": "textured matte kraft & glossy magazine cardstock"
+      },
+      {
+        "key": "aspect",
+        "label": "画幅",
+        "default": "9:16"
+      }
+    ],
+    "tips": "先在 paperanimation.ai 看热门 word 效果的节奏感（12fps 低帧率定格 + 白边手撕纸痕 + 折痕反光），写进视频模型提示词里能逼真还原手工拼贴味。",
+    "source": {
+      "type": "web",
+      "name": "paperanimation.ai",
+      "url": "https://paperanimation.ai"
+    }
+  },
+  {
+    "id": "dz-paperanimation-02",
+    "category": "video",
+    "sub": "纸片动画",
+    "title": "单图主体抠出纸片立体弹出（Object Pop-Out）转场",
+    "title_en": "Single-Image Subject Paper Pop-Out Transition",
+    "desc": "对应 Paper Animation 核心玩法：把静态照片中的主角变成皱纸展开、带手撕白边的立体弹出动画。",
+    "models": [
+      "Kling 2.5",
+      "Veo 3.1",
+      "Runway Gen-4",
+      "Paper Animation"
+    ],
+    "level": "进阶",
+    "tags": [
+      "paperanimation.ai",
+      "图生视频",
+      "主体弹出",
+      "转场特效"
+    ],
+    "prompt": "Image-to-video paper animation transition using the uploaded photo: freeze the original photograph briefly (0.4s), then instantly isolate the central subject ({{subject}}) with a jagged hand-torn white paper outline as the background shifts into a high-contrast halftone textured cardstock backdrop. The paper-cutout {{subject}} crumples and swiftly unfolds forward toward the lens in crisp 12fps stop-motion, popping up with layered drop shadow depth while decorative torn paper strips, masking tape corners, and bold graphic accent shapes ({{accent_color}}) snap around it. Crisp overhead studio lighting, tactile paper fiber texture, 4 seconds, seamless punchy social edit cut.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "抠出的主体对象",
+        "default": "the sneaker / creator portrait / vintage camera"
+      },
+      {
+        "key": "accent_color",
+        "label": "拼贴点缀色",
+        "default": "vibrant electric yellow and cobalt blue magazine paper scraps"
+      }
+    ],
+    "tips": "做图生视频（I2V）时，优先选主体轮廓清晰、与背景区分度高的照片，效果和 paperanimation.ai 一键抠图弹出最接近。",
+    "source": {
+      "type": "web",
+      "name": "paperanimation.ai",
+      "url": "https://paperanimation.ai"
+    }
+  },
+  {
+    "id": "dz-paperanimation-03",
+    "category": "video",
+    "sub": "纸片动画",
+    "title": "杂志剪贴字效（Magazine Ransom Kinetic Title）",
+    "title_en": "Magazine Cutout Ransom-Note Kinetic Title",
+    "desc": "复刻纸片杂志拼贴标题动画：每个字母以不同报刊字体高速轮换闪烁，自带胶带与折痕阴影。",
+    "models": [
+      "Veo 3.1",
+      "Sora 2",
+      "Kling 2.5",
+      "Seedance"
+    ],
+    "level": "进阶",
+    "tags": [
+      "paperanimation.ai",
+      "剪贴字效",
+      "杂志拼贴",
+      "片头字幕"
+    ],
+    "prompt": "Dynamic 12fps stop-motion magazine cutout kinetic typography animation spelling \"{{phrase}}\" across the center of the frame. Each letter is individually snipped from mismatched vintage editorial magazines, bold newspaper headlines, and colored construction paper, rapidly cycling between 3–4 alternating cutout typography styles per beat while jittering organically with handmade charm. Background: {{backdrop_paper}} pinned with translucent beige masking tape at the corners. Hard crisp tabletop raking light casting authentic 2mm paper thickness shadows, zero digital vector smoothness, tactile analog collage energy, 4 seconds, loopable --ar {{aspect}}",
+    "vars": [
+      {
+        "key": "phrase",
+        "label": "拼贴标题词组（≤ 40 字符）",
+        "default": "BREAKING NEWS (可换: EXCLUSIVE / COMEBACK / CONSISTENCY / NEW DROP)"
+      },
+      {
+        "key": "backdrop_paper",
+        "label": "底纸材质",
+        "default": "slightly creased off-white archival grid paper with subtle coffee-ring grain"
+      },
+      {
+        "key": "aspect",
+        "label": "画幅比例",
+        "default": "16:9"
+      }
+    ],
+    "tips": "文字尽量控制在 1–3 个英文短词（对应 paperanimation.ai 的 40 字符上限思路），字太长视频模型容易拼错字母。",
+    "source": {
+      "type": "web",
+      "name": "paperanimation.ai",
+      "url": "https://paperanimation.ai"
+    }
+  },
+  {
+    "id": "dz-paperanimation-04",
+    "category": "image",
+    "sub": "纸片动画",
+    "title": "纸片动画首帧分层拼贴静帧（I2V 专用底图）",
+    "title_en": "Layered Paper-Cutout Keyframe Still for I2V",
+    "desc": "先用图像模型生成高质感手撕白边拼贴首帧，再喂给视频模型或 Paper Animation 做动态化。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "paperanimation.ai",
+      "拼贴首帧",
+      "手工纸感",
+      "视觉素材"
+    ],
+    "prompt": "Overhead flat-lay editorial mixed-media collage keyframe photograph: a crisp hand-cut photographic cutout of {{subject}} bordered with a realistic irregular torn white paper edge, slightly elevated with foam-tape depth shadow over a layered background of {{background_layers}}. Accented with two torn strips of beige masking tape, subtle crumpled paper crease lines, and bold magazine-cutout lettering reading \"{{caption_word}}\" tucked neatly above. Clean overhead studio lighting revealing tactile cotton paper grain and natural paper-edge shadows, vibrant modern YouTube/editorial art direction, ultra sharp --ar {{aspect}}",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "拼贴核心主体",
+        "default": "a smiling tech creator holding a retro handheld microphone"
+      },
+      {
+        "key": "background_layers",
+        "label": "多层背景纸材",
+        "default": "halftone newsprint, cobalt blue torn construction paper, and subtle dot-grid notebook sheet"
+      },
+      {
+        "key": "caption_word",
+        "label": "点缀标题词",
+        "default": "PODCAST"
+      },
+      {
+        "key": "aspect",
+        "label": "画幅",
+        "default": "16:9"
+      }
+    ],
+    "tips": "「先出高质量拼贴首帧 → 再走图生视频」是稳定做出纸片动画的最佳两步法，能完全把控构图、字体拼写和配色。",
+    "source": {
+      "type": "web",
+      "name": "paperanimation.ai",
+      "url": "https://paperanimation.ai"
+    }
+  },
+  {
+    "id": "dz-paperanimation-05",
+    "category": "video",
+    "sub": "纸片动画",
+    "title": "竖屏 9:16 病毒式 3 秒纸片开场 Hook 分镜脚本",
+    "title_en": "Viral 3-Second Paper-Cut Intro Hook Script",
+    "desc": "专为 TikTok / Reels / YouTube Shorts 设计的 3 秒黄金开场纸片动画分镜、音效与剪辑表。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Veo 3.1",
+      "Kling 2.5",
+      "CapCut"
+    ],
+    "level": "进阶",
+    "tags": [
+      "paperanimation.ai",
+      "3秒Hook",
+      "分镜脚本",
+      "爆款短视频"
+    ],
+    "prompt": "# Role\nYou are a short-form viral video director specializing in high-retention 3-second tactile paper-animation intro hooks (the signature style popularized by Paper Animation creators across TikTok, Reels, and YouTube Shorts).\n\n# Context\n- Video Topic & Hook Claim: {{video_topic}}\n- Key Visual Subject / Photo Available: {{visual_subject}}\n- Target Platform & Pacing: {{platform_pacing}}\n\n# Task\nDesign a frame-tight **3-Second Paper Animation Hook Blueprint** broken down into 4 rapid beats (`0.0–0.6s`, `0.6–1.4s`, `1.4–2.2s`, `2.2–3.0s`):\n1. **Beat-by-Beat Visual & Paper Action**: specify exact paper mechanics per beat (crumple-unfold, rapid rip wipe, cutout subject pop-out, magazine-word stamp, tape snap).\n2. **SFX & Rhythm Sync**: map every visual cut to crisp tactile sound cues (paper rip, crunch, camera shutter, marker squeak, bass hit) at 12fps stop-motion cadence.\n3. **Ready-to-Use Generation Prompts**: write 1 cohesive English I2V/T2V prompt (for Veo/Kling/Seedance) AND 1 short 1–3 word punch title list ready for Paper Animation's word-clip generator.\n\n# Constraints\n- Zero slow fades: the first frame (0.0s) must already contain bold visual motion and contrast to stop scrolling.\n- Keep all on-screen text inside the safe center zone away from TikTok/Reels right-hand icons and bottom captions.\n\n# Output Format\n1. 4-Beat Storyboard & SFX Table (Time | Visual Action | On-Screen Word | SFX Cue).\n2. Copy-paste Video Generation Prompt (English).\n3. Editing & 12fps Posterize-Time quick tips.",
+    "vars": [
+      {
+        "key": "video_topic",
+        "label": "视频主题与钩子观点",
+        "default": "Why 90% of AI landing pages look identical — and the 3 design tweaks that fix them"
+      },
+      {
+        "key": "visual_subject",
+        "label": "手头可用的主体素材",
+        "default": "a laptop showing a dull generic landing page transforming into a crisp editorial site"
+      },
+      {
+        "key": "platform_pacing",
+        "label": "发布平台与节奏",
+        "default": "TikTok / YouTube Shorts (9:16 vertical, punchy 12fps stop-motion)"
+      }
+    ],
+    "tips": "在剪映或 Premiere 里把成片加上「抽帧（Posterize Time 设为 12fps）」并配齐撕纸、折纸和快门音效，纸片动画的质感瞬间拉满。",
+    "source": {
+      "type": "web",
+      "name": "paperanimation.ai",
+      "url": "https://paperanimation.ai"
+    }
+  }
+]

@@ -34,6 +34,7 @@
       <a href="#academy" data-link>教程</a>
       <a href="#signals" data-link>X 信号</a>
       <a href="#observatory" data-link>项目星图</a>
+      <a href="#radar" data-link>设计雷达</a>
     </nav>
     <div class="nav__actions">
       <button class="kbd-btn" id="openPalette" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索提示词</span><kbd>Ctrl K</kbd></button>
@@ -118,6 +119,7 @@
             <button data-v="original">原创精编</button>
             <button data-v="x">X 社区</button>
             <button data-v="github">GitHub</button>
+            <button data-v="web">设计站</button>
           </div>
           <div class="seg" id="lvlSeg">
             <button data-v="all" class="on">全部</button>
@@ -195,6 +197,18 @@
       <div class="proj" id="projList"></div>
       <div class="cards__more" id="projMore"><span>加载更多项目…</span></div>
     </section>
+
+    <!-- DESIGN RADAR -->
+    <section class="radar" id="radar">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">08 · Design Radar</p>
+          <h2>设计雷达：<i class="serif">18 个</i>AI 设计灵感站</h2>
+        </div>
+        <p class="section-sub">抓取 18 个设计资源站的公开提示词、分类体系和设计词汇（交互术语、页脚风格、品牌字体、UI 组件……），改写成可直接使用的提示词模板。点词汇可以复制，点「查看模板」跳到模板库。</p>
+      </div>
+      <div class="radar__grid" id="radarGrid"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -202,7 +216,7 @@
     <div class="footer__cols">
       <div><h4>关于</h4><p>SPECTRA 提示词光谱馆是一个开源的 AI 开发与创作提示词模板库。所有原创模板以 MIT 协议开源，社区来源保留原作者署名与链接。</p></div>
       <div><h4>贡献</h4><p>在 <code>data/templates/*.json</code> 中按 Schema 新增模板并提交 PR；或在 Issues 投稿你在 X / GitHub 发现的优质提示词。</p></div>
-      <div><h4>链接</h4><p><a href="https://github.com/HaizhuAI/HaizhuDesignPrompt" target="_blank" rel="noopener">GitHub 仓库</a><br/><a href="#library" data-link>模板库</a> · <a href="#academy" data-link>教程</a> · <a href="#observatory" data-link>项目星图</a></p></div>
+      <div><h4>链接</h4><p><a href="https://github.com/HaizhuAI/HaizhuDesignPrompt" target="_blank" rel="noopener">GitHub 仓库</a><br/><a href="#library" data-link>模板库</a> · <a href="#academy" data-link>教程</a> · <a href="#observatory" data-link>项目星图</a> · <a href="#radar" data-link>设计雷达</a></p></div>
     </div>
     <p class="footer__copy">© 2026 Spectra Lab · Built with Vite + GSAP + Canvas · v1.0</p>
   </footer>

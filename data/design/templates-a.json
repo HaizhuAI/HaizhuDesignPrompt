@@ -1,0 +1,2097 @@
+[
+  {
+    "id": "dz-modulify-01",
+    "category": "ui",
+    "sub": "AI 建站",
+    "title": "Vibe Coding 全栈网站一句话生成规格",
+    "title_en": "One-Prompt Full-Stack Website Spec",
+    "desc": "把产品想法写成结构化建站提示词，一次生成布局、文案、响应式与基础后台。",
+    "models": [
+      "Modulify",
+      "Lovable",
+      "v0",
+      "Bolt.new",
+      "Claude Sonnet 4.5"
+    ],
+    "level": "进阶",
+    "tags": [
+      "modulify.ai",
+      "vibe coding",
+      "全站生成",
+      "响应式"
+    ],
+    "prompt": "# Role\nYou are a senior product designer and full-stack web builder specializing in prompt-to-production websites (clean layout, sharp copy, cohesive design tokens, and real interactive flows).\n\n# Context\n- Brand / Product: {{brand_name}} — {{product_pitch}}\n- Primary Goal: {{conversion_goal}}\n- Visual Direction: {{visual_style}}\n- Pages Needed: {{pages}}\n\n# Task\nGenerate a complete, responsive website (desktop 1440px, tablet 768px, mobile 390px) ready to edit and publish:\n1. Establish a reusable design system first: color tokens (bg, surface, ink, muted, single accent), typography pair (display + body), spacing scale (4/8/16/24/48/96px), and border radius tokens.\n2. Build each requested page with real, domain-specific copy (no lorem ipsum) and clear conversion hierarchy.\n3. Include interactive elements: sticky navigation with mobile drawer, working lead/waitlist form with validation & success state, CMS-ready collection structure for dynamic items (blog/case studies/pricing), and clean footer.\n4. Provide light/dark contrast compliance (WCAG AA ≥ 4.5:1) and semantic landmarks (`header`, `main`, `section`, `footer`).\n\n# Constraints\n- Keep layouts modular so every section can be swapped, reordered, or refined individually without breaking styling.\n- Avoid generic AI clichés (purple-pink neon gradients, empty buzzwords like \"Supercharge your workflow\").\n- Keep animations purposeful and fast (180–320ms, transform/opacity only, respect `prefers-reduced-motion`).\n\n# Output Format\n1. Site Map & Design Tokens summary (compact table).\n2. Section-by-section blueprint with final copy.\n3. Production-ready code (or Modulify-ready section breakdown + CMS schema).",
+    "vars": [
+      {
+        "key": "brand_name",
+        "label": "品牌名称",
+        "default": "Northlight Labs"
+      },
+      {
+        "key": "product_pitch",
+        "label": "产品定位",
+        "default": "an AI architectural daylight simulator for studio architects"
+      },
+      {
+        "key": "conversion_goal",
+        "label": "核心转化目标",
+        "default": "book a live demo or start a 14-day studio trial"
+      },
+      {
+        "key": "visual_style",
+        "label": "视觉风格",
+        "default": "warm off-white editorial grid, charcoal ink, single terracotta accent, crisp 1px rules"
+      },
+      {
+        "key": "pages",
+        "label": "页面清单",
+        "default": "Home, Product Showcase, Pricing, Case Studies (CMS), Contact/Demo Booking"
+      }
+    ],
+    "tips": "先用这份规格在 modulify.ai 生成整站初稿，随后按区块逐个微调（如「只重写 Hero 与定价区块」），比一句话盲抽可控得多。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai",
+      "url": "https://modulify.ai"
+    }
+  },
+  {
+    "id": "dz-modulify-02",
+    "category": "frontend",
+    "sub": "AI 建站",
+    "title": "截图逆向拆解并重构为可编辑站点",
+    "title_en": "Screenshot-to-Editable Website Rebuild",
+    "desc": "把参考页面截图拆解成模块化区块与设计令牌，再替换为自有品牌内容上线。",
+    "models": [
+      "Modulify",
+      "Claude Opus 4.5",
+      "v0",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "modulify.ai",
+      "截图转代码",
+      "模块化",
+      "设计还原"
+    ],
+    "prompt": "# Role\nYou are a design engineer skilled at reverse-engineering layout rhythm, visual hierarchy, and component systems from a reference screenshot without copying proprietary brand content.\n\n# Context\n- Reference Input: attached screenshot of {{reference_type}}\n- New Brand to Apply: {{new_brand}}\n- New Palette & Typography: {{brand_tokens}}\n- Target Stack: {{stack}}\n\n# Task\n1. Deconstruct the screenshot into an ordered list of independent sections (Hero, Proof Bar, Feature Split, Bento, Testimonials, CTA, Footer), noting column grids, padding rhythm, and type scale ratios.\n2. Map every original visual slot to new content tailored for {{new_brand}} — keep the structural clarity and spacing rhythm, but make copy, icons, and illustrations 100% original.\n3. Implement all sections as cleanly parameterized components driven by a single data file so non-engineers can edit text/images effortlessly.\n4. Add missing responsive breakpoints (mobile 390px, tablet 768px) and interactive states (hover, focus-visible, mobile menu, accordion/tabs).\n\n# Constraints\n- Never reuse logos, copy, or brand trademarks from the reference screenshot.\n- Use CSS Grid / Flexbox and design token variables; no magic absolute pixel positioning.\n- Every image slot must declare explicit aspect ratio to prevent layout shift (CLS = 0).\n\n# Output Format\n1. Structural Audit Table (Section | Grid | Spacing | Key UI Pattern).\n2. Brand Token CSS variables (`:root`).\n3. Modular component code + editable content schema JSON.",
+    "vars": [
+      {
+        "key": "reference_type",
+        "label": "参考截图类型",
+        "default": "a minimalist SaaS product landing page with dark bento cards"
+      },
+      {
+        "key": "new_brand",
+        "label": "目标品牌与业务",
+        "default": "Crema — specialty coffee subscription management for boutique cafes"
+      },
+      {
+        "key": "brand_tokens",
+        "label": "新品牌配色与字体",
+        "default": "warm cream #FAF7F2, espresso #1C1714, burnt amber #C85A17; serif headings + clean sans body"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "Next.js App Router + Tailwind CSS + TypeScript"
+      }
+    ],
+    "tips": "对应 modulify.ai 的「从截图生成整页」工作流：先拆解网格与节奏，再换上自己的品牌令牌，既稳妥又避免侵权。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai",
+      "url": "https://modulify.ai"
+    }
+  },
+  {
+    "id": "dz-modulify-03",
+    "category": "ui",
+    "sub": "AI 建站",
+    "title": "超越落地页：含 CMS 与表单流的应用型站点",
+    "title_en": "Beyond Landing Page: CMS & App Flows",
+    "desc": "一次性规划并构建包含仪表盘、多步表单、CMS 内容库与用户流程的完整 Web 应用。",
+    "models": [
+      "Modulify",
+      "Lovable",
+      "Bolt.new",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "modulify.ai",
+      "CMS",
+      "Web应用",
+      "仪表盘"
+    ],
+    "prompt": "# Role\nYou are a full-stack product architect who designs cohesive marketing-to-app web experiences where landing pages, CMS collections, forms, and authenticated dashboards share one design system.\n\n# Context\n- Application Concept: {{app_concept}}\n- Core User Flows: {{user_flows}}\n- CMS Collections Needed: {{cms_collections}}\n- Target Users: {{target_users}}\n\n# Task\nDesign and scaffold an end-to-end web app experience covering:\n1. Public entry pages (Landing + dynamic CMS detail pages with filters and search).\n2. Core interactive app flow: {{user_flows}}, including multi-step form validation, optimistic UI feedback, and persistent state/database schema.\n3. Logged-in workspace/dashboard view with KPI summary cards, filterable data table, detail drawer, and empty/loading/error states.\n4. Shared navigation shell that smoothly bridges public marketing pages and the workspace app.\n\n# Constraints\n- Define clear database / CMS schemas with field types, slugs, relations, and validation rules.\n- Every interactive flow must handle edge cases: empty list, invalid input, network failure, and mobile narrow viewport.\n- Share one CSS token file across marketing and dashboard views so the transition feels seamless.\n\n# Output Format\n1. Route Map & CMS/DB Schema (tables + field specs).\n2. User Flow State Diagram (text/Mermaid).\n3. Complete implementation of the shared shell, CMS list/detail view, and primary interactive flow.",
+    "vars": [
+      {
+        "key": "app_concept",
+        "label": "应用定位",
+        "default": "an indie design agency client portal combining public portfolio, project intake form, and live deliverable tracker"
+      },
+      {
+        "key": "user_flows",
+        "label": "核心交互流程",
+        "default": "3-step project brief intake → auto quote estimate → client milestone review & approval"
+      },
+      {
+        "key": "cms_collections",
+        "label": "CMS 数据集合",
+        "default": "Projects, CaseStudies, TeamMembers, ClientReviews"
+      },
+      {
+        "key": "target_users",
+        "label": "目标用户",
+        "default": "startup founders hiring design studios and studio project managers"
+      }
+    ],
+    "tips": "Modulify 强调「Build beyond landing pages」：写提示词时把 CMS 集合字段和核心操作流一次列清，避免做出只有外壳的静态页。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai",
+      "url": "https://modulify.ai"
+    }
+  },
+  {
+    "id": "dz-modulify-04",
+    "category": "ui",
+    "sub": "AI 建站",
+    "title": "客户提案用可交互定制 Demo 站点",
+    "title_en": "Live Tailored Client Pitch Demo",
+    "desc": "针对潜在客户快速生成带真实业务数据的可交互原型站，用于售前提案与现场演示。",
+    "models": [
+      "Modulify",
+      "v0",
+      "Lovable",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "modulify.ai",
+      "售前Demo",
+      "原型",
+      "代理商"
+    ],
+    "prompt": "# Role\nYou are a creative director at a boutique digital agency preparing a live, interactive website prototype to win a client pitch in 48 hours.\n\n# Context\n- Prospective Client: {{client_name}} ({{client_industry}})\n- Client's Current Pain Point: {{pain_point}}\n- Proposed Concept Hook: {{concept_hook}}\n- Demo Interactive Highlight: {{interactive_highlight}}\n\n# Task\nBuild a single-page live pitch demo tailored specifically to {{client_name}}:\n1. Craft a bespoke Hero that immediately shows {{client_name}}'s refreshed positioning, logo placeholder, and a dramatic visual upgrade over typical {{client_industry}} sites.\n2. Build 1 signature interactive widget right on the page ({{interactive_highlight}}) so the client can click and experience value during the pitch call.\n3. Add a compact \"Before vs. Proposed\" impact bar (3 clear UX/conversion upgrades) and a responsive mobile preview frame.\n4. Keep a clean toggleable \"Presenter Notes\" floating pill (hidden by default) summarizing the rationale behind typography, palette, and conversion structure.\n\n# Constraints\n- Use realistic industry copy, metrics, and product names tailored to {{client_name}} — zero placeholders.\n- Zero external paid dependencies; loads instantly on a screen-share call.\n- Works cleanly on both 1440px laptop screens and mobile phones.\n\n# Output Format\n1. Pitch Narrative (3-sentence opening script for the call).\n2. Complete self-contained interactive demo code.",
+    "vars": [
+      {
+        "key": "client_name",
+        "label": "目标客户名称",
+        "default": "Meridian Freight"
+      },
+      {
+        "key": "client_industry",
+        "label": "客户行业",
+        "default": "cold-chain maritime logistics"
+      },
+      {
+        "key": "pain_point",
+        "label": "当前网站痛点",
+        "default": "outdated corporate tables, no instant route quote tool, poor mobile legibility"
+      },
+      {
+        "key": "concept_hook",
+        "label": "提案核心概念",
+        "default": "precision telemetry aesthetic with live route & temperature-band estimator"
+      },
+      {
+        "key": "interactive_highlight",
+        "label": "互动亮点模块",
+        "default": "interactive port-to-port transit time & carbon estimator card"
+      }
+    ],
+    "tips": "对应 modulify.ai 的「Build live, tailored demos」场景：给客户看可点击的真实 Demo 比静态 PPT 更有说服力。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai",
+      "url": "https://modulify.ai"
+    }
+  },
+  {
+    "id": "dz-modulify-05",
+    "category": "frontend",
+    "sub": "AI 建站",
+    "title": "Webflow / 传统建站项目迁移与语义化重构",
+    "title_en": "Webflow Site Import & Modern Refactor",
+    "desc": "把导出的 Webflow 或旧营销站整理为干净、可维护的现代组件库与 CSS 变量体系。",
+    "models": [
+      "Modulify",
+      "Claude Code",
+      "Cursor",
+      "Codex"
+    ],
+    "level": "进阶",
+    "tags": [
+      "modulify.ai",
+      "Webflow迁移",
+      "重构",
+      "组件化"
+    ],
+    "prompt": "# Role\nYou are a senior frontend engineer specializing in migrating Webflow and legacy marketing sites into clean, maintainable, high-Core-Web-Vitals modern web codebases.\n\n# Context\n- Source Site Export / URL Summary: {{source_summary}}\n- Target Framework: {{target_framework}}\n- Known Debt to Eliminate: {{known_debt}}\n- Must-Preserve Requirements: {{preserve_reqs}}\n\n# Task\nPlan and execute a clean refactor of the imported page/site:\n1. Audit exported classes (e.g., `div-block-42`, redundant wrapper divs, inline pixel widths) and replace them with semantic HTML elements and a concise token-based CSS/Tailwind system.\n2. Extract repeated patterns (Navbar, Button, Card, SectionHeader, Footer) into typed reusable components.\n3. Replace heavy Webflow IX2 interaction JSON with lightweight CSS transitions or scoped GSAP/Framer Motion hooks that honor `prefers-reduced-motion`.\n4. Preserve all SEO metadata, heading hierarchy, canonical URLs, Open Graph tags, and URL routes ({{preserve_reqs}}).\n\n# Constraints\n- Do not change visual layout fidelity beyond ±2px unless fixing broken mobile overflow.\n- Remove unused fonts, unused CSS rules, and blocking third-party scripts.\n- Target Lighthouse Performance ≥ 95 and Accessibility ≥ 95.\n\n# Output Format\n1. Migration Cleanup Report (removed debt + token mapping).\n2. Refactored component tree and key component implementations.\n3. Redirect & SEO parity verification checklist.",
+    "vars": [
+      {
+        "key": "source_summary",
+        "label": "源站概况",
+        "default": "12-page Webflow SaaS marketing site with CMS blog and 4MB of legacy IX2 scripts"
+      },
+      {
+        "key": "target_framework",
+        "label": "目标框架",
+        "default": "Next.js 15 + Tailwind CSS v4 + MDX"
+      },
+      {
+        "key": "known_debt",
+        "label": "需清理的历史债",
+        "default": "auto-generated combo classes, unoptimized PNG heroes, nested 6-level wrapper divs"
+      },
+      {
+        "key": "preserve_reqs",
+        "label": "必须保留项",
+        "default": "all /blog/* slugs, HubSpot form webhook, exact brand typography and spacing"
+      }
+    ],
+    "tips": "配合 modulify.ai 的 Import Webflow Site 或手动导出使用，重点是清掉自动生成的冗余类名与重脚本。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai",
+      "url": "https://modulify.ai"
+    }
+  },
+  {
+    "id": "dz-modulify-templates-01",
+    "category": "ui",
+    "sub": "模板库",
+    "title": "建筑与设计工作室极简画廊风改写",
+    "title_en": "Architecture & Studio Editorial Template",
+    "desc": "借鉴 Atelier / Halden Studio 等模板气质，定制极简建筑与空间设计官网。",
+    "models": [
+      "Modulify",
+      "v0",
+      "Claude Sonnet 4.5",
+      "Framer"
+    ],
+    "level": "入门",
+    "tags": [
+      "modulify.ai/templates",
+      "建筑官网",
+      "极简画廊",
+      "作品集"
+    ],
+    "prompt": "# Role\nYou are an art director crafting an editorial website for an architectural or spatial design studio, inspired by the restrained Swiss-editorial templates on Modulify Templates (`Elias Brandt Architecture`, `Atelier`, `Halden Studio`, `Noma Studio`, `Atrium`).\n\n# Context\n- Studio Name & Location: {{studio_name}}\n- Architectural Focus: {{focus}}\n- Signature Aesthetic: {{aesthetic}}\n- Featured Projects (3–4): {{projects}}\n\n# Task\nDesign and build a refined studio homepage + project archive section:\n1. Quiet top bar: studio wordmark on left, 4 sparse links (`Projects`, `Practice`, `Journal`, `Contact`) and current local time on right.\n2. Architectural Hero: generous negative space, single crisp thesis statement, full-bleed 16:9 architectural photograph placeholder with subtle caption metadata (Location · Year · Area m²).\n3. Asymmetrical Editorial Project Index: alternating 2-column image proportions (4:5 and 16:10) with hairline borders, project number (`01`–`04`), and hover reveal of material palette.\n4. Practice Manifesto & Studio Facts: 2-column typographic spread with awards, typology list, and studio address.\n5. Calm minimal footer with huge subtle studio mark and contact inquiry link.\n\n# Constraints\n- Strictly restrained palette: warm limestone/paper background, deep graphite text, zero saturated neon accents.\n- Grid alignment is sacred: visible or implied 12-column Swiss grid with generous vertical breathing room (120–160px section spacing).\n- Typography: clean Neo-grotesk or refined high-contrast serif; tabular numerals for coordinates, years, and square meters.\n\n# Output Format\n1. Art Direction & Grid Specification.\n2. Complete responsive page code with structured project data array.",
+    "vars": [
+      {
+        "key": "studio_name",
+        "label": "工作室名称与城市",
+        "default": "Kuroda & Partners · Kyoto / Zurich"
+      },
+      {
+        "key": "focus",
+        "label": "专攻领域",
+        "default": "timber cultural pavilions, quiet residential courtyards, adaptive reuse"
+      },
+      {
+        "key": "aesthetic",
+        "label": "空间美学基调",
+        "default": "warm limestone #F4F1EC, ink #161616, 1px stone borders, architectural photography focus"
+      },
+      {
+        "key": "projects",
+        "label": "代表项目",
+        "default": "01 Arashiyama Tea House, 02 Basel Timber Archive, 03 Lake Biwa Villa, 04 Zurich Courtyard Gallery"
+      }
+    ],
+    "tips": "先在 modulify.ai/templates 预览 Elias Brandt Architecture / Atelier / Halden Studio 的留白比例，再用本模板替换品牌和项目数据。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai/templates",
+      "url": "https://modulify.ai/templates"
+    }
+  },
+  {
+    "id": "dz-modulify-templates-02",
+    "category": "ui",
+    "sub": "模板库",
+    "title": "律所与高端专业服务机构信任型官网",
+    "title_en": "Law & Advisory Trust-First Template",
+    "desc": "参照 Aurex Law / Benchmark 等权威感模板，打造高信任专业服务站点。",
+    "models": [
+      "Modulify",
+      "v0",
+      "Lovable",
+      "Claude Sonnet 4.5"
+    ],
+    "level": "进阶",
+    "tags": [
+      "modulify.ai/templates",
+      "律所",
+      "专业服务",
+      "权威感"
+    ],
+    "prompt": "# Role\nYou are a senior brand & web designer specializing in high-trust corporate and advisory firms, inspired by Modulify Templates' authority layouts (`Aurex Law`, `Benchmark`, `Closewell`, `Pantheon`, `Meridian Freight`).\n\n# Context\n- Firm Name: {{firm_name}}\n- Practice Areas / Services: {{practice_areas}}\n- Target Clients: {{client_profile}}\n- Proof & Credentials: {{credentials}}\n\n# Task\nBuild a composed, authoritative homepage that converts skeptical enterprise buyers:\n1. Hero with restrained dignity: clear positioning headline (no hype), subcopy naming exact jurisdictions/sectors served, primary \"Schedule Consultation\" CTA, and a clean trust ledger (years active, deal value, retention rate).\n2. Practice Areas Grid: numbered 2×3 architectural cards (`01`–`06`), each expanding or linking to scope, typical matters, and lead partner.\n3. Representative Outcomes / Case Briefs: structured table or crisp cards showing Sector, Challenge, and Outcome.\n4. Leadership & Partners Strip: dignified monochrome portraits with role, bar/credential badge, and direct email.\n5. Consultation Intake Band: concise, confidential inquiry form with response SLA (\"Within 1 business day\").\n\n# Constraints\n- Palette: deep navy/obsidian or warm parchment, muted brass/slate accent; zero playful cartoons or startup gradients.\n- Typography: authoritative Editorial Serif for headlines paired with highly legible sans-serif for dense copy.\n- Emphasize clarity, readability (16–18px body, max 65ch line length), and formal accessibility compliance.\n\n# Output Format\n1. Trust Architecture & Copy Tone Guide.\n2. Complete responsive page implementation with realistic sample copy.",
+    "vars": [
+      {
+        "key": "firm_name",
+        "label": "机构名称",
+        "default": "Vance & Hartwell LLP"
+      },
+      {
+        "key": "practice_areas",
+        "label": "核心业务领域",
+        "default": "Cross-Border M&A, AI & IP Governance, Venture Financing, Commercial Litigation"
+      },
+      {
+        "key": "client_profile",
+        "label": "目标客户群体",
+        "default": "Series B+ technology founders, institutional funds, and listed industrial boards"
+      },
+      {
+        "key": "credentials",
+        "label": "背书指标",
+        "default": "$4.8B+ advised transactions · 18 partners · Offices in London, Singapore, New York"
+      }
+    ],
+    "tips": "在 modulify.ai/templates 中查看 Aurex Law 和 Benchmark 的配色克制度，重点打磨数字背书区和咨询表单的保密承诺文案。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai/templates",
+      "url": "https://modulify.ai/templates"
+    }
+  },
+  {
+    "id": "dz-modulify-templates-03",
+    "category": "ui",
+    "sub": "模板库",
+    "title": "AI Agent 与开发者工具暗色精密展示站",
+    "title_en": "AI Agent & DevTool Precision Template",
+    "desc": "参考 DocAgent / Cortex / Console 等模板，构建精密暗色科技产品页。",
+    "models": [
+      "Modulify",
+      "v0",
+      "Cursor",
+      "Claude Sonnet 4.5"
+    ],
+    "level": "进阶",
+    "tags": [
+      "modulify.ai/templates",
+      "AI产品",
+      "开发者工具",
+      "暗色模式"
+    ],
+    "prompt": "# Role\nYou are a design engineer creating a razor-sharp product website for an AI agent or developer tool, referencing the precision dark-mode aesthetic of Modulify Templates (`DocAgent`, `Nexagent`, `Cortex`, `Console`, `Linear Template`, `Metric`).\n\n# Context\n- Product Name: {{product_name}}\n- Core Workflow Automated: {{workflow}}\n- Developer Proof Point: {{proof_point}}\n- Accent Color: {{accent_color}}\n\n# Task\nBuild a high-signal developer marketing page:\n1. Hero: compact status pill (\"v2.4 · Now with MCP support\"), razor-sharp headline, copyable CLI install command (`npx ...` with click-to-copy feedback), and a live-feeling interactive terminal/agent trace mock built in HTML/CSS.\n2. Architecture Bento (4 cards): show real technical artifacts — live latency sparkline, JSON tool-call diff, SDK code snippet tabs (TypeScript / Python / cURL), and permission guardrails card.\n3. Workflow Pipeline Section: 3-step horizontal flow (`Ingest → Reason → Execute`) with animated subtle light pulse along connecting hairlines.\n4. Security & Deployment Strip: SOC 2, Self-Hosted Docker, Zero Data Retention badges.\n5. Developer-first Pricing + concise dark footer.\n\n# Constraints\n- Pure near-black canvas (`#09090B`), 1px `rgba(255,255,255,0.08)` borders, monospace metadata (`JetBrains Mono`), `tabular-nums` everywhere.\n- Code blocks must be syntactically valid and genuinely reflect {{product_name}}'s API.\n- Single accent color ({{accent_color}}) used sparingly for active states and primary CTAs.\n\n# Output Format\n1. Component & Interactive Mock plan.\n2. Complete Next.js / React + Tailwind implementation.",
+    "vars": [
+      {
+        "key": "product_name",
+        "label": "产品名称",
+        "default": "CortexTrace"
+      },
+      {
+        "key": "workflow",
+        "label": "自动化核心流程",
+        "default": "tracing, evaluating, and replaying multi-agent tool calls in production"
+      },
+      {
+        "key": "proof_point",
+        "label": "开发者证明点",
+        "default": "Sub-3ms SDK overhead · OpenTelemetry native · 1-line drop-in"
+      },
+      {
+        "key": "accent_color",
+        "label": "单一强调色",
+        "default": "electric cyan #22D3EE"
+      }
+    ],
+    "tips": "参考 modulify.ai/templates 里的 DocAgent、Cortex 和 Console：开发者最看重真实代码片段和可复制命令，少写空泛口号。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai/templates",
+      "url": "https://modulify.ai/templates"
+    }
+  },
+  {
+    "id": "dz-modulify-templates-04",
+    "category": "frontend",
+    "sub": "模板库",
+    "title": "可拖拽流体画廊与摄影作品集模板",
+    "title_en": "Draggable Fluid Gallery & Photo Portfolio",
+    "desc": "借鉴 Drag Gallery / Fluid Gallery / Aperture，实现顺滑视觉作品集。",
+    "models": [
+      "Modulify",
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "GSAP"
+    ],
+    "level": "进阶",
+    "tags": [
+      "modulify.ai/templates",
+      "画廊",
+      "摄影作品集",
+      "拖拽交互"
+    ],
+    "prompt": "# Role\nYou are a creative frontend developer building an immersive visual portfolio inspired by Modulify Templates' gallery presets (`Drag Gallery`, `Fluid Gallery`, `Cinema Reel`, `Aperture`, `Lens Bloom`, `Portfolio Photographer`).\n\n# Context\n- Creator / Studio: {{creator_name}}\n- Medium: {{medium}}\n- Gallery Interaction Mode: {{interaction_mode}}\n- Number of Featured Works: {{work_count}}\n\n# Task\nImplement an interactive portfolio experience where the imagery is the unmistakable hero:\n1. Minimal corner-anchored navigation (Name top-left, `Index / Grid / Info` view toggle top-right, active work caption bottom-left, scroll/drag hint bottom-right).\n2. Primary View ({{interaction_mode}}): smooth inertia pointer dragging + mouse wheel horizontal movement + keyboard Left/Right navigation, with subtle velocity-based skew/parallax on cards.\n3. Alternate Index View: switch seamlessly to a clean chronological list where hovering any row previews the thumbnail smoothly.\n4. Lightbox Detail View: click any work to expand full-bleed with EXIF / credits / director notes and Prev/Next keyboard controls.\n\n# Constraints\n- Maintain 60fps: animate only `transform` and `opacity`; debounce resize calculations.\n- Full touch/mobile support: swipe smoothly on touchscreens without fighting vertical scroll.\n- Honor `prefers-reduced-motion` by disabling inertia skew and providing standard scrolling.\n\n# Output Format\n1. Interaction Physics & Keyboard Controls specification.\n2. Complete runnable implementation (HTML/CSS/JS or React + GSAP/Framer Motion) with placeholder curated metadata.",
+    "vars": [
+      {
+        "key": "creator_name",
+        "label": "创作者名称",
+        "default": "Iris Monroe"
+      },
+      {
+        "key": "medium",
+        "label": "作品媒介",
+        "default": "editorial fashion photography & 16mm commercial film reels"
+      },
+      {
+        "key": "interaction_mode",
+        "label": "画廊交互形态",
+        "default": "horizontal momentum drag rail with subtle scale emphasis on the centered frame"
+      },
+      {
+        "key": "work_count",
+        "label": "展示作品数",
+        "default": "12"
+      }
+    ],
+    "tips": "在 modulify.ai/templates 中对比 Drag Gallery、Fluid Gallery 和 Cinema Reel，决定采用横向拖轨还是自由画布。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai/templates",
+      "url": "https://modulify.ai/templates"
+    }
+  },
+  {
+    "id": "dz-modulify-templates-05",
+    "category": "ui",
+    "sub": "模板库",
+    "title": "精品消费品牌与 DTC 电商模板改写",
+    "title_en": "Boutique Consumer Brand & DTC Template",
+    "desc": "参考 Kuro Coffee / Crema / Sora Health，打造有温度的高客单 DTC 电商站。",
+    "models": [
+      "Modulify",
+      "v0",
+      "Lovable",
+      "Shopify"
+    ],
+    "level": "入门",
+    "tags": [
+      "modulify.ai/templates",
+      "DTC电商",
+      "消费品牌",
+      "精品零售"
+    ],
+    "prompt": "# Role\nYou are a senior e-commerce brand designer crafting a tactile, high-converting DTC storefront inspired by Modulify Templates (`Kuro Coffee`, `Crema`, `Boutique`, `La Douceur`, `Picasso Ecommerce`, `Sora Health`).\n\n# Context\n- Brand & Flagship Product: {{brand_product}}\n- Brand Sensory Mood: {{sensory_mood}}\n- Price Tier & Offer: {{price_offer}}\n- Key Ingredients / Craft Story: {{craft_story}}\n\n# Task\nDesign and implement a boutique DTC storefront homepage + quick-buy drawer:\n1. Announcement bar + transparent-to-solid sticky nav with bag counter.\n2. Editorial Hero: full-bleed lifestyle photography placeholder, concise poetic headline, immediate \"Shop Flagship\" button, and subtle star rating summary.\n3. Bestsellers 3–4 Product Grid: clean aspect-ratio cards, variant swatches (size/flavor/finish), hover secondary angle swap, and 1-click \"Quick Add\" button.\n4. Craft & Origin Split Story: tactile editorial spread highlighting {{craft_story}} with 3 scannable quality pillars.\n5. Slide-over Cart Drawer: quantity stepper, free-shipping progress bar, upsell suggestion, and clear checkout button.\n\n# Constraints\n- Warm, tactile color discipline aligned with {{sensory_mood}} — avoid cluttered discount popups or aggressive countdown timers.\n- Mobile thumb-friendly tap targets (≥ 44px) and sticky mobile \"Add to Bag\" action inside product views.\n- Crisp tabular pricing and accessible color-swatch radio buttons.\n\n# Output Format\n1. Brand Palette, Type Pairing & Merchandising Strategy.\n2. Complete responsive storefront + interactive slide-over cart code.",
+    "vars": [
+      {
+        "key": "brand_product",
+        "label": "品牌与主打商品",
+        "default": "Kuro Roast — small-batch Kyoto single-origin pour-over coffee & ceramic drippers"
+      },
+      {
+        "key": "sensory_mood",
+        "label": "感官氛围",
+        "default": "warm stoneware beige, roasted espresso ink, matte paper texture, morning sunlight"
+      },
+      {
+        "key": "price_offer",
+        "label": "定价与包邮门槛",
+        "default": "$24–$68 · Free shipping over $50 · Subscribe & save 15%"
+      },
+      {
+        "key": "craft_story",
+        "label": "原料与工艺卖点",
+        "default": "washed Ethiopian & Colombian micro-lots roasted weekly on cast-iron drums"
+      }
+    ],
+    "tips": "参考 modulify.ai/templates 的 Kuro Coffee、Crema 和 La Douceur：精品 DTC 靠质感摄影、清晰规格切换和顺手的侧滑购物车提升转化。",
+    "source": {
+      "type": "web",
+      "name": "modulify.ai/templates",
+      "url": "https://modulify.ai/templates"
+    }
+  },
+  {
+    "id": "dz-landdding-01",
+    "category": "ui",
+    "sub": "落地页灵感",
+    "title": "行业 × 主色 × 风格标签三轴落地页生成器",
+    "title_en": "Category × Color × Tag Landing Page",
+    "desc": "直接套用 Landdding 的行业分类、27 色系与设计标签，精准锁定落地页视觉与结构。",
+    "models": [
+      "v0",
+      "Lovable",
+      "Claude Sonnet 4.5",
+      "Modulify"
+    ],
+    "level": "进阶",
+    "tags": [
+      "landdding.com",
+      "落地页",
+      "配色系统",
+      "风格标签"
+    ],
+    "prompt": "# Role\nYou are a top-tier web designer whose landing pages are regularly featured on curated galleries like Landdding.\n\n# Context\n- Industry Category (Landdding taxonomy): {{category}}\n- Primary Color Palette (Landdding color axis): {{color_axis}}\n- Selected Style Tags (Landdding tags): {{style_tags}}\n- Product Summary: {{product_summary}}\n\n# Task\nDesign and build a complete landing page tailored to the exact intersection of `{{category}}` × `{{color_axis}}` × `{{style_tags}}`:\n1. Translate `{{color_axis}}` into a refined 5-step surface/ink/accent palette (avoid raw saturated defaults — tune hue, lightness, and contrast for editorial polish).\n2. Translate each tag in `{{style_tags}}` into concrete UI decisions (e.g., `big typography` → tight-tracking 72–112px hero display type; `bento grid` → asymmetric feature showcase; `big footer` → full-width typographic closing band; `device mockups` → crisp CSS device frame; `animate on scroll` → subtle staggered reveals).\n3. Build the full page flow: Navbar → High-Impact Hero → Proof Strip → Core Value Section → Feature Showcase → Customer Voices → Final CTA → Footer.\n\n# Constraints\n- Every visual choice must serve clarity and conversion for {{category}}, not mere decoration.\n- Contrast ≥ 4.5:1 across all text on the chosen `{{color_axis}}` surfaces.\n- Responsive at 390px, 768px, and 1440px; clean semantic HTML and Tailwind/CSS tokens.\n\n# Output Format\n1. Palette & Tag-to-UI Translation Table.\n2. Complete production-ready landing page code.",
+    "vars": [
+      {
+        "key": "category",
+        "label": "行业分类",
+        "default": "ai / saas (可选: finance, architecture, e commerce, health wellness, web3, gaming)"
+      },
+      {
+        "key": "color_axis",
+        "label": "主色系",
+        "default": "charcoal + cream + sage accent (可选: navy, coral, indigo, beige, mint, rose, gold)"
+      },
+      {
+        "key": "style_tags",
+        "label": "设计标签组合",
+        "default": "big typography, dark mode, animate on scroll, device mockups, big footer"
+      },
+      {
+        "key": "product_summary",
+        "label": "产品简介",
+        "default": "an AI contract review copilot for in-house legal teams"
+      }
+    ],
+    "tips": "先去 landdding.com 按同样的「行业 + 颜色 + 标签」筛出 3 个最喜欢的参考页，截图附上本模板交给 AI，声明「借鉴结构与节奏，不抄袭内容」。",
+    "source": {
+      "type": "web",
+      "name": "landdding.com",
+      "url": "https://landdding.com"
+    }
+  },
+  {
+    "id": "dz-landdding-02",
+    "category": "ui",
+    "sub": "落地页灵感",
+    "title": "高转化首屏（Above the Fold）5 秒法则设计",
+    "title_en": "High-Converting Above-the-Fold Hero",
+    "desc": "聚焦首屏黄金区域：让访客在 5 秒内看懂产品价值、建立信任并触发首次点击。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Lovable",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "landdding.com",
+      "首屏设计",
+      "Hero",
+      "转化优化"
+    ],
+    "prompt": "# Role\nYou are a conversion-focused product designer specializing in above-the-fold landing page architecture (inspired by Landdding's \"Above-the-Fold Patterns That Increase Signups\" and \"From Click to Signup\" studies).\n\n# Context\n- Product: {{product}}\n- Target Visitor's Exact Job-to-Be-Done: {{jtbd}}\n- Primary Friction / Objection: {{objection}}\n- Primary CTA & Low-Risk Microcopy: {{cta_pair}}\n\n# Task\nDesign and code 3 distinct Above-the-Fold Hero variants (all fitting cleanly inside 1440×900 desktop and 390×844 mobile without awkward vertical clipping):\n- **Variant A (Split Product Proof)**: left value proposition + CTA + social proof; right crisp interactive/realistic UI visual.\n- **Variant B (Centered Editorial Impact)**: bold centered headline, tight subhead, inline email/action input bar, product canvas peek right at the bottom fold.\n- **Variant C (Interactive Try-Before-Signup)**: minimal copy + an embedded mini live demo right in the hero.\nFor each variant, explicitly address `{{objection}}` via microcopy or proof near the CTA.\n\n# Constraints\n- Headline ≤ 9 words, concrete outcome over vague adjectives; subheadline ≤ 24 words.\n- Only ONE primary CTA button visually dominant; secondary action styled quietly.\n- Instant LCP: no heavy blocking videos or external stock photos.\n\n# Output Format\n1. 5-Second Clarity Test breakdown for each variant.\n2. Complete React + Tailwind code with a top switcher to preview Variants A / B / C live.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "产品",
+        "default": "PulseDB — serverless Postgres with instant database branching for PR previews"
+      },
+      {
+        "key": "jtbd",
+        "label": "访客核心诉求",
+        "default": "spin up isolated preview databases for every pull request without DevOps scripts"
+      },
+      {
+        "key": "objection",
+        "label": "核心顾虑",
+        "default": "fear of vendor lock-in or surprise production billing"
+      },
+      {
+        "key": "cta_pair",
+        "label": "主 CTA 与减压微文案",
+        "default": "Start Free Branch · Standard Postgres · No credit card required"
+      }
+    ],
+    "tips": "Landdding 的落地页研究中反复强调首屏决定 80% 留存：先用本模板出 A/B/C 三版首屏，选定最清晰的一版再展开下方区块。",
+    "source": {
+      "type": "web",
+      "name": "landdding.com",
+      "url": "https://landdding.com"
+    }
+  },
+  {
+    "id": "dz-landdding-03",
+    "category": "ui",
+    "sub": "落地页灵感",
+    "title": "按品类定制的 Bento Grid 功能展示区",
+    "title_en": "Category-Tailored Bento Grid Section",
+    "desc": "拒绝千篇一律的空洞卡片，按行业特点设计有信息密度与视觉焦点的 Bento 网格。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "landdding.com",
+      "Bento Grid",
+      "功能展示",
+      "信息层级"
+    ],
+    "prompt": "# Role\nYou are a UI systems designer who crafts bespoke Bento Grid sections (inspired by Landdding's \"Bento Grid Design by Website Category: Where the Pattern Wins\").\n\n# Context\n- Website Category: {{category}}\n- Features to Highlight (5–6 items): {{features}}\n- Visual Tone: {{tone}}\n\n# Task\nDesign and implement a 6-card asymmetric Bento Grid (12-column desktop grid, 2-column tablet, 1-column mobile) tailored specifically to {{category}}:\n1. Assign visual weight intentionally: 1 anchor hero card (span 7 or 8), 2 medium proof/metric cards (span 4–5), and 3 compact utility cards (span 4).\n2. Inside every card, pair a tight headline + 1-line benefit with a **custom mini visual artifact** built in clean HTML/SVG/CSS (e.g., mini chart, toggle widget, code diff, shortcut keycap, status timeline) — no generic icons floating in empty boxes.\n3. Add subtle interactive polish on hover (e.g., chart bar highlight, toggle flip, border glow) that reinforces what the feature actually does.\n\n# Constraints\n- Consistent card radius, padding, and 1px hairline border; zero height misalignment on desktop rows.\n- Every card's mini visual must stay legible in dark/light mode and degrade gracefully on 390px screens.\n- Keep copy ultra-scannable: card title ≤ 5 words, description ≤ 16 words.\n\n# Output Format\n1. Grid Span Blueprint (ASCII layout map of the 12-column Bento).\n2. Complete responsive Bento section component code.",
+    "vars": [
+      {
+        "key": "category",
+        "label": "站点品类",
+        "default": "AI fintech treasury platform"
+      },
+      {
+        "key": "features",
+        "label": "要展示的 5–6 个核心功能",
+        "default": "1) Multi-currency real-time cash sweep, 2) Automated invoice matching, 3) Approval rules, 4) Live FX alerts, 5) ERP 2-way sync, 6) SOC2 audit trail"
+      },
+      {
+        "key": "tone",
+        "label": "视觉基调",
+        "default": "light precision: crisp white cards on #F5F6F8 canvas, slate borders, emerald positive accents"
+      }
+    ],
+    "tips": "Bento Grid 不是随便拼方块：先确定哪张是视觉主角卡（跨 7–8 列），再让每张卡里都有真实的产品微界面。",
+    "source": {
+      "type": "web",
+      "name": "landdding.com",
+      "url": "https://landdding.com"
+    }
+  },
+  {
+    "id": "dz-landdding-04",
+    "category": "ui",
+    "sub": "落地页灵感",
+    "title": "极简高水准落地页与克制排版系统",
+    "title_en": "Minimal Editorial Landing Page System",
+    "desc": "做减法的高级感落地页：用大字体、黑白对比、精准留白与网格秩序取代多余装饰。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Modulify",
+      "Framer"
+    ],
+    "level": "入门",
+    "tags": [
+      "landdding.com",
+      "极简主义",
+      "排版",
+      "黑白色系"
+    ],
+    "prompt": "# Role\nYou are a Swiss-influenced minimalist web designer who creates calm, high-authority landing pages (aligned with Landdding's `minimal`, `clean`, `black and white`, `big typography` showcase).\n\n# Context\n- Brand / Offer: {{brand_offer}}\n- Color Polarity: {{polarity}}\n- Key Proof Numbers (3): {{metrics}}\n\n# Task\nCreate a radically clean, distraction-free landing page:\n1. Establish a strict typographic scale (5 steps only) and a monochrome palette with at most ONE understated accent reserved strictly for primary interactive triggers.\n2. Structure 5 essential sections only: Minimal Header → Oversized Typographic Hero → Single Full-Width Product/Visual Showcase → 3-Column Feature & Metric Ledger → Direct CTA & Clean Footer.\n3. Rely on proportion, alignment, 1px dividers, and crisp micro-copy rather than shadows, gradients, or floating blobs.\n\n# Constraints\n- Maximum 2 font families (e.g., Inter/Neue Haas style grotesque + monospace for labels/indices).\n- Section vertical rhythm strictly on multiples of 16px; generous margins (≥ 100px desktop section gap).\n- Remove every unnecessary badge, decorative icon, and redundant button.\n\n# Output Format\n1. \"What We Removed\" minimalism checklist (5 bullets).\n2. Complete responsive page code.",
+    "vars": [
+      {
+        "key": "brand_offer",
+        "label": "品牌与核心提供",
+        "default": "Monolith Notes — local-first encrypted markdown workspace for researchers"
+      },
+      {
+        "key": "polarity",
+        "label": "明暗极性",
+        "default": "off-white #FAFAF9 paper with pure black #111111 ink and cobalt #1D4ED8 link accent"
+      },
+      {
+        "key": "metrics",
+        "label": "3 组硬核指标",
+        "default": "0ms local search · 100% offline SQLite · E2E audited crypto"
+      }
+    ],
+    "tips": "极简落地页最怕显得「简陋」：关键在于大标题字距微收（-0.03em）、严格对齐的 1px 细线，以及毫不妥协的文案精炼度。",
+    "source": {
+      "type": "web",
+      "name": "landdding.com",
+      "url": "https://landdding.com"
+    }
+  },
+  {
+    "id": "dz-landdding-05",
+    "category": "product",
+    "sub": "落地页灵感",
+    "title": "落地页转化率、现代感与 SEO/AEO 深度审计",
+    "title_en": "Landing Page Conversion & Modernity Audit",
+    "desc": "参照 Landdding 的落地页分析视角，对现有落地页做转化漏斗、视觉现代感与 AI 搜索优化体检。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "landdding.com",
+      "落地页审计",
+      "转化率",
+      "SEO/AEO"
+    ],
+    "prompt": "# Role\nYou are a Principal Growth Designer and Technical SEO/AEO Auditor (inspired by Landdding's Landing Analyzer and \"Landing Page Design Mistakes That Kill Conversions\" & \"2026 Design, UX, SEO & AEO\" guides).\n\n# Context\n- Landing Page Copy / HTML / Screenshot Summary: {{page_input}}\n- Product Category & Price Point: {{category_price}}\n- Current Conversion Bottleneck (if known): {{bottleneck}}\n\n# Task\nConduct a ruthless, actionable audit across 5 dimensions:\n1. **Above-the-Fold Clarity (0–5s test)**: Can a first-time visitor immediately name what it is, who it's for, and what happens after clicking the CTA?\n2. **Conversion Friction & Trust Leaks**: Identify weak headlines, competing CTAs, missing social proof, unaddressed objections, and form friction.\n3. **Visual Modernity & Hierarchy**: Diagnose dated patterns, cluttered density, inconsistent spacing, poor contrast, or generic AI-template visual fatigue.\n4. **Mobile Experience**: Flag viewport overflow, buried CTAs, unreadable tables, and slow media.\n5. **SEO & AEO (Answer Engine Optimization)**: Check semantic headings, direct factual answers for LLM retrieval, structured FAQ/Schema.org JSON-LD opportunities.\n\n# Constraints\n- Every critique must include a concrete rewrite or CSS/layout fix — never give vague advice like \"make the hero pop\".\n- Rank all findings by Impact × Effort (P0 Quick Wins first).\n\n# Output Format\n1. Executive Scorecard table (5 dimensions, scored /10 with 1-line diagnosis).\n2. Prioritized Fix List (P0 / P1 / P2) with exact Before → After copy or structural rewrites.\n3. Ready-to-paste FAQ + Organization JSON-LD snippet for AEO.",
+    "vars": [
+      {
+        "key": "page_input",
+        "label": "待审计页面内容或描述",
+        "default": "Hero headline: 'Next-Gen AI Workflow Platform', 2 buttons 'Get Started' & 'Learn More', 6 feature cards with stock illustrations, no pricing link, 9-field contact form"
+      },
+      {
+        "key": "category_price",
+        "label": "品类与客单价",
+        "default": "B2B SaaS · $49–$199/month self-serve"
+      },
+      {
+        "key": "bottleneck",
+        "label": "已知转化瓶颈",
+        "default": "high bounce rate (72%) and low signup start rate (1.4%)"
+      }
+    ],
+    "tips": "上线前把自己的落地页截图和 HTML 贴进本模板跑一遍体检，能快速揪出「标题太虚」「CTA 互相打架」「缺 AEO 结构化数据」等硬伤。",
+    "source": {
+      "type": "web",
+      "name": "landdding.com",
+      "url": "https://landdding.com"
+    }
+  },
+  {
+    "id": "dz-motionin-01",
+    "category": "frontend",
+    "sub": "交互区块",
+    "title": "物理弹簧光标响应 Hero 区块（Prompt + Spec）",
+    "title_en": "Physics Cursor-Responsive Hero Spec",
+    "desc": "按「提示词 + 规格书」模式构建物理驱动、跟随光标的交互式 Hero 区块，兼顾键盘与低动效。",
+    "models": [
+      "Claude Opus 4.5",
+      "Cursor",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "motionin.design",
+      "物理动效",
+      "光标交互",
+      "规格书"
+    ],
+    "prompt": "# Role\nYou are a creative design engineer building production-ready, physics-based, cursor-responsive web sections (clean data separation, real spring kinematics, zero jank).\n\n# Spec File — Interactive Physics Hero\n- **Section Concept**: {{section_concept}}\n- **Visual Theme**: {{theme_spec}}\n- **Data File**: single `sectionData.ts` controlling headline, items, colors, and physics constants.\n\n# Physics & Interaction Contract\n1. **Spring Model**: damped harmonic oscillator (`stiffness: 180`, `damping: 22`, `mass: 0.9`) tracking pointer coordinates normalized to `[-1, 1]` inside the section bounds. Smoothly returns to rest `(0, 0)` on `pointerleave`.\n2. **Depth Layers**: 3 parallax planes (`z = 0.25, 0.6, 1.0`) plus a soft radial spotlight following the pointer using GPU-composited `transform: translate3d(...)` and CSS custom properties.\n3. **Touch & Keyboard**: on coarse pointers (`(hover: none)`), provide a tactile \"Tap to interact\" pulse/cycle cue and gentle autonomous idle drift; all interactive elements remain fully keyboard-focusable with clear focus rings.\n4. **Performance & A11y**: pause the `requestAnimationFrame` loop via `IntersectionObserver` whenever the section is off-screen; when `prefers-reduced-motion: reduce` is active, disable continuous tracking and render a poised static composition.\n\n# Task\nImplement this complete self-contained section in {{stack}} so it can be dropped straight into any landing page.\n\n# Constraints\n- Zero layout thrashing (never read `getBoundingClientRect` inside the animation tick; cache bounds on resize).\n- Full light and dark theme support via CSS variables.\n- No external heavy 3D libraries unless strictly required; target < 15KB gzipped JS.\n\n# Output Format\n1. `sectionData.ts` (editable content & physics knobs).\n2. `PhysicsHero.tsx` + `PhysicsHero.css` (complete runnable implementation).\n3. Integration notes (3 lines).",
+    "vars": [
+      {
+        "key": "section_concept",
+        "label": "区块创意",
+        "default": "floating glass product spec cards orbiting a central luminous hardware dial that tilts toward the cursor"
+      },
+      {
+        "key": "theme_spec",
+        "label": "明暗主题设定",
+        "default": "dark obsidian cabinet where only the luminous dial and glass edges catch light; crisp matte alabaster in light mode"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "React 19 + TypeScript + Tailwind CSS (vanilla rAF spring loop)"
+      }
+    ],
+    "tips": "借鉴 motionin.design「一份详细规格 + 提示词，贴进 AI 直接交付」的方法论；把物理参数、离屏暂停与触屏兜底写死在规格里，AI 一次就写对。",
+    "source": {
+      "type": "web",
+      "name": "motionin.design",
+      "url": "https://motionin.design"
+    }
+  },
+  {
+    "id": "dz-motionin-02",
+    "category": "frontend",
+    "sub": "交互区块",
+    "title": "3D 透视与镜面高光卡片舞台（Prompt + Spec）",
+    "title_en": "3D Specular Card Stage Spec",
+    "desc": "实现带透视倾角、动态镜面扫光与点击展开详情的物理交互卡片舞台区块。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "motionin.design",
+      "3D卡片",
+      "镜面高光",
+      "微交互"
+    ],
+    "prompt": "# Role\nYou are a frontend motion engineer crafting tactile, hardware-grade interactive UI sections.\n\n# Spec File — 3D Specular Interactive Card Stage\n- **Cards Subject**: {{cards_subject}}\n- **Card Count**: {{card_count}}\n- **Interaction Style**: {{interaction_style}}\n\n# Interaction & Visual Contract\n1. **3D Tilt**: apply `perspective(1000px)` on the stage; compute pointer offset per card and spring-interpolate `rotateX` (±10deg) and `rotateY` (±12deg).\n2. **Specular Glare**: layer a subtle radial gradient glare mask moving inversely to the tilt angle, plus a razor-thin border spotlight illuminating the nearest card edges.\n3. **Expand / Inspect State**: clicking or pressing Enter on a card smoothly morphs it into an expanded inspection view with detailed specs; Esc or scrim click springs it cleanly back to its slot.\n4. **Graceful Safeguards**: off-screen rAF pause, touch tap fallback (no stuck hover state), keyboard arrow navigation between cards, and `prefers-reduced-motion` instant fade alternative.\n\n# Task\nDeliver the complete section component, data schema, and styling in React + TypeScript + Tailwind CSS (using Framer Motion or lightweight custom springs).\n\n# Constraints\n- Maintain 60fps on integrated GPUs; avoid heavy `backdrop-filter` blur stacked on more than 2 surfaces simultaneously.\n- Keep card content completely decoupled in a typed JSON/TS config.\n\n# Output Format\n1. Physics & Motion Tokens table.\n2. Complete modular component code ready to drop in.",
+    "vars": [
+      {
+        "key": "cards_subject",
+        "label": "卡片展示主题",
+        "default": "AI model capabilities (Vision, Reasoning, Voice, Code Execution)"
+      },
+      {
+        "key": "card_count",
+        "label": "卡片数量",
+        "default": "4"
+      },
+      {
+        "key": "interaction_style",
+        "label": "交互质感",
+        "default": "anodized metal cards with subtle holographic rim refraction and crisp spring settle"
+      }
+    ],
+    "tips": "写交互规格时把最大旋转角度（±10°~12°）和镜面高光透明度写清楚，避免 AI 做出晕眩的过度旋转效果。",
+    "source": {
+      "type": "web",
+      "name": "motionin.design",
+      "url": "https://motionin.design"
+    }
+  },
+  {
+    "id": "dz-motionin-03",
+    "category": "frontend",
+    "sub": "交互区块",
+    "title": "滚动驱动分镜叙事区块（Prompt + Spec）",
+    "title_en": "Scroll-Choreographed Narrative Section",
+    "desc": "制作固定舞台 + 滚动进度联动的交互叙事区块，适合拆解复杂产品原理或工作流。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "GSAP",
+      "Claude Code"
+    ],
+    "level": "进阶",
+    "tags": [
+      "motionin.design",
+      "滚动叙事",
+      "GSAP",
+      "Pinned"
+    ],
+    "prompt": "# Role\nYou are an interactive web developer specializing in scroll-choreographed product storytelling using GSAP ScrollTrigger or Motion's `useScroll`.\n\n# Spec File — Pinned Scroll Narrative Section\n- **Story Subject**: {{story_subject}}\n- **Chapter Count (3–5)**: {{chapters}}\n- **Visual Stage Behavior**: {{stage_behavior}}\n\n# Scroll & Motion Contract\n1. **Desktop Layout**: 2-column split (narrative chapters on left, pinned visual stage on right) OR centered pinned stage with floating chapter captions. Total scroll distance = `chapters * 75vh`.\n2. **Continuous Scrubbing**: smoothly scrub visual stage transitions (`scrub: 0.6`) between chapters with progress bar indicator and clickable chapter dots so users can also jump directly.\n3. **Mobile (< 900px)**: automatically unpin into a clean stacked vertical sequence where each chapter sits right beside its corresponding visual state.\n4. **Reduced Motion**: render the clean stacked chapter layout immediately with zero scroll hijacking.\n\n# Task\nBuild the complete section with a single `chapters.ts` data file and smooth, glitch-free scroll cleanup on unmount/resize.\n\n# Constraints\n- Never trap scroll or override native browser scrollbar physics unexpectedly.\n- Use explicit `fromTo` or `gsap.context()` cleanup so React StrictMode and resize refreshes never leave elements stuck at `opacity: 0`.\n\n# Output Format\n1. Chapter Choreography Map (Scroll % → Stage State).\n2. Complete component code + data file.",
+    "vars": [
+      {
+        "key": "story_subject",
+        "label": "叙事主题",
+        "default": "how an AI code review engine parses diffs, checks architecture rules, and proposes verified patches"
+      },
+      {
+        "key": "chapters",
+        "label": "章节划分",
+        "default": "4 chapters: 01 Diff Ingestion, 02 Context Graph, 03 Risk Scoring, 04 Verified Patch"
+      },
+      {
+        "key": "stage_behavior",
+        "label": "视觉舞台变化",
+        "default": "an interactive mock IDE window that highlights code lines, reveals graph nodes, and applies the diff live"
+      }
+    ],
+    "tips": "滚动固定（Pin）最容易在移动端和 React 严格模式下出问题：把「移动端自动退化为堆叠」和「gsap.context 清理」写进约束非常关键。",
+    "source": {
+      "type": "web",
+      "name": "motionin.design",
+      "url": "https://motionin.design"
+    }
+  },
+  {
+    "id": "dz-motionin-04",
+    "category": "frontend",
+    "sub": "交互区块",
+    "title": "磁吸 Dock 与物理波纹工具栏（Prompt + Spec）",
+    "title_en": "Magnetic Physics Dock & Toolbar Spec",
+    "desc": "打造具备高斯放大曲线、磁吸微移与无障碍键盘导航的高精度交互 Dock 区块。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "motionin.design",
+      "磁吸Dock",
+      "高斯曲线",
+      "微交互"
+    ],
+    "prompt": "# Role\nYou are a UI craft specialist focused on Apple/macOS-grade pointer physics and keyboard-accessible micro-interactions.\n\n# Spec File — Magnetic Physics Dock\n- **Dock Purpose & Items**: {{dock_items}}\n- **Placement & Surface**: {{placement_surface}}\n- **Animation Library**: {{anim_lib}}\n\n# Kinematics & Accessibility Contract\n1. **Gaussian Magnification**: calculate horizontal distance `d` from pointer X to each item center; map scale via `1 + maxBoost * exp(-(d^2) / (2 * sigma^2))` with `maxBoost = 0.55`, `sigma = 72px`, smoothed by spring interpolation.\n2. **Magnetic Nudge & Tooltip**: active hovered item lifts gently (`translateY(-8px)`) and reveals a crisp floating pill label with subtle enter spring.\n3. **Click Feedback**: pressing an item triggers a crisp tactile bounce (`scale 0.92 → 1.04 → 1.0`) and active dot indicator.\n4. **Keyboard & Touch**: ArrowLeft / ArrowRight roving `tabIndex`, visible focus ring, and on touch devices render a clean horizontal scrollable pill bar without distorted scaling.\n\n# Task\nImplement the reusable `<MagneticDock />` component with typed item config and customizable physics props.\n\n# Constraints\n- Zero layout shift on surrounding elements while icons magnify (reserve optical headroom).\n- Respect `prefers-reduced-motion` by disabling magnification while keeping clean active/hover highlights.\n\n# Output Format\n1. Physics formula & default parameter constants.\n2. Complete component + demo usage code.",
+    "vars": [
+      {
+        "key": "dock_items",
+        "label": "工具栏项目",
+        "default": "Home, Templates, Playground, Gallery, Tutorials, Search (⌘K), Theme Toggle"
+      },
+      {
+        "key": "placement_surface",
+        "label": "位置与材质",
+        "default": "floating bottom-center frosted dark glass pill with 1px inner top highlight"
+      },
+      {
+        "key": "anim_lib",
+        "label": "动效库",
+        "default": "Framer Motion (useMotionValue + useSpring + useTransform)"
+      }
+    ],
+    "tips": "高斯曲线公式写进提示词后，模型不会再用生硬的线性分段缩放，做出的 Dock 手感会自然很多。",
+    "source": {
+      "type": "web",
+      "name": "motionin.design",
+      "url": "https://motionin.design"
+    }
+  },
+  {
+    "id": "dz-motionin-05",
+    "category": "ui",
+    "sub": "交互区块",
+    "title": "为任意静态区块撰写「交互提示词 + 规格书」",
+    "title_en": "Interactive Section Spec-File Author",
+    "desc": "把模糊的「加点炫酷动效」转成可直接喂给 AI 编码工具的高精度 Prompt + Spec 文档。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "motionin.design",
+      "规格书",
+      "Meta Prompt",
+      "动效设计"
+    ],
+    "prompt": "# Role\nYou are a Design Engineering Director who turns rough section ideas into exhaustive, unambiguous \"Prompt + Spec\" blueprints that any AI coding agent (Claude Code, Cursor, Codex, v0) can implement in one shot.\n\n# Context\n- Rough Section Idea: {{rough_idea}}\n- Brand Tone & Surface: {{brand_tone}}\n- Target Tech Stack: {{stack}}\n\n# Task\nWrite a complete, standalone **Prompt + Spec File** for this interactive web section covering these exact chapters:\n1. **Visual Architecture**: layout geometry, light & dark color tokens, surface depth, and typography roles.\n2. **State Machine**: every state (`idle`, `hover`, `active`, `expanded`, `loading`, `empty`) and exact transitions.\n3. **Motion & Physics Spec**: spring stiffness/damping or cubic-bezier curves, durations (ms), stagger delays, and pointer/scroll formulas.\n4. **Data Schema**: exact TypeScript interface so all content lives in one editable file.\n5. **Responsive & Touch Adaptation**: exact breakpoint behavior at 1440px, 768px, and 390px.\n6. **Accessibility & Performance Budget**: keyboard shortcuts, ARIA attributes, off-screen rAF pause, and `prefers-reduced-motion` fallback.\n7. **Acceptance Checklist**: 8 verifiable checks the coding agent must pass before finishing.\n\n# Constraints\n- Replace all vague adjectives (\"smooth\", \"modern\", \"cool\") with numeric values or deterministic rules.\n- Keep the spec realistic to build in < 400 lines of clean code without external bloat.\n\n# Output Format\nOutput a single clean Markdown document wrapped in a copyable code block, ready to paste directly into Claude Code / Cursor.",
+    "vars": [
+      {
+        "key": "rough_idea",
+        "label": "粗糙的区块想法",
+        "default": "an interactive pricing calculator with a tactile slider that morphs plan tiers and shows annual savings live"
+      },
+      {
+        "key": "brand_tone",
+        "label": "品牌气质",
+        "default": "calm precision fintech — dark slate & crisp white modes, tabular monospace numbers, emerald accent"
+      },
+      {
+        "key": "stack",
+        "label": "目标技术栈",
+        "default": "React + TypeScript + Tailwind CSS + Framer Motion"
+      }
+    ],
+    "tips": "这是 motionin.design 工作流的精髓：先让模型写一份无歧义的规格书，再把规格书喂给编码 Agent，一次性成品率大幅提高。",
+    "source": {
+      "type": "web",
+      "name": "motionin.design",
+      "url": "https://motionin.design"
+    }
+  },
+  {
+    "id": "dz-iconly-01",
+    "category": "image",
+    "sub": "App 图标",
+    "title": "App Store 精品应用图标（品类 × 主色）",
+    "title_en": "Curated App Icon by Category & Color",
+    "desc": "结合 Iconly 的 40 种应用品类与 11 种主色系，生成高辨识度、小尺寸仍清晰的 App 图标。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7",
+      "Flux"
+    ],
+    "level": "入门",
+    "tags": [
+      "iconly.design",
+      "App图标",
+      "Squircle",
+      "图标设计"
+    ],
+    "prompt": "Minimalist premium iOS/macOS app icon design for a {{app_category}} app representing {{metaphor}}, centered single iconic symbol inside a clean full-bleed square canvas (will be masked to Apple squircle). Primary color palette: {{primary_color}} with subtle tonal depth and crisp highlight edge. Tactile layered geometry, soft studio top-left lighting, subtle inner rim light, micro-surface finish, ultra clean silhouette that stays instantly recognizable at 60px home screen size. No text, no letters, no watermark, no extra rounded frame border, high-craft Apple Design Award aesthetic, 1024x1024 --ar 1:1",
+    "vars": [
+      {
+        "key": "app_category",
+        "label": "应用分类（Iconly）",
+        "default": "developer tools (可选: productivity, finance, health and fitness, music, weather, navigation)"
+      },
+      {
+        "key": "metaphor",
+        "label": "核心视觉隐喻",
+        "default": "a sleek folding prism bookmark made of brushed aluminum and luminous glass"
+      },
+      {
+        "key": "primary_color",
+        "label": "主色调（Iconly）",
+        "default": "deep obsidian black with electric teal glow (可选: blue, orange, purple, red, yellow, white)"
+      }
+    ],
+    "tips": "先在 iconly.design 按同分类（如 developer tools）和颜色筛一轮，避开竞品撞色；生图时务必注明「no rounded frame border」让系统自己裁圆角。",
+    "source": {
+      "type": "web",
+      "name": "iconly.design",
+      "url": "https://iconly.design"
+    }
+  },
+  {
+    "id": "dz-iconly-02",
+    "category": "image",
+    "sub": "App 图标",
+    "title": "玻璃光学与微拟物（Craft Tactile）旗舰图标",
+    "title_en": "Tactile Glass & Anodized Metal App Icon",
+    "desc": "融合光学折射玻璃、拉丝金属与柔和阴影的顶级 macOS/iOS 旗舰级触感图标提示词。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "iconly.design",
+      "玻璃拟态",
+      "拟物图标",
+      "3D图标"
+    ],
+    "prompt": "Apple Design Award caliber 3D tactile app icon for {{product_type}}, featuring {{object_detail}} crafted from frosted optical glass and anodized brushed metal. Subtle chromatic dispersion along beveled edges, soft diffused studio overhead light casting a realistic grounded contact shadow onto a rich {{background_material}} backdrop. Balanced centered composition with 18% safe padding around the hero object, crisp micro-details, Octane render quality, physically plausible materials, zero text, zero outer frame, ultra sharp 1:1 square icon --ar 1:1",
+    "vars": [
+      {
+        "key": "product_type",
+        "label": "产品类型",
+        "default": "a macOS focus timer & ambient sound studio"
+      },
+      {
+        "key": "object_detail",
+        "label": "主体物件细节",
+        "default": "a precision mechanical brass-and-glass hourglass dial with a glowing amber center bead"
+      },
+      {
+        "key": "background_material",
+        "label": "底板材质",
+        "default": "deep matte charcoal slate with subtle radial vignette"
+      }
+    ],
+    "tips": "在 iconly.design 上最耐看的工具类图标往往只有 1 个精致物理隐喻 + 18% 安全留白，切忌在图标里堆砌多个元素。",
+    "source": {
+      "type": "web",
+      "name": "iconly.design",
+      "url": "https://iconly.design"
+    }
+  },
+  {
+    "id": "dz-iconly-03",
+    "category": "image",
+    "sub": "App 图标",
+    "title": "高点击率游戏类 App 图标构图",
+    "title_en": "High-CTR Mobile Game App Icon",
+    "desc": "针对 Iconly 游戏分类，生成强视觉焦点与情绪张力的高点击游戏图标。",
+    "models": [
+      "Midjourney v7",
+      "Nano Banana Pro",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "iconly.design",
+      "游戏图标",
+      "角色特写",
+      "高转化"
+    ],
+    "prompt": "Polished mobile game app icon for a {{game_genre}} game, dynamic close-up composition of {{hero_subject}} bursting with energy and personality. Bold readable silhouette, high-contrast warm vs. cool rim lighting, painterly stylized 3D rendering (Supercell / Nintendo polish), vibrant {{color_theme}} color harmony, dramatic subtle diagonal motion feel, clean uncluttered background so the focal face/object reads effortlessly at thumbnail size. Full-bleed square canvas, no UI text, no title logo, no artificial border --ar 1:1",
+    "vars": [
+      {
+        "key": "game_genre",
+        "label": "游戏细分品类（Iconly）",
+        "default": "adventure / roleplaying (可选: puzzle, strategy, racing, casual, card, simulation)"
+      },
+      {
+        "key": "hero_subject",
+        "label": "核心角色或道具",
+        "default": "a mischievous mechanical owl adventurer wearing brass aviator goggles holding a glowing compass"
+      },
+      {
+        "key": "color_theme",
+        "label": "主副撞色",
+        "default": "warm golden amber hero against deep midnight teal sky"
+      }
+    ],
+    "tips": "对照 iconly.design 的 browse/games 页面：爆款游戏图标几乎都用「近景表情/核心道具 + 强冷暖撞色」，缩到 48px 依然抓眼球。",
+    "source": {
+      "type": "web",
+      "name": "iconly.design",
+      "url": "https://iconly.design"
+    }
+  },
+  {
+    "id": "dz-iconly-04",
+    "category": "image",
+    "sub": "App 图标",
+    "title": "iOS 多模式图标套装（默认 / 暗色 / 染色）",
+    "title_en": "iOS Default, Dark & Tinted Icon Suite",
+    "desc": "一次生成视觉同源的 Default、Dark、Tinted 三套系统图标变体，保持几何轮廓完全一致。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "iconly.design",
+      "暗色图标",
+      "iOS18",
+      "多变体"
+    ],
+    "prompt": "Create a 3-panel horizontal contact sheet showing three coordinated iOS app icon variants of the EXACT same centered geometric symbol ({{symbol_desc}}) on identical proportions and alignment:\n1. Left (Light/Default): crisp {{light_palette}} surface with vibrant symbol and gentle elevation shadow.\n2. Center (Dark Mode): deep obsidian #111216 base with luminous {{dark_accent}} glowing symbol edges and subtle internal specular depth.\n3. Right (Tinted / Monochrome): pure neutral charcoal base with clean silver-white high-contrast glyph designed for iOS system tinting.\nKeep geometry, stroke thickness, and 20% safe margin 100% identical across all three square tiles. Clean neutral presentation background, no labels or text --ar 16:9",
+    "vars": [
+      {
+        "key": "symbol_desc",
+        "label": "核心图形符号",
+        "default": "an origami paper crane formed by two interlocking translucent geometric folds"
+      },
+      {
+        "key": "light_palette",
+        "label": "亮色版配色",
+        "default": "warm ivory gradient background with vivid cobalt blue and coral emblem"
+      },
+      {
+        "key": "dark_accent",
+        "label": "暗色版发光强调色",
+        "default": "cool cyan and soft violet rim glow"
+      }
+    ],
+    "tips": "用对话式生图模型（GPT-Image / Nano Banana Pro）先出三联对照确认一致性，再单独裁切或逐张放大输出 1024px 成品。",
+    "source": {
+      "type": "web",
+      "name": "iconly.design",
+      "url": "https://iconly.design"
+    }
+  },
+  {
+    "id": "dz-iconly-05",
+    "category": "ui",
+    "sub": "App 图标",
+    "title": "App 图标小尺寸清晰度与同品类差异化评审",
+    "title_en": "App Icon Legibility & Category Audit",
+    "desc": "上传图标草案，从 29px 缩略识别度、同品类撞色风险与材质完成度做专业设计评审。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "iconly.design",
+      "图标评审",
+      "识别度",
+      "竞品差异"
+    ],
+    "prompt": "# Role\nYou are an App Store icon designer and visual identity critic who benchmarks icons against top-chart libraries like Iconly (2,600+ curated apps, games, and web icons).\n\n# Context\n- App Name & Category: {{app_info}}\n- Target Platform: {{platform}}\n- Attached / Described Icon Concept: {{icon_concept}}\n\n# Task\nAudit the icon across 5 practical criteria:\n1. **Silhouette & 29px Test**: Does the core shape read cleanly at notification (29px) and home-screen (60px) scale, or do thin strokes/small details turn muddy?\n2. **Category Differentiation**: In `{{app_info}}`, what colors and cliché metaphors are already overcrowded (e.g., blue checkmarks in productivity, green charts in finance), and how does this icon stand out?\n3. **Optical Balance & Safe Margin**: Check visual center of mass (especially asymmetrical shapes like triangles/arrows) and squircle corner clearance.\n4. **Dark Mode & Wallpaper Resilience**: Will it blend into dark or bright colorful wallpapers?\n5. **Actionable Upgrade Prompts**: Provide 3 specific refinement directions + 1 improved image-generation prompt ready to test.\n\n# Constraints\n- Be concrete about proportions, contrast, and simplified geometry; avoid vague praise.\n\n# Output Format\n1. 5-Dimension Scorecard (/10 each).\n2. Top 3 Fixes (most impactful first).\n3. Upgraded Image Prompt (English, ready to paste).",
+    "vars": [
+      {
+        "key": "app_info",
+        "label": "应用名称与分类",
+        "default": "PulseCal — Productivity / Calendar"
+      },
+      {
+        "key": "platform",
+        "label": "目标平台",
+        "default": "iOS + macOS + Web favicon"
+      },
+      {
+        "key": "icon_concept",
+        "label": "图标草案描述",
+        "default": "a blue gradient calendar grid with a tiny lightning bolt and the letter P in the bottom corner"
+      }
+    ],
+    "tips": "去 iconly.design/category 打开你的所属分类，截图 10 个竞品和自己的图标一起交给本模板评审，能一眼看出是否撞脸。",
+    "source": {
+      "type": "web",
+      "name": "iconly.design",
+      "url": "https://iconly.design"
+    }
+  },
+  {
+    "id": "dz-fontinlogo-01",
+    "category": "image",
+    "sub": "品牌字体",
+    "title": "参考大牌字体基因的高端 Wordmark 字标生成",
+    "title_en": "Brand-Font-Inspired Wordmark Design",
+    "desc": "直接引用 Font In Logo 收录的真实大牌字体与品牌色基因，精准生成高辨识度纯字标。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram"
+    ],
+    "level": "进阶",
+    "tags": [
+      "fontinlogo.com",
+      "品牌字标",
+      "Wordmark",
+      "字体设计"
+    ],
+    "prompt": "Minimalist luxury brand wordmark logo design spelling \"{{brand_text}}\" on a clean solid {{bg_color}} background. Typography direction inspired by {{font_reference}}, featuring optically balanced kerning, crisp stroke terminals, subtle bespoke geometric refinement on one signature letter, and commanding brand presence. Primary brand color: {{brand_hex}}. Flat vector presentation, razor-sharp edges, generous breathing margin, zero decorative icons, zero gradients, zero 3D bevels, professional brand identity manual specimen --ar 16:9",
+    "vars": [
+      {
+        "key": "brand_text",
+        "label": "品牌字标文字",
+        "default": "VELORA"
+      },
+      {
+        "key": "font_reference",
+        "label": "参考字体基因（Font In Logo 实测）",
+        "default": "high-contrast Didot editorial serif (as used by Dior, Vogue, Zara) — 可换: ITC Avant Garde Gothic (Adidas/Calvin Klein), Futura (Nike/Louis Vuitton/Supreme), Garamond (Rolex), Cereal (Airbnb), Product Sans (Google), FF Fago (Stripe)"
+      },
+      {
+        "key": "brand_hex",
+        "label": "品牌主色",
+        "default": "pure obsidian #000000 (或参考 Rolex #b4975a / Stripe #6772e5 / Airbnb #f85a60)"
+      },
+      {
+        "key": "bg_color",
+        "label": "背景底色",
+        "default": "warm gallery white #F8F7F4"
+      }
+    ],
+    "tips": "在 fontinlogo.com 查 2–3 个气质相近的大牌所用字体与色值，写进提示词的 Typography direction，比写「高级感字体」精准十倍。",
+    "source": {
+      "type": "web",
+      "name": "fontinlogo.com",
+      "url": "https://fontinlogo.com"
+    }
+  },
+  {
+    "id": "dz-fontinlogo-02",
+    "category": "ui",
+    "sub": "品牌字体",
+    "title": "按行业匹配品牌字标与全站字体系统",
+    "title_en": "Industry-Matched Brand Typography System",
+    "desc": "基于 Font In Logo 真实行业字体分布（科技/时尚/汽车/金融/餐饮），制定完整字体搭配方案。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "fontinlogo.com",
+      "字体系统",
+      "行业规范",
+      "品牌识别"
+    ],
+    "prompt": "# Role\nYou are a Brand Typographer and Design Systems Lead who studies how iconic global brands choose typefaces by industry (informed by real-world benchmarks from Font In Logo).\n\n# Context\n- Brand Name & Positioning: {{brand_positioning}}\n- Industry Sector: {{industry}}\n- Desired Brand Archetype: {{archetype}}\n- Reference Benchmarks (verified brand → typeface data):\n  - Fashion / Luxury: Didot (Dior, Vogue, Zara), Garamond (Rolex), Futura (Louis Vuitton, Supreme), ITC Avant Garde (Calvin Klein)\n  - Tech / SaaS: Cereal (Airbnb), Sharp Grotesk (Dropbox), FF Fago (Stripe), Hellix (Slack), Lato (Webflow), Eina (Sketch), Product Sans (Google), Gotham (Spotify)\n  - Automotive: Audi Type (Audi), Optima (Aston Martin, Jaguar), Avenir (Toyota), Clarendon Text (Volvo), Eurostile (Opel), Handel Gothic (Mazda)\n  - Media / Publishing: Gill Sans (BBC), Noe Display (Medium), Proxima Nova (Mashable, Product Hunt), Helvetica Neue (TED Talks)\n\n# Task\nPropose 3 distinct typography systems for {{brand_positioning}}:\n1. **Option A (Category Classic)**: aligns with proven trust cues in {{industry}}.\n2. **Option B (Distinctive Challenger)**: borrows a deliberate typographic signal from an adjacent sector to stand out.\n3. **Option C (Open-Source Ready)**: 100% free Google Fonts / Fontsource equivalent with zero licensing friction.\nFor each option, specify Logo Wordmark font + kerning tweaks, UI Heading font, Body font, Monospace font, and a CSS `@theme` / `:root` type scale.\n\n# Constraints\n- Include Chinese/CJK pairing recommendations (e.g., Noto Sans/Serif SC, HarmonyOS Sans, PingFang SC) if bilingual usage is needed.\n- Never invent false claims about which brand uses which font; stick strictly to the verified benchmarks above or clearly label general typographic categories.\n\n# Output Format\n1. Comparison Matrix (3 options × 6 criteria).\n2. Ready-to-use CSS variables & `@font-face` / Google Fonts snippet for the recommended option.",
+    "vars": [
+      {
+        "key": "brand_positioning",
+        "label": "品牌定位",
+        "default": "Aether Pay — cross-border treasury & corporate card platform for European creative studios"
+      },
+      {
+        "key": "industry",
+        "label": "所属行业",
+        "default": "Financial Services / SaaS"
+      },
+      {
+        "key": "archetype",
+        "label": "品牌气质",
+        "default": "editorial warmth meets Swiss banking precision"
+      }
+    ],
+    "tips": "先去 fontinlogo.com/industry 看目标行业的字体共识，再决定是「顺应行业建立信任」还是「跨界借用制造差异」。",
+    "source": {
+      "type": "web",
+      "name": "fontinlogo.com",
+      "url": "https://fontinlogo.com"
+    }
+  },
+  {
+    "id": "dz-fontinlogo-03",
+    "category": "image",
+    "sub": "品牌字体",
+    "title": "几何无衬线 vs 高对比衬线字标 A/B 提案",
+    "title_en": "Geometric Sans vs. High-Contrast Serif A/B",
+    "desc": "同一品牌名生成两套截然不同字体流派的字标视觉对照，快速定调品牌人格。",
+    "models": [
+      "GPT-Image",
+      "Nano Banana Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "fontinlogo.com",
+      "A/B提案",
+      "衬线体",
+      "几何无衬线"
+    ],
+    "prompt": "Split-screen brand identity specimen comparing two refined wordmark typography directions for the exact same brand name \"{{brand_name}}\":\n- Top half (on crisp warm white #FAF9F6): clean geometric sans-serif wordmark in the lineage of Futura / ITC Avant Garde Gothic / Avenir, bold confident weight, tight optical tracking, primary color {{accent_color}}, projecting modern engineering clarity.\n- Bottom half (on deep charcoal #0F0F12): high-contrast modern editorial serif wordmark in the lineage of Didot / Garamond / Noe Display, razor-thin hairlines, generous refined letterspacing, warm ivory #F4F1EA ink, projecting timeless luxury craft.\nPure typographic focus, clean horizontal divider line between halves, studio branding sheet aesthetic, zero icons, zero extra labels --ar 16:9",
+    "vars": [
+      {
+        "key": "brand_name",
+        "label": "品牌名",
+        "default": "SOLSTICE"
+      },
+      {
+        "key": "accent_color",
+        "label": "无衬线强调色",
+        "default": "deep ink #111111"
+      }
+    ],
+    "tips": "客户说不清要「现代科技」还是「复古奢华」时，直接用这张 A/B 字体对照图做决策，比口头沟通快得多。",
+    "source": {
+      "type": "web",
+      "name": "fontinlogo.com",
+      "url": "https://fontinlogo.com"
+    }
+  },
+  {
+    "id": "dz-fontinlogo-04",
+    "category": "ui",
+    "sub": "品牌字体",
+    "title": "知名商用 Logo 字体 → 开源免费字体映射",
+    "title_en": "Commercial Logo Font to Open-Source Map",
+    "desc": "把 Font In Logo 的商用字体映射到免费开源字体，并附 CSS 光学微调参数。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "fontinlogo.com",
+      "开源字体",
+      "GoogleFonts",
+      "字体替代"
+    ],
+    "prompt": "# Role\nYou are a web typography engineer who helps developers legally replicate the optical feel of iconic commercial brand typefaces using free, open-source fonts (Google Fonts / Fontshare / Fontsource).\n\n# Context\n- Target Commercial Typeface (from Font In Logo): {{commercial_font}}\n- Brand Context & Mood: {{brand_context}}\n- Language Support Needed: {{languages}}\n\n# Task\n1. Analyze the structural DNA of `{{commercial_font}}` (x-height, stroke contrast, aperture openness, geometric vs. humanist skeleton, terminal cuts).\n2. Recommend the top 3 free open-source alternatives ranked by structural similarity, noting exact licensing (OFL / Apache) and subtle differences.\n3. Provide CSS optical tuning (`letter-spacing`, `font-weight`, `font-variation-settings`, `font-feature-settings` like `ss01`, `cv05`) so the free alternative gets as close as possible in headlines and wordmarks.\n4. Provide the exact npm `@fontsource` install command and CSS `@import` / `font-family` stack.\n\n# Constraints\n- Only recommend genuinely free, commercially safe fonts (SIL OFL / Apache 2.0) that actually exist on Google Fonts or Fontshare.\n- Never claim a free font is identical to a copyrighted typeface — be honest about trade-offs.\n\n# Output Format\n1. Typeface DNA Breakdown (4 bullets).\n2. Top 3 Open-Source Matches table (Font | Source | Match Score | Optical Difference).\n3. Copy-paste CSS tuning snippet.",
+    "vars": [
+      {
+        "key": "commercial_font",
+        "label": "目标商用字体",
+        "default": "ITC Avant Garde Gothic / Futura / Proxima Nova / Didot / Gotham"
+      },
+      {
+        "key": "brand_context",
+        "label": "使用场景",
+        "default": "SaaS marketing hero headings and clean geometric logo lockup"
+      },
+      {
+        "key": "languages",
+        "label": "语言需求",
+        "default": "English + Simplified Chinese UI"
+      }
+    ],
+    "tips": "在 fontinlogo.com 看到喜欢的品牌字体但买不起商业授权时，用本模板立刻拿到合法开源平替和 CSS 微调参数。",
+    "source": {
+      "type": "web",
+      "name": "fontinlogo.com",
+      "url": "https://fontinlogo.com"
+    }
+  },
+  {
+    "id": "dz-fontinlogo-05",
+    "category": "image",
+    "sub": "品牌字体",
+    "title": "Modified 定制微调字标（一处记忆点改造）",
+    "title_en": "Modified Custom-Cut Wordmark Design",
+    "desc": "学习 Adidas、FedEx、Mastercard 的「基础字体 + 局部定制改造」思路，设计有记忆点的字标。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Claude Sonnet 4.5"
+    ],
+    "level": "专家",
+    "tags": [
+      "fontinlogo.com",
+      "定制字标",
+      "字形改造",
+      "品牌识别"
+    ],
+    "prompt": "# Role\nYou are a senior type designer who specializes in taking classic geometric/grotesque typefaces and introducing ONE restrained, unforgettable custom modification (the same craft principle behind Adidas's modified ITC Avant Garde Gothic or FedEx's modified Futura).\n\n# Context\n- Brand Wordmark: {{wordmark}}\n- Base Typeface Family: {{base_typeface}}\n- Core Brand Concept to Encode Subtly: {{hidden_concept}}\n- Brand Color: {{brand_color}}\n\n# Task\nDesign 3 bespoke \"Modified Typeface\" wordmark concepts where 90% of the wordmark remains disciplined and legible, and ONE surgical typographic customization encodes `{{hidden_concept}}` (e.g., an angled terminal cut, a bespoke ligature, a negative-space notch, or a geometric crossbar replacement):\n1. Describe the exact glyph modification geometry (which letter, which stroke, exact angle/ratio) for Concepts 1, 2, and 3.\n2. Provide a clean SVG `<path>` sketch or typographic construction guide for the strongest concept.\n3. Provide a ready-to-use image-generation prompt to visualize the winning concept on dark and light backgrounds.\n\n# Constraints\n- Strictly ONE memorable twist per concept — never distort every letter into unreadable novelty lettering.\n- Must remain crystal clear at 16px favicon/navbar height and in 1-color black/white.\n\n# Output Format\n1. 3 Modification Concepts (Concept | Target Glyph | Visual Rationale | Legibility Check).\n2. Recommended Concept SVG/Construction Specs.\n3. Ready-to-paste Image Prompt (English).",
+    "vars": [
+      {
+        "key": "wordmark",
+        "label": "品牌字标",
+        "default": "KINETIX"
+      },
+      {
+        "key": "base_typeface",
+        "label": "基础字体方向",
+        "default": "geometric neo-grotesk (ITC Avant Garde / FF Mark lineage)"
+      },
+      {
+        "key": "hidden_concept",
+        "label": "想暗藏的品牌意象",
+        "default": "forward velocity and precision optical refraction"
+      },
+      {
+        "key": "brand_color",
+        "label": "品牌主色",
+        "default": "obsidian #0B0B0F + electric lime #C9F23D"
+      }
+    ],
+    "tips": "Font In Logo 很多大牌页面都标注了「Modified」——好字标不是从零造奇异字体，而是在经典骨架上做一刀精准的定制改造。",
+    "source": {
+      "type": "web",
+      "name": "fontinlogo.com",
+      "url": "https://fontinlogo.com"
+    }
+  },
+  {
+    "id": "dz-ondesign-01",
+    "category": "ui",
+    "sub": "设计社区",
+    "title": "极简高质感品牌体验页（Minimal Web）",
+    "title_en": "Minimal High-Craft Brand Web Page",
+    "desc": "对标 on.design 社区的 Minimal / UI / Branding 标杆水准，生成克制而有呼吸感的网页。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Lovable",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "on.design",
+      "极简设计",
+      "品牌网页",
+      "UI质感"
+    ],
+    "prompt": "# Role\nYou are an independent digital designer whose work consistently ranks in the Popular & Minimal feeds on design communities like on.design.\n\n# Context\n- Brand & Offer: {{brand_offer}}\n- Core Visual Keywords (3–5): {{visual_keywords}}\n- Key Sections Needed: {{sections}}\n\n# Task\nBuild a calm, impeccably proportioned web experience embodying `{{visual_keywords}}`:\n1. Establish an ultra-clean layout rhythm: generous outer margins, crisp 1px hairlines, restrained palette (max 3 colors), and purposeful typography hierarchy.\n2. Design each requested section ({{sections}}) with museum-grade restraint — every pixel earns its place.\n3. Add quiet micro-interactions: smooth underline reveals on links, delicate scale-on-hover inside clipped image frames, and effortless focus states.\n\n# Constraints\n- Zero generic SaaS clutter: no floating gradient blobs, no noisy badge walls, no oversized drop shadows.\n- Maintain strict optical alignment across columns and clean 390px mobile stacking.\n\n# Output Format\n1. Design Tokens & Visual Restraint Notes.\n2. Complete responsive page code.",
+    "vars": [
+      {
+        "key": "brand_offer",
+        "label": "品牌与业务",
+        "default": "Folio — a quiet digital archive & publishing platform for independent industrial designers"
+      },
+      {
+        "key": "visual_keywords",
+        "label": "3–5 个视觉关键词",
+        "default": "Swiss grid, warm alabaster paper, hairline rules, editorial grotesque, unhurried hover motion"
+      },
+      {
+        "key": "sections",
+        "label": "核心区块",
+        "default": "Header, Editorial Hero, Curated Work Grid, Philosophy Statement, Minimal Index Footer"
+      }
+    ],
+    "tips": "在 on.design 的 Minimal 与 Branding 频道里挑 3 张喜欢的作品，提炼 3–5 个视觉关键词填进本模板，效果立刻摆脱模板味。",
+    "source": {
+      "type": "web",
+      "name": "on.design",
+      "url": "https://on.design"
+    }
+  },
+  {
+    "id": "dz-ondesign-02",
+    "category": "product",
+    "sub": "设计社区",
+    "title": "从社区灵感板提炼 5 维视觉设计简报",
+    "title_en": "Moodboard-to-5D Design Brief Extractor",
+    "desc": "把你在 on.design 收藏的一组参考作品，提炼成可直接喂给 AI 编码/生图的 5 维风格令牌。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "入门",
+    "tags": [
+      "on.design",
+      "风格板",
+      "设计简报",
+      "Design Tokens"
+    ],
+    "prompt": "# Role\nYou are a Design Director translating visual inspiration collections (from communities like on.design) into an executable Design System Brief that AI coding and image tools can follow consistently.\n\n# Context\n- Project Being Designed: {{project_name}}\n- Attached / Described Reference Works (3–5): {{references}}\n- What to Avoid: {{avoid_list}}\n\n# Task\nSynthesize the references into a single unified 5-Dimension Style Brief (never a Frankenstein mashup):\n1. **Color & Surface**: exact hex codes for canvas, elevated surface, hairline border, primary ink, muted ink, and 1 accent.\n2. **Typography**: display vs. body voice, weight contrast, letter-spacing, and numeric formatting.\n3. **Layout & Density**: max width, column grid, whitespace ratio, card padding, and corner radius language.\n4. **Surface & Texture**: flat vs. glass vs. paper grain vs. subtle elevation; icon stroke weight.\n5. **Motion Temperament**: crisp & mechanical vs. soft & organic, with ms durations and easing curve.\nFinally, compress all 5 dimensions into a **120-word \"Style Prefix\"** the user can paste into any future UI or image prompt.\n\n# Constraints\n- Resolve contradictions between references explicitly (state what wins and why).\n- Use exact values (hex, px, ms, cubic-bezier), zero vague buzzwords.\n\n# Output Format\n1. 5-Dimension Design Brief (structured Markdown + CSS `:root` block).\n2. Copy-paste 120-word Style Prefix (bilingual ZH + EN).",
+    "vars": [
+      {
+        "key": "project_name",
+        "label": "设计项目名称",
+        "default": "Lumen Audio — minimalist desktop podcast mastering tool"
+      },
+      {
+        "key": "references",
+        "label": "收藏的 3–5 个参考描述",
+        "default": "1) Teenage Engineering hardware dials, 2) Swiss poster grid typography, 3) Linear dark surface hierarchy"
+      },
+      {
+        "key": "avoid_list",
+        "label": "要避开的雷区",
+        "default": "neon cyberpunk glow, cluttered skeuomorphic wood panels, overly rounded bubbly buttons"
+      }
+    ],
+    "tips": "在 on.design 建完收藏夹后，先用本模板把灵感压缩成 120 字「风格前缀」，后续整套页面和插画都能保持统一审美。",
+    "source": {
+      "type": "web",
+      "name": "on.design",
+      "url": "https://on.design"
+    }
+  },
+  {
+    "id": "dz-ondesign-03",
+    "category": "ui",
+    "sub": "设计社区",
+    "title": "设计作品社区画廊流（Popular / Debut / 收藏）",
+    "title_en": "Design Community Gallery Feed UI",
+    "desc": "复刻 on.design 风格的简洁高密度设计作品展示流，含分类筛选、流视图切换与收藏交互。",
+    "models": [
+      "v0",
+      "Claude Sonnet 4.5",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "on.design",
+      "作品画廊",
+      "设计社区",
+      "瀑布流"
+    ],
+    "prompt": "# Role\nYou are a frontend product designer building a high-craft visual gallery and creative community feed inspired by on.design (`Popular`, `Recent`, `Debut`, `UI`, `Branding`, `UX`, `Minimal`, `Web Design`).\n\n# Context\n- Community Niche: {{community_niche}}\n- Filter Tabs & Categories: {{categories}}\n- Card Metadata to Show: {{card_meta}}\n\n# Task\nBuild a responsive gallery web app interface:\n1. Clean top bar with search trigger (`⌘K`), feed tabs (`Popular`, `Recent`, `Debut`), and category pills (`{{categories}}`).\n2. View mode toggle: **Grid View** (4-column crisp 4:3 cards with zero visual chrome until hover) vs. **Feed View** (large centered editorial stream for close inspection).\n3. Card interaction: hovering smoothly reveals title, creator avatar, and Bookmark/Like micro-buttons; clicking opens a full-resolution inspection modal with color palette chips and creator link.\n4. Empty state and smooth filter transitions.\n\n# Constraints\n- Let the artwork breathe: subtle neutral canvas (`#0A0A0C` or `#FAFAFA`), minimal borders, zero loud badges competing with thumbnails.\n- Lazy-load images cleanly with aspect-ratio skeletons; keyboard Esc closes modal.\n\n# Output Format\nComplete React + Tailwind implementation with 12 realistic curated mock entries.",
+    "vars": [
+      {
+        "key": "community_niche",
+        "label": "社区定位",
+        "default": "AI-assisted visual craft, interaction prototypes, and brand identities"
+      },
+      {
+        "key": "categories",
+        "label": "分类标签",
+        "default": "UI, Branding, UX, Minimal, Web Design, Motion, 3D"
+      },
+      {
+        "key": "card_meta",
+        "label": "卡片展示信息",
+        "default": "work title, designer handle, category tag, save count"
+      }
+    ],
+    "tips": "做作品集聚合站或团队灵感库时，这套「Grid 浏览 + Feed 沉浸流」双视图模式非常实用。",
+    "source": {
+      "type": "web",
+      "name": "on.design",
+      "url": "https://on.design"
+    }
+  },
+  {
+    "id": "dz-ondesign-04",
+    "category": "image",
+    "sub": "设计社区",
+    "title": "社区高赞品牌识别（Branding）作品展示封面",
+    "title_en": "Community-Ready Brand Showcase Shot",
+    "desc": "把品牌 Logo 与视觉规范包装成在 on.design / Behance 上极易获得精选推荐的摄影级封面图。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "on.design",
+      "作品封面",
+      "品牌包装",
+      "Mockup"
+    ],
+    "prompt": "Editorial design showcase flat-lay photograph for a {{brand_sector}} brand identity titled \"{{brand_name}}\", curated community portfolio shot quality. Arranged with Swiss geometric precision on a {{surface_texture}} tabletop: debossed heavyweight cotton business card, matte packaging box, tactile stationery sleeve, and minimal mobile screen mockup displaying the unified brand system in {{palette}}. Soft raking natural side sunlight casting delicate crisp architectural shadows, medium format Hasselblad 80mm look, subtle tactile paper grain, zero clutter, ultra refined art direction --ar 4:3",
+    "vars": [
+      {
+        "key": "brand_sector",
+        "label": "品牌行业",
+        "default": "botanical skincare"
+      },
+      {
+        "key": "brand_name",
+        "label": "品牌名称",
+        "default": "NUVÉA"
+      },
+      {
+        "key": "surface_texture",
+        "label": "拍摄台面材质",
+        "default": "honed travertine stone"
+      },
+      {
+        "key": "palette",
+        "label": "品牌配色",
+        "default": "muted sage green, raw linen cream, and matte black foil typography"
+      }
+    ],
+    "tips": "作品集点击率很大程度取决于首图质感：用「真实材质台面 + 侧逆自然光 + 3 件套统一克制陈列」最容易出片。",
+    "source": {
+      "type": "web",
+      "name": "on.design",
+      "url": "https://on.design"
+    }
+  },
+  {
+    "id": "dz-ondesign-05",
+    "category": "ui",
+    "sub": "设计社区",
+    "title": "UI 视觉克制度与审美（Taste）同行评审",
+    "title_en": "Design Taste & Visual Restraint Critique",
+    "desc": "以顶尖设计社区策展人视角，挑出界面里的「AI 模板味」、视觉噪音与排版失衡并给出修改代码。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "on.design",
+      "审美评审",
+      "Anti-Slop",
+      "UX优化"
+    ],
+    "prompt": "# Role\nYou are a ruthless yet constructive Design Curator (the kind who decides what makes the front page of on.design or Godly). You have zero tolerance for generic \"AI UI slop\".\n\n# Context\n- Interface Being Reviewed (screenshot or code): {{ui_input}}\n- Product Audience: {{audience}}\n\n# Task\nCritique the design strictly on craft and taste across 6 lenses:\n1. **Anti-Slop Check**: spot cliché purple-blue gradients, redundant sparkle icons, meaningless glowing orbs, identical 3-column icon-in-circle cards, and bloated padding.\n2. **Typographic Hierarchy**: diagnose weak size contrast, loose display tracking, poor line length, or missing `tabular-nums`.\n3. **Color Discipline**: verify 60/30/10 neutral-to-accent ratio and contrast health.\n4. **Spacing & Alignment Rhythm**: catch off-grid gaps, inconsistent radii, and cramped visual containers.\n5. **UX Signal-to-Noise**: identify unnecessary borders, nested boxes inside boxes, and competing CTAs.\n6. **Before → After Surgery**: provide concrete CSS/Tailwind diffs for the top 5 highest-leverage visual upgrades.\n\n# Constraints\n- Be direct and specific — reference exact elements, pixel values, and contrast ratios.\n\n# Output Format\n1. Curator Verdict (Would this get featured today? Why / why not, in 3 sentences).\n2. 6-Lens Findings Table.\n3. Top 5 Concrete CSS/Component Diffs.",
+    "vars": [
+      {
+        "key": "ui_input",
+        "label": "待评审界面（代码或描述）",
+        "default": "dark SaaS hero with purple-to-pink gradient text, 3 glowing glass cards with sparkle icons, rounded-3xl buttons, and gray-500 body copy on #0F172A"
+      },
+      {
+        "key": "audience",
+        "label": "产品受众",
+        "default": "senior infrastructure engineers and design-conscious startup founders"
+      }
+    ],
+    "tips": "AI 生成完前端初稿后，用本模板做一轮「审美去油」，往往比重写整个页面更能提升质感。",
+    "source": {
+      "type": "web",
+      "name": "on.design",
+      "url": "https://on.design"
+    }
+  },
+  {
+    "id": "dz-godly-01",
+    "category": "ui",
+    "sub": "网站灵感",
+    "title": "获奖级沉浸式品牌官网全案设计",
+    "title_en": "Award-Level Immersive Brand Site Blueprint",
+    "desc": "对标 Godly / Awwwards 获奖水准，从创意母题、滚动节拍到排版与色彩输出整站方案。",
+    "models": [
+      "Claude Opus 4.5",
+      "v0",
+      "Cursor",
+      "Gemini 3 Pro"
+    ],
+    "level": "专家",
+    "tags": [
+      "godly.website",
+      "获奖网站",
+      "沉浸式官网",
+      "艺术指导"
+    ],
+    "prompt": "# Role\nYou are an Executive Creative Director & Lead Design Engineer crafting a flagship website engineered to be featured on Godly, Awwwards, and FWA.\n\n# Context\n- Brand & Story: {{brand_story}}\n- Core Visual Metaphor (must NOT be generic): {{visual_metaphor}}\n- Target Emotion: {{emotion}}\n- Technical Stack: {{stack}}\n\n# Task\nDeliver the complete creative direction and starter architecture for this flagship site:\n1. **Concept & Art Direction**: define how `{{visual_metaphor}}` drives the hero interaction, section transitions, and scroll narrative (not just a decorative illustration).\n2. **Editorial Type & Color System**: pair an expressive display font (e.g., editorial serif or condensed grotesque) with a razor-sharp UI sans + monospace metadata; define exact surface elevation steps and subtle grain/lighting rules.\n3. **7-Section Pacing Plan**: specify each section's viewport height, scroll interaction, visual density shift (quiet → dense → quiet), and mobile adaptation.\n4. **Signature Hero + First Narrative Section Code**: build a working, 60fps implementation of the Hero and Section 01 so the creative standard is immediately tangible.\n\n# Constraints\n- High craft does NOT mean sluggish performance: keep hero interactive canvas/CSS lightweight, zero scroll-jacking traps, full keyboard navigation, and clean `prefers-reduced-motion` support.\n- Every section must look intentional at 390px mobile as well as 1600px ultrawide.\n\n# Output Format\n1. Creative Direction & 7-Section Storyboard Table.\n2. Design Tokens CSS + working Hero & Section 01 implementation.",
+    "vars": [
+      {
+        "key": "brand_story",
+        "label": "品牌与故事",
+        "default": "Auralis — next-generation spatial acoustics lab designing adaptive concert-hall panels"
+      },
+      {
+        "key": "visual_metaphor",
+        "label": "核心视觉隐喻",
+        "default": "standing sound waves rendered as crisp harmonic contour lines that deform smoothly with pointer proximity"
+      },
+      {
+        "key": "emotion",
+        "label": "目标情绪",
+        "default": "quiet architectural awe, tactile precision, modern European studio elegance"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "Vite + Vanilla JS / React + GSAP ScrollTrigger + Lenis + Canvas 2D"
+      }
+    ],
+    "tips": "逛 godly.website 时重点观察「节奏变化」（满屏呼吸 → 密集信息 → 横向停顿），先定视觉隐喻再写代码，网站才有灵魂。",
+    "source": {
+      "type": "web",
+      "name": "godly.website",
+      "url": "https://godly.website"
+    }
+  },
+  {
+    "id": "dz-godly-02",
+    "category": "frontend",
+    "sub": "网站灵感",
+    "title": "GSAP + Lenis 电影感入场与视差首屏",
+    "title_en": "Cinematic GSAP + Lenis Hero & Preloader",
+    "desc": "实现开场进度揭幕、逐行遮罩大标题入场、平滑惯性滚动与反色光标的经典获奖站首屏。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "godly.website",
+      "GSAP",
+      "Lenis",
+      "入场动效"
+    ],
+    "prompt": "# Role\nYou are a creative frontend engineer who builds silky 60fps editorial web openings with GSAP 3, ScrollTrigger, and Lenis smooth scroll.\n\n# Context\n- Hero Headline (2 lines): {{headline}}\n- Supporting Subtitle & CTA: {{sub_cta}}\n- Visual Backdrop Concept: {{backdrop}}\n\n# Task\nImplement a complete cinematic opening sequence:\n1. **Minimal Preloader (0% → 100%)**: crisp numeric counter + geometric mark fade-out in ≤ 800ms once fonts/critical data are ready (never artificially stall returning users).\n2. **Split-Line Masked Headline Reveal**: wrap each headline line in `overflow: hidden` and animate `yPercent: 110 → 0` with `expo.out` (1.0s, 0.12s stagger) using `gsap.fromTo` so ScrollTrigger refreshes never revert opacity.\n3. **Scroll Parallax Scrub**: gently shift hero content upward (`yPercent: -15`) and scale backdrop (`1 → 1.12`) as the user scrolls past the fold.\n4. **Difference-Mode Custom Cursor**: smooth lerp ring (`mix-blend-mode: difference`) that expands smoothly over links/buttons and auto-hides on touch devices (`(hover: none)`).\n\n# Constraints\n- Sync Lenis strictly with GSAP ticker (`lenis.on('scroll', ScrollTrigger.update)` + `gsap.ticker.lagSmoothing(0)`).\n- Provide a clean motion toggle / `prefers-reduced-motion` bypass so users can always read immediately.\n- Zero horizontal overflow (`overflow-x: clip`).\n\n# Output Format\nComplete runnable HTML + CSS + JS (Vite module) ready to paste.",
+    "vars": [
+      {
+        "key": "headline",
+        "label": "双行大标题",
+        "default": "Line 1: Architecture of Sound / Line 2: Shaped in Light"
+      },
+      {
+        "key": "sub_cta",
+        "label": "副标题与按钮",
+        "default": "Acoustic sculptures engineered for modern performance halls · Explore Works →"
+      },
+      {
+        "key": "backdrop",
+        "label": "首屏背景视觉",
+        "default": "subtle monochrome architectural light beam with dark radial mask and fine film grain"
+      }
+    ],
+    "tips": "注意用 `gsap.fromTo` 替代裸 `gsap.from`，避免在 ScrollTrigger.refresh() 时把元素回滚到 opacity: 0。",
+    "source": {
+      "type": "web",
+      "name": "godly.website",
+      "url": "https://godly.website"
+    }
+  },
+  {
+    "id": "dz-godly-03",
+    "category": "ui",
+    "sub": "网站灵感",
+    "title": "创意工作室动态索引列表（悬停浮现预览）",
+    "title_en": "Kinetic Studio Project Index with Hover Preview",
+    "desc": "Godly 获奖工作室高频采用的经典交互：极简横线项目目录，悬停行时平滑浮现跟随预览图。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "godly.website",
+      "工作室作品集",
+      "悬停预览",
+      "动态列表"
+    ],
+    "prompt": "# Role\nYou are a creative web developer crafting a signature studio portfolio index inspired by award-winning agency sites on Godly.\n\n# Context\n- Studio Name: {{studio_name}}\n- Project List Columns: {{columns}}\n- Preview Motion Style: {{preview_style}}\n\n# Task\nBuild a full-width kinetic project index section:\n1. Header strip with total project count (`tabular-nums`) and category filter pills (`All`, `Web`, `Identity`, `Motion`, `Product`).\n2. Stacked horizontal project rows separated by 1px hairline borders showing: Index (`01`), Large Project Title, Services, and Year.\n3. **Desktop Hover Choreography**: hovering a row dims sibling rows slightly (`opacity: 0.35`), nudges the active title right by 12px, and glides a floating masked image preview (`320×210px`) smoothly toward pointer coordinates with subtle velocity tilt.\n4. **Mobile & Keyboard**: on touch screens or keyboard focus, expand an inline thumbnail preview smoothly inside the active row so no content is ever hidden.\n\n# Constraints\n- Keep pointer tracking silky with lerp interpolation (`0.14`) and `pointer-events: none` on the preview container.\n- All images preloaded or cross-faded inside a single clipped container to prevent flicker.\n\n# Output Format\nComplete React + TypeScript + Tailwind/CSS implementation with 8 realistic studio case studies.",
+    "vars": [
+      {
+        "key": "studio_name",
+        "label": "工作室名称",
+        "default": "Studio Freight / Forma Lab"
+      },
+      {
+        "key": "columns",
+        "label": "列表列字段",
+        "default": "Index, Client/Project, Discipline, Year"
+      },
+      {
+        "key": "preview_style",
+        "label": "预览图动效风格",
+        "default": "rounded-xl masked frame with subtle 3deg velocity tilt and smooth cross-fade"
+      }
+    ],
+    "tips": "这种悬停预览列表在电脑端极有杂志感，但务必加上移动端和键盘焦点的行内展开兜底，否则手机上看不到图。",
+    "source": {
+      "type": "web",
+      "name": "godly.website",
+      "url": "https://godly.website"
+    }
+  },
+  {
+    "id": "dz-godly-04",
+    "category": "frontend",
+    "sub": "网站灵感",
+    "title": "高级大字号混排（衬线斜体 × 几何无衬线）系统",
+    "title_en": "Editorial Display Serif × Grotesque Type System",
+    "desc": "打造获奖网站标志性的流体大字排版：无衬线主标题嵌入斜体衬线强调词，全端优雅缩放。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "godly.website",
+      "流体排版",
+      "混排系统",
+      "CSS"
+    ],
+    "prompt": "# Role\nYou are a typographic web designer crafting fluid editorial display typography systems worthy of Godly's best typography showcases.\n\n# Context\n- Display Sans Font: {{sans_font}}\n- Italic Serif Accent Font: {{serif_font}}\n- Monospace Meta Font: {{mono_font}}\n- Sample Editorial Headlines (3): {{sample_headlines}}\n\n# Task\nBuild a reusable fluid typography stylesheet and live specimen page:\n1. Define fluid `clamp()` tokens for Display XL, H1, H2, H3, Lead, Body, Caption, and Micro-Eyebrow that scale smoothly from 375px mobile to 1600px desktop with zero awkward mid-screen jumps.\n2. Fine-tune optical details: tight negative tracking (`-0.04em`) and compact leading (`0.96–1.06`) on display sizes, optical italic padding on inline `<em class=\"serif\">` words so ascenders never clip inside `overflow: hidden` masks, and `font-variant-numeric: tabular-nums` on all counters.\n3. Handle bilingual CJK + Latin baseline alignment and weight balance cleanly.\n4. Build a live interactive Typography Specimen component displaying all {{sample_headlines}} and a Dark/Light paper polarity switch.\n\n# Constraints\n- Body copy line-height 1.6–1.75 and measure capped at `62ch` for effortless long-form reading.\n- Zero layout shift during webfont loading (`font-display: swap` + clean fallback metrics).\n\n# Output Format\n1. Complete `typography.css` token file.\n2. Interactive Specimen preview page code.",
+    "vars": [
+      {
+        "key": "sans_font",
+        "label": "几何无衬线字体",
+        "default": "Space Grotesk / Plus Jakarta Sans + PingFang SC"
+      },
+      {
+        "key": "serif_font",
+        "label": "斜体衬线强调字体",
+        "default": "Instrument Serif Italic / Newsreader Italic"
+      },
+      {
+        "key": "mono_font",
+        "label": "等宽元信息字体",
+        "default": "JetBrains Mono"
+      },
+      {
+        "key": "sample_headlines",
+        "label": "示例标题",
+        "default": "1) Design Systems Built for Quiet Velocity, 2) Where Precision Meets Craft, 3) Every Pixel Earns Its Silence"
+      }
+    ],
+    "tips": "中文搭配西文斜体衬线（如 Instrument Serif Italic）时，记得给斜体词加 `padding-right: 0.08em`，防止在溢出裁剪动效里切掉斜体尾巴。",
+    "source": {
+      "type": "web",
+      "name": "godly.website",
+      "url": "https://godly.website"
+    }
+  },
+  {
+    "id": "dz-godly-05",
+    "category": "ui",
+    "sub": "网站灵感",
+    "title": "暗色画廊材质系统（微噪点 + 1px 细线 + 光斑）",
+    "title_en": "Dark Gallery Surface & Ambient Light System",
+    "desc": "告别廉价发灰的暗黑模式：建立有层次的深邃碳黑阶梯、微颗粒胶片感与克制光斑规范。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "v0",
+      "Cursor"
+    ],
+    "level": "进阶",
+    "tags": [
+      "godly.website",
+      "暗色模式",
+      "材质系统",
+      "CSS变量"
+    ],
+    "prompt": "# Role\nYou are a visual systems engineer designing dark-mode surfaces with obsidian depth, editorial film grain, and razor-sharp legibility (inspired by Godly's finest dark-mode showcases).\n\n# Context\n- Brand Mood & Single Accent: {{brand_accent}}\n- Key UI Components Needed: {{components}}\n\n# Task\nCreate a complete Dark Surface & Lighting Token System:\n1. **5-Step Neutral Elevation Ladder**: pure void canvas (`#060608`), primary surface (`#0C0C10`), elevated panel (`rgba(255,255,255,0.035)`), hover state (`rgba(255,255,255,0.065)`), and crisp hairline borders (`rgba(255,255,255,0.08)` / `0.15`).\n2. **Subtle Tactile Polish**: SVG fractalNoise film-grain overlay (opacity `0.04–0.06`, pointer-events none), 1px top inner specular edge on cards, and pointer-following soft ambient radial spotlight using `color-mix()`.\n3. **Typography Contrast Ladder**: primary ink (`#ECEBF2`), secondary (`#9B9AA8`), muted metadata (`#626170`) — all verified for readability.\n4. Render a clean showcase sheet demonstrating {{components}} with these tokens.\n\n# Constraints\n- Never use muddy `#1F2937` default Tailwind gray or oversaturated neon box-shadows.\n- Keep `backdrop-filter` scoped to sticky navbars and modals for 60fps scrolling.\n\n# Output Format\n1. Complete CSS `:root` design tokens + utility classes (`surface`, `hairline`, `grain`, `spotlight`).\n2. Interactive component showcase demonstrating the tokens.",
+    "vars": [
+      {
+        "key": "brand_accent",
+        "label": "品牌主强调色",
+        "default": "prismatic lime #C9F23D or cool cobalt #3D7BFF"
+      },
+      {
+        "key": "components",
+        "label": "展示组件",
+        "default": "Navigation Bar, Feature Card with Spotlight, Metric Stat Tile, Command Search Input, Primary/Ghost Buttons"
+      }
+    ],
+    "tips": "高级暗色模式的秘密是「纯黑底 + 极微弱白透明叠层 + 1px 亮灰描边 + 4% 胶片颗粒」，千万别用发蓝发灰的大面积默认暗底。",
+    "source": {
+      "type": "web",
+      "name": "godly.website",
+      "url": "https://godly.website"
+    }
+  },
+  {
+    "id": "dz-60fps-01",
+    "category": "frontend",
+    "sub": "移动动效",
+    "title": "iOS 60fps 物理弹簧手势微交互实现",
+    "title_en": "60fps Mobile Spring Gesture Micro-Interaction",
+    "desc": "用 60fps.design 的真实交互术语与经典动效案例，精确写出丝滑的移动端弹簧手势代码。",
+    "models": [
+      "Claude Opus 4.5",
+      "Cursor",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "专家",
+    "tags": [
+      "60fps.design",
+      "移动端动效",
+      "弹簧物理",
+      "手势交互"
+    ],
+    "prompt": "# Role\nYou are a Staff Mobile UI Motion Engineer (SwiftUI / React Native Reanimated / Web Gesture) who studies frame-by-frame interaction craft on 60fps.design.\n\n# Context\n- Interaction Pattern (60fps glossary): {{pattern}}\n- Reference Inspiration (real 60fps.design shot): {{reference_shot}}\n- Target Platform & Library: {{platform_lib}}\n- App Context: {{app_context}}\n\n# Task\nDesign and implement this micro-interaction at a locked 60/120fps:\n1. **Frame-by-Frame Breakdown**: specify Trigger → Anticipation/Press → Gesture Tracking (rubber-band resistance & velocity projection) → Release Snap/Morph → Haptic cue timing.\n2. **Interruptible Spring Physics**: use velocity-preserving springs (`response`/`dampingFraction` in SwiftUI or `stiffness`/`damping`/`velocity` in Reanimated/Motion) so interrupting mid-flight never teleports or snaps abruptly.\n3. **Complete Implementation**: write clean, copy-paste code for `{{platform_lib}}` including visual polish (dynamic blur, scale, opacity, height morphing) and reduced-motion alternative.\n\n# Constraints\n- Zero JS-thread animation bottlenecks (drive gestures on the UI thread / worklets / GPU transform properties).\n- Include exact haptic feedback trigger points (`selection`, `impactLight`, `notificationSuccess`).\n- Keep touch hit targets ≥ 44×44pt.\n\n# Output Format\n1. Choreography & Haptic Timeline Table (Phase | Trigger | Spring Spec | Visual Change | Haptic).\n2. Complete production component code.",
+    "vars": [
+      {
+        "key": "pattern",
+        "label": "交互术语（60fps 词典）",
+        "default": "bottom sheet + morph + swipe (可选: gyroscope, long press, pinch, pull, scrub, confetti, wiggle, flip)"
+      },
+      {
+        "key": "reference_shot",
+        "label": "参考动效案例（60fps 实录）",
+        "default": "family sequence of sheets vary in height interaction (或: revolut single use pulse card sweep morph animation / play spatial card gyroscope)"
+      },
+      {
+        "key": "platform_lib",
+        "label": "目标平台与动效库",
+        "default": "React Native + Reanimated 3 + Gesture Handler (可换: SwiftUI / Web Framer Motion)"
+      },
+      {
+        "key": "app_context",
+        "label": "业务场景",
+        "default": "multi-step crypto/fintech transfer confirmation sheet that morphs height seamlessly between amount, review, and verified tick"
+      }
+    ],
+    "tips": "先在 60fps.design 用 glossary 标签（bottom sheet / morph / swipe）看 2–3 个真实 App 逐帧录屏，重点看「手势中断时如何接续速度」，再填进本模板。",
+    "source": {
+      "type": "web",
+      "name": "60fps.design",
+      "url": "https://60fps.design"
+    }
+  },
+  {
+    "id": "dz-60fps-02",
+    "category": "frontend",
+    "sub": "移动动效",
+    "title": "连胜（Streak）与成就庆祝微动效组件",
+    "title_en": "Streak Milestone & Reward Celebration Motion",
+    "desc": "借鉴 Duolingo 100 天连胜、Family 纸屑与 Chess 烟花动效，做出克制又令人上瘾的激励反馈。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "60fps.design",
+      "连胜动效",
+      "成就反馈",
+      "游戏化"
+    ],
+    "prompt": "# Role\nYou are a Mobile Product Motion Designer creating joyful, high-retention reward moments (referencing 60fps.design classics like `duolingo 100 day streak animation`, `family backup confetti animation`, `chess daily solver level jump fireworks animation`, and `medium clap count pop`).\n\n# Context\n- Achievement Event: {{achievement_event}}\n- Emotional Tone: {{tone}}\n- Target Stack: {{stack}}\n\n# Task\nBuild a reusable `<CelebrationMoment />` component with a crisp 3-beat choreography (total duration 1.4–2.2s):\n1. **Beat 1 — Build & Anticipation (0–250ms)**: gentle scale squash (`0.94`) and glow charge on the badge/counter.\n2. **Beat 2 — Pop & Particle Burst (250–900ms)**: spring overshoot (`1.12 → 1.0`), tabular digit slot-roll increment, and lightweight directional confetti/spark burst (Canvas or SVG particles, zero heavy Lottie files required).\n3. **Beat 3 — Calm Settle & CTA (900–1600ms)**: particles decay naturally with gravity/drag; share or continue button fades in cleanly.\n4. Provide a \"Replay\" trigger button in the demo and a clean `prefers-reduced-motion` instant reveal.\n\n# Constraints\n- Celebrations must never block the user from dismissing or tapping Continue immediately.\n- Cap particle count (≤ 45) for silky 60fps on mid-range mobile devices.\n\n# Output Format\n1. 3-Beat Motion Timeline & Sound/Haptic pairing notes.\n2. Complete component code with live demo trigger.",
+    "vars": [
+      {
+        "key": "achievement_event",
+        "label": "成就触发事件",
+        "default": "completing a 30-day coding/study streak milestone"
+      },
+      {
+        "key": "tone",
+        "label": "情绪基调",
+        "default": "crisp, warm, and rewarding (more Family/Apple Watch Ring polish, less noisy casino slots)"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "React + Framer Motion + lightweight HTML5 Canvas particles (or SwiftUI)"
+      }
+    ],
+    "tips": "庆祝动效最忌讳「强行卡住用户 3 秒不能点」，一定要让用户随时可点继续，且用数字滚动 + 轻量粒子就能做出极强正向反馈。",
+    "source": {
+      "type": "web",
+      "name": "60fps.design",
+      "url": "https://60fps.design"
+    }
+  },
+  {
+    "id": "dz-60fps-03",
+    "category": "frontend",
+    "sub": "移动动效",
+    "title": "丝滑 Onboarding 引导与权限预热动效序列",
+    "title_en": "Fluid Onboarding & Permission Primer Motion",
+    "desc": "参考 Breathwrk / Superlist / Discord 真实引导动效，用流畅过渡降低新手流失与权限拒绝率。",
+    "models": [
+      "Claude Sonnet 4.5",
+      "Cursor",
+      "v0"
+    ],
+    "level": "进阶",
+    "tags": [
+      "60fps.design",
+      "Onboarding",
+      "权限引导",
+      "手势提示"
+    ],
+    "prompt": "# Role\nYou are a Mobile Growth & Motion Designer crafting onboarding flows inspired by real 60fps.design recordings (`breathwrk onboarding commit interaction`, `superlist onboarding typing notes animation`, `discord allow notifications hand tooltip animation`, `insight timer notification permission arrow pulse animation`).\n\n# Context\n- App Name & Value Prop: {{app_value}}\n- Onboarding Steps (3–4): {{steps}}\n- Critical Permission to Prime: {{permission}}\n- Stack: {{stack}}\n\n# Task\nBuild an interactive 4-screen mobile onboarding sequence:\n1. **Shared-Element Continuity**: carry 1 anchor visual motif (e.g., brand glyph, glowing orb, or progress pill) across screens via shared layout transitions instead of jarring hard cuts.\n2. **Tactile Commit Step**: include 1 participatory gesture (e.g., press-and-hold to commit a daily goal, or swipe/tap interactive preference chips) that feels physically rewarding.\n3. **Permission Primer**: before invoking the OS dialog for `{{permission}}`, show a clean mock preview with a subtle animated directional nudge/pulse explaining the concrete user benefit.\n4. **Progress & Skip**: unobtrusive top segmented bar, smooth directional slide transitions (forward vs. back), and an honest Skip option.\n\n# Constraints\n- Every transition ≤ 380ms; zero unskippable splash delays.\n- Keyboard and screen-reader accessible with focus managed on step transitions.\n\n# Output Format\n1. Step-by-Step Transition Map.\n2. Complete interactive onboarding flow component code.",
+    "vars": [
+      {
+        "key": "app_value",
+        "label": "应用与核心价值",
+        "default": "Unwind — 5-minute evening decompression & sleep wind-down companion"
+      },
+      {
+        "key": "steps",
+        "label": "引导步骤",
+        "default": "1) Calm Splash Morph, 2) Pick Bedtime Wind-Down Goal, 3) Press-and-Hold Commitment Ring, 4) Smart Reminder Permission Primer"
+      },
+      {
+        "key": "permission",
+        "label": "关键系统权限",
+        "default": "Push Notifications for gentle 10:30 PM wind-down nudge"
+      },
+      {
+        "key": "stack",
+        "label": "技术栈",
+        "default": "React + Framer Motion + Tailwind CSS (mobile viewport frame preview)"
+      }
+    ],
+    "tips": "参考 60fps.design 的 `breathwrk onboarding commit` 和 `discord allow notifications`：让用户动手按住确认一次，留存率远高于干巴巴的轮播图。",
+    "source": {
+      "type": "web",
+      "name": "60fps.design",
+      "url": "https://60fps.design"
+    }
+  },
+  {
+    "id": "dz-60fps-04",
+    "category": "frontend",
+    "sub": "移动动效",
+    "title": "精密触感手势控件（环形旋钮 / 刻度尺 / 滑块）",
+    "title_en": "Tactile Circular Slider & Dial Control",
+    "desc": "对标 Amie 环形时间选择器与 Apple Podcasts 语速刻度尺，打造带阻力与刻度吸附的精密控件。",
+    "models": [
+      "Claude Opus 4.5",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "专家",
+    "tags": [
+      "60fps.design",
+      "滑块",
+      "刻度尺",
+      "触感控件"
+    ],
+    "prompt": "# Role\nYou are a precision UI control engineer inspired by tactile mobile controls documented on 60fps.design (`amie custom time circular slider`, `apple podcasts playback speed slider interaction`, `focuspomo stopwatch slider`, `craft zoom slider interaction`, `apple measure level interaction`).\n\n# Context\n- Control Type: {{control_type}}\n- Value Range & Step Snap: {{range_step}}\n- Visual Style: {{visual_style}}\n- Target Platform: {{platform}}\n\n# Task\nImplement a precision tactile input control:\n1. **Pointer / Touch Scrubbing**: smooth sub-pixel pointer capture (`setPointerCapture`), magnetic detents at major tick marks, and gentle rubber-band resistance past min/max bounds.\n2. **Optical & Typography Feedback**: live `tabular-nums` readout that subtly scales or pulses when crossing major ticks; tick marks brighten dynamically near the active indicator.\n3. **Micro-Audio / Haptic Hook**: expose an `onTick(value, isMajor)` callback designed to trigger light haptic taps or subtle Web Audio tick clicks on every detent.\n4. **Full Accessibility**: native `role=\"slider\"`, `aria-valuemin/max/now/text`, Arrow/PageUp/Home/End keyboard adjustments, and optional direct tap-to-type numeric entry.\n\n# Constraints\n- Smooth 60fps dragging with zero text-selection glitches (`touch-action: none`, `user-select: none`).\n- Zero external heavy dependencies; pure math + SVG/Canvas/CSS transforms.\n\n# Output Format\n1. Geometry & Detent Physics explanation.\n2. Complete reusable control component + interactive showcase.",
+    "vars": [
+      {
+        "key": "control_type",
+        "label": "控件形态",
+        "default": "horizontal precision ruler scrubber (可换: circular arc dial / vertical zoom slider)"
+      },
+      {
+        "key": "range_step",
+        "label": "数值范围与步进",
+        "default": "0.5x to 3.0x playback speed · 0.05x minor ticks · 0.25x major detents"
+      },
+      {
+        "key": "visual_style",
+        "label": "视觉材质",
+        "default": "dark precision instrument: matte obsidian track, crisp white major ticks, luminous orange center needle"
+      },
+      {
+        "key": "platform",
+        "label": "目标平台",
+        "default": "React + TypeScript + Tailwind CSS (Web / Mobile PWA)"
+      }
+    ],
+    "tips": "这类精密控件最出彩的细节是「跨过主刻度时的微弱吸附 + 等宽数字跳动 + 极轻的触觉反馈」，千万别漏掉键盘方向键支持。",
+    "source": {
+      "type": "web",
+      "name": "60fps.design",
+      "url": "https://60fps.design"
+    }
+  },
+  {
+    "id": "dz-60fps-05",
+    "category": "ui",
+    "sub": "移动动效",
+    "title": "品牌动态识别系统（Motion Identity）规范拆解",
+    "title_en": "Brand Motion Identity System Spec",
+    "desc": "参照 60fps.design 收录的顶级品牌动效体系，编写跨端产品动效规范。",
+    "models": [
+      "Claude Opus 4.5",
+      "GPT-5.1",
+      "Gemini 3 Pro"
+    ],
+    "level": "进阶",
+    "tags": [
+      "60fps.design",
+      "Motion System",
+      "动效规范",
+      "品牌动效"
+    ],
+    "prompt": "# Role\nYou are a Motion Design Systems Lead who codifies brand personality into reusable motion tokens (inspired by brand motion studies featured on 60fps.design such as `anthropic by geist`, `stripe by play studio`, `openai by studiodumbar`, `lovable by primary`, `granola by ragged edge`, and `wise by ragged edge`).\n\n# Context\n- Brand Name & Personality: {{brand_personality}}\n- Product Surface Mix: {{surfaces}}\n- Motion Temperament Reference: {{temperament}}\n\n# Task\nAuthor a complete, engineering-ready **Motion Design System Spec**:\n1. **3 Motion Principles**: define how this brand moves (and explicitly how it NEVER moves).\n2. **Duration & Easing Token Table**: micro (120–180ms), standard (220–320ms), macro/sheet (360–500ms) with exact `cubic-bezier(...)` AND spring (`stiffness`, `damping`, `mass`) equivalents.\n3. **Choreography Patterns**: exact specs for Enter/Exit, Shared-Element Morph, List Stagger, State Feedback (loading/success/error), and Gesture Interruptibility.\n4. **Reduced Motion Policy**: exact mapping of what becomes opacity cross-fade vs. instant state change.\n5. **Cross-Platform Token Export**: provide ready-to-copy constants for CSS (`--ease-*`, `--dur-*`), Framer Motion (`springs.ts`), and SwiftUI (`MotionTokens.swift`).\n\n# Constraints\n- Every motion rule must tie back to user comprehension and perceived speed — never slow down frequent power-user actions.\n\n# Output Format\n1. Motion Principles & Token Reference Table.\n2. Copy-paste code exports for CSS, Framer Motion, and SwiftUI.",
+    "vars": [
+      {
+        "key": "brand_personality",
+        "label": "品牌与性格",
+        "default": "Kestrel — calm, trustworthy AI research notebook for scientists and policy analysts"
+      },
+      {
+        "key": "surfaces",
+        "label": "产品端覆盖",
+        "default": "iOS app, Web workspace, and marketing site"
+      },
+      {
+        "key": "temperament",
+        "label": "动效性格倾向",
+        "default": "crisp, tactile, settled (closer to Anthropic/Linear restraint than bouncy consumer cartoons)"
+      }
+    ],
+    "tips": "在 60fps.design/motion 浏览各顶级设计工作室为 Anthropic、Stripe、OpenAI 做的动效体系，再用本模板沉淀成团队统一的 Motion Tokens。",
+    "source": {
+      "type": "web",
+      "name": "60fps.design",
+      "url": "https://60fps.design"
+    }
+  }
+]

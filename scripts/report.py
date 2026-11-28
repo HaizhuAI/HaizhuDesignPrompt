@@ -23,7 +23,11 @@ L.append(f"| 去重后调研仓库 | **{len(repos):,}** |")
 L.append(f"| README 深度读取（Top 1200） | **{sum(1 for r in deep if r.get('len'))}** 个，共 {sum(r.get('codeblocks', 0) for r in deep):,} 个代码/提示词块 |")
 L.append(f"| 站点星图收录（≥80★） | {meta['projects_indexed']:,} |")
 L.append(f"| X 社区帖子 | **{len(posts)}** 篇（含提示词正文 {sum(1 for p in posts if p.get('prompt'))} 篇） |")
-L.append(f"| 沉淀提示词模板 | **{meta['templates']:,}** 条（原创精编 {meta['core'] - meta['x_templates']} · X 社区 {meta['x_templates']} · GitHub 开源 {meta['community']:,}） |\n")
+dz_n = meta.get("design_templates", 0)
+ds_n = meta.get("design_sites", 0)
+orig_n = meta["core"] - meta["x_templates"] - dz_n
+L.append(f"| AI 设计资源站调研 | **{ds_n}** 个站点 → 沉淀 **{dz_n}** 条专项模板 + 完整设计词汇/字体库 |")
+L.append(f"| 沉淀提示词模板 | **{meta['templates']:,}** 条（原创精编与图例 {orig_n} · 设计站衍生 {dz_n} · X 社区 {meta['x_templates']} · GitHub 开源 {meta['community']:,}） |\n")
 L.append("## 领域分布\n")
 L.append("| 领域 | 仓库数 | Star 总和 | 代表项目 |\n| --- | ---: | ---: | --- |")
 for c, lst in sorted(by.items(), key=lambda kv: -len(kv[1])):
@@ -42,6 +46,15 @@ for c, lst in sorted(by.items(), key=lambda kv: -len(kv[1])):
         d = (r["desc"] or "").replace("|", "\\|").replace("\n", " ")[:110]
         L.append(f"| {i} | [{r['name']}]({r['url']}) | {r['stars']:,} | {r['lang'] or '—'} | {d} |")
     L.append("")
+design_p = os.path.join(ROOT, "public", "data", "design.json")
+if os.path.exists(design_p):
+    ds = json.load(open(design_p, encoding="utf-8"))
+    L.append("\n## AI 设计资源站调研（18 站）\n")
+    L.append("| # | 站点 | 分类 | 定位 | 采集词汇/事实 | 沉淀模板 |\n| ---: | --- | --- | --- | --- | ---: |")
+    for i, s in enumerate(ds, 1):
+        vc = "、".join(f"{k}({len(v)})" for k, v in (s.get("vocab") or {}).items()) or "公开说明/付费边界"
+        L.append(f"| {i} | [{s['name']}]({s['url']}) | {s['kind']} | {s['tagline']} | {vc} | {s.get('templates', 0)} |")
+    L.append("\n> 说明：仅在遵守 `robots.txt` 前提下采集公开页面元数据、分类体系、公开示例提示词与公开字体事实；`motionin.design` 等付费提示词内容不予抓取，仅学习其「Prompt + Spec File」工程方法并编写原创模板。`landddding.com` 经核实实际可访问域名为 `landdding.com`。\n")
 L.append("## X 社区帖子索引\n")
 L.append("| # | 作者 | 领域 | 摘要 | 链接 |\n| ---: | --- | --- | --- | --- |")
 for i, p in enumerate(posts, 1):

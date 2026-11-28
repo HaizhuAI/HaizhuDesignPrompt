@@ -28,7 +28,7 @@ export async function copy(text, msg = '已复制到剪贴板') {
 export function hl(text, q) {
   const e = esc(text)
   if (!q) return e
-  const terms = q.trim().split(/\s+/).filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  const terms = q.trim().split(/\s+/).filter((t) => t && !t.toLowerCase().startsWith('site:')).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
   if (!terms.length) return e
   return e.replace(new RegExp('(' + terms.join('|') + ')', 'gi'), '<mark>$1</mark>')
 }

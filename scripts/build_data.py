@@ -62,6 +62,50 @@ posts = load(os.path.join(ROOT, "research", "x-posts.json")) if os.path.exists(o
 xt = [slim(conv_x(i, p)) for i, p in enumerate(posts, 1) if (p.get("prompt") or "").strip()]
 core += xt
 
+# ---- design-site templates (built from the 18 design resource sites' vocabulary)
+dz = []
+for f in sorted(glob.glob(os.path.join(D, "design", "templates-*.json"))):
+    dz += [slim(t) for t in load(f)]
+core += dz
+
+# ---- design radar (sites + harvested vocabulary)
+design = []
+sites_p = os.path.join(D, "design", "sites.json")
+vocab_p = os.path.join(ROOT, "research", "design-sites", "vocab.json")
+REC_ID = re.compile(r"^rec[A-Za-z0-9]{10,}$")
+if os.path.exists(sites_p):
+    vocab = load(vocab_p) if os.path.exists(vocab_p) else {}
+    host_of = lambda u: re.sub(r"^https?://", "", u).split("/")[0]
+    alias = {"godly.website": "recent.design"}
+    for s in load(sites_p):
+        host = host_of(s["url"])
+        query = "modulify.ai/templates" if s["id"] == "modulify-templates" else host
+        vk = vocab.get(host) or vocab.get(alias.get(host, ""), {})
+        voc = {}
+        for k in s.get("vocab", []):
+            v = vk.get(k)
+            if isinstance(v, list) and v:
+                if k == "logos":
+                    v = [x for x in v if not REC_ID.match(x)]
+                elif k == "template_names":
+                    v = [x for x in v if x.lower() != "all templates"]
+                elif k == "tags":
+                    v = [x for x in v if x != "advertisting"]
+                elif k == "brand_fonts":
+                    clean_bf = []
+                    for bf in v:
+                        b = re.sub(r"\s+Logo$", "", bf.get("brand", "")).strip()
+                        fn = re.sub(r"^(?:Logo\s+)?Font\s+is\s+", "", bf.get("font", "")).strip()
+                        if not b or b.lower() == "test" or not fn:
+                            continue
+                        clean_bf.append({"brand": b, "font": fn, "color": bf.get("color", ""), "industry": bf.get("industry", "")})
+                    v = clean_bf
+                if v:
+                    voc[k] = v[:60] if k != "brand_fonts" else v[:80]
+        counts = vk.get("counts", {})
+        s2 = dict(s, host=host, query=query, vocab=voc, counts=counts, templates=sum(1 for t in dz if t["s"].get("name") == query))
+        design.append(s2)
+
 # ---- community harvest
 community = []
 for f in sorted(glob.glob(os.path.join(D, "harvest", "*.json"))):
@@ -99,8 +143,10 @@ dump("library-community.json", community)
 dump("tutorials.json", tut)
 dump("projects.json", proj)
 dump("signals.json", sig)
+dump("design.json", design)
 meta = {
     "templates": len(core) + len(community), "core": len(core), "community": len(community), "x_templates": len(xt),
+    "design_templates": len(dz), "design_sites": len(design),
     "projects_researched": len(projects_all), "projects_indexed": len(proj),
     "posts": len(posts), "cats": len(CATS),
     "by_cat": Counter([t["c"] for t in core + community]),

@@ -19,16 +19,16 @@ const reduce = localStorage.getItem('spectra-motion') === 'off'
 if (reduce) document.documentElement.classList.add('no-motion')
 const isTouch = matchMedia('(hover: none)').matches
 
-const S = { core: [], community: [], all: [], projects: [], signals: [], tutorials: {}, meta: {} }
+const S = { core: [], community: [], all: [], projects: [], signals: [], tutorials: {}, meta: {}, design: [] }
 let lenis
 
 /* ------------------------------------------------------------ boot */
 async function boot() {
   const pct = $('#loaderPct')
-  const files = ['library-core', 'tutorials', 'projects', 'signals', 'meta']
+  const files = ['library-core', 'tutorials', 'projects', 'signals', 'meta', 'design']
   let done = 0
   const results = await Promise.all(files.map((f) => fetch(`${BASE}data/${f}.json`).then((r) => r.json()).then((j) => { done++; pct.textContent = Math.round((done / files.length) * 100); return j })))
-  ;[S.core, S.tutorials, S.projects, S.signals, S.meta] = results
+  ;[S.core, S.tutorials, S.projects, S.signals, S.meta, S.design] = results
   S.all = prep(S.core)
 
   initSmooth()
@@ -43,6 +43,7 @@ async function boot() {
   initAcademy()
   initSignals()
   initObservatory()
+  initRadar()
   initPalette()
   initModal()
 
@@ -214,7 +215,8 @@ function initLibrary() {
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); scrollToEl('#library'); setTimeout(() => input.focus(), 500) }
   })
-  new IntersectionObserver(([en]) => { if (en.isIntersecting) renderMore() }, { rootMargin: '600px' }).observe($('#cardsMore'))
+  $('#cardsMore').innerHTML = '<button class="btn btn--ghost" type="button"></button>'
+  $('#cardsMore button').addEventListener('click', () => { renderMore(); ScrollTrigger.refresh() })
   applyFilter()
 }
 function segBind(sel, fn) {
@@ -234,12 +236,13 @@ function setCat(c) {
 }
 function applyFilter() {
   const terms = F.q.toLowerCase().split(/\s+/).filter(Boolean)
-  const srcRank = { original: 0, x: 1, github: 2 }
+  const srcRank = { original: 0, web: 1, x: 2, github: 3 }
+  const match = (t, q) => q.startsWith('site:') ? (t.s?.name || '').toLowerCase() === q.slice(5) : t._h.includes(q)
   results = S.all.filter((t) =>
     (F.cat === 'all' || t.c === F.cat) &&
     (F.src === 'all' || t.s?.type === F.src) &&
     (F.lvl === 'all' || t.l === F.lvl) &&
-    terms.every((q) => t._h.includes(q)))
+    terms.every((q) => match(t, q)))
   if (terms.length) {
     const score = (t) => terms.reduce((s, q) => s + (t.t.toLowerCase().includes(q) ? 5 : 0) + ((t.tg || []).join(' ').toLowerCase().includes(q) ? 2 : 0) + (t.d.toLowerCase().includes(q) ? 1 : 0), 0)
     results.sort((a, b) => score(b) - score(a))
@@ -252,7 +255,7 @@ function applyFilter() {
 }
 function cardHTML(t) {
   const c = catColor(t.c)
-  const src = t.s?.type === 'x' ? '<span class="src x">X</span>' : t.s?.type === 'github' ? '<span class="src gh">GitHub</span>' : '<span class="src">原创</span>'
+  const src = t.s?.type === 'x' ? '<span class="src x">X</span>' : t.s?.type === 'github' ? '<span class="src gh">GitHub</span>' : t.s?.type === 'web' ? `<span class="src web">${esc(t.s.name)}</span>` : '<span class="src">原创</span>'
   return `<button class="card" style="--c:${c}" data-id="${t.id}">
     ${t.img ? `<div class="card__thumb"><img src="${img(t.img)}" alt="" loading="lazy"/></div>` : ''}
     <div class="card__meta"><span class="cat">● ${catName(t.c)}</span><span>${esc(t.sub)}</span>${src}</div>
@@ -271,7 +274,10 @@ function renderMore() {
   nodes.forEach((n) => { n.addEventListener('click', () => openComposer(findItem(n.dataset.id))); $('#cards').appendChild(n) })
   if (!reduce) gsap.fromTo(nodes, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.025, ease: 'power3.out', clearProps: 'transform,opacity' })
   shown += slice.length
-  $('#cardsMore').classList.toggle('done', shown >= results.length)
+  const left = results.length - shown
+  $('#cardsMore').classList.toggle('done', left <= 0)
+  const btn = $('#cardsMore button')
+  if (btn && left > 0) btn.textContent = `加载更多模板（已显示 ${shown.toLocaleString()} / ${results.length.toLocaleString()}）`
 }
 
 /* ------------------------------------------------------------ composer modal */
@@ -298,7 +304,7 @@ function openComposer(t) {
   const c = catColor(t.c)
   const vals = Object.fromEntries((t.v || []).map((v) => [v.key, v.default || '']))
   const rel = S.all.filter((x) => x.c === t.c && x.id !== t.id && (x.sub === t.sub || x.s?.type === t.s?.type)).slice(0, 5)
-  const srcName = t.s?.type === 'x' ? `X · ${t.s.name}` : t.s?.type === 'github' ? `GitHub · ${t.s.name}` : t.s?.name || 'Spectra Lab'
+  const srcName = t.s?.type === 'x' ? `X · ${t.s.name}` : t.s?.type === 'github' ? `GitHub · ${t.s.name}` : t.s?.type === 'web' ? `设计站灵感 · ${t.s.name}` : t.s?.name || 'Spectra Lab'
   $('#modalBody').innerHTML = `
     <div style="--c:${c}">
       <div class="cmp__hero">
@@ -452,15 +458,79 @@ function initObservatory() {
       <p>${esc(p.desc || '—')}</p>
       <div class="meta"><span class="c">● ${catName(p.cat)}</span>${p.lang ? `<span>${esc(p.lang)}</span>` : ''}${p.license && p.license !== 'NOASSERTION' ? `<span>${esc(p.license)}</span>` : ''}<span>更新 ${esc(p.updated || '')}</span></div></a>`).join(''))
     n += slice.length
-    $('#projMore').classList.toggle('done', n >= list.length)
+    const left = list.length - n
+    $('#projMore').classList.toggle('done', left <= 0)
+    const btn = $('#projMore button')
+    if (btn && left > 0) btn.textContent = `加载更多项目（已显示 ${n.toLocaleString()} / ${list.length.toLocaleString()}）`
   }
   const run = () => {
     list = P.filter((p) => (PF.cat === 'all' || p.cat === PF.cat) && (!PF.q || (p.name + ' ' + p.desc + ' ' + (p.topics || []).join(' ')).toLowerCase().includes(PF.q)))
     list.sort(PF.sort === 'stars' ? (a, b) => b.stars - a.stars : (a, b) => (b.updated || '').localeCompare(a.updated || ''))
     $('#projList').innerHTML = ''; n = 0; more()
   }
-  new IntersectionObserver(([en]) => { if (en.isIntersecting && n < list.length) more() }, { rootMargin: '400px' }).observe($('#projMore'))
+  $('#projMore').innerHTML = '<button class="btn btn--ghost" type="button"></button>'
+  $('#projMore button').addEventListener('click', () => { more(); ScrollTrigger.refresh() })
   run()
+}
+
+/* ------------------------------------------------------------ design radar */
+const VOCAB_LABEL = {
+  capabilities: '能力', template_names: '模板名', categories: '分类', colors: '颜色', tags: '标签', fonts: '字体', industries: '行业',
+  feeds: '频道', interaction_glossary: '交互术语', shot_examples: '真实动效', types: '类型', styles: '风格', design_items: '设计母题',
+  wallpapers: '壁纸系列', public_prompt_examples: '站内公开提示词', subjects: '主题', motion: '动效组件', blocks: '区块', agents: 'Agent 组件',
+  mcp_example_prompt: 'MCP 示例', ui_glossary: 'UI 组件术语', research_posts: '研究报告', logos: 'Logo', words: '热门词条', brand_fonts: '品牌字体',
+}
+function setSrc(v) {
+  F.src = v
+  $$('#srcSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === v))
+}
+function initRadar() {
+  const grid = $('#radarGrid')
+  const list = S.design || []
+  if (!list.length) { $('#radar').hidden = true; return }
+  const term = (x) => (typeof x === 'string' ? x : x.style ? `${x.style} · ${x.prompt}` : x.brand ? `${x.brand}：${x.font}` : JSON.stringify(x))
+  grid.innerHTML = list.map((s, i) => {
+    const keys = Object.keys(s.vocab || {})
+    const fonts = s.vocab?.brand_fonts
+    const tabs = keys.filter((k) => k !== 'brand_fonts')
+    const first = tabs[0]
+    return `<article class="rd" style="--c:${s.c}" data-id="${s.id}">
+      <header class="rd__head">
+        <span class="rd__mono">${esc(s.name.slice(0, 2))}</span>
+        <div><h3>${esc(s.name)}</h3><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.query || s.host)} ↗</a></div>
+        <span class="rd__idx">${String(i + 1).padStart(2, '0')}</span>
+      </header>
+      <p class="rd__tag"><b>${esc(s.tagline)}</b><span>${esc(s.kind)}</span></p>
+      <p class="rd__desc">${esc(s.desc)}</p>
+      <p class="rd__use"><i>AI 用法</i>${esc(s.use)}</p>
+      ${fonts?.length ? `<div class="rd__fonts">${fonts.slice(0, 8).map((f) => `<button class="rd__font" data-copy="${esc(`${f.brand} 的 Logo 字体是 ${f.font}${f.color ? `，品牌主色 ${f.color}` : ''}`)}"><i style="background:${esc(f.color || '#444')}"></i><b>${esc(f.brand)}</b><span>${esc(f.font)}</span></button>`).join('')}</div>` : ''}
+      ${tabs.length ? `<div class="rd__tabs">${tabs.map((k) => `<button data-k="${k}" class="${k === first ? 'on' : ''}">${VOCAB_LABEL[k] || k}<small>${s.vocab[k].length}</small></button>`).join('')}</div>
+      <div class="rd__vocab" data-active="${first}" data-lenis-prevent>${(s.vocab[first] || []).slice(0, 28).map((x) => `<button class="rd__chip" data-copy="${esc(term(x))}">${esc(term(x))}</button>`).join('')}</div>` : ''}
+      <footer class="rd__foot">
+        ${s.templates ? `<button class="cmp__btn cmp__btn--main" data-go="site:${esc(s.query || s.host)}">查看 ${s.templates} 条模板</button>` : ''}
+        <a class="cmp__btn" href="${esc(s.url)}" target="_blank" rel="noopener">访问站点</a>
+        ${Object.entries(s.counts || {}).slice(0, 2).map(([k, v]) => `<span class="rd__count">${v.toLocaleString()} ${({ shots: '动效', apps: '应用', sites: '页脚', icons: '图标', brands: '品牌', items: '条目', designs: '设计稿' })[k] || k}</span>`).join('')}
+      </footer>
+    </article>`
+  }).join('')
+  grid.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-copy]')
+    if (c) return copy(c.dataset.copy, '已复制设计词汇：' + c.dataset.copy.slice(0, 30))
+    const tab = e.target.closest('.rd__tabs button')
+    if (tab) {
+      const card = tab.closest('.rd'), s = list.find((x) => x.id === card.dataset.id)
+      $$('.rd__tabs button', card).forEach((b) => b.classList.toggle('on', b === tab))
+      $('.rd__vocab', card).innerHTML = (s.vocab[tab.dataset.k] || []).slice(0, 28).map((x) => `<button class="rd__chip" data-copy="${esc(term(x))}">${esc(term(x))}</button>`).join('')
+      return
+    }
+    const go = e.target.closest('[data-go]')
+    if (go) {
+      setSrc('web'); setCat('all')
+      const input = $('#search'); input.value = go.dataset.go; F.q = go.dataset.go; applyFilter()
+      scrollToEl('#library')
+    }
+  })
+  reveal('.rd', grid, 40, 0.04)
 }
 
 /* ------------------------------------------------------------ palette */
@@ -483,11 +553,13 @@ function renderPal(q) {
   q = q.trim().toLowerCase()
   const terms = q.split(/\s+/).filter(Boolean)
   const tm = (q ? S.all.filter((t) => terms.every((x) => t._h.includes(x))) : S.core.filter((t) => t.img)).slice(0, 12)
+  const rd = q ? (S.design || []).filter((s) => (s.name + ' ' + s.host + ' ' + s.tagline + ' ' + s.kind + ' ' + s.desc).toLowerCase().includes(q)).slice(0, 4) : []
   const pj = q ? S.projects.filter((p) => (p.name + ' ' + p.desc).toLowerCase().includes(q)).slice(0, 5) : []
   const nav = CATS.filter((c) => !q || c.zh.toLowerCase().includes(q) || c.en.toLowerCase().includes(q)).slice(0, q ? 3 : 4)
   palItems = []
   let html = ''
   if (tm.length) { html += '<li class="grp">提示词模板</li>'; tm.forEach((t) => { palItems.push({ go: () => { closePalette(); openComposer(t) } }); html += `<li data-i="${palItems.length - 1}" style="--c:${catColor(t.c)}"><i></i><span>${esc(t.t)}</span><small>${catName(t.c)}</small></li>` }) }
+  if (rd.length) { html += '<li class="grp">设计雷达</li>'; rd.forEach((s) => { palItems.push({ go: () => { closePalette(); setSrc('web'); setCat('all'); const i = $('#search'); i.value = 'site:' + (s.query || s.host); F.q = i.value; applyFilter(); scrollToEl('#library') } }); html += `<li data-i="${palItems.length - 1}" style="--c:${s.c}"><i></i><span>${esc(s.name)} · ${esc(s.tagline)}</span><small>${s.templates} 模板</small></li>` }) }
   if (nav.length) { html += '<li class="grp">领域 & 教程</li>'; nav.forEach((c) => { palItems.push({ go: () => { closePalette(); setCat(c.id); scrollToEl('#library') } }); html += `<li data-i="${palItems.length - 1}" style="--c:${c.c}"><i></i><span>浏览「${c.zh}」模板</span><small>${countCat(c.id)}</small></li>` }) }
   if (pj.length) { html += '<li class="grp">开源项目</li>'; pj.forEach((p) => { palItems.push({ go: () => window.open(p.url, '_blank', 'noopener') }); html += `<li data-i="${palItems.length - 1}" style="--c:${catColor(p.cat)}"><i></i><span>${esc(p.name)}</span><small>★ ${fmt(p.stars)}</small></li>` }) }
   if (!palItems.length) html = '<li class="grp">没有结果</li>'
