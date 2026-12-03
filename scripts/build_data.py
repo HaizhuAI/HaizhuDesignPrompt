@@ -13,12 +13,16 @@ def load(p):
         return json.load(f)
 
 def slim(t):
-    return {
+    d = {
         "id": t["id"], "c": t["category"], "sub": t.get("sub", ""), "t": t["title"], "te": t.get("title_en", ""),
         "d": t.get("desc", ""), "m": t.get("models", []), "l": t.get("level", "进阶"), "tg": t.get("tags", [])[:6],
         "p": t["prompt"], "v": t.get("vars", []), "tip": t.get("tips", ""),
-        "s": t.get("source", {}), **({"img": t["img"]} if t.get("img") else {}),
+        "s": t.get("source", {}),
     }
+    if t.get("img"): d["img"] = t["img"]
+    if t.get("prompt_en"): d["pe"] = t["prompt_en"]
+    if t.get("aspect"): d["ar"] = t["aspect"]
+    return d
 
 # ---- curated originals
 core = []
@@ -29,7 +33,9 @@ for c in CATS:
 show = load(os.path.join(D, "showcase.json"))
 for t in show:
     t["source"] = {"type": "original", "name": "Spectra Lab · 图例", "url": ""}
-core = [slim(t) for t in show] + core
+cc_path = os.path.join(D, "creative-cases.json")
+cc = load(cc_path) if os.path.exists(cc_path) else []
+core = [slim(t) for t in cc] + [slim(t) for t in show] + core
 
 # ---- X posts → templates
 ARG = re.compile(r'\{argument name=\\?"([^"\\]+)\\?"(?: default=\\?"([^"\\]*)\\?")?\}')
@@ -147,6 +153,7 @@ dump("design.json", design)
 meta = {
     "templates": len(core) + len(community), "core": len(core), "community": len(community), "x_templates": len(xt),
     "design_templates": len(dz), "design_sites": len(design),
+    "creative_cases": len(cc), "illustrated": sum(1 for t in core if t.get("img")),
     "projects_researched": len(projects_all), "projects_indexed": len(proj),
     "posts": len(posts), "cats": len(CATS),
     "by_cat": Counter([t["c"] for t in core + community]),

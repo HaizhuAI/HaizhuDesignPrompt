@@ -61,7 +61,7 @@ async function boot() {
 }
 
 function prep(list) {
-  for (const t of list) t._h = [t.t, t.te, t.d, t.sub, (t.tg || []).join(' '), (t.m || []).join(' '), t.s?.name, t.p.slice(0, 1500)].join(' ').toLowerCase()
+  for (const t of list) t._h = [t.t, t.te, t.d, t.sub, (t.tg || []).join(' '), (t.m || []).join(' '), t.s?.name, t.p.slice(0, 1500), (t.pe || '').slice(0, 1200)].join(' ').toLowerCase()
   return list
 }
 const findItem = (id) => S.all.find((t) => t.id === id)
@@ -117,7 +117,7 @@ function initCursor() {
   let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y
   addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY })
   gsap.ticker.add(() => { x += (tx - x) * 0.22; y += (ty - y) * 0.22; c.style.transform = `translate(${x}px,${y}px)` })
-  document.addEventListener('pointerover', (e) => c.classList.toggle('is-hover', !!e.target.closest('a,button,.card,.spec-card,.g-item,.pj,.sig,input,textarea')))
+  document.addEventListener('pointerover', (e) => c.classList.toggle('is-hover', !!e.target.closest('a,button,.card,.spec-card,.g-card,.filter-toggle,.cmp__mod,.cmp__img,.pj,.sig,input,textarea')))
 }
 
 /* ------------------------------------------------------------ intro */
@@ -202,16 +202,27 @@ function initSpectrum() {
 }
 
 /* ------------------------------------------------------------ library */
-const F = { q: '', cat: 'all', src: 'all', lvl: 'all' }
+const F = { q: '', cat: 'all', src: 'all', lvl: 'all', imgOnly: false }
 let results = [], shown = 0
 const PAGE = 30
 
+function setImgOnly(on) {
+  F.imgOnly = on
+  const btn = $('#imgOnlyBtn')
+  if (btn) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)) }
+}
 function initLibrary() {
   renderChips()
   const input = $('#search')
   input.addEventListener('input', debounce(() => { F.q = input.value.trim(); applyFilter() }, 140))
   segBind('#srcSeg', (v) => { F.src = v; applyFilter() })
   segBind('#lvlSeg', (v) => { F.lvl = v; applyFilter() })
+  const imgBtn = $('#imgOnlyBtn')
+  if (imgBtn) {
+    const cnt = $('#imgOnlyCount')
+    if (cnt) cnt.textContent = S.core.filter((t) => t.img).length
+    imgBtn.addEventListener('click', () => { setImgOnly(!F.imgOnly); applyFilter() })
+  }
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); scrollToEl('#library'); setTimeout(() => input.focus(), 500) }
   })
@@ -242,6 +253,7 @@ function applyFilter() {
     (F.cat === 'all' || t.c === F.cat) &&
     (F.src === 'all' || t.s?.type === F.src) &&
     (F.lvl === 'all' || t.l === F.lvl) &&
+    (!F.imgOnly || !!t.img) &&
     terms.every((q) => match(t, q)))
   if (terms.length) {
     const score = (t) => terms.reduce((s, q) => s + (t.t.toLowerCase().includes(q) ? 5 : 0) + ((t.tg || []).join(' ').toLowerCase().includes(q) ? 2 : 0) + (t.d.toLowerCase().includes(q) ? 1 : 0), 0)
@@ -256,8 +268,10 @@ function applyFilter() {
 function cardHTML(t) {
   const c = catColor(t.c)
   const src = t.s?.type === 'x' ? '<span class="src x">X</span>' : t.s?.type === 'github' ? '<span class="src gh">GitHub</span>' : t.s?.type === 'web' ? `<span class="src web">${esc(t.s.name)}</span>` : '<span class="src">原创</span>'
+  const isPortrait = t.ar === '3:4' || t.ar === '2:3' || t.ar === '9:16'
+  const badges = (t.pe ? '<span class="card__badge card__badge--bi">中 / EN</span>' : '') + (t.ar ? `<span class="card__badge">${esc(t.ar)}</span>` : '')
   return `<button class="card" style="--c:${c}" data-id="${t.id}">
-    ${t.img ? `<div class="card__thumb"><img src="${img(t.img)}" alt="" loading="lazy"/></div>` : ''}
+    ${t.img ? `<div class="card__thumb ${isPortrait ? 'card__thumb--portrait' : ''}"><img src="${img(t.img)}" alt="" loading="lazy"/>${badges ? `<div class="card__badges">${badges}</div>` : ''}</div>` : ''}
     <div class="card__meta"><span class="cat">● ${catName(t.c)}</span><span>${esc(t.sub)}</span>${src}</div>
     <h3>${hl(t.t, F.q)}</h3>
     <p>${hl(t.d, F.q)}</p>
@@ -280,15 +294,37 @@ function renderMore() {
   if (btn && left > 0) btn.textContent = `加载更多模板（已显示 ${shown.toLocaleString()} / ${results.length.toLocaleString()}）`
 }
 
-/* ------------------------------------------------------------ composer modal */
+/* ------------------------------------------------------------ composer modal + lightbox */
 let current = null
+function openLightbox(src, cap) {
+  const lb = $('#lightbox')
+  if (!lb) return
+  $('#lightboxImg').src = src
+  $('#lightboxCap').textContent = cap || ''
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false')
+}
+function closeLightbox() {
+  const lb = $('#lightbox')
+  if (!lb || !lb.classList.contains('open')) return false
+  lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true')
+  return true
+}
 function initModal() {
   $$('#modal [data-close]').forEach((b) => b.addEventListener('click', closeComposer))
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeComposer(); closePalette() } })
+  const lb = $('#lightbox')
+  if (lb) {
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('[data-lb-close]')) closeLightbox() })
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (closeLightbox()) return
+      closeComposer(); closePalette()
+    }
+  })
   $('.modal__panel').setAttribute('data-lenis-prevent', '')
 }
-function fill(t, vals, html) {
-  const body = html ? esc(t.p) : t.p
+function fillText(raw, vals, html) {
+  const body = html ? esc(raw) : raw
   return body.replace(/\{\{\s*([\w\u4e00-\u9fa5-]+)\s*\}\}/g, (_, k) => {
     const v = vals[k]
     if (!html) return v || `{{${k}}}`
@@ -298,53 +334,146 @@ function fill(t, vals, html) {
 function decorate(html) {
   return html.replace(/^(#{1,3} [^\n]+)/gm, '<span class="h">$1</span>').replace(/^(\[[^\]\n]{2,40}\])/gm, '<span class="h">$1</span>')
 }
+const IMG_BOOSTS = {
+  raw: {
+    zh: '原生实拍抓拍质感，保留真实皮肤纹理与材质微细节，拒绝过度磨皮与塑料光泽。',
+    en: 'authentic candid raw photography texture, real fine pores and tactile surface detail, zero plastic airbrushing.',
+  },
+  film: {
+    zh: '35mm 胶片自然颗粒感与柔和暗部过渡。',
+    en: 'organic 35mm film grain with rich shadow roll-off.',
+  },
+  clean: {
+    zh: '画面构图克制干净，保留适度负空间，无杂乱水印与多余文字。',
+    en: 'clean minimalist framing with refined negative space, no watermarks or cluttered text.',
+  },
+}
 function openComposer(t) {
   if (!t) return
   current = t
   const c = catColor(t.c)
   const vals = Object.fromEntries((t.v || []).map((v) => [v.key, v.default || '']))
+  const hasBi = !!t.pe
+  const isVisual = t.c === 'image' || t.c === 'video'
+  let lang = 'zh'
+  const mods = { ar: '', raw: false, film: false, clean: false }
   const rel = S.all.filter((x) => x.c === t.c && x.id !== t.id && (x.sub === t.sub || x.s?.type === t.s?.type)).slice(0, 5)
   const srcName = t.s?.type === 'x' ? `X · ${t.s.name}` : t.s?.type === 'github' ? `GitHub · ${t.s.name}` : t.s?.type === 'web' ? `设计站灵感 · ${t.s.name}` : t.s?.name || 'Spectra Lab'
-  $('#modalBody').innerHTML = `
-    <div style="--c:${c}">
-      <div class="cmp__hero">
-        <div class="card__meta"><span class="cat">● ${catName(t.c)}</span><span>${esc(t.sub)}</span><span>${t.l}</span><span>#${t.id}</span></div>
-        <h2>${esc(t.t)}${t.te && t.te !== t.t ? `<small>${esc(t.te)}</small>` : ''}</h2>
-        <p>${esc(t.d)}</p>
-        <div class="cmp__pills">${(t.m || []).map((m) => `<span>${esc(m)}</span>`).join('')}${(t.tg || []).map((m) => `<span>#${esc(m)}</span>`).join('')}</div>
-      </div>
-      ${t.img ? `<figure class="cmp__img"><img src="${img(t.img)}" alt="${esc(t.t)}"/></figure>` : ''}
-      <div class="cmp__grid">
-        <div class="cmp__out">
-          <div class="cmp__out-head"><h4>PROMPT 预览</h4>
-            <button class="cmp__btn" data-act="raw">复制模板</button>
-            <button class="cmp__btn" data-act="md">复制 Markdown</button>
-            <button class="cmp__btn cmp__btn--main" data-act="fill">复制已填充 ⌘C</button>
-          </div>
-          <pre class="cmp__prompt" id="cmpPrompt"></pre>
+  const promptColHTML = `
+    <div class="cmp__out">
+      <div>
+        <div class="cmp__out-head">
+          <h4>PROMPT 预览</h4>
+          ${hasBi ? `<div class="cmp__lang" id="cmpLang"><button type="button" data-lang="zh" class="on">中文成品</button><button type="button" data-lang="en">English</button></div>` : ''}
+          <button class="cmp__btn" data-act="raw">复制模板</button>
+          <button class="cmp__btn" data-act="md">复制 Markdown</button>
+          <button class="cmp__btn cmp__btn--main" data-act="fill">复制已填充 ⌘C</button>
         </div>
+        ${isVisual ? `<div class="cmp__mods" id="cmpMods">
+          <span class="cmp__mods-lbl">快速附加</span>
+          <button type="button" class="cmp__mod" data-ar="3:4">--ar 3:4 竖图</button>
+          <button type="button" class="cmp__mod" data-ar="16:9">--ar 16:9 横屏</button>
+          <button type="button" class="cmp__mod" data-ar="9:16">--ar 9:16 手机</button>
+          <button type="button" class="cmp__mod" data-ar="1:1">--ar 1:1 方形</button>
+          <button type="button" class="cmp__mod" data-boost="raw">+ 原生质感/去磨皮</button>
+          <button type="button" class="cmp__mod" data-boost="film">+ 35mm 胶片颗粒</button>
+          <button type="button" class="cmp__mod" data-boost="clean">+ 极简无水印</button>
+        </div>` : ''}
+        <pre class="cmp__prompt ${hasBi ? 'cmp__prompt--prose' : ''}" id="cmpPrompt"></pre>
+      </div>
+      ${t.img ? `<div id="cmpVarsBox"></div>
+        <div class="cmp__meta-row">
+          <div><h4>来源</h4>${t.s?.url ? `<a class="src-link" href="${esc(t.s.url)}" target="_blank" rel="noopener">${esc(srcName)} ↗</a>` : `<span class="src-link" style="color:var(--text)">${esc(srcName)}</span>`}</div>
+          <div><h4>分享</h4><button class="cmp__btn" data-act="link" style="width:100%">复制本模板链接</button></div>
+        </div>` : ''}
+    </div>`
+  const bodyGridHTML = t.img
+    ? `<div class="cmp__grid cmp__grid--visual">
+        <aside class="cmp__visual-col">
+          <figure class="cmp__img" id="cmpZoom" title="点击查看高清参考原图"><img src="${img(t.img)}" alt="${esc(t.t)}"/><span class="cmp__zoom">🔍 查看高清原图${t.ar ? ` · ${esc(t.ar)}` : ''}</span></figure>
+          ${t.tip ? `<div><h4>使用技巧</h4><div class="tip">${esc(t.tip)}</div></div>` : ''}
+          ${rel.length ? `<div><h4>相关模板</h4><div class="related">${rel.map((r) => `<button data-id="${r.id}">${esc(r.t)}</button>`).join('')}</div></div>` : ''}
+        </aside>
+        ${promptColHTML}
+      </div>`
+    : `<div class="cmp__grid">
+        ${promptColHTML}
         <aside class="cmp__side">
-          ${t.v?.length ? `<div><h4>变量调制台</h4><div style="display:grid;gap:12px">${t.v.map((v) => `<div class="field"><label>${esc(v.label || v.key)}<code>{{${esc(v.key)}}}</code></label><textarea rows="1" data-k="${esc(v.key)}">${esc(v.default || '')}</textarea></div>`).join('')}</div></div>` : '<div><h4>变量调制台</h4><p style="color:var(--muted);font-size:13px">该模板无变量，可直接复制使用。</p></div>'}
+          <div id="cmpVarsBox"></div>
           ${t.tip ? `<div><h4>使用技巧</h4><div class="tip">${esc(t.tip)}</div></div>` : ''}
           <div><h4>来源</h4>${t.s?.url ? `<a class="src-link" href="${esc(t.s.url)}" target="_blank" rel="noopener">${esc(srcName)} ↗</a>` : `<span class="src-link" style="color:var(--text)">${esc(srcName)}</span>`}</div>
           <div><h4>分享</h4><button class="cmp__btn" data-act="link" style="width:100%">复制本模板链接</button></div>
           ${rel.length ? `<div><h4>相关模板</h4><div class="related">${rel.map((r) => `<button data-id="${r.id}">${esc(r.t)}</button>`).join('')}</div></div>` : ''}
         </aside>
+      </div>`
+  $('#modalBody').innerHTML = `
+    <div style="--c:${c}">
+      <div class="cmp__hero">
+        <div class="card__meta"><span class="cat">● ${catName(t.c)}</span><span>${esc(t.sub)}</span><span>${t.l}</span>${t.ar ? `<span>${esc(t.ar)}</span>` : ''}<span>#${t.id}</span></div>
+        <h2>${esc(t.t)}${t.te && t.te !== t.t ? `<small>${esc(t.te)}</small>` : ''}</h2>
+        <p>${esc(t.d)}</p>
+        <div class="cmp__pills">${(t.m || []).map((m) => `<span>${esc(m)}</span>`).join('')}${(t.tg || []).map((m) => `<span>#${esc(m)}</span>`).join('')}</div>
       </div>
+      ${bodyGridHTML}
     </div>`
+
   const pre = $('#cmpPrompt')
-  const update = () => { pre.innerHTML = decorate(fill(t, vals, true)) }
+  const basePrompt = () => (lang === 'en' && t.pe ? t.pe : t.p)
+  const modText = () => {
+    const parts = []
+    for (const k of ['raw', 'film', 'clean']) if (mods[k]) parts.push(IMG_BOOSTS[k][lang === 'en' ? 'en' : 'zh'])
+    const boostStr = parts.length ? (lang === 'en' ? ' ' + parts.join(' ') : '\n' + parts.join('')) : ''
+    const arStr = mods.ar ? ` --ar ${mods.ar}` : ''
+    return boostStr + arStr
+  }
+  const update = () => {
+    const extra = modText()
+    const body = decorate(fillText(basePrompt(), vals, true))
+    pre.innerHTML = body + (extra ? `<span class="mod-add">${esc(extra)}</span>` : '')
+  }
+  const renderVars = () => {
+    const box = $('#cmpVarsBox')
+    const raw = basePrompt()
+    const used = (t.v || []).filter((v) => raw.includes(`{{${v.key}}}`))
+    const list = used.length ? used : (t.v || [])
+    if (!list.length) {
+      box.innerHTML = '<h4>变量调制台</h4><p style="color:var(--muted);font-size:13px">该模板无变量，可直接复制使用。</p>'
+      return
+    }
+    box.innerHTML = `<h4>变量调制台${hasBi ? ` · ${lang === 'en' ? 'EN' : '中文'}` : ''}</h4><div class="${t.img ? 'cmp__vars-grid' : ''}" style="${t.img ? '' : 'display:grid;gap:12px'}">${list.map((v) => `<div class="field"><label>${esc(v.label || v.key)}<code>{{${esc(v.key)}}}</code></label><textarea rows="1" data-k="${esc(v.key)}">${esc(vals[v.key] ?? v.default ?? '')}</textarea></div>`).join('')}</div>`
+    $$('textarea', box).forEach((ta) => {
+      const auto = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px' }
+      ta.addEventListener('input', () => { vals[ta.dataset.k] = ta.value; update(); auto() })
+      requestAnimationFrame(auto)
+    })
+  }
+  renderVars()
   update()
-  $$('#modalBody textarea').forEach((ta) => {
-    const auto = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px' }
-    ta.addEventListener('input', () => { vals[ta.dataset.k] = ta.value; update(); auto() })
-    requestAnimationFrame(auto)
-  })
+
+  const zoomEl = $('#cmpZoom')
+  if (zoomEl) zoomEl.addEventListener('click', () => openLightbox(img(t.img), `${t.t}${t.te ? ' · ' + t.te : ''}`))
+  $$('#cmpLang button').forEach((b) => b.addEventListener('click', () => {
+    lang = b.dataset.lang
+    $$('#cmpLang button').forEach((x) => x.classList.toggle('on', x === b))
+    renderVars(); update()
+  }))
+  $$('#cmpMods button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.ar) {
+      mods.ar = mods.ar === b.dataset.ar ? '' : b.dataset.ar
+      $$('#cmpMods [data-ar]').forEach((x) => x.classList.toggle('on', x.dataset.ar === mods.ar))
+    } else if (b.dataset.boost) {
+      const k = b.dataset.boost
+      mods[k] = !mods[k]
+      b.classList.toggle('on', mods[k])
+    }
+    update()
+  }))
   $$('#modalBody [data-act]').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.act
-    if (a === 'raw') copy(t.p, '已复制原始模板')
-    if (a === 'fill') copy(fill(t, vals, false), '已复制填充后的提示词')
-    if (a === 'md') copy(`## ${t.t}\n\n> ${t.d}\n\n\`\`\`\n${fill(t, vals, false)}\n\`\`\`\n\n来源：${srcName}${t.s?.url ? ' ' + t.s.url : ''}`, '已复制为 Markdown')
+    const filled = fillText(basePrompt(), vals, false) + modText()
+    if (a === 'raw') copy(basePrompt(), lang === 'en' ? '已复制英文原始模板' : '已复制原始模板')
+    if (a === 'fill') copy(filled, lang === 'en' ? '已复制英文提示词' : '已复制填充后的提示词')
+    if (a === 'md') copy(`## ${t.t}\n\n> ${t.d}\n\n\`\`\`\n${filled}\n\`\`\`\n\n来源：${srcName}${t.s?.url ? ' ' + t.s.url : ''}`, '已复制为 Markdown')
     if (a === 'link') copy(location.origin + location.pathname + '?p=' + t.id, '已复制分享链接')
   }))
   $$('#modalBody .related button').forEach((b) => b.addEventListener('click', () => openComposer(findItem(b.dataset.id))))
@@ -366,22 +495,68 @@ document.addEventListener('keydown', (e) => {
 })
 
 /* ------------------------------------------------------------ gallery */
+const GAL_GROUPS = [
+  { id: 'all', label: '全部图例', c: '#ffffff' },
+  { id: '写实人像', label: '写实人像', c: '#ff4d6d' },
+  { id: '脑洞创意', label: '脑洞创意', c: '#a05cff' },
+  { id: '商业电商', label: '商业电商', c: '#ffb03d' },
+  { id: '国风动漫', label: '国风动漫', c: '#3df2a0' },
+  { id: '3D潮玩', label: '3D 潮玩', c: '#3dc2ff' },
+  { id: '平面UI', label: '平面 UI', c: '#ffc93d' },
+  { id: '电影空间', label: '电影空间', c: '#ff5cd6' },
+  { id: '跨领域图例', label: '跨领域图例', c: '#8fd3ff' },
+]
 function initGallery() {
   const items = S.core.filter((t) => t.img)
-  const track = $('#galleryTrack')
-  track.innerHTML = items.map((t, i) => `<figure class="g-item" data-id="${t.id}"><img src="${img(t.img)}" alt="${esc(t.t)}"/><span class="g-item__idx">${String(i + 1).padStart(2, '0')} · ${catName(t.c)}</span><figcaption class="g-item__cap"><b>${esc(t.t)}</b><span>${esc(t.p)}</span></figcaption></figure>`).join('')
-  $$('.g-item', track).forEach((g) => g.addEventListener('click', () => openComposer(findItem(g.dataset.id))))
-  if (reduce || innerWidth < 680) return
-  const dist = () => Math.max(0, track.scrollWidth - innerWidth)
-  gsap.to(track, {
-    x: () => -dist(), ease: 'none',
-    scrollTrigger: { trigger: '#gallery', start: 'top top', end: () => '+=' + dist(), pin: '.gallery__pin', scrub: 1, invalidateOnRefresh: true },
-  })
-  // image widths are known only after load → refresh measurements
-  const imgs = $$('img', track)
-  let loaded = 0
-  const ready = () => { if (++loaded === imgs.length) ScrollTrigger.refresh() }
-  imgs.forEach((im) => (im.complete ? ready() : im.addEventListener('load', ready, { once: true })))
+  const known = new Set(GAL_GROUPS.map((g) => g.id))
+  const groupOf = (t) => (known.has(t.sub) ? t.sub : '跨领域图例')
+  const countEl = $('#galCount')
+  if (countEl) countEl.textContent = items.length
+  const chips = $('#galleryChips')
+  const wall = $('#galleryWall')
+  if (!chips || !wall) return
+  let active = 'all'
+  const refresh = debounce(() => ScrollTrigger.refresh(), 180)
+  chips.innerHTML = GAL_GROUPS.map((g) => {
+    const n = g.id === 'all' ? items.length : items.filter((t) => groupOf(t) === g.id).length
+    if (!n && g.id !== 'all') return ''
+    return `<button class="chip ${g.id === 'all' ? 'on' : ''}" data-g="${g.id}" style="--c:${g.c}"><i></i>${g.label}<small>${n}</small></button>`
+  }).join('')
+  const render = () => {
+    const list = active === 'all' ? items : items.filter((t) => groupOf(t) === active)
+    wall.innerHTML = list.map((t) => {
+      const grp = GAL_GROUPS.find((g) => g.id === groupOf(t))
+      const col = grp?.c || catColor(t.c)
+      const defs = Object.fromEntries((t.v || []).map((v) => [v.key, v.default || '']))
+      const preview = fillText(t.p, defs, false).slice(0, 120)
+      return `<button class="g-card" data-id="${t.id}" style="--c:${col}">
+        <div class="g-card__media">
+          <img src="${img(t.img)}" alt="${esc(t.t)}" loading="lazy" />
+          <div class="g-card__top">
+            <span class="g-card__pill">${esc(t.sub || catName(t.c))}</span>
+            <div class="g-card__pills">
+              ${t.pe ? '<span class="g-card__pill g-card__pill--lang">中 / EN</span>' : ''}
+              ${t.ar ? `<span class="g-card__pill">${esc(t.ar)}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="g-card__body">
+          <b>${esc(t.t)}</b>
+          <p>${esc(preview)}</p>
+          <div class="g-card__foot"><span>${esc((t.m || []).slice(0, 2).join(' · ') || catName(t.c))}</span><em>打开完整提示词 →</em></div>
+        </div>
+      </button>`
+    }).join('')
+    $$('.g-card', wall).forEach((el) => el.addEventListener('click', () => openComposer(findItem(el.dataset.id))))
+    $$('img', wall).forEach((im) => { if (!im.complete) im.addEventListener('load', refresh, { once: true }) })
+    refresh()
+  }
+  $$('.chip', chips).forEach((b) => b.addEventListener('click', () => {
+    active = b.dataset.g
+    $$('.chip', chips).forEach((x) => x.classList.toggle('on', x === b))
+    render()
+  }))
+  render()
 }
 
 /* ------------------------------------------------------------ academy */
@@ -525,7 +700,7 @@ function initRadar() {
     }
     const go = e.target.closest('[data-go]')
     if (go) {
-      setSrc('web'); setCat('all')
+      setImgOnly(false); setSrc('web'); setCat('all')
       const input = $('#search'); input.value = go.dataset.go; F.q = go.dataset.go; applyFilter()
       scrollToEl('#library')
     }

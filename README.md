@@ -9,7 +9,8 @@
 面向开发者的 AI 开发与创作提示词模板库：图像、视频、UI/UX、前端、后端架构、游戏、3D·动作·特效、大型工程、逆向工程、Agent·MCP、数据与 AI 工程、产品文档，共 13 个领域。
 
 [![Pages](https://img.shields.io/badge/在线访问-GitHub%20Pages-7a5cff?style=flat-square)](https://haizhuai.github.io/HaizhuDesignPrompt/)
-![templates](https://img.shields.io/badge/提示词模板-3,818-ff4d6d?style=flat-square)
+![templates](https://img.shields.io/badge/提示词模板-3,854-ff4d6d?style=flat-square)
+![illustrated](https://img.shields.io/badge/实拍图例案例-48-3df2a0?style=flat-square)
 ![design-sites](https://img.shields.io/badge/AI%20设计站-18-ffc93d?style=flat-square)
 ![repos](https://img.shields.io/badge/调研仓库-15,745-3df27a?style=flat-square)
 ![x](https://img.shields.io/badge/X%20社区帖子-127-ffffff?style=flat-square)
@@ -30,8 +31,8 @@ SPECTRA 用「棱镜色散」做核心隐喻：一束白光（一句提示词）
 | 🔺 **棱镜 Hero** | Canvas 实时渲染：提示词字符组成的光束射入玻璃棱镜，色散成 13 条领域光线。移动鼠标可以改变色散角，点击光束直接进入对应领域 |
 | 🧬 **提示词解剖** | 滚动时固定画面，按「角色 → 上下文 → 任务 → 约束 → 输出格式 → 示例」的顺序依次点亮一段真实提示词 |
 | 🌈 **十三束光** | 13 个领域卡片，每张配图都由 AI 生成，鼠标悬停有跟随光斑 |
-| 📚 **模板库 + 调制台** | 3,818 条模板，支持全文搜索（含 `site:` 按来源精确筛选）、领域/来源/难度筛选和按需分页加载。点开任意模板进入「调制台」：实时填写 `{{变量}}`，预览高亮，可一键复制原始模板、填充后的提示词或 Markdown，也能生成分享链接（`?p=id`） |
-| 🖼 **折射画廊** | 横向滚动的画廊，展示「提示词 → 作品」。每张图都由库内提示词实际生成，点开可以看到完整提示词 |
+| 📚 **模板库 + 双语调制台** | 3,854 条模板，支持中英文全文搜索（含 `site:` 按来源精确筛选）、领域/来源/难度以及「只看带参考图例」筛选。点开进入「调制台」：支持 **中文成品 ⇄ English Prompt** 实时切换、按语言联动 `{{变量}}` 实时填充、生图快速附加参数（`--ar` 画幅 / 原生质感去磨皮 / 胶片颗粒）与高清参考图点击放大灯箱 |
+| 🖼 **实拍图例画廊（48 组）** | 按自然画幅展示的瀑布流视觉灵感墙，分类筛选写实人像、脑洞创意、商业电商、国风动漫、3D 潮玩、平面 UI、电影空间与跨领域图例。每张参考图均由对应提示词实际生成，点开即得完整双语提示词 |
 | 🎓 **开发教程** | 12 篇领域教程，包含核心心法、通用结构公式、推荐工作流、进阶技巧、常见坑和推荐开源项目 |
 | 📡 **X 社区信号** | 127 篇 X 帖子，附作者、领域、摘要、提示词摘录和原帖链接 |
 | 🌌 **开源项目星图** | 15,745 个调研仓库中收录 3,600 个精选（≥80★）。星图里角度代表领域，半径代表 Star 数（取对数）；支持悬停预览、点击跳转，并附领域和语言分布统计 |
@@ -46,9 +47,9 @@ SPECTRA 用「棱镜色散」做核心隐喻：一束白光（一句提示词）
 | ![hero](docs/screenshots/01-hero.png) | ![anatomy](docs/screenshots/02-anatomy.png) |
 | **十三束光** | **模板库** |
 | ![spectrum](docs/screenshots/03-spectrum.png) | ![library](docs/screenshots/04-library.png) |
-| **调制台（变量实时填充）** | **全文搜索（示例：Ghidra）** |
+| **双语调制台（带参考原图与调参）** | **全文搜索（示例：Ghidra）** |
 | ![composer](docs/screenshots/05-composer.png) | ![search](docs/screenshots/06-search.png) |
-| **折射画廊** | **开发教程** |
+| **实拍图例画廊（48 组瀑布流）** | **开发教程** |
 | ![gallery](docs/screenshots/07-gallery.png) | ![academy](docs/screenshots/08-academy.png) |
 | **X 社区信号** | **开源项目星图** |
 | ![signals](docs/screenshots/09-signals.png) | ![observatory](docs/screenshots/10-observatory.png) |
@@ -57,18 +58,19 @@ SPECTRA 用「棱镜色散」做核心隐喻：一束白光（一句提示词）
 | **命令面板** | **移动端** |
 | ![palette](docs/screenshots/11-palette.png) | <img src="docs/screenshots/12-mobile-hero.png" width="48%"/> <img src="docs/screenshots/13-mobile-library.png" width="48%"/> |
 
-## 📊 数据规模（v1.1）
+## 📊 数据规模（v2.0）
 
 | 来源 | 数量 | 说明 |
 | --- | ---: | --- |
+| 创意生图双语图鉴 | 36 | 写实人像、脑洞创意、商业电商、国风动漫、3D 潮玩、平面 UI、电影空间七大方向；每条含 250–380 字原生中文实拍级成品提示词 + 完整英文 Prompt + 实生成参考案例图 |
+| 跨领域图例模板 | 12 | 图像、视频、UI、游戏类跨领域提示词与图例（全库带完整参考图的实战案例共 **48** 套） |
 | 原创精编模板 | 288 | 12 个领域 × 24 条，结构化写法（Role / Context / Task / Constraints / Output Format），每条带 2–5 个变量 |
-| 图例模板 | 12 | 图像、视频、UI、游戏类提示词，每条都附实际生成的图例 |
 | AI 设计站衍生模板 | 90 | 围绕 18 个高频 AI 设计站（5 条/站），融合公开示例、142 条大牌字体事实、交互术语与组件分类改写 |
 | X 社区模板 | 121 | 从 127 篇 X 帖子中提取，`{argument}` 语法统一转换为 `{{变量}}` |
 | GitHub 开源模板 | 3,307 | [f/prompts.chat](https://github.com/f/prompts.chat)（CC0）3,050 条 + [PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules)（CC0）257 条 |
 | GitHub 项目调研 | 15,745 | 68 组关键词/Topic 检索去重；深度读取了 Top 1,200 个仓库的 README（共 13,286 个代码/提示词块） |
 | 教程 | 12 篇 | 每个领域一篇 |
-| AI 生成配图 | 25 张 | 由 Gemini 图像模型（Nano Banana 系列）生成 |
+| AI 生成配图 | 61 张 | 由 Gemini 图像模型（Nano Banana 系列）按库内提示词实际生成（含 48 套参考案例图 + 13 张领域封面/主视觉） |
 
 完整调研报告见 [research/REPORT.md](research/REPORT.md)，包含领域分布、语言分布、各领域 Top 15 仓库和 X 帖子索引。
 
@@ -88,7 +90,8 @@ HaizhuDesignPrompt/
 │   ├── templates/*.json      # 原创模板（12 个领域）
 │   ├── design/               # 18 个 AI 设计站卡片数据与 90 条专项模板
 │   ├── tutorials/*.md        # 领域教程
-│   ├── showcase.json         # 图例模板
+│   ├── creative-cases.json   # 36 套双语创意生图实战案例（含原生中文 + 英文提示词）
+│   ├── showcase.json         # 12 套跨领域图例模板
 │   └── harvest/*.json        # 开源数据集采集结果
 ├── research/
 │   ├── REPORT.md             # 调研报告（含 GitHub / X / 18 个设计站）
@@ -137,7 +140,7 @@ python scripts/report.py
 
 ## ⚖️ 来源与许可
 
-- 本仓库的代码和原创模板（`data/templates`、`data/design`、`data/tutorials`、`data/showcase.json`）采用 **MIT** 协议。
+- 本仓库的代码和原创模板（`data/creative-cases.json`、`data/templates`、`data/design`、`data/tutorials`、`data/showcase.json`）采用 **MIT** 协议。
 - 18 个 AI 设计资源站仅在遵守 `robots.txt` 前提下抓取公开页面元数据、分类体系、公开示例提示词与品牌字体事实；付费内容（如 `motionin.design` 的付费提示词）未作抓取，仅学习其方法论编写原创模板并保留出处链接。
 - `prompts.chat` 和 `awesome-cursorrules` 的数据遵循原仓库的 **CC0-1.0** 协议，模板中保留了来源链接。
 - X 社区内容仅作摘录和索引，版权归原作者所有，每条都附有原帖链接；如需移除请提 Issue。

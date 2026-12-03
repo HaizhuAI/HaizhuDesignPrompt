@@ -25,9 +25,12 @@ L.append(f"| 站点星图收录（≥80★） | {meta['projects_indexed']:,} |")
 L.append(f"| X 社区帖子 | **{len(posts)}** 篇（含提示词正文 {sum(1 for p in posts if p.get('prompt'))} 篇） |")
 dz_n = meta.get("design_templates", 0)
 ds_n = meta.get("design_sites", 0)
+cc_n = meta.get("creative_cases", 0)
+ill_n = meta.get("illustrated", 0)
 orig_n = meta["core"] - meta["x_templates"] - dz_n
+L.append(f"| 创意生图双语图鉴 | **{cc_n}** 套完整双语创意生图案例（全库配图案例共 **{ill_n}** 套，均附实生成参考图） |")
 L.append(f"| AI 设计资源站调研 | **{ds_n}** 个站点 → 沉淀 **{dz_n}** 条专项模板 + 完整设计词汇/字体库 |")
-L.append(f"| 沉淀提示词模板 | **{meta['templates']:,}** 条（原创精编与图例 {orig_n} · 设计站衍生 {dz_n} · X 社区 {meta['x_templates']} · GitHub 开源 {meta['community']:,}） |\n")
+L.append(f"| 沉淀提示词模板 | **{meta['templates']:,}** 条（创意双语图鉴 {cc_n} · 原创精编与图例 {orig_n - cc_n} · 设计站衍生 {dz_n} · X 社区 {meta['x_templates']} · GitHub 开源 {meta['community']:,}） |\n")
 L.append("## 领域分布\n")
 L.append("| 领域 | 仓库数 | Star 总和 | 代表项目 |\n| --- | ---: | ---: | --- |")
 for c, lst in sorted(by.items(), key=lambda kv: -len(kv[1])):

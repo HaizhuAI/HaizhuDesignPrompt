@@ -1,0 +1,1669 @@
+[
+  {
+    "id": "case-01",
+    "category": "image",
+    "sub": "写实人像",
+    "title": "韩系居家窗边原生自拍人像",
+    "title_en": "Natural Home Window Selfie Portrait",
+    "desc": "第一人称原生手机前置自拍质感：窗边微过曝自然光、保留毛孔肌理、拒绝过度磨皮网红滤镜。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "即梦 Seedream",
+      "Flux"
+    ],
+    "level": "入门",
+    "tags": [
+      "居家自拍",
+      "韩系日常",
+      "原生质感",
+      "人像"
+    ],
+    "prompt": "这是一张室内居家自拍人像照片。画面以第一人称自拍视角展开，{{subject}}居于画面中心，{{hair}}，发丝松散随性，面部带着淡淡的清透氛围感妆容，脸颊自然粉调红晕，面中带有柔和皮肤光泽，脸颊点缀小巧美人痣，眼神平静柔和直视镜头，神态松弛淡然。身着{{outfit}}，手臂向前伸出呈现自拍构图。环境为明亮居家室内，柔和窗边自然光作为主光源，光线柔和漫射，画面右侧形成高光过曝感，明暗层次自然，整体是原生手机前置抓拍质感，保留真实皮肤纹理，不过度磨皮，保留毛孔细节，色调柔和偏暖，生活化纪实感强，没有刻意摆拍痕迹，氛围慵懒松弛，偏向韩系日常随拍。构图为近距离大头半身取景，浅景深弱化背景环境，将视觉重心集中在人物面部，整体追求真实原生的生活氛围感，拒绝精致过度的网红滤镜，还原普通居家随手自拍的自然松弛状态，人像真实鲜活，氛围感柔和治愈。",
+    "prompt_en": "Candid first-person indoor home selfie photograph of {{subject_en}} centered in the frame, {{hair_en}}, effortless messy strands, sheer natural glowy makeup with soft pink-toned blush on the cheeks, subtle dewy highlight on the mid-face, a tiny delicate beauty mark on the cheek, calm gentle eyes looking straight into the lens with a relaxed serene expression. Wearing {{outfit_en}}, one arm extended forward holding the camera in an authentic selfie angle. Bright cozy home interior lit by soft diffused natural window light from the right creating gentle overexposed highlights on the right side of the frame and natural tonal falloff. Authentic front-facing smartphone snapshot texture, preserving real skin pores and natural skin texture without heavy airbrushing, warm soft color tone, candid documentary lifestyle feel, unposed lazy Korean daily snapshot atmosphere. Tight close-up head-and-shoulders framing, shallow depth of field softly blurring the home background, raw authentic everyday beauty, rejecting artificial beauty filters.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "人物主体",
+        "default": "年轻东亚女生"
+      },
+      {
+        "key": "hair",
+        "label": "发型细节",
+        "default": "蓬松凌乱的深棕黑色长卷发搭配散落的空气感刘海"
+      },
+      {
+        "key": "outfit",
+        "label": "服装穿搭",
+        "default": "印有白色手写风涂鸦图案的黑色短袖T恤"
+      },
+      {
+        "key": "subject_en",
+        "label": "主体(英)",
+        "default": "a young East Asian woman in her early twenties"
+      },
+      {
+        "key": "hair_en",
+        "label": "发型(英)",
+        "default": "fluffy loosely tousled dark brown-black long wavy hair with wispy airy bangs"
+      },
+      {
+        "key": "outfit_en",
+        "label": "穿搭(英)",
+        "default": "a black short-sleeve t-shirt printed with white handwritten doodle graphics"
+      }
+    ],
+    "tips": "中文版可直接复制到即梦 / Nano Banana Pro / GPT-Image 使用；核心诀窍在于写明「原生手机前置抓拍」「保留真实毛孔不过度磨皮」「右侧窗光微过曝」，彻底摆脱 AI 塑料光滑脸。",
+    "img": "case-01",
+    "aspect": "3:4",
+    "gen_prompt": "Candid first-person indoor home selfie photograph of a young East Asian woman in her early twenties centered in the frame, fluffy loosely tousled dark brown-black long wavy hair with wispy airy bangs, sheer natural glowy makeup with soft pink-toned blush on the cheeks, subtle dewy highlight on the mid-face, a tiny delicate beauty mark on her cheek, calm gentle eyes looking straight into the lens with a relaxed serene expression. Wearing a black short-sleeve t-shirt printed with white handwritten doodle graphics, one arm slightly extended toward the lens in a natural selfie angle. Bright cozy home interior lit by soft diffused natural window light from the right creating gentle overexposed sunlight glow on the right side of the frame. Authentic front-facing smartphone snapshot aesthetic, real skin texture and pores preserved, no heavy smoothing, warm soft tones, Korean daily slice-of-life mood, close-up head-and-shoulders framing, softly blurred cozy bedroom background.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-02",
+    "category": "image",
+    "sub": "写实人像",
+    "title": "深夜便利店橱窗胶片抓拍",
+    "title_en": "Late-Night Convenience Store Film Candid",
+    "desc": "隔着深夜便利店玻璃橱窗抓拍，冷白荧光灯与货架暖光碰撞，Cinestill 800T 真实胶片颗粒。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7",
+      "即梦 Seedream"
+    ],
+    "level": "进阶",
+    "tags": [
+      "深夜街拍",
+      "胶片质感",
+      "便利店",
+      "日系电影"
+    ],
+    "prompt": "这是一张隔着深夜街头便利店透明玻璃窗拍摄的纪实人像胶片照片。{{subject}}正站在灯光通明的便利店收银区旁，手握{{prop}}，听到窗外声音时自然回眸望向镜头，神态略带困倦却松弛真实。人物身着{{outfit}}，发丝在冷色调荧光灯下显得自然蓬松。镜头位于室外昏暗街道，隔着带有微弱水雾与城市霓虹反光的玻璃橱窗向内取景，玻璃上若隐若现映出街灯与车尾红光的虚化光斑。室内冷白日光灯与饮料冷藏柜暖黄灯光形成细腻的冷暖反差，整体呈现 Cinestill 800T 电影胶片色彩，高光处带有微微红晕光渗（halation），可见细腻胶片颗粒与暗部青绿色调。35mm 镜头 f/1.4 浅景深，保留真实面部皮肤纹理与环境杂乱细节，毫无摆拍痕迹，充满深夜都市孤独又治愈的电影叙事感。",
+    "prompt_en": "Candid 35mm documentary film portrait shot from outside through the glass window of a brightly lit late-night Japanese convenience store. {{subject_en}} stands near the glowing shelves holding {{prop_en}}, glancing naturally back toward the camera with a slightly sleepy, unguarded, relaxed expression, wearing {{outfit_en}}. Shot from the dark sidewalk looking in through glass carrying faint reflections of passing street lamps, red taillights, and light condensation. Cool white overhead fluorescent store light clashes poetically with warm amber glows from the hot-snack counter and chilled drink cases. Authentic Cinestill 800T color film look with subtle red halation around bright highlights, organic film grain, teal-tinted shadows, 35mm lens at f/1.4 shallow depth of field, real skin texture, unposed late-night urban cinema atmosphere.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "人物",
+        "default": "一名二十出头的短发东亚青年"
+      },
+      {
+        "key": "prop",
+        "label": "手中物品",
+        "default": "一罐还冒着冷气的玻璃瓶装苏打水"
+      },
+      {
+        "key": "outfit",
+        "label": "穿搭",
+        "default": "宽松做旧炭灰色连帽卫衣外搭深色工装夹克"
+      },
+      {
+        "key": "subject_en",
+        "label": "人物(英)",
+        "default": "a young East Asian person in their early twenties with tousled short hair"
+      },
+      {
+        "key": "prop_en",
+        "label": "物品(英)",
+        "default": "a cold glass bottle of soda"
+      },
+      {
+        "key": "outfit_en",
+        "label": "穿搭(英)",
+        "default": "an oversized washed charcoal hoodie layered under a dark utility jacket"
+      }
+    ],
+    "tips": "「隔着玻璃窗向外/向内拍」是天然的前景层次神器，加上玻璃反光和 Cinestill 800T 高光红晕（halation），瞬间自带电影剧照质感。",
+    "img": "case-02",
+    "aspect": "3:4",
+    "gen_prompt": "Candid 35mm documentary film portrait shot from outside through the glass window of a brightly lit late-night Tokyo convenience store. A young East Asian woman in her early twenties with tousled bob hair stands near the glowing beverage fridge holding a cold glass soda bottle, glancing casually toward the camera with a slightly sleepy, relaxed expression, wearing an oversized charcoal hoodie under a dark utility jacket. Faint street lamp and red taillight reflections on the glass surface. Cool fluorescent interior light contrasting with warm amber glows, Cinestill 800T color film aesthetic with subtle red halation around lights, natural film grain, teal shadows, 35mm f/1.4 shallow depth of field, authentic unposed night cinema feel.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-03",
+    "category": "image",
+    "sub": "写实人像",
+    "title": "黄昏通勤地铁车窗逆光侧颜",
+    "title_en": "Golden Hour Subway Window Backlit Portrait",
+    "desc": "落日斜阳穿透摇晃地铁车厢，金橙逆光勾勒碎发与睫毛轮廓，极具王家卫/岩井俊二青春电影感。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "即梦 Seedream",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "逆光人像",
+      "地铁",
+      "黄金时刻",
+      "手机实拍"
+    ],
+    "prompt": "这是一张傍晚通勤地铁车厢内的纪实抓拍人像。画面中{{subject}}安静地靠坐在临窗座位，微微侧头望向窗外掠过的城市高架与楼群，佩戴着{{accessory}}。日落前最后一缕浓烈的橙金色夕阳低角度斜射进车窗，在人物鼻梁、睫毛与散落的额前碎发边缘勾勒出温暖耀眼的金色轮廓光，而车厢阴影处保持自然的冷蓝灰暗调。车窗玻璃表面留有细微划痕与人物微弱的倒影，窗外景物因列车高速行驶产生柔和的动态模糊。采用中近景侧面三分之二构图，50mm 纪实视角，原生手机抓拍质感，保留真实发丝绒毛与自然肤质，色调温暖怀旧、略带低饱和胶片颗粒，宁静、克制、充满放学或下班途中的诗意松弛感。",
+    "prompt_en": "Candid golden-hour documentary portrait inside a moving commuter train carriage at sunset. {{subject_en}} sits quietly leaning against the window, turning slightly in three-quarter profile to gaze out at passing city rooftops, wearing {{accessory_en}}. Intense low-angle burnt-orange sunset light pours through the window, illuminating fine backlit hair strands, eyelashes, and the bridge of the nose with a glowing golden rim while the shaded interior stays cool slate-blue. Subtle dust and faint reflection on the train glass, gentle motion blur in the rushing cityscape outside. 50mm candid framing, natural smartphone snapshot realism, unretouched skin and stray hairs, soft film grain, wistful serene cinematic mood.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "人物与穿着",
+        "default": "身穿浅米色宽松衬衫的年轻东亚女生"
+      },
+      {
+        "key": "accessory",
+        "label": "配饰细节",
+        "default": "一副银色复古头戴式耳机"
+      },
+      {
+        "key": "subject_en",
+        "label": "人物(英)",
+        "default": "a young East Asian woman in a relaxed cream linen shirt"
+      },
+      {
+        "key": "accessory_en",
+        "label": "配饰(英)",
+        "default": "vintage silver over-ear headphones"
+      }
+    ],
+    "tips": "逆光人像最怕脸部死黑或光晕过假：写明「低角度橙金轮廓光 + 车厢冷蓝灰暗部对比 + 窗玻璃划痕倒影」，立体感和真实度立刻拉满。",
+    "img": "case-03",
+    "aspect": "3:4",
+    "gen_prompt": "Candid golden-hour documentary portrait inside a moving commuter subway train at sunset. A young East Asian woman wearing a relaxed cream linen shirt and vintage silver over-ear headphones leans quietly by the window in three-quarter profile, gazing out at passing city skylines. Strong low-angle golden-orange sunset light streams through the glass, catching fine wispy backlit hair strands and eyelashes while interior shadows remain cool slate-blue. Faint glass reflection and rushing motion-blurred city outside, 50mm candid film look, authentic skin texture, gentle grain, quiet poetic commuter mood.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-04",
+    "category": "image",
+    "sub": "写实人像",
+    "title": "雨天咖啡馆窗边治愈系胶片肖像",
+    "title_en": "Rainy Cafe Window Film Portrait",
+    "desc": "满布雨滴的玻璃窗前景虚化、手捧热拿铁的暖光氛围，柯达 Portra 400 温暖松弛日常感。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7",
+      "Flux"
+    ],
+    "level": "入门",
+    "tags": [
+      "咖啡馆",
+      "雨天",
+      "柯达胶片",
+      "治愈人像"
+    ],
+    "prompt": "这是一张雨天午后街角独立咖啡馆里的生活化胶片人像。{{subject}}坐在靠窗的原木桌旁，身穿{{outfit}}，双手自然捧着一只厚实的粗陶热拿铁杯，杯口升腾起若有若无的细微热气，眼神柔和地偏向窗外，嘴角带着极浅的放松笑意。画面前景有布满晶莹雨滴的咖啡馆落地玻璃窗与桌角一束干花作为虚化遮挡，室外的阴雨冷蓝天光与室内复古钨丝吊灯的温暖琥珀光在人物面部交汇，形成柔和迷人的冷暖光影过渡。柯达 Portra 400 胶片色调，中等颗粒感，85mm f/1.8 浅景深，保留真实皮肤质感、针织面料起球绒毛与木桌纹理，画面克制安静，充满温暖治愈的慢生活呼吸感。",
+    "prompt_en": "Intimate lifestyle film portrait inside a quiet neighborhood cafe on a rainy afternoon. {{subject_en}} sits at a worn oak table by the window wearing {{outfit_en}}, cradling a chunky ceramic mug of hot latte with faint rising steam, gazing softly toward the rain with a barely-there relaxed smile. Rain-streaked window glass and a corner vase act as soft foreground bokeh, where cool overcast blue daylight from outside blends with warm tungsten pendant lamp glow inside across the face. Kodak Portra 400 film aesthetic, gentle organic grain, 85mm f/1.8 shallow depth of field, tactile knit fabric fibers and natural skin texture, cozy unhurried healing mood.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "人物",
+        "default": "扎着松散低丸子头的年轻东亚女生"
+      },
+      {
+        "key": "outfit",
+        "label": "穿搭",
+        "default": "燕麦色粗棒针织毛衣"
+      },
+      {
+        "key": "subject_en",
+        "label": "人物(英)",
+        "default": "a young East Asian woman with a loose messy low bun"
+      },
+      {
+        "key": "outfit_en",
+        "label": "穿搭(英)",
+        "default": "an oatmeal chunky knit wool sweater"
+      }
+    ],
+    "tips": "冷暖双光源（室外阴雨蓝光 + 室内钨丝暖光）是咖啡馆人像的高级秘诀，再加点「针织面料绒毛」「微弱热气」，真实感爆棚。",
+    "img": "case-04",
+    "aspect": "3:4",
+    "gen_prompt": "Intimate lifestyle film portrait inside a cozy corner cafe on a rainy afternoon. A young East Asian woman with a loose low bun wearing an oatmeal chunky knit sweater sits by a wooden table holding a handmade ceramic mug of hot latte with subtle steam rising, looking softly out at the rain with a gentle calm expression. Raindrops on the cafe window create delicate foreground bokeh, cool rainy blue daylight blending with warm amber tungsten lamp light on her cheek. Kodak Portra 400 film color and grain, 85mm f/1.8 shallow depth of field, authentic skin texture and tactile wool knit details, serene healing atmosphere.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-05",
+    "category": "image",
+    "sub": "写实人像",
+    "title": "复古千禧 CCD 机顶直闪夜景街拍",
+    "title_en": "Y2K Direct-Flash CCD Night Street Candid",
+    "desc": "2000 年代卡片机直闪高反差质感：自然皮肤光泽、微失焦颗粒与夜晚街头松弛情绪。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "即梦 Seedream",
+      "Flux"
+    ],
+    "level": "进阶",
+    "tags": [
+      "CCD",
+      "闪光灯",
+      "千禧复古",
+      "夜景抓拍"
+    ],
+    "prompt": "这是一张使用 2000 年代老式数码 CCD 卡片机开启机顶直闪拍摄的夜晚街头抓拍人像。{{subject}}走在夜色下的城市老街斑马线旁，在被突然叫住的瞬间转头看镜头，抬手半遮着发丝，表情自然生动、不带刻意修饰。人物身穿{{outfit}}。机顶正面闪光灯直接打亮人物面部与衣领，在面部颧骨处形成真实自然的微弱高光油光，同时将人物背后的夜晚街道、招牌霓虹与路人压入深邃暗调并投下硬朗边缘阴影。整体呈现典型老式 CCD 相机画质：轻微偏冷青绿的暗部色偏、肉眼可见的数码噪点颗粒、边缘轻微暗角与微弱动态晃动感，真实生活化、充满千禧年代港台/首尔复古夜拍生命力，拒绝高清晰商业棚拍感。",
+    "prompt_en": "Authentic early-2000s vintage CCD point-and-shoot night street snapshot shot with harsh on-camera direct flash. {{subject_en}} stands near a dimly lit city crosswalk at night, turning spontaneously mid-step toward the lens while brushing loose hair back, candid unposed expression, wearing {{outfit_en}}. Direct frontal flash brightly illuminates the face and collar with realistic subtle skin sheen and crisp hard drop shadows behind, plunging the background city street, convenience signs, and distant bokeh into deep dark contrast. Genuine compact digital camera look: slight greenish-cool shadow cast, visible high-ISO digital grain, subtle corner vignetting, tiny handheld motion blur, raw nostalgic Y2K Seoul/Hong Kong night street energy, zero studio polish.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "人物",
+        "default": "留着层次锁骨发的年轻东亚女生"
+      },
+      {
+        "key": "outfit",
+        "label": "穿搭",
+        "default": "复古做旧皮夹克内搭灰色细条纹吊带与银色细项链"
+      },
+      {
+        "key": "subject_en",
+        "label": "人物(英)",
+        "default": "a young East Asian woman with layered collarbone-length dark hair"
+      },
+      {
+        "key": "outfit_en",
+        "label": "穿搭(英)",
+        "default": "a worn vintage black leather jacket over a ribbed grey top and thin silver necklace"
+      }
+    ],
+    "tips": "想要复古 CCD 味，关键词不是「复古滤镜」，而是写清物理光学特征：机顶正面直闪（direct frontal flash）、硬阴影、高 ISO 噪点、轻微手抖模糊与自然皮肤反光。",
+    "img": "case-05",
+    "aspect": "3:4",
+    "gen_prompt": "Authentic early-2000s vintage CCD compact camera night street candid shot with direct on-camera flash. A young East Asian woman with layered dark hair stands on a dim urban street corner at night, turning mid-stride toward the camera while casually brushing hair from her face, wearing a worn black leather jacket over a grey ribbed top. Direct frontal flash creates crisp highlights on her face with real skin texture and hard shadow falloff against the dark neon-dotted street background. Slight cool-green shadow cast, noticeable vintage digital noise, mild vignetting, raw nostalgic Y2K night snapshot aesthetic.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-06",
+    "category": "image",
+    "sub": "写实人像",
+    "title": "极简画廊建筑光影黑白银盐肖像",
+    "title_en": "Architectural Shadow Monochrome Portrait",
+    "desc": "大面积建筑百叶窗斜影切割、徕卡黑白银盐高反差颗粒，杂志专访级克制高级感肖像。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "黑白人像",
+      "光影切割",
+      "徕卡",
+      "杂志大片"
+    ],
+    "prompt": "这是一张在极简清水混凝土美术馆内拍摄的黑白银盐人像大片。{{subject}}安静伫立在宽阔素净的建筑墙面前，身着{{outfit}}，微侧身躯并沉静凝视镜头，姿态挺拔克制。强烈的午后阳光透过高窗建筑格栅投射下锐利斜向的几何光带，其中一束明亮光线精准斜切过人物眼眸与颧骨，其余部分沉入富有层次的深沉阴影之中。采用徕卡 M Monochrom 搭配 50mm f/2 镜头拍摄，Ilford HP5 黑白胶片质感，高对比度银盐颗粒，黑白灰阶过渡极其细腻，清晰呈现皮肤纹理、发丝细节与羊毛大衣织物肌理，构图大胆留白，极具《Kinfolk》与建筑人物专访的沉静艺术张力。",
+    "prompt_en": "High-contrast black-and-white silver gelatin editorial portrait photographed inside a minimalist brutalist concrete art gallery. {{subject_en}} stands poised before a vast unadorned architectural wall wearing {{outfit_en}}, slight three-quarter turn with a calm, penetrating gaze into the camera. Strong afternoon sunlight streams through high architectural louvers, casting razor-sharp diagonal bands of light across the wall and slicing cleanly across one eye and cheekbone while leaving surrounding areas in deep sculpted shadow. Shot on Leica M Monochrom with 50mm f/2, Ilford HP5 fine silver film grain, rich tonal latitude from deep blacks to luminous highlights, crisp skin and fabric texture, generous architectural negative space, quiet magazine-feature dignity.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "人物",
+        "default": "气质沉静的东亚建筑师/创作者"
+      },
+      {
+        "key": "outfit",
+        "label": "服装",
+        "default": "剪裁利落的深色高领针织衫与结构感羊毛大衣"
+      },
+      {
+        "key": "subject_en",
+        "label": "人物(英)",
+        "default": "a composed East Asian creative director in their early thirties"
+      },
+      {
+        "key": "outfit_en",
+        "label": "服装(英)",
+        "default": "a tailored dark turtleneck beneath a structured wool overcoat"
+      }
+    ],
+    "tips": "黑白人像的高级感全靠「几何光影切割 + 大面积留白 + 细腻银盐灰阶」，指定 Ilford HP5 和具体光带落点（斜切眼眸）效果极稳。",
+    "img": "case-06",
+    "aspect": "3:4",
+    "gen_prompt": "High-contrast black-and-white editorial portrait inside a minimalist raw concrete art gallery. A composed East Asian woman in her late twenties wearing a tailored dark turtleneck and structured wool coat stands quietly against a vast concrete wall, looking calmly at the lens. Dramatic afternoon sunlight through architectural slats casts sharp diagonal geometric shadows across the wall and illuminates a crisp ribbon of light across her eyes and cheekbone. Leica Monochrom 50mm f/2 aesthetic, Ilford HP5 fine silver grain, deep blacks and luminous highlights, crisp skin and textile texture, generous negative space.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-07",
+    "category": "image",
+    "sub": "脑洞创意",
+    "title": "透明咖啡杯里的微缩雨夜霓虹城市",
+    "title_en": "Miniature Rainy Neon City Inside Coffee Cup",
+    "desc": "超现实桌面微距摄影：一杯热美式表面化作微缩雨夜摩天楼宇，升腾热气变成城市云雾。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "微缩世界",
+      "超现实",
+      "脑洞创意",
+      "微距摄影"
+    ],
+    "prompt": "超现实微距静物摄影：一只放在深色胡桃木书桌上的透明双层玻璃咖啡杯，杯中深褐色的热咖啡液面奇迹般地化作一座{{mini_world}}。极微小的摩天大楼、立交桥与发着暖黄与青蓝微光的霓虹街道从液面拔地而起，杯中袅袅升腾的白色热气自然缠绕在高楼之间化作逼真的低空云海，几辆如米粒般大小的发光车流在微缩高架桥上穿梭。杯壁挂满细密水珠与物理级光线折射焦散，咖啡杯旁随意摆放着一把银色小勺与翻开的笔记本作为真实尺度参照。100mm 微距镜头 f/2.8 浅景深，温暖台灯侧逆光与微缩城市自身发光相互映照，画面细腻震撼、以假乱真，充满浪漫奇幻的微缩想象力。",
+    "prompt_en": "Hyper-realistic surreal macro still-life photograph: resting on a dark walnut desk, a clear double-walled glass coffee mug holds hot dark coffee whose surface transforms seamlessly into {{mini_world_en}}. Tiny glowing skyscrapers, elevated expressways, and miniature neon-lit wet streets rise straight from the liquid, while wisps of real white coffee steam curl among the rooftops like atmospheric low clouds. Realistic condensation droplets and optical glass refraction caustics across the curved cup wall, a small silver spoon and open notebook beside the cup establishing real-world scale. 100mm macro lens f/2.8 shallow depth of field, warm desk lamp rim lighting mingling with miniature city luminescence, breathtaking photorealistic wonder.",
+    "vars": [
+      {
+        "key": "mini_world",
+        "label": "杯中微缩世界",
+        "default": "灯火通明的雨夜东京微缩城市"
+      },
+      {
+        "key": "mini_world_en",
+        "label": "微缩世界(英)",
+        "default": "a gleaming miniature rainy Tokyo metropolis at night"
+      }
+    ],
+    "tips": "超现实微缩图想做到「以假乱真」，秘诀是放一个**真实尺度参照物**（旁边的银勺、笔记本、木桌纹理），并用真实微距景深和物理水珠把奇幻元素钉进现实。",
+    "img": "case-07",
+    "aspect": "3:4",
+    "gen_prompt": "Hyper-realistic surreal macro photograph on a dark walnut desk: a clear double-walled glass coffee cup filled with hot dark coffee whose surface magically transforms into a gleaming miniature rainy neon city at night. Tiny luminous skyscrapers, bridges, and glowing tiny traffic rise from the coffee, with real rising steam curling around the towers like moody clouds. Fine water droplets and crisp light caustics on the glass wall, a silver teaspoon and open notebook beside the mug for real scale. 100mm macro f/2.8 shallow depth of field, warm desk lamp and miniature neon glow, photorealistic editorial wonder.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-08",
+    "category": "image",
+    "sub": "脑洞创意",
+    "title": "漂浮在黄金云海之上的透明穹顶书店",
+    "title_en": "Floating Glass Conservatory Bookstore Above Clouds",
+    "desc": "一座维多利亚式玻璃花房书店悬浮在日落云海之上，温暖台灯与漫天霞光交织的治愈奇景。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "入门",
+    "tags": [
+      "天空之城",
+      "奇幻建筑",
+      "治愈系",
+      "概念场景"
+    ],
+    "prompt": "宏大又温柔的电影级奇幻概念摄影：一座精致的{{architecture}}安静地悬浮在漫无边际的日落黄金云海之上。透明玻璃穹顶内摆满顶天立地的胡桃木书架、旋转铁艺楼梯与垂挂的翠绿藤蔓，数十盏温暖的复古黄铜台灯在暮色中亮起，透过玻璃向云层洒下温柔的琥珀色光晕。一座细长的木质浮桥从书店门口延伸进绵软的云涛中，一只小小的白猫正坐在桥边仰望天空，远处粉橘与紫罗兰交织的巨型积雨云被落日余晖染亮。宽画幅 24mm 电影广角取景，融合宫崎骏般的浪漫想象力与实拍级物理玻璃折射、体积丁达尔光束，画面既壮阔又令人心安，极致细节，4K 电影静帧质感。",
+    "prompt_en": "Breathtaking cinematic fantasy concept photograph: an intricate {{architecture_en}} floating serenely above an endless golden-hour sea of clouds. Through its arched glass dome, towering walnut bookshelves, spiral wrought-iron stairs, trailing green ivy, and dozens of glowing warm brass reading lamps cast an inviting amber radiance out onto the surrounding mist. A slender wooden boardwalk extends from the doorway into the billowing clouds where a tiny white cat sits gazing at the horizon. Towering cumulonimbus clouds painted in apricot, rose-gold, and twilight violet. 24mm wide cinematic establishing shot, blending Studio Ghibli warmth with photorealistic glass refraction, volumetric god rays, and ultra-fine architectural detail.",
+    "vars": [
+      {
+        "key": "architecture",
+        "label": "漂浮建筑主题",
+        "default": "维多利亚式弧形透明玻璃穹顶书店与植物温室"
+      },
+      {
+        "key": "architecture_en",
+        "label": "建筑主题(英)",
+        "default": "Victorian arched glass conservatory bookstore and botanical greenhouse"
+      }
+    ],
+    "tips": "大场景奇幻建筑加一个小生命参照物（桥边坐着的小白猫），瞬间既有宏大尺度又有让人想走进去的温柔情感。",
+    "img": "case-08",
+    "aspect": "16:9",
+    "gen_prompt": "Breathtaking cinematic fantasy concept photograph: an ornate Victorian arched glass conservatory bookstore floating serenely above an endless golden-hour sea of clouds. Inside the illuminated glass dome, tall walnut bookshelves, wrought-iron spiral stairs, hanging green vines, and dozens of glowing warm brass lamps cast golden light onto the mist. A small wooden jetty extends into the clouds with a tiny white cat sitting at the edge. Sunset clouds glowing in apricot, gold, and violet, volumetric god rays, photorealistic glass reflections, 24mm wide cinematic film still.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-09",
+    "category": "image",
+    "sub": "脑洞创意",
+    "title": "暗室掌心托起的微型发光银河水球",
+    "title_en": "Miniature Luminous Galaxy Sphere Held in Palms",
+    "desc": "微距暗室特写：真实手指纹理与掌心悬浮的旋转星云水球，星光照亮指尖的震撼视觉。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux"
+    ],
+    "level": "入门",
+    "tags": [
+      "星空",
+      "超现实",
+      "光影特写",
+      "微距"
+    ],
+    "prompt": "暗室微距超现实摄影特写：一双略微捧起的手掌安静地处于深邃黑暗的画面中央，掌心上方几厘米处悬浮着一颗晶莹剔透的{{orb_content}}。球体内部清晰可见正在缓慢旋转的微型发光银河星云、星尘旋臂与几颗微小的发光行星，宛如将整个宇宙封存在一滴剔透的水晶露珠中。星云散发出幽蓝、紫罗兰与暖金交织的柔和光芒，真实地照亮了人物指尖、掌纹与细微的皮肤纹理，在手指边缘形成迷人的光学折射和微弱焦散。85mm 微距镜头，极浅景深，背景融化为纯粹深黑并点缀极少数失焦星尘光斑，电影级实拍皮肤质感与物理光学真实感，静谧、神秘、震撼人心。",
+    "prompt_en": "Intimate dark-studio surreal macro photograph: two gently cupped human hands centered against a deep black void, levitating a crystal-clear {{orb_content_en}} inches above the palms. Inside the translucent sphere, a luminous miniature spiral galaxy swirls with glowing stardust arms and tiny orbiting planets as if an entire cosmos were trapped inside a water droplet. Soft cobalt-blue, violet, and warm golden nebula light genuinely illuminates the fingertips, palm creases, and realistic skin pores, casting subtle refracted caustics across the hands. 85mm macro lens, razor-thin depth of field, pure dark background with delicate floating bokeh motes, photorealistic optics and quiet cosmic awe.",
+    "vars": [
+      {
+        "key": "orb_content",
+        "label": "掌心悬浮物",
+        "default": "水滴状透明银河星云球体"
+      },
+      {
+        "key": "orb_content_en",
+        "label": "悬浮物(英)",
+        "default": "water-droplet crystal sphere containing a glowing spiral galaxy"
+      }
+    ],
+    "tips": "「让发光的奇幻物体真实照亮周围皮肤与掌纹」是消除合成感的关键，一定要写明光源颜色如何反射在手指与皮肤纹理上。",
+    "img": "case-09",
+    "aspect": "3:4",
+    "gen_prompt": "Intimate dark-studio surreal macro photograph: two gently cupped hands in a pure dark void levitating a crystal-clear water sphere just above the palms. Inside the translucent orb swirls a luminous miniature spiral galaxy with glowing blue, violet, and warm gold stardust arms and tiny orbiting planets. The nebula light realistically illuminates the fingertips, palm lines, and natural skin texture, casting delicate optical caustics across the skin. 85mm macro shallow depth of field, cinematic photorealism, quiet cosmic wonder.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-10",
+    "category": "image",
+    "sub": "脑洞创意",
+    "title": "半和纸半黄铜机械的复活折纸鹤",
+    "title_en": "Half-Washi Half-Clockwork Origami Crane",
+    "desc": "极致材质碰撞微距大片：一半是手工纤维和纸折痕，另一半露出精密黄铜齿轮与微光光纤。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "材质碰撞",
+      "蒸汽朋克",
+      "折纸",
+      "微距大片"
+    ],
+    "prompt": "极具艺术感的微距静物摄影：一只正在古老深色木工桌面上振翅起飞的奇幻{{creature}}。它的左翼与前半身由带有手工纤维肌理与清晰折痕的米白日本和纸精心折叠而成；右翼与躯干后半部分则自然过渡并剖露出极其精密的微缩黄铜发条齿轮、红宝石轴承与发出暖金色微光的纤细光纤。桌面散落着几枚微小黄铜螺丝、复古放大镜与裁纸刀作为工匠场景点缀，一束斜射的温暖窗光穿透半透明和纸纤维并在金属齿轮表面折射出璀璨高光，空气中漂浮着几粒被阳光照亮的细小尘埃。100mm 微距镜头，浅景深，博物馆级精致工艺质感与实拍级真实物理光照。",
+    "prompt_en": "Museum-grade surreal macro still-life photograph of a fantastical {{creature_en}} mid-takeoff above an aged dark wood craftsman workbench. Its left wing and head are crisply folded from handmade off-white Japanese washi paper showing organic plant fibers and sharp origami creases; its right wing and torso transition seamlessly into exposed Swiss-watchmaker micro-brass gears, tiny ruby bearings, and hairline filaments glowing warm amber. Scattered brass micro-screws, a vintage loupe, and a paper knife rest softly out of focus on the bench. A raking shaft of warm window sunlight backlights the translucent paper fibers and glints off polished brass edges, illuminating floating dust motes. 100mm macro f/2.8, extraordinary tactile realism.",
+    "vars": [
+      {
+        "key": "creature",
+        "label": "半纸半机械生物",
+        "default": "折纸千纸鹤"
+      },
+      {
+        "key": "creature_en",
+        "label": "生物(英)",
+        "default": "origami paper crane"
+      }
+    ],
+    "tips": "「两种反差极大的材质自然融合」（脆弱半透明和纸 × 冰冷精密黄铜机械）是极易出神图的创意公式，可以把千纸鹤替换成蝴蝶、鲸鱼或狐狸。",
+    "img": "case-10",
+    "aspect": "4:3",
+    "gen_prompt": "Museum-grade surreal macro still-life photograph of a magical origami crane taking flight above an aged dark wooden craftsman table. Half of the crane is folded from textured off-white Japanese washi paper with organic fibers and crisp creases; the other half seamlessly reveals exposed intricate micro-brass clockwork gears, tiny ruby bearings, and fine warm glowing light filaments. Tiny brass screws and a vintage jeweler loupe rest blurred in the background. Warm raking window sunlight illuminates translucent paper fibers, metallic specular glints, and floating dust motes. 100mm macro f/2.8, breathtaking tactile photorealism.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-11",
+    "category": "image",
+    "sub": "脑洞创意",
+    "title": "赛博雨夜透明伞下环绕游动的发光锦鲤",
+    "title_en": "Luminous Koi Swimming Around Transparent Umbrella",
+    "desc": "雨夜东京霓虹街头，透明塑料伞下流光溢彩的半透明灵体锦鲤绕身游动，35mm 电影宽银幕。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "赛博奇幻",
+      "雨夜霓虹",
+      "锦鲤",
+      "电影感"
+    ],
+    "prompt": "极具诗意的赛博奇幻电影静帧，宽画幅 16:9。雨夜霓虹闪烁的东京小巷中，一名身着深色极简风衣的旅人撑着一把晶莹的透明塑料长柄伞静立在湿漉漉的柏油路中央，伞面密布晶莹雨滴。奇迹般地，数条{{phantom_creatures}}正在雨丝与半空中优雅地环绕透明雨伞游动，它们半透明的尾鳍像液态琉璃与霓虹光带一样在雨夜空气中拖出柔和的荧光尾迹，将暖橙与青蓝光影投射在人物脸庞与积水路面的倒影之中。远处模糊的日语霓虹招牌化作绚丽散景，35mm 变形宽银幕镜头，细微水平光晕，潮湿大气雾气与胶片质感，浪漫、孤独、梦幻如顶级实拍特效大片。",
+    "prompt_en": "Poetic cyber-fantasy cinematic film still, widescreen 16:9. Standing in the middle of a rain-drenched Tokyo neon alley at night, a lone traveler in a minimalist dark trench coat holds a clear transparent plastic umbrella covered in glistening raindrops. Magically, several {{phantom_creatures_en}} swim gracefully through the falling rain in mid-air circling the umbrella, their translucent flowing fins trailing ethereal liquid-glass luminescence in warm vermilion-gold and cyan that reflects onto the wet asphalt puddles and the traveler's face. Blurred distant neon signage melts into rich anamorphic bokeh, 35mm anamorphic cinema lens, subtle horizontal flare, moody rain mist, breathtaking live-action VFX realism.",
+    "vars": [
+      {
+        "key": "phantom_creatures",
+        "label": "发光幻影生物",
+        "default": "通体散发暖金与霓虹青光的半透明灵体锦鲤"
+      },
+      {
+        "key": "phantom_creatures_en",
+        "label": "幻影生物(英)",
+        "default": "translucent ethereal luminous koi fish glowing warm vermilion-gold and electric cyan"
+      }
+    ],
+    "tips": "赛博夜景最怕脏乱花哨：让「透明雨伞 + 湿滑路面反光 + 发光灵体锦鲤」成为唯一视觉焦点，远处霓虹全部用大光圈虚化成散景。",
+    "img": "case-11",
+    "aspect": "16:9",
+    "gen_prompt": "Poetic cyber-fantasy cinematic widescreen film still. In a rain-soaked Tokyo neon alley at night, a lone figure in a dark minimalist trench coat holds a transparent plastic umbrella speckled with raindrops. Ethereal translucent glowing koi fish in luminous gold, vermilion, and cyan swim gracefully through the rainy night air circling the umbrella, casting soft colored reflections onto the wet street puddles and umbrella surface. Distant neon signs melt into lush anamorphic bokeh, 35mm anamorphic cinema lens, subtle lens flare, atmospheric rain mist, breathtaking live-action VFX film quality.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-12",
+    "category": "image",
+    "sub": "脑洞创意",
+    "title": "翻开的旧书里生长出立体雪山森林微缩世界",
+    "title_en": "Pop-Up Snowy Alpine Valley Growing Out of Open Book",
+    "desc": "精装旧书在暖灯书桌上摊开，书页化作层叠等高线纸雕雪山、微型松林与发光露营帐篷。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "立体书",
+      "纸雕微缩",
+      "治愈奇幻",
+      "移轴摄影"
+    ],
+    "prompt": "充满童话魔力的微距移轴摄影：一本厚重的亚麻布精装旧书平摊在温暖木质书桌上，泛黄的书页正中央奇迹般地层叠隆起，化作一片细腻的{{book_world}}。纸张层叠出优雅的等高线山脊，上面覆盖着细腻如糖霜般的白雪、迷你深绿松林、一条如琉璃般泛着微光的弯曲冰川溪流，山谷营地里一顶如指甲盖大小的小小帐篷正透出暖橘色灯光，几缕真实轻柔的薄雾缭绕在山腰。背景中柔和失焦的书房台灯与旧书架散发温暖光晕，移轴微距镜头，极致手工纸艺与自然真实质感融合，令人一见倾心的奇幻治愈视觉。",
+    "prompt_en": "Magical tilt-shift macro photograph of a thick linen-bound vintage hardcover book lying open on a warm wooden study desk: rising organically from the yellowed printed pages is a finely crafted {{book_world_en}}. Layered sculptural paper contours form snowy alpine ridges dusted with fine frost, miniature deep-green pine forests, a shimmering glass-like winding glacial stream, and a thumbnail-sized glowing orange camping tent nestled in the valley with real wisps of soft mist drifting across the peaks. Warm softly blurred desk lamp and bookshelves in the background, tactile paper-craft meets realistic nature lighting, enchanting storybook wonder.",
+    "vars": [
+      {
+        "key": "book_world",
+        "label": "书中立体世界",
+        "default": "立体纸雕阿尔卑斯雪山峡谷与森林营地"
+      },
+      {
+        "key": "book_world_en",
+        "label": "立体世界(英)",
+        "default": "three-dimensional layered paper-sculpture snowy alpine valley and pine forest camp"
+      }
+    ],
+    "tips": "把「书中世界」里的主角换成江南水乡、海底珊瑚礁或太空发射场，都能直接出非常惊艳的创意封面、书签或公众号头图。",
+    "img": "case-12",
+    "aspect": "4:3",
+    "gen_prompt": "Magical tilt-shift macro photograph of an open linen-bound vintage book on a warm wooden desk. Rising seamlessly out of the open pages is an intricate miniature snowy alpine mountain valley sculpted from layered paper contours, miniature evergreen pine trees, a shimmering tiny turquoise glacial river, and a tiny warm glowing orange camping tent with wisps of soft mountain mist. Softly blurred warm desk lamp and study shelves in background, exquisite tactile craftsmanship, enchanting photorealistic miniature wonder.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-13",
+    "category": "image",
+    "sub": "商业电商",
+    "title": "高定香水手工晶莹冰块商业广告大片",
+    "title_en": "Luxury Perfume Embedded in Crystal Ice Block",
+    "desc": "磨砂透明瓶身半嵌晶莹冰块、水珠挂壁、冰折射焦散光影，香奈儿/祖玛珑级高客单主图。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "商业摄影",
+      "香水广告",
+      "电商主图",
+      "冰块折射"
+    ],
+    "prompt": "顶级奢侈品商业静物广告摄影：一瓶极简方形厚底透明玻璃香水瓶（淡琥珀香槟色液体，哑光黑磁吸瓶盖，正面仅有一张极简米白棉纸标签印着细黑衬线字 \"{{brand_name}}\"）优雅地半嵌入一块晶莹剔透、带有自然气泡与冰裂纹理的手工凿刻冰块之中。冰块放置在深灰湿润石板台面上，瓶身与冰面挂着细密凝结水珠，底部泛出清冷冰水倒影。强劲而克制的冷白侧逆棚拍硬光穿透冰块与香水液体，在暗色石板表面折射出璀璨通透的焦散光纹（caustics）。100mm 商业微距镜头，极高锐度，整体色调清冷高级（冰川蓝灰 × 暖香槟金），无杂乱装饰，具备香奈儿、拜里朵级高端商业广告大片质感。",
+    "prompt_en": "High-fashion luxury commercial product photography: a minimalist heavy-base square clear glass perfume bottle filled with pale champagne-amber fragrance, matte black magnetic cap, and a crisp textured cotton paper label reading \"{{brand_name}}\" in refined thin serif typography, partially embedded inside a hand-carved crystal-clear ice block with organic internal micro-bubbles and fractures. Resting on a damp dark slate surface with fine condensation beads and crisp reflections. Precision studio side-backlighting passes through the ice and amber liquid, projecting dazzling optical light caustics onto the dark stone. 100mm commercial macro lens, razor-sharp detail, glacial cool-grey and champagne-gold palette, Byredo / Chanel campaign caliber.",
+    "vars": [
+      {
+        "key": "brand_name",
+        "label": "瓶身品牌文字",
+        "default": "AURA NO.04"
+      }
+    ],
+    "tips": "高定商业静物图最看重「真实物理光学」：写清冰块内部气泡、瓶身凝结水珠和台面焦散光纹（caustics），质感立马甩开普通白底图十条街。",
+    "img": "case-13",
+    "aspect": "3:4",
+    "gen_prompt": "High-fashion luxury commercial product photography: a minimalist heavy-base clear glass perfume bottle with pale champagne-amber liquid, matte black cap, and a minimal off-white cotton label reading 'AURA NO.04' in thin serif typography, partially embedded in a crystal-clear hand-carved block of ice with natural bubbles and fissures. Resting on damp dark slate with fine condensation droplets. Crisp studio backlighting shines through the ice and liquid casting luminous optical caustics across the stone. 100mm macro, ultra sharp, glacial slate and warm champagne palette, luxury ad campaign quality.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-14",
+    "category": "image",
+    "sub": "商业电商",
+    "title": "高速快门爆浆抹茶生巧甜品美食大片",
+    "title_en": "High-Speed Matcha & Chocolate Dessert Hero Shot",
+    "desc": "高速快门定格空中飘散抹茶粉与丝滑淋酱，暗调石材台面与食欲感逆光，高端烘焙电商主图。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "美食摄影",
+      "高速定格",
+      "电商主图",
+      "食欲感"
+    ],
+    "prompt": "高端商业美食高速摄影大片：画面中心是一块切面极其精致的{{dessert}}，摆放在哑光黑手工粗陶盘中。1/4000 秒高速快门精准定格瞬间动态——浓郁丝滑的温热抹茶流心正沿着切面缓慢滑落，同时上方有一撮细腻翠绿的宇治抹茶粉与几颗晶莹焙茶碎屑在空气中轻盈飞舞悬浮。深炭灰微纹理岩板背景，侧后方柔和逆光勾勒出飘散粉尘的通透颗粒感与巧克力酱的丝绸般高光，前景极微弱虚化。100mm 微距美食镜头，暗调奢华美食杂志风格（Dark & Moody Food Photography），色泽浓郁自然不失真，极强垂涎欲滴的食欲冲击力。",
+    "prompt_en": "High-end commercial high-speed food photography: centered on a matte black artisanal ceramic plate sits an exquisitely sliced {{dessert_en}}. Frozen crisply at 1/4000s shutter speed, glossy warm molten matcha ganache cascades luxuriously down the cross-section while a delicate cloud of vibrant ceremonial green matcha powder and roasted crumbs suspends mid-air above. Dark moody charcoal slate backdrop, sculpted side-backlighting illuminating airborne powder particles and silky specular highlights on the glaze. 100mm macro food lens, rich natural appetizing colors, Michelin patisserie campaign polish.",
+    "vars": [
+      {
+        "key": "dessert",
+        "label": "甜品主角",
+        "default": "多层宇治抹茶生巧熔岩千层蛋糕"
+      },
+      {
+        "key": "dessert_en",
+        "label": "甜品(英)",
+        "default": "multi-layered Uji matcha nama chocolate lava crepe cake"
+      }
+    ],
+    "tips": "美食商业图出大片靠「动态瞬间 + 暗调逆光」：让酱汁流动、粉末飞扬，再用逆光照亮悬浮粉末与酱汁高光，比静态摆盘吸睛太多。",
+    "img": "case-14",
+    "aspect": "3:4",
+    "gen_prompt": "High-end commercial high-speed food photography: a meticulously sliced multi-layered Uji matcha chocolate lava cake on a matte black ceramic plate. Frozen at high shutter speed, glossy molten matcha ganache drips smoothly down the side while fine vibrant green matcha powder floats dynamically in mid-air above. Dark charcoal slate background, dramatic side-backlighting catching airborne powder dust and silky liquid sheen. 100mm macro lens, rich appetizing natural tones, Michelin patisserie advertising look.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-15",
+    "category": "image",
+    "sub": "商业电商",
+    "title": "苹果发布会级精密硬件悬浮分解爆炸图",
+    "title_en": "Apple-Keynote Style Exploded Hardware Render",
+    "desc": "降噪耳机或精密设备零件空中沿轴线精准悬浮拆解，钛金属与光学材质棚拍，科技新品主视觉。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "工业设计",
+      "爆炸图",
+      "科技产品",
+      "3D渲染"
+    ],
+    "prompt": "苹果发布会级高端工业设计产品爆炸拆解图（Exploded View）：一款极简未来主义{{product}}在纯粹深邃的哑光碳黑虚空中沿着精准的斜向中轴线优雅悬浮分解为 8 个精密组件——阳极氧化拉丝钛金属外壳、微穿孔声学网罩、镀金定制芯片主板、磁吸铜线圈驱动单元、半透明磨砂声学腔体与记忆海绵耳垫。每个零件间距均匀克制，呈现极致精密的工程美学。柔和而锐利的冷白色顶部条形轮廓光精准勾勒每一处金属倒角与磨砂质感，极微弱的细粒胶片感与柔和空间层次，无任何文字标签，极致工业设计摄影与 Cinema 4D Octane 级渲染水准。",
+    "prompt_en": "Apple-keynote caliber industrial design exploded-view product render: a sleek minimalist {{product_en}} floating suspended in a pure deep matte obsidian void, precision-aligned along a clean diagonal axis into eight meticulously engineered layers — anodized brushed titanium shell, micro-perforated acoustic grille, matte black PCB with gold accents, copper magnetic driver coil, frosted translucent acoustic chamber, and sculpted memory-foam cushions. Razor-crisp overhead strip rim lighting carving every chamfered metal bevel and matte polymer surface, subtle studio depth, zero text callouts, ultra-clean flagship hardware launch visual.",
+    "vars": [
+      {
+        "key": "product",
+        "label": "拆解硬件产品",
+        "default": "头戴式旗舰无线降噪耳机"
+      },
+      {
+        "key": "product_en",
+        "label": "硬件(英)",
+        "default": "flagship wireless active noise-canceling over-ear headphones"
+      }
+    ],
+    "tips": "科技硬件详情页和发布会官网必备神图：把内部结构具体命名（钛金属外壳、声学网罩、铜线圈、芯片板），模型生成的零件会极其合理逼真。",
+    "img": "case-15",
+    "aspect": "16:9",
+    "gen_prompt": "Apple-keynote caliber industrial design exploded-view product render: flagship minimalist wireless over-ear headphones floating in a pure deep matte black void, neatly separated along a clean diagonal axis into precision components including brushed titanium earcups, micro-perforated acoustic mesh, sleek dark PCB with tiny gold contacts, copper driver coils, frosted glass chamber, and matte cushions. Crisp studio rim lighting tracing every metallic chamfer, ultra-clean industrial design photography, no text, 16:9.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-16",
+    "category": "image",
+    "sub": "商业电商",
+    "title": "东方宋代极简新中式茶饮品牌海报视觉",
+    "title_en": "Song-Dynasty Minimalist Oriental Tea Visual",
+    "desc": "天青瓷盏、水墨云烟与宣纸留白构图，把东方美学做成当代高客单茶饮/香氛商业视觉。",
+    "models": [
+      "Nano Banana Pro",
+      "即梦 Seedream",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "新中式",
+      "宋代美学",
+      "品牌视觉",
+      "电商海报"
+    ],
+    "prompt": "当代东方极简美学商业品牌摄影，灵感源自宋代审美与当代画廊陈列。画面下三分之一处的温润灰白宣纸质感石台上，静置着一只釉色清雅的{{vessel}}，一缕纤细轻柔的茶香白烟从杯口袅袅升起，在画面上半部分宽阔的留白空间里自然晕散，隐约勾勒出如江南水墨远山般的虚幻轮廓。旁边斜放一根纤细干枯的青竹细枝，投下修长优雅的斜影。柔和清晨漫射自然光从侧面倾泻，整体色系克制高雅（天青灰、宣纸白、枯墨黑、极微弱一抹古铜金），构图留白充足便于后期排版品牌标题，极简、静谧、禅意十足的高端新中式商业大片。",
+    "prompt_en": "Contemporary Song-Dynasty inspired minimalist Oriental brand photography. Resting on a pale honed-stone plinth in the lower third sits a refined celadon-glazed {{vessel_en}}, from which a delicate ribbon of white aromatic steam curls upward into generous blank negative space, gently dissolving into faint ink-wash mountain silhouettes. A single slender bamboo twig casts a graceful elongated shadow beside it. Soft diffused morning sidelight, restrained poetic palette of celadon mist, rice-paper ivory, charcoal ink, and a whisper of muted antique gold. Ample serene breathing room for editorial typography, museum-grade modern Chinese luxury aesthetic.",
+    "vars": [
+      {
+        "key": "vessel",
+        "label": "器皿主角",
+        "default": "汝窑天青釉冰裂纹品茗茶盏（盛有清澈琥珀茶汤）"
+      },
+      {
+        "key": "vessel_en",
+        "label": "器皿(英)",
+        "default": "Ru-ware celadon tea cup filled with clear golden-amber oolong tea"
+      }
+    ],
+    "tips": "新中式商业图最忌讳堆满红灯笼、祥云和大金龙：用「下三分之一器皿 + 上三分之二留白 + 一缕水墨烟 + 一枝竹影」，高级感立刻拉满。",
+    "img": "case-16",
+    "aspect": "3:4",
+    "gen_prompt": "Contemporary Song-Dynasty inspired minimalist Oriental brand still-life photography. Resting on a pale textured stone plinth in the lower third is an exquisite celadon-glazed ceramic teacup filled with clear amber tea. A delicate ribbon of aromatic steam curls upward into generous rice-paper-colored negative space, subtly forming faint ink-wash mountain silhouettes. A slender bamboo twig casts a soft elongated shadow. Diffused morning sidelight, serene palette of celadon grey, ivory paper, and charcoal ink, luxury modern Eastern editorial aesthetic, no text.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-17",
+    "category": "image",
+    "sub": "商业电商",
+    "title": "低机位仰拍运动跑鞋破风飞溅商业广告",
+    "title_en": "Low-Angle Dynamic Running Shoe Splash Ad",
+    "desc": "低机位广角仰拍定格落地瞬间的水花、碎石与气流张力，强硬轮廓光打造耐克级动态广告。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "运动广告",
+      "动态定格",
+      "球鞋摄影",
+      "商业大片"
+    ],
+    "prompt": "国际一线运动品牌商业广告大片，极低机位 24mm 广角仰拍。一只造型极具速度感的{{shoe}}正以充满爆发力的角度凌空踏向湿润的深色柏油跑道，落地瞬间炸裂出晶莹凌厉的水花水滴、细小水雾与高速动态拖影，仿佛冲破空气阻力。强烈戏剧性的双色棚拍轮廓光（冷冽冰蓝侧光与炽热荧光橙底光）在鞋面透气工程网布、碳板纹理与半透明气垫中底上勾勒出锐利的高光线条。深邃暗调运动场夜色虚化背景，1/8000 秒极速快门凝固每一颗飞溅水珠，极致动感、力量感与高科技商业视觉张力。",
+    "prompt_en": "Flagship global sportswear commercial advertising photograph, dramatic ultra-low 24mm wide-angle perspective. A sleek sculptural {{shoe_en}} strikes down dynamically onto a wet dark asphalt track, exploding crisp crystalline water splashes, fine mist, and kinetic droplets frozen razor-sharp at 1/8000s shutter speed. Bold sculpted dual-rim studio lighting (icy electric blue side key and fiery neon-orange low rim) carves crisp highlights across the engineered knit mesh, carbon-fiber plate weave, and translucent cushioned midsole. Moody dark stadium night bokeh background, raw athletic velocity, high-budget Nike-caliber campaign energy.",
+    "vars": [
+      {
+        "key": "shoe",
+        "label": "跑鞋外观描述",
+        "default": "哑光炭黑配荧光炽橙碳板竞速马拉松跑鞋"
+      },
+      {
+        "key": "shoe_en",
+        "label": "跑鞋(英)",
+        "default": "matte carbon-black and vivid solar-orange carbon-plated marathon racing shoe"
+      }
+    ],
+    "tips": "鞋服和户外广告想显得有张力，一定用「极低机位仰拍（ultra-low 24mm）」+「动态媒介炸裂（水花/尘土/雪雾）」+「双色硬轮廓光」。",
+    "img": "case-17",
+    "aspect": "4:3",
+    "gen_prompt": "Flagship sportswear commercial ad photograph, dramatic ultra-low 24mm wide-angle shot. A sculptural matte black and neon solar-orange carbon-plated running shoe impacts a wet dark asphalt track, bursting crisp water splashes and fine droplets frozen sharp at high shutter speed. Dramatic dual-color studio rim lighting (cool cyan and warm orange) highlights the engineered knit mesh and carbon sole. Moody dark blurred stadium background, intense speed and athletic energy, no text.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-18",
+    "category": "image",
+    "sub": "商业电商",
+    "title": "北欧极简护肤品阳光水波光影静物",
+    "title_en": "Nordic Skincare Bottle with Sunlit Water Ripples",
+    "desc": "磨砂琥珀玻璃滴管瓶沐浴在清透午后阳光与水波折射光斑里，干净纯粹的北欧 Clean Beauty 风格。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Flux"
+    ],
+    "level": "入门",
+    "tags": [
+      "护肤品",
+      "CleanBeauty",
+      "阳光波纹",
+      "北欧极简"
+    ],
+    "prompt": "北欧极简 Clean Beauty 商业静物摄影：一瓶{{skincare_bottle}}优雅地立于一块温润多孔的米白洞石方砖边缘。清澈明亮的午后自然阳光透过旁边微动的水面，在后方的米白色微水泥石膏墙面与洞石台面上投射出灵动通透、不断交织的水波纹折射光斑（dappled water caustics）与柔和棕榈叶细影。空气通透洁净，瓶身磨砂质感与玻璃滴管内的清透精华液体晶莹剔透，极简低饱和暖调配色（奶油白、洞石米、琥珀棕），50mm 中画幅商业静物镜头，纯粹、天然、令人倍感安心的高级护肤品牌视觉。",
+    "prompt_en": "Nordic minimalist Clean Beauty commercial still-life photograph: a refined {{skincare_bottle_en}} poised gracefully on the corner of a porous warm beige travertine stone block. Bright afternoon sunlight refracts through gently rippling water off-camera, projecting dancing luminous water caustics and a soft botanical leaf shadow across the warm off-white plaster wall and travertine pedestal behind. Crisp frosted glass texture and translucent serum sheen, airy serene Scandinavian neutral palette (cream white, limestone beige, warm amber), 50mm medium-format editorial lens, pure organic calm luxury.",
+    "vars": [
+      {
+        "key": "skincare_bottle",
+        "label": "护肤品瓶身",
+        "default": "极简磨砂琥珀色玻璃精华滴管瓶（无花哨装饰，仅极小素白标签）"
+      },
+      {
+        "key": "skincare_bottle_en",
+        "label": "瓶身(英)",
+        "default": "minimalist frosted amber glass serum dropper bottle with a tiny clean white label"
+      }
+    ],
+    "tips": "美妆护肤、香薰与家居日用品最百搭的高级背景配方就是「米白洞石/微水泥 + 阳光水波光斑（dappled water caustics）+ 极简植物投影」。",
+    "img": "case-18",
+    "aspect": "3:4",
+    "gen_prompt": "Nordic minimalist Clean Beauty commercial still-life photograph: a refined frosted amber glass serum dropper bottle with a clean minimal white label resting on a porous beige travertine stone plinth. Bright afternoon sunlight refracts through rippling water off-camera, casting dancing luminous water caustics and a soft botanical shadow across a warm off-white plaster wall. Crisp glass texture, airy neutral cream and amber palette, 50mm medium-format studio photography, serene natural luxury.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-19",
+    "category": "image",
+    "sub": "国风动漫",
+    "title": "烟雨江南青绿水墨工笔电影意境",
+    "title_en": "Misty Jiangnan Blue-Green Ink Landscape",
+    "desc": "融合北宋青绿山水矿物颜料与电影级晨雾纵深，粉墙黛瓦、乌篷孤舟与微光金箔点缀。",
+    "models": [
+      "Nano Banana Pro",
+      "即梦 Seedream",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "国风",
+      "青绿山水",
+      "水墨",
+      "电影意境"
+    ],
+    "prompt": "诗意东方新国风数字绘画与电影概念图，灵感源自《千里江山图》青绿设色与当代电影光影纵深。微雨初歇的清晨，云雾缭绕的{{scene}}在画卷中徐徐展开：近景是青苔湿润的石阶与几枝斜伸入画的墨色古梅，中景一叶乌篷孤舟划过如镜般倒映天光的碧绿江面，船头一盏暖黄纸灯笼成为全画点睛暖光；远景粉墙黛瓦的徽派村落与层叠青绿远山在乳白晨雾中若隐若现。画面保留宣纸温润纤维底纹、石青石绿矿物颜料的清雅晕染与极克制的细碎金箔高光点缀，宽银幕宏大构图，空灵隽永、雅致脱俗。",
+    "prompt_en": "Poetic contemporary Chinese blue-green ink-wash concept painting blending Song-Dynasty mineral pigments with cinematic atmospheric depth. At dawn just after light rain, a misty {{scene_en}} unfolds across a wide canvas: mossy wet stone steps and dark plum branches frame the foreground; in the midground a solitary black-canopy wooden boat glides over mirror-like jade water with a single warm glowing paper lantern at the bow; distant white-walled black-tiled Huizhou pavilions and layered malachite-and-azurite peaks dissolve softly into milky valley mist. Subtle raw xuan-paper fiber texture, translucent ink washes, delicate touches of fine gold leaf catching morning mist, serene timeless Eastern beauty.",
+    "vars": [
+      {
+        "key": "scene",
+        "label": "江南意境场景",
+        "default": "烟雨江南水乡与青绿叠嶂山谷"
+      },
+      {
+        "key": "scene_en",
+        "label": "场景(英)",
+        "default": "misty Jiangnan riverside village and layered blue-green mountains"
+      }
+    ],
+    "tips": "国风画面要有灵气，不要全画面塞满艳丽高饱和色彩——用「石青石绿低饱和晕染 + 乳白晨雾大留白 + 船头一盏微小暖黄灯笼」作为视觉锚点。",
+    "img": "case-19",
+    "aspect": "16:9",
+    "gen_prompt": "Poetic contemporary Chinese blue-green ink-wash landscape painting blending Song-Dynasty mineral pigments with cinematic volumetric depth. At misty dawn after rain, a serene Jiangnan river valley unfolds: dark ink plum branches in foreground, a lone wooden black-canopy boat gliding across reflective jade water with a single tiny warm glowing paper lantern at its bow, distant white-walled black-tiled riverside houses and layered azurite-green mountains fading into milky morning fog. Subtle xuan-paper texture, delicate mineral ink gradients, tiny flecks of gold leaf, wide cinematic composition.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-20",
+    "category": "image",
+    "sub": "国风动漫",
+    "title": "赛博重庆新中式霓虹立体夜市",
+    "title_en": "Cyberpunk Neo-Chinese Neon Night Market",
+    "desc": "8D 魔幻立体山城高架与飞檐斗拱叠层共生，繁体霓虹牌匾与雨夜石阶，高密度赛博国风。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "即梦 Seedream"
+    ],
+    "level": "进阶",
+    "tags": [
+      "赛博国风",
+      "霓虹夜市",
+      "山城",
+      "概念设计"
+    ],
+    "prompt": "极具震撼力的新中式赛博朋克概念插画，纵深感极强的竖构图。雨夜中的立体魔幻山城像巨型机械山峦般层层叠叠向上延伸：传统木质飞檐吊脚楼、大红纸灯笼与未来感的全息全彩汉字霓虹招牌、悬浮单轨列车轨道、巨型散热管道奇妙共生。画面下方前景湿滑反光的青石长阶上，一名身着{{character}}的背影正拾级而上，雨伞边缘滴落水珠，地面水洼清晰倒映出炽红、青碧与暖黄交织的霓虹光芒。细密雨丝与蒸腾的火锅白雾弥漫在街巷纵深处，高细节写实概念美术厚涂质感，光影浓郁震撼，电影级世界观构建。",
+    "prompt_en": "Breathtaking Neo-Chinese cyberpunk vertical concept illustration with towering architectural depth. Inside a multi-tiered vertical mountain megacity at night in the rain, traditional timber stilted pavilions with curved eaves and crimson paper lanterns intertwine seamlessly with glowing holographic Chinese neon signs, elevated monorail tracks, and industrial steam vents climbing into foggy heights. In the wet flagstone staircase foreground, the back view of {{character_en}} ascends holding an umbrella as puddles mirror vivid crimson, jade-cyan, and warm amber neon glow. Fine falling rain and rising street-food steam fill the deep alleyways, rich painterly realism, blockbuster sci-fi world-building.",
+    "vars": [
+      {
+        "key": "character",
+        "label": "前景人物背影",
+        "default": "改良立领机能风黑色长外套与发光玉佩挂饰的赛博侠客"
+      },
+      {
+        "key": "character_en",
+        "label": "人物(英)",
+        "default": "a cyber wanderer wearing a sleek black mandarin-collar techwear coat with a glowing jade charm"
+      }
+    ],
+    "tips": "赛博国风出彩的秘诀是「纵深叠层结构」：前景石阶背影 + 中景吊脚楼与灯笼 + 远景悬浮轨交和高楼迷雾，竖构图 3:4 最能放大压迫感。",
+    "img": "case-20",
+    "aspect": "3:4",
+    "gen_prompt": "Breathtaking Neo-Chinese cyberpunk vertical concept art with immense architectural depth. In a rain-soaked multi-level mountain megacity at night, traditional curved-eave wooden pavilions and glowing red lanterns merge seamlessly with holographic neon signs, elevated monorail viaducts, and misty high-rises. In the foreground on glistening wet stone stairs, a lone figure in a sleek black mandarin-collar techwear coat walks upward under an umbrella, vibrant red, jade-cyan, and amber reflections shimmering in puddles. Falling rain and warm street steam, ultra-detailed painterly concept art.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-21",
+    "category": "image",
+    "sub": "国风动漫",
+    "title": "吉卜力手绘水彩夏日海边电车站",
+    "title_en": "Ghibli-Style Watercolor Summer Seaside Train Stop",
+    "desc": "透明感水彩手绘笔触：蓝天巨型积雨云、临海木质无人小站、老式绿皮电车与微风向日葵。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7 --niji",
+      "即梦 Seedream"
+    ],
+    "level": "入门",
+    "tags": [
+      "吉卜力",
+      "手绘水彩",
+      "夏日治愈",
+      "动漫场景"
+    ],
+    "prompt": "充满夏日治愈气息的经典日式手绘动画背景水彩插画。湛蓝透彻的仲夏天空矗立着如白雪般蓬松壮观的巨型积雨云，海岸线旁的木质无人小电车站安静沐浴在明亮阳光下，一列漆着怀旧薄荷绿与奶油白的单节老式电车正缓缓驶入站台。站台护栏外是波光粼粼的蔚蓝大海，铁轨旁迎风盛开着一片明黄色向日葵，{{character}}手拎草编包站在阴凉木棚下微笑候车，风吹起发丝与浅色裙摆。保留温暖手工水粉与水彩纸张肌理、细腻的树荫斑驳阳光、干净明快的赛璐璐手绘线条，每一帧都像童年的盛夏动画电影截图。",
+    "prompt_en": "Heartwarming classic Japanese hand-painted anime watercolor background illustration of a quiet summer seaside train stop. Towering snow-white cumulonimbus clouds billow across an azure midsummer sky above a weathered wooden unmanned station overlooking a sparkling blue ocean. A nostalgic mint-green and cream single-car local train glides gently into the platform past blooming yellow sunflowers along the tracks. Under the shaded wooden awning, {{character_en}} waits with a straw tote as the warm sea breeze lifts her hair and light summer dress. Authentic hand-painted gouache and watercolor paper texture, dappled sunlight shadows, crisp cel-shaded warmth, nostalgic animated film still.",
+    "vars": [
+      {
+        "key": "character",
+        "label": "候车人物",
+        "default": "身穿白色棉麻连衣裙的少女与脚边一只打盹的橘猫"
+      },
+      {
+        "key": "character_en",
+        "label": "人物(英)",
+        "default": "a young girl in a breezy white cotton sundress with a sleepy ginger cat by her feet"
+      }
+    ],
+    "tips": "画宫崎骏/夏日治愈系动画，切忌写「8K 写实 3D」——明确写「hand-painted gouache & watercolor paper texture（手绘水粉水彩纸纹）」才能还原温润通透的手工动画感。",
+    "img": "case-21",
+    "aspect": "16:9",
+    "gen_prompt": "Heartwarming classic Japanese hand-painted anime watercolor background illustration. Towering luminous white summer cumulonimbus clouds fill a vivid blue sky above a quiet wooden seaside train station overlooking sparkling turquoise sea. A nostalgic mint-green and cream single-car train arrives past swaying yellow sunflowers beside the rails. Under the wooden shelter, a girl in a white cotton sundress holding a straw bag waits with a sleeping ginger cat as summer breeze lifts her hair. Hand-painted gouache and watercolor paper grain, dappled sunlight, nostalgic summer anime film still.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-22",
+    "category": "image",
+    "sub": "国风动漫",
+    "title": "暗黑史诗厚涂幻想圣殿骑士概念原画",
+    "title_en": "Dark Fantasy Cathedral Knight Painterly Concept Art",
+    "desc": "破碎高耸彩绘玻璃圣殿、倾泻而下的丁达尔圣光、厚重油画感笔触，魂系 3A 游戏概念原画。",
+    "models": [
+      "Midjourney v7",
+      "Nano Banana Pro",
+      "Flux"
+    ],
+    "level": "进阶",
+    "tags": [
+      "游戏原画",
+      "厚涂插画",
+      "暗黑奇幻",
+      "魂系"
+    ],
+    "prompt": "3A 暗黑奇幻史诗游戏概念原画，极具厚重油画感与电影叙事张力。在一座半坍塌的巨型哥特式古老石砌大教堂废墟中央，{{hero}}双手拄着一把刻有微弱符文的长剑单膝半跪于布满落叶与碎石的地面。强烈的苍白冷光与温暖金辉透过高耸破碎的彩绘玻璃玫瑰窗化作数道雄伟的丁达尔光柱斜射而下，照亮空气中缓缓飘浮的灰烬微尘，在历战磨损的银灰盔甲划痕与破损暗红披风上泛出沉重冷峻的金属反光。大气厚重的概念艺术厚涂笔触（Painterly Concept Art），低饱和灰蓝、暗铁与炽金配色，庄严、苍凉、宛如《艾尔登法环》与古典大师油画交融的视觉盛宴。",
+    "prompt_en": "AAA dark fantasy epic game concept art with expressive oil-painterly brushwork and monumental cinematic scale. Inside the vast ruined nave of a crumbling Gothic stone cathedral, {{hero_en}} kneels on one knee leaning upon a weathered rune-etched greatsword amidst fallen ash and broken masonry. Dramatic shafts of pale daylight and amber radiance pierce through shattered stained-glass rose windows, illuminating drifting embers and dust motes while grazing battle-scarred silver-iron armor plates and a tattered crimson cloak. Rich painterly textures, moody desaturated slate-blue, weathered steel, and antique gold palette, solemn awe-inspiring Souls-like masterpiece.",
+    "vars": [
+      {
+        "key": "hero",
+        "label": "主角形象",
+        "default": "身披残破暗红披风、伤痕累累的孤寂银甲女骑士"
+      },
+      {
+        "key": "hero_en",
+        "label": "主角(英)",
+        "default": "a battle-worn solitary silver-armored female knight draped in a tattered crimson cloak"
+      }
+    ],
+    "tips": "魂系/暗黑幻想原画想做出重量感，重点写「历战磨损划痕（battle-scarred）」「彩窗丁达尔光柱」「飘浮灰烬」和「厚涂笔触（oil-painterly brushwork）」。",
+    "img": "case-22",
+    "aspect": "3:4",
+    "gen_prompt": "AAA dark fantasy epic game concept art with rich oil-painterly brushwork. Inside the vast crumbling nave of a ruined Gothic stone cathedral, a battle-worn solitary female knight in scratched silver-iron plate armor and a tattered deep crimson cloak kneels leaning on a weathered greatsword amidst fallen rubble. Monumental volumetric god rays stream through shattered stained-glass windows, illuminating drifting ash and dust motes. Moody desaturated slate, iron, and muted gold palette, solemn majestic dark fantasy masterpiece.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-23",
+    "category": "image",
+    "sub": "国风动漫",
+    "title": "复古 80 年代昭和城市波普夏日泳池插画",
+    "title_en": "1980s Japanese City Pop Summer Pool Illustration",
+    "desc": "永井博式高清爽复古城市波普插画：湛蓝无瑕泳池、剪影棕榈树、柔和渐变暮空与印刷网点。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "入门",
+    "tags": [
+      "CityPop",
+      "复古插画",
+      "昭和风",
+      "唱片封面"
+    ],
+    "prompt": "经典 1980 年代日本 City Pop 黑胶唱片封面风格插画，致敬清爽明快的昭和夏日都市美学。画面展现一处俯瞰太平洋海岸线的现代主义白色别墅露台与{{scene_detail}}。天际线从清透的钴蓝平滑过渡到珊瑚粉与奶油橘，几何感十足的澄澈蓝绿泳池表面泛起规则闪亮的白色水波纹，两棵高挑修长的棕榈树在暮色天空下投出利落深蓝剪影，池畔摆着一把红白条纹阳伞、一只冰镇柠檬苏打玻璃杯与一台复古卡带收音机。明快利落的平涂与柔和喷枪渐变结合，极细微的 1980 年代胶印纸质网点质感，构图极简摩登，散发无忧无虑的复古夏日清风。",
+    "prompt_en": "Classic 1980s Japanese City Pop vinyl album cover illustration celebrating crisp Showa-era resort modernism. Depicting a sleek white modernist coastal villa terrace overlooking the Pacific horizon with {{scene_detail_en}}. A smooth airbrushed twilight sky gradients from clear cobalt blue through soft coral pink to creamy tangerine; a geometric turquoise swimming pool shimmers with crisp stylized white ripple lines, framed by crisp dark silhouettes of tall palm trees, a red-and-white striped umbrella, a chilled lemon soda glass, and a retro cassette boombox. Clean crisp graphic linework paired with smooth airbrush gradients and subtle 1980s vintage print paper texture, breezy nostalgic summer perfection.",
+    "vars": [
+      {
+        "key": "scene_detail",
+        "label": "场景主体细节",
+        "default": "临海无边泳池与停在车道旁的白色复古双门跑车"
+      },
+      {
+        "key": "scene_detail_en",
+        "label": "细节(英)",
+        "default": "an infinity swimming pool and a crisp white vintage coupe parked along the palm-lined drive"
+      }
+    ],
+    "tips": "非常适合做歌单封面、播客封面、夏日活动海报或桌面壁纸！核心词是 `1980s Japanese City Pop vinyl cover` + `crisp silhouettes` + `airbrush gradient`。",
+    "img": "case-23",
+    "aspect": "4:3",
+    "gen_prompt": "Classic 1980s Japanese City Pop vinyl album cover illustration. A crisp white modernist coastal villa terrace overlooking the ocean with a geometric turquoise swimming pool shimmering with stylized white ripples and a white retro coupe parked beside tall silhouetted palm trees. Smooth airbrushed sunset sky transitioning from deep cobalt blue to coral pink and pale apricot, a striped beach umbrella and chilled soda glass poolside. Clean crisp 80s Japanese graphic illustration style, subtle vintage offset print paper grain, breezy nostalgic summer vibe.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-24",
+    "category": "image",
+    "sub": "3D潮玩",
+    "title": "毛绒植绒感设计师盲盒潮玩手办",
+    "title_en": "Flocked Vinyl Designer Blind-Box Toy Figure",
+    "desc": "超细植绒毛毡表面 + 透明亚克力宇航头盔，泡泡玛特级细腻材质与柔和马卡龙商业棚拍。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "3D潮玩",
+      "盲盒手办",
+      "植绒材质",
+      "C4D"
+    ],
+    "prompt": "顶级设计师盲盒潮玩手办商业棚拍（Pop Mart 收藏级质感）：一只Q版二头身圆润可爱的{{toy_character}}正微微歪头站立。手办本体巧妙混搭多种极度逼真的微距材质——脸颊与身体是细腻柔软、隐约可见超细绒毛纤维的哑光植绒（flocked velvet）质感，头戴一顶透明反光亚克力气泡头盔，脚穿半透明果冻磨砂小靴子，怀里抱着一只迷你发光小星星。柔和清爽的奶油薄荷绿纯色无接缝渐变棚拍背景，三点式柔光箱打光在亚克力头盔上留下干净的窗形高光，地面有柔和自然的接触阴影。Cinema 4D + Octane 顶级物理材质渲染，色彩粉嫩克制、细节治愈精致，无文字无水印。",
+    "prompt_en": "Collectible designer blind-box vinyl art toy studio photograph (Pop Mart gallery caliber): an adorable chibi-proportioned {{toy_character_en}} standing with a gentle curious head tilt. Tactile multi-material craftsmanship: velvety matte flocked surface with visible ultra-fine micro-fuzz across its body, wearing a glossy clear acrylic bubble helmet catching crisp softbox highlights, translucent frosted jelly boots, and hugging a tiny softly glowing pastel star. Clean seamless pastel cream-mint studio backdrop, soft three-point studio lighting with gentle grounded contact shadow. Cinema 4D Octane photorealistic render, charming pastel harmony, zero text.",
+    "vars": [
+      {
+        "key": "toy_character",
+        "label": "潮玩角色设定",
+        "default": "戴着复古宇航头盔、披着淡鹅黄小斗篷的慵懒布偶小猫"
+      },
+      {
+        "key": "toy_character_en",
+        "label": "角色(英)",
+        "default": "sleepy ragdoll kitten wearing a retro clear astronaut helmet and pale butter-yellow cape"
+      }
+    ],
+    "tips": "3D 潮玩想显得贵气不廉价，诀窍是「材质混搭」：哑光植绒（flocked）+ 透明高亮亚克力 + 半透明果冻材质，光影层次比纯塑料高级十倍。",
+    "img": "case-24",
+    "aspect": "1:1",
+    "gen_prompt": "Collectible designer blind-box art toy studio photograph: an adorable chibi ragdoll kitten figure standing with a cute head tilt, wearing a glossy transparent acrylic astronaut bubble helmet, a tiny butter-yellow cape, and frosted jelly boots, hugging a tiny softly glowing pastel star. Tactile matte flocked velvety texture with subtle micro-fuzz contrasting against glossy clear acrylic reflections. Clean seamless pastel cream-mint gradient studio backdrop, soft studio lighting, Cinema 4D Octane render quality, no text.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-25",
+    "category": "image",
+    "sub": "3D潮玩",
+    "title": "等距视角赛博深夜拉面屋微缩场景",
+    "title_en": "Isometric Cyberpunk Late-Night Ramen Shop Diorama",
+    "desc": "游戏级发光微缩立体切面：冒热气的拉面摊、迷你霓虹牌、自动贩卖机与雨后反光路面。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "等距3D",
+      "微缩模型",
+      "拉面屋",
+      "场景资产"
+    ],
+    "prompt": "极致精致的 3D 等距视角（Isometric）微缩立体模型，悬浮在深邃暗蓝灰纯色背景中央：一座两层楼的{{diorama_subject}}。一楼是灯火暖黄的迷你街头拉面屋，清晰可见柜台内冒着丝丝热气的拉面碗、红色布门帘、四把木质高脚凳与发光的饮料自动贩卖机；二楼是凌乱又温馨的霓虹阁楼阳台，挂着空调外机、盆栽绿植与闪着青蓝和珊瑚粉微光的迷你霓虹灯牌。屋前湿润的迷你柏油路面上停着一辆可爱的小踏板摩托，清晰倒映着暖暖的灯光。Blender Cycles 级全局柔和光照，微缩模型手工质感与轻微倒角圆润建模，每一处小道具都令人忍不住放大细看。",
+    "prompt_en": "Exquisitely detailed 3D isometric miniature diorama floating cleanly against a deep muted slate-navy void: a two-story {{diorama_subject_en}}. The ground floor glows warmly with a tiny street-side ramen counter, miniature steaming ramen bowls, red fabric noren curtains, wooden stools, and a glowing vending machine; the upper story packs cozy balconies, AC units, potted plants, and crisp cyan-and-coral mini neon signs. Out front, a tiny scooter sits parked on glistening wet mini asphalt mirroring the warm shop glow. Blender Cycles soft global illumination, charming slightly beveled stylized realism, delightful micro-props throughout, no text watermark.",
+    "vars": [
+      {
+        "key": "diorama_subject",
+        "label": "微缩建筑主题",
+        "default": "赛博朋克风东京深夜拉面屋"
+      },
+      {
+        "key": "diorama_subject_en",
+        "label": "建筑主题(英)",
+        "default": "cyberpunk Tokyo late-night ramen shop"
+      }
+    ],
+    "tips": "等距微缩模型用来做游戏原型、网站 3D 配图或 App 图标都超好用！把主题换成「黑胶唱片店」「猫咪咖啡馆」「独立书店」能轻松出一整套系列。",
+    "img": "case-25",
+    "aspect": "1:1",
+    "gen_prompt": "Exquisitely detailed 3D isometric miniature diorama floating cleanly on a deep slate-navy background: a cozy two-story cyberpunk Tokyo late-night ramen shop. Warm glowing ground-floor ramen bar with tiny steaming bowls, red fabric curtains, wooden stools, and a glowing drink vending machine; cluttered second-floor balcony with tiny AC units, plants, and vibrant cyan and coral neon signs; tiny scooter parked on reflective wet mini asphalt. Blender Cycles soft global illumination, rounded beveled stylized 3D craft, adorable micro-details.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-26",
+    "category": "image",
+    "sub": "3D潮玩",
+    "title": "手工黏土定格动画风治愈系小熊烘焙坊",
+    "title_en": "Handcrafted Claymation Bear Bakery Scene",
+    "desc": "看得见手工指纹按压痕迹的真实橡皮泥定格质感，温暖烤炉灯光与移轴微距治愈画面。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "入门",
+    "tags": [
+      "黏土定格",
+      "治愈系",
+      "手工质感",
+      "插画"
+    ],
+    "prompt": "充满温暖童趣的手工黏土定格动画（Stop-Motion Claymation）微缩剧照：一间暖烘烘的林间小屋厨房里，一只戴着白色厨师高帽与格纹围裙的圆滚滚{{clay_character}}正踮着脚尖，小心翼翼地用木铲从发出橘红暖光的复古石砌烤炉里端出一盘刚出炉的金黄牛角可颂。画面中所有角色、面粉袋、木桌与小餐具均由真实手工彩泥捏制而成，近看清晰可见可爱的细微手工指纹印痕、微不平整的哑光黏土边缘与细腻面粉颗粒。温暖的金黄色顶灯与烤炉火光柔和照亮整个微缩布景，微距移轴浅景深，宛如阿德曼工作室（Aardman）手工定格动画电影实拍剧照，治愈感满分。",
+    "prompt_en": "Charming handcrafted stop-motion claymation movie still inside a cozy woodland kitchen: a chubby {{clay_character_en}} wearing a crisp white chef hat and gingham apron stands on tiptoe lifting a tray of golden freshly baked croissants from a glowing orange-lit brick oven. Every character, flour sack, rolling pin, and wooden shelf is sculpted from real matte modeling clay showing endearing faint handmade thumbprints, slightly imperfect organic edges, and tiny dusted flour specks. Warm golden oven glow and miniature studio spotlights, shallow tilt-shift macro depth of field, Aardman studio stop-motion warmth and tactile delight.",
+    "vars": [
+      {
+        "key": "clay_character",
+        "label": "黏土主角",
+        "default": "棕色小熊烘焙师"
+      },
+      {
+        "key": "clay_character_en",
+        "label": "主角(英)",
+        "default": "brown bear baker"
+      }
+    ],
+    "tips": "想让黏土风不像廉价 3D 塑料，必须加上「endearing faint handmade thumbprints（隐约手工指纹印痕）」和「matte modeling clay（哑光彩泥）」，治愈感直接翻倍。",
+    "img": "case-26",
+    "aspect": "4:3",
+    "gen_prompt": "Charming handcrafted stop-motion claymation film still inside a warm miniature bakery kitchen: a round chubby brown bear wearing a white chef hat and checkered apron carefully slides a tray of golden croissants out of a glowing brick oven. Sculpted entirely from real matte modeling clay with subtle visible handmade thumbprints, organic imperfect edges, and tiny flour specks. Warm cozy miniature spotlighting, shallow macro tilt-shift depth of field, Aardman stop-motion animation aesthetic.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-27",
+    "category": "image",
+    "sub": "3D潮玩",
+    "title": "未来主义液态镀铬与虹彩玻璃抽象雕塑",
+    "title_en": "Futuristic Liquid Chrome & Iridescent Glass Sculpture",
+    "desc": "流畅失重感液态镀铬金属与薄膜干涉虹彩玻璃交织，高端科技品牌官网与主视觉神器。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "Flux"
+    ],
+    "level": "进阶",
+    "tags": [
+      "液态金属",
+      "Y2K",
+      "抽象3D",
+      "科技主视觉"
+    ],
+    "prompt": "先锋未来主义 3D 抽象材质雕塑渲染，极简画廊级视觉主图。画面中央是一座失重漂浮、优雅盘旋缠绕的{{sculpture_form}}，由高反射镜面液态镀铬金属（liquid chrome）与半透明光学虹彩磨砂玻璃（iridescent frosted glass）无缝融合而成。光线在流线型曲面与玻璃厚度内部产生微妙迷人的薄膜干涉彩虹色散（青蓝、珍珠白、极淡紫罗兰与银辉），背景是极为纯净的{{bg_tone}}渐变空间，留白宽阔克制便于叠加网页大标题。顶级物理级光线追踪渲染（Redshift / Octane），丝滑高光过渡、零噪点杂质，适用于顶级 AI 产品官网 Hero、发布会主视觉或品牌封面。",
+    "prompt_en": "Avant-garde futuristic 3D abstract material sculpture render, flagship tech hero art direction. Floating weightlessly in the center is an elegant twisting {{sculpture_form_en}} crafted from mirror-polished liquid chrome metal seamlessly intertwining with translucent iridescent frosted optical glass. Soft gallery studio lights glide across the fluid curves, triggering delicate thin-film rainbow dispersion fringes (pearl silver, cool cyan, faint violet) inside the glass depth. Set against an ultra-clean {{bg_tone_en}} seamless studio backdrop with generous negative space for web typography. Physically accurate ray-traced Octane render, silky specular gradients, zero clutter, no text.",
+    "vars": [
+      {
+        "key": "sculpture_form",
+        "label": "雕塑几何形态",
+        "default": "莫比乌斯环流体缎带雕塑"
+      },
+      {
+        "key": "bg_tone",
+        "label": "背景基调",
+        "default": "深邃碳黑虚空（可换：极浅画廊冷白）"
+      },
+      {
+        "key": "sculpture_form_en",
+        "label": "形态(英)",
+        "default": "Mobius-loop fluid ribbon sculpture"
+      },
+      {
+        "key": "bg_tone_en",
+        "label": "背景(英)",
+        "default": "pure matte obsidian void (or crisp cool gallery alabaster)"
+      }
+    ],
+    "tips": "做 AI 产品首页 Hero、PPT 封面或发布会视觉时，这种「液态镀铬 + 虹彩磨砂玻璃 + 大片留白」抽象雕塑既高级又百搭各种排版。",
+    "img": "case-27",
+    "aspect": "16:9",
+    "gen_prompt": "Avant-garde futuristic 3D abstract sculpture render floating weightlessly in a pure deep matte obsidian void: an elegant twisting Mobius-loop fluid ribbon formed from mirror-polished liquid chrome seamlessly intertwining with frosted iridescent optical glass. Delicate thin-film pearl, cyan, and faint violet spectral dispersion along glass edges, smooth studio softbox reflections, generous negative space for layout typography, photorealistic Octane ray-traced render, no text.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-28",
+    "category": "image",
+    "sub": "3D潮玩",
+    "title": "蒸汽朋克空中飞艇玻璃工坊剖面模型",
+    "title_en": "Steampunk Airship Workshop Cutaway Diorama",
+    "desc": "精细建筑剖面微缩奇观：黄铜齿轮、玻璃天窗温室、悬吊迷你飞艇与忙碌工匠，细节控狂喜。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "建筑剖面",
+      "蒸汽朋克",
+      "微缩工坊",
+      "游戏美术"
+    ],
+    "prompt": "细节令人惊叹的 3D 等距剖面建筑微缩模型（Architectural Cutaway Diorama）：一座充满奇想的{{workshop_theme}}被干净利落地纵向剖开，完整展现三层内部奇妙结构——顶层玻璃穹顶温室悬吊着一艘正在组装的黄铜迷你飞艇骨架，中层满墙古籍蓝图、发光玻璃试瓶与旋转黄铜星象仪，底层是连接外部巨大木质风车的蒸汽齿轮动力间。温暖明亮的室内钨丝灯火与外部微凉暮色蓝天形成绝妙冷暖对比，精致 PBR 手绘写实材质，清晰细腻的铜绿、做旧木材与玻璃反光，宛如顶级独立游戏美术设定集封面。",
+    "prompt_en": "Astonishingly intricate 3D isometric architectural cutaway diorama floating against a clean muted dark backdrop: a whimsical three-story {{workshop_theme_en}} sliced cleanly open to reveal richly detailed interiors — an arched glass greenhouse top floor suspending a miniature brass airship frame under construction, a middle inventor's library packed with rolled blueprints, glowing flasks, and a spinning brass orrery, and a lower clockwork engine room driving an exterior wooden windmill. Warm golden interior tungsten lamps contrasting against cool twilight ambiance outside, refined stylized PBR textures showing aged wood, verdigris copper, and crisp glass glints.",
+    "vars": [
+      {
+        "key": "workshop_theme",
+        "label": "剖面工坊主题",
+        "default": "蒸汽朋克发明家的空中飞艇工坊"
+      },
+      {
+        "key": "workshop_theme_en",
+        "label": "主题(英)",
+        "default": "steampunk inventor's sky-airship workshop"
+      }
+    ],
+    "tips": "「Architectural Cutaway（建筑剖面）」是展示复杂场景最迷人的视角，只要分层写清楚顶层/中层/底层各放什么道具，画面信息量就会极其饱满有序。",
+    "img": "case-28",
+    "aspect": "4:3",
+    "gen_prompt": "Astonishingly detailed 3D isometric architectural cutaway diorama on a clean dark slate void: a whimsical three-story steampunk inventor's airship workshop sliced open cleanly. Top glass conservatory holds a suspended miniature brass airship skeleton under construction; middle floor features bookshelves, blueprints, and a brass orrery; bottom clockwork boiler room drives a wooden exterior windmill. Warm golden interior lanterns against cool twilight air, tactile stylized PBR wood and aged brass materials, masterwork game concept diorama.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-29",
+    "category": "image",
+    "sub": "平面UI",
+    "title": "液态玻璃 Bento 8 模块产品卖点总览图",
+    "title_en": "Liquid Glass Bento Grid Product Spec Sheet",
+    "desc": "参考苹果发布会与 X 爆款信息图公式：深色液态玻璃 Bento 网格，一张图讲清产品全部卖点。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image"
+    ],
+    "level": "进阶",
+    "tags": [
+      "Bento信息图",
+      "发布会卖点图",
+      "液态玻璃",
+      "产品视觉"
+    ],
+    "prompt": "苹果发布会级高端产品卖点总览信息图（Bento Grid Spec Sheet），16:9 宽幅构图。深邃哑光曜石黑背景上以极其规整的瑞士网格排布 7 个圆角磨砂液态玻璃（Liquid Glass）圆角卡片，卡片拥有精致的 1px 顶部微光描边与极微弱环境色折射。画面正中央最大的主视觉卡片高清展示{{hero_product}}；周围 6 张大小错落的副卡片用极简大号数据数字、干净图标与极简英文短词（如 \"{{stat_1}}\"、\"{{stat_2}}\"、\"{{stat_3}}\"）清晰呈现核心卖点，主强调色严格限定为{{accent}}。排版严谨克制、留白得当、字体锐利无乱码，媲美顶级科技新品发布会一张图看懂（One-Sheet）视觉。",
+    "prompt_en": "Apple-keynote caliber product feature Bento Grid infographic one-sheet, 16:9 widescreen layout. Arranged on a pure deep matte obsidian background in an impeccably aligned Swiss grid are 7 rounded frosted liquid-glass cards with subtle 1px top specular bevels and soft ambient refraction. The large central anchor card showcases a studio hero render of {{hero_product_en}}; the 6 surrounding modular tiles highlight key specs with bold clean typography, minimalist icons, and crisp short callouts (\"{{stat_1}}\", \"{{stat_2}}\", \"{{stat_3}}\") accented strictly in {{accent_en}}. Disciplined negative space, razor-sharp legibility, zero visual clutter, flagship tech launch presentation visual.",
+    "vars": [
+      {
+        "key": "hero_product",
+        "label": "中心主角产品",
+        "default": "一台极简哑光钛金属便携 AI 录音卡片硬件"
+      },
+      {
+        "key": "stat_1",
+        "label": "核心卖点 1",
+        "default": "48H BATTERY"
+      },
+      {
+        "key": "stat_2",
+        "label": "核心卖点 2",
+        "default": "0.2s REALTIME"
+      },
+      {
+        "key": "stat_3",
+        "label": "核心卖点 3",
+        "default": "E2E ENCRYPTED"
+      },
+      {
+        "key": "accent",
+        "label": "主强调色",
+        "default": "电光青蓝（#3DC2FF）"
+      },
+      {
+        "key": "hero_product_en",
+        "label": "产品(英)",
+        "default": "an ultra-thin brushed matte titanium AI pocket voice recorder card"
+      },
+      {
+        "key": "accent_en",
+        "label": "强调色(英)",
+        "default": "electric cyan (#3DC2FF)"
+      }
+    ],
+    "tips": "做产品宣发「一图看懂」时，文字词条控制在 2–3 个短词（避免长句子乱码），用 Nano Banana Pro / GPT-Image 渲染文字最稳。",
+    "img": "case-29",
+    "aspect": "16:9",
+    "gen_prompt": "Apple-keynote caliber dark-mode product feature Bento Grid infographic one-sheet, 16:9. On a pure matte obsidian background, 7 sleek rounded frosted liquid-glass cards with thin 1px specular borders align in a crisp Swiss grid. The large central card displays a studio shot of an ultra-thin brushed titanium AI voice recorder card; surrounding tiles display crisp minimalist metrics and icons reading '48H BATTERY', '0.2s REALTIME', and 'E2E ENCRYPTED' accented in electric cyan. Razor-sharp typography, refined negative space, flagship launch graphic.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-30",
+    "category": "image",
+    "sub": "平面UI",
+    "title": "瑞士网格 × 酸性动态波形音乐节海报",
+    "title_en": "Swiss Grid × Acid Wave Festival Poster",
+    "desc": "严格瑞士排版网格结合几何声波变形与粗糙胶印半调质感，高回头率活动与演出平面海报。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Ideogram"
+    ],
+    "level": "进阶",
+    "tags": [
+      "瑞士平面",
+      "活动海报",
+      "半调纹理",
+      "平面设计"
+    ],
+    "prompt": "极具当代美术馆收藏水准的瑞士国际主义平面设计海报（竖版 2:3）。底材为略带泛黄纤维感的高磅数美术胶印纸，采用极其严谨的不对称网格布局：上半部分是超大号粗黑几何无衬线字体排版的主题标题 \"{{poster_title}}\"，字距紧实利落；画面主体是一组由高频几何点阵与流动波纹构成的抽象声波图形，运用高纯度{{colors}}形成强烈视觉张力，图形局部带有复古 Risograph 孔版套印错位与粗糙半调网点（halftone）肌理；底部边缘以极小号等宽字体整齐排布日期与地点 \"{{meta_line}}\"。大胆纯粹、克制有力，零廉价渐变与立体特效。",
+    "prompt_en": "Contemporary museum-worthy Swiss International Style graphic design poster, vertical 2:3. Printed on tactile uncoated off-white cotton archival paper with a disciplined asymmetrical grid: the upper section features oversized bold tight-tracked grotesque display typography reading \"{{poster_title}}\"; the centerpiece showcases a striking abstract kinetic sound-wave composition formed from geometric halftone dot matrices and warped concentric grids in vivid {{colors_en}}, complete with authentic tactile Risograph overprint texture and grain; tiny crisp monospace date and venue metadata \"{{meta_line}}\" aligned neatly along the bottom margin. Pure bold modernist graphic craft.",
+    "vars": [
+      {
+        "key": "poster_title",
+        "label": "海报主标题",
+        "default": "SONIC FORM"
+      },
+      {
+        "key": "meta_line",
+        "label": "底部小字信息",
+        "default": "TOKYO · NOV 28 · HALL 04"
+      },
+      {
+        "key": "colors",
+        "label": "撞色配色",
+        "default": "荧光朱红、瑞士钴蓝与纯碳黑"
+      },
+      {
+        "key": "colors_en",
+        "label": "配色(英)",
+        "default": "signal vermilion red, Swiss cobalt blue, and carbon black"
+      }
+    ],
+    "tips": "想让海报摆脱「AI 插画感」拥有真平面设计师的审美，关键词是 `Risograph overprint`（孔版套印）、`uncoated cotton paper`（无涂布棉纸）和 `asymmetrical Swiss grid`。",
+    "img": "case-30",
+    "aspect": "2:3",
+    "gen_prompt": "Museum-worthy Swiss International Style graphic design poster, vertical 2:3, printed on tactile off-white cotton paper. Asymmetrical grid featuring oversized tight-tracked bold grotesque display type reading 'SONIC FORM' at top; centerpiece abstract geometric sound-wave artwork made of halftone dot grids and crisp warped curves in vivid vermilion red, Swiss cobalt blue, and carbon black with subtle Risograph print grain; clean tiny monospace text 'TOKYO · NOV 28 · HALL 04' along bottom edge. Bold modernist poster design.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-31",
+    "category": "image",
+    "sub": "平面UI",
+    "title": "精品独立咖啡馆全套手绘风品牌物料平铺",
+    "title_en": "Indie Specialty Coffee Brand Packaging Flat-Lay",
+    "desc": "牛皮纸咖啡豆袋、素陶外带杯、贴纸与菜单卡的自然窗光俯拍，提案级品牌全案效果图。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image"
+    ],
+    "level": "入门",
+    "tags": [
+      "品牌包装",
+      "VI提案",
+      "咖啡馆",
+      "平铺摄影"
+    ],
+    "prompt": "高端独立品牌 VI 提案俯拍平铺摄影（Flat-Lay Brand Identity Presentation）：在一张温润浅灰磨砂洞石台面上，以轻松有序的几何网格陈列着精品独立咖啡馆 \"{{brand_name}}\" 的全套品牌物料——一袋带有压纹标签的哑光米白牛皮纸单品咖啡豆包装袋、一只印有极简手绘涂鸦咖啡豆徽标的厚实外带纸杯与牛皮隔热套、一张精致凸版印刷集点卡、两枚圆角异形贴纸与几颗散落的深烘咖啡豆。柔和的清晨自然窗光从左侧斜射，投下细腻柔和的植物叶影，整体色调温润克制（亚麻米、浓缩深棕、一抹陶土红），极具里斯本/东京精品咖啡工作室的手作温度与高级设计感。",
+    "prompt_en": "Editorial flat-lay brand identity mockup photograph on a pale honed travertine stone tabletop showcasing the cohesive packaging suite for specialty coffee roaster \"{{brand_name}}\": a matte off-white kraft coffee bean pouch with minimalist embossed label, a tactile takeaway paper cup with kraft sleeve featuring a playful minimalist hand-drawn coffee emblem, a letterpress loyalty card, two die-cut brand stickers, and a few roasted coffee beans. Soft natural morning window light streams from the left casting gentle botanical leaf shadows. Warm restrained palette of raw linen, deep espresso brown, and Lisbon terracotta red, authentic boutique studio craft.",
+    "vars": [
+      {
+        "key": "brand_name",
+        "label": "咖啡品牌名",
+        "default": "SOLA ROAST"
+      }
+    ],
+    "tips": "做品牌提案时，把所有物料一次性放进同一张自然光平铺图（Flat-Lay）里，比单张孤立样机更能呈现品牌整体调性。",
+    "img": "case-31",
+    "aspect": "4:3",
+    "gen_prompt": "Editorial flat-lay brand identity photograph on pale honed travertine stone displaying packaging for specialty coffee roaster 'SOLA ROAST': an off-white kraft coffee bean bag with minimal typography label, a takeaway cup with kraft sleeve and minimalist line-art emblem, a letterpress loyalty card, two subtle brand stickers, and a few roasted beans. Soft morning window light from the left with delicate leaf shadows, warm linen, espresso brown, and muted terracotta palette, refined studio packaging photography.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-32",
+    "category": "image",
+    "sub": "平面UI",
+    "title": "科技产品 3D 磨砂玻璃拟态功能图标套装",
+    "title_en": "3D Frosted Glassmorphism Tech Icon Set",
+    "desc": "4 枚同源光源、统一角度的磨砂玻璃 + 霓虹内芯 3D 功能图标，直接可用于官网特性板块。",
+    "models": [
+      "Nano Banana Pro",
+      "GPT-Image",
+      "Midjourney v7"
+    ],
+    "level": "进阶",
+    "tags": [
+      "3D图标",
+      "玻璃拟态",
+      "UI资产",
+      "网页配图"
+    ],
+    "prompt": "一套 4 枚高度统一风格的科技 SaaS 产品 3D 磨砂玻璃功能图标陈列图（水平一字整齐排开于纯黑 #07070A 暗色背景上）。4 枚图标分别代表：{{icons_list}}。所有图标严格共用完全一致的 45° 等距视角、尺寸比例与物理材质系统——外层为半透明高折射磨砂玻璃（frosted acrylic glass）并带清晰的微光倒角边缘，内部嵌套一枚发出柔和渐变霓虹光晕（青蓝至靛紫）的精致金属核心符号。柔和顶部棚拍高光，干净克制、无背景杂物、无文字，便于开发者直接裁切用作科技网站功能卡片配图。",
+    "prompt_en": "Cohesive horizontal row of 4 matching 3D frosted-glass UI feature icons arranged evenly on a pure deep matte black #07070A background, representing: {{icons_list_en}}. Every icon shares an identical gentle isometric angle, exact optical scale, and unified material system — thick translucent frosted acrylic glass outer geometry with crisp specular beveled rims housing a luminous brushed-metal inner core glowing softly in cyan-to-violet gradient light. Clean studio overhead specular highlights, ultra-sharp edges, zero background clutter, zero text, ready to slice for flagship tech websites.",
+    "vars": [
+      {
+        "key": "icons_list",
+        "label": "4 枚图标含义",
+        "default": "1) 闪电加速引擎、2) 加密安全盾牌、3) 多节点云端协同、4) 光学棱镜智能分析"
+      },
+      {
+        "key": "icons_list_en",
+        "label": "图标含义(英)",
+        "default": "1) lightning performance bolt, 2) security shield lock, 3) multi-node cloud cluster, 4) optical prism analytics"
+      }
+    ],
+    "tips": "一次让模型在同一画布里水平排开 4 枚图标，是保证「光照方向、玻璃厚度、视角完全一致」的最可靠技巧！出图后直接等分裁切就能用。",
+    "img": "case-32",
+    "aspect": "16:9",
+    "gen_prompt": "Cohesive horizontal row of 4 matching 3D frosted-glass SaaS feature icons evenly spaced on a pure deep black background representing: 1) lightning bolt, 2) security shield, 3) connected cloud nodes, 4) optical triangular prism. All 4 icons share identical perspective, scale, thick translucent frosted acrylic glass with crisp white edge reflections, and softly glowing cyan-to-violet metallic inner cores. Clean studio lighting, Octane 3D render, zero text, 16:9.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-33",
+    "category": "image",
+    "sub": "电影空间",
+    "title": "王家卫式港风慢门抽帧雨夜楼道静帧",
+    "title_en": "Wong Kar-Wai Style Step-Printed Neon Still",
+    "desc": "浓烈翠绿与绯红霓虹撞色、1/15s 慢门情绪拖影、狭长老香港楼道，一秒入戏的华语文艺电影感。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "即梦 Seedream"
+    ],
+    "level": "进阶",
+    "tags": [
+      "王家卫",
+      "港风电影",
+      "慢门抽帧",
+      "情绪氛围"
+    ],
+    "prompt": "极具王家卫《重庆森林》《堕落天使》气息的 1990 年代港产文艺电影 35mm 胶片静帧，16:9 宽画幅。狭长潮湿的老香港唐楼走廊与街角雨夜中，{{subject}}靠在斑驳的绿色瓷砖墙边静静出神，身旁掠过的匆匆路人因 1/15 秒慢门抽帧曝光化作梦幻流动的光影残影，唯独主角的面庞在光影定格中清晰动人。浓郁迷离的翠绿荧光灯与窗外透入的品红、暖橙霓虹招牌光色强烈碰撞，空气里弥漫着湿热迷蒙的水汽与颗粒粗粝的 35mm 电影胶片肌理。微微倾斜的 28mm 广角手持构图，极致疏离、暧昧、充满宿命感的都市浪漫电影瞬间。",
+    "prompt_en": "Evocative 1990s Hong Kong arthouse cinema 35mm film still inspired by Wong Kar-Wai's Chungking Express, widescreen 16:9. Inside a narrow humid vintage Hong Kong tiled corridor opening onto a rainy neon alley, {{subject_en}} leans quietly against weathered jade-green tiles lost in thought while passing figures dissolve into dreamy 1/15s slow-shutter step-printed motion trails around them, leaving the protagonist's face poignantly sharp. Saturated moody fluorescent emerald-green lighting colliding with bleeding magenta and warm amber neon glow from outside, palpable humid haze, tactile chunky 35mm Kodak film grain, slightly canted 28mm handheld framing, aching poetic urban solitude.",
+    "vars": [
+      {
+        "key": "subject",
+        "label": "主角描写",
+        "default": "身穿复古酒红丝绸衬衫、神情迷离的年轻女子"
+      },
+      {
+        "key": "subject_en",
+        "label": "主角(英)",
+        "default": "a wistful young East Asian woman in a vintage burgundy silk shirt"
+      }
+    ],
+    "tips": "还原港片抽帧慢门感的关键在于制造「动静对比」：主角静止清晰 + 周围路人与霓虹拖出 1/15s 残影，再锁定绿/红/暖橙三色。",
+    "img": "case-33",
+    "aspect": "16:9",
+    "gen_prompt": "Evocative 1990s Hong Kong arthouse 35mm cinema still, widescreen 16:9. In a narrow humid vintage tiled corridor beside a rainy neon street, a wistful young East Asian woman in a burgundy silk shirt leans quietly against weathered green tiles, sharp in focus while passersby streak past in dreamy slow-shutter motion blur trails. Rich emerald fluorescent light clashing with bleeding crimson and warm amber neon signs, humid night mist, authentic coarse 35mm film grain, handheld 28mm cinema aesthetic.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-34",
+    "category": "image",
+    "sub": "电影空间",
+    "title": "北欧极光下的全景落地窗木屋暖炉室内",
+    "title_en": "Nordic Glass Cabin Interior Under Northern Lights",
+    "desc": "壁炉柴火暖橘光 vs 窗外漫天翠绿极光与蓝调雪原，极致冷暖对比的建筑杂志级梦幻空间。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "入门",
+    "tags": [
+      "建筑空间",
+      "极光",
+      "冷暖对比",
+      "室内设计"
+    ],
+    "prompt": "顶级建筑与生活方式杂志实拍摄影，16:9 宽幅。挪威北极圈雪原深处的一座极简北欧现代原木玻璃小屋室内，一整面顶天立地的无框全景落地玻璃窗外，漆黑静谧的蓝调雪山夜空正舞动着壮丽璀璨的{{sky_phenomenon}}，茫茫积雪松林泛着幽蓝微光。室内则是令人极度向往的温暖庇护所：黑色极简悬吊铸铁壁炉里跳动着噼啪作响的橘红柴火，一张低矮的米白羊羔绒沙发配着厚实羊毛毯与原木矮几，几上放着两杯温热红酒与翻开的画册。壁炉的浓烈暖琥珀光与窗外清冽的极光蓝绿冷光形成绝美冷暖呼应，24mm 建筑移轴镜头保持线条笔直，真实细腻、让人一眼想立刻动身去隐居。",
+    "prompt_en": "Architectural Digest caliber wide interior photograph, 16:9, inside a minimalist Nordic timber-and-glass cabin nestled deep in the snowy Norwegian wilderness at night. Through a towering floor-to-ceiling frameless glass wall, {{sky_phenomenon_en}} dances luminously across a deep arctic starlit sky above snow-blanketed pine ridges. Inside, a sleek suspended black cast-iron fireplace crackles with warm amber flames beside a low bouclé sofa draped in wool throws and an oak coffee table holding two glasses of mulled wine and an open art book. Breathtaking warm firelight versus glacial blue-green exterior contrast, 24mm architectural tilt-shift lens keeping verticals dead-straight, serene cozy escapism.",
+    "vars": [
+      {
+        "key": "sky_phenomenon",
+        "label": "窗外天象",
+        "default": "如丝绸般流动的翠绿与幽紫北极光"
+      },
+      {
+        "key": "sky_phenomenon_en",
+        "label": "天象(英)",
+        "default": "vivid ribbons of emerald-green and faint violet Aurora Borealis"
+      }
+    ],
+    "tips": "建筑室内摄影最稳的构图公式就是「室内强暖光源（壁炉/台灯）× 窗外强冷自然景（极光/蓝调雪山/海浪）」+ `24mm tilt-shift` 保持门窗竖线笔直不畸变。",
+    "img": "case-34",
+    "aspect": "16:9",
+    "gen_prompt": "Architectural Digest caliber wide interior photograph inside a minimalist Nordic timber cabin in snowy Norway at night. Through a massive floor-to-ceiling frameless glass window, vivid ribbons of emerald-green Aurora Borealis shimmer across the starlit arctic sky over snow-covered pines. Inside, a suspended black fireplace glows with warm orange flames next to a cream boucle sofa with wool blankets and an oak table with two warm mugs. Stunning warm amber interior versus glacial blue-green exterior light contrast, 24mm tilt-shift architectural lens, photorealistic serene luxury.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-35",
+    "category": "image",
+    "sub": "电影空间",
+    "title": "沙丘废土美学巨构遗址与孤寂旅人",
+    "title_en": "Dune-Style Brutalist Monolith & Lone Traveler",
+    "desc": "维伦纽瓦式宏大尺度美学：漫天黄金沙雾、巍峨残破的巨型几何石碑与极小旅人剪影。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "Flux"
+    ],
+    "level": "进阶",
+    "tags": [
+      "科幻史诗",
+      "沙丘美学",
+      "巨物恐惧",
+      "概念电影"
+    ],
+    "prompt": "丹尼斯·维伦纽瓦电影级科幻史诗广角静帧，16:9 变形宽银幕。无边无际的金色与赭石色荒漠沙海之中，一座高达数百米、造型如古老外星粗野主义几何方尖碑的{{monolith}}半埋在连绵起伏的沙丘之下，表面布满风蚀凹痕与微弱神秘的几何刻槽。低垂的苍白烈日在漫天流动的金色沙暴薄雾中投射出雄伟的斜向体积光柱。画面下方极远处，一名身披风沙斗篷的渺小孤寂旅人牵着微型履带探测机缓缓前行，构成震撼人心的极端尺度反差（Mega-scale contrast）。克制的单色暖沙与深褐阴影电影调色，细腻沙粒漂浮感与胶片颗粒，庄严、苍茫、极具沉浸感的科幻视觉奇观。",
+    "prompt_en": "Denis Villeneuve inspired epic sci-fi cinematic widescreen establishing still, 16:9 anamorphic. Rising hundreds of meters from an endless ocean of wind-sculpted ochre sand dunes stands a colossal half-buried brutalist {{monolith_en}}, its weathered monolithic surface scarred by centuries of desert wind and faint geometric monolith carvings. A low pale sun pierces through drifting golden sandstorm haze casting monumental diagonal light shafts. Far in the lower foreground, a tiny lone traveler in a wind-whipped desert cloak walks beside a miniature crawler drone, creating breathtaking megastructure scale contrast. Restrained monochromatic warm sand and deep umber color grade, subtle anamorphic flare, fine film grain, solemn sci-fi awe.",
+    "vars": [
+      {
+        "key": "monolith",
+        "label": "巨构建筑",
+        "default": "巨型半倾倒粗野主义环形石碑遗址"
+      },
+      {
+        "key": "monolith_en",
+        "label": "巨构(英)",
+        "default": "tilted brutalist stone ring megastructure ruin"
+      }
+    ],
+    "tips": "制造「巨物史诗感」最简单有效的三要素：① 极小的人物剪影做尺度锚点；② 漫天沙雾/空气透视拉开距离；③ 克制单色系调色拒绝花哨彩色。",
+    "img": "case-35",
+    "aspect": "16:9",
+    "gen_prompt": "Epic sci-fi cinematic widescreen establishing shot, 16:9 anamorphic. Rising hundreds of meters out of endless wind-carved ochre desert dunes stands a colossal half-buried brutalist stone ring monolith ruin weathered by sandstorms. A low pale sun cuts through hazy golden dust storms casting vast volumetric light beams. Tiny in the lower foreground, a solitary cloaked traveler stands gazing up at the megastructure for awe-inspiring scale. Desaturated monochromatic sand and deep bronze film grading, fine cinematic grain, monumental sci-fi atmosphere.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  },
+  {
+    "id": "case-36",
+    "category": "image",
+    "sub": "电影空间",
+    "title": "80 年代加州日落海岸复古敞篷车胶片大片",
+    "title_en": "1980s California Sunset Convertible Film Still",
+    "desc": "粉紫渐变落日太平洋公路、棕榈树剪影与复古敞篷车，哈苏中画幅柔和眩光与柯达颗粒。",
+    "models": [
+      "Nano Banana Pro",
+      "Midjourney v7",
+      "GPT-Image"
+    ],
+    "level": "入门",
+    "tags": [
+      "公路电影",
+      "复古胶片",
+      "加州日落",
+      "汽车摄影"
+    ],
+    "prompt": "充满怀旧公路电影气息的 1980 年代复古胶片实拍大片，16:9 宽画幅。美国加州一号太平洋海岸公路弯道旁，一辆漆面温润反光的{{vintage_car}}安静停靠在悬崖观景台边缘，面向波光粼粼的落日大海。傍晚天际被晚霞晕染成极其梦幻的蜜桃粉、暖杏橘与薰衣草紫渐变，几棵纤细高挑的加州棕榈树在海风中形成舒展剪影，落日余晖在经典镀铬保险杠与车身曲线上流淌出温暖的金色拉丝反光。使用哈苏中画幅相机搭配柯达 Portra 800 胶片拍摄，带有迷人柔和的逆光镜头光晕、细腻复古颗粒与微微褪色的怀旧色温，自由、浪漫、充满黄金年代的公路诗意。",
+    "prompt_en": "Nostalgic 1980s road-movie medium-format film photograph, widescreen 16:9. Parked calmly along a scenic cliffside turnout overlooking the Pacific Coast Highway in California sits a gleaming {{vintage_car_en}} facing the glowing sunset ocean. The twilight horizon melts from warm apricot-gold through peach-pink into soft lavender-violet, framed by slender silhouetted California palm trees swaying in the ocean breeze while low golden sunbeams trace silky reflections along chrome bumpers and classic bodywork. Shot on Hasselblad medium format with Kodak Portra 800 film, dreamy gentle backlit lens flare, authentic organic grain, slightly faded warm nostalgic tones, timeless coastal freedom.",
+    "vars": [
+      {
+        "key": "vintage_car",
+        "label": "复古车型",
+        "default": "经典奶油白配酒红真皮内饰的 1970s 保时捷复古敞篷跑车"
+      },
+      {
+        "key": "vintage_car_en",
+        "label": "车型(英)",
+        "default": "classic cream-white 1970s vintage convertible sports car with burgundy leather interior"
+      }
+    ],
+    "tips": "怀旧公路风和汽车美学大片，锁定 `Hasselblad medium format` + `Kodak Portra 800` + `chrome bumper sunset reflections` 就能稳定出绝美色调。",
+    "img": "case-36",
+    "aspect": "16:9",
+    "gen_prompt": "Nostalgic 1980s road-movie medium-format film photograph, 16:9. Parked at a cliffside turnout along California's Pacific Coast Highway sits a classic cream-white 1970s vintage convertible sports car with burgundy leather seats facing the sunset ocean. Twilight sky glowing in peach-pink, warm apricot, and soft lavender framed by tall silhouetted palm trees. Low sunset light reflects warmly across chrome trim and curves. Hasselblad medium format, Kodak Portra 800 film grain, subtle dreamy lens flare, romantic vintage coastal mood.",
+    "source": {
+      "type": "original",
+      "name": "Spectra Lab · 创意图鉴",
+      "url": ""
+    }
+  }
+]

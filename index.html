@@ -51,15 +51,15 @@
       <canvas class="hero__canvas" id="prismCanvas"></canvas>
       <div class="hero__rays" id="rayLabels"></div>
       <div class="hero__content">
-        <p class="eyebrow"><span class="dot"></span> Prompt Refraction Lab · v1.0</p>
+        <p class="eyebrow"><span class="dot"></span> Prompt Refraction Lab · v2.0</p>
         <h1 class="hero__title">
           <span class="line"><span>一句提示词，</span></span>
           <span class="line"><span>折射<i class="serif">整片</i>创作光谱</span></span>
         </h1>
-        <p class="hero__sub">面向开发者的 AI 提示词模板大全：从图像、视频到 UI、前后端架构，从游戏 3D 特效到大型工程与逆向分析。<br/>每一束光，都是一套可复用、可调制、可落地的提示词。</p>
+        <p class="hero__sub">面向开发者的 AI 提示词模板大全：从写实人像与脑洞生图、视频镜头到 UI、前后端架构，从游戏 3D 特效到大型工程与逆向分析。<br/>每一束光，都附可直复制的实战提示词与参考图例。</p>
         <div class="hero__cta">
-          <a class="btn btn--light" href="#library" data-link>进入模板库 <span>→</span></a>
-          <a class="btn btn--ghost" href="#anatomy" data-link>先学会解剖提示词</a>
+          <a class="btn btn--light" href="#gallery" data-link>看 48 组参考图例 <span>→</span></a>
+          <a class="btn btn--ghost" href="#library" data-link>进入全部模板库</a>
         </div>
         <dl class="hero__stats">
           <div><dt data-count="templates">0</dt><dd>提示词模板</dd></div>
@@ -110,7 +110,7 @@
       <div class="toolbar" id="toolbar">
         <div class="search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="search" type="search" placeholder="搜索标题、标签、模型、内容… 例如：Veo 镜头 / Ghidra / 落地页" autocomplete="off" />
+          <input id="search" type="search" placeholder="搜索中英文提示词、标签、模型… 例如：居家自拍 / 咖啡杯 / Veo / Ghidra" autocomplete="off" />
         </div>
         <div class="chips" id="catChips"></div>
         <div class="filters">
@@ -121,11 +121,16 @@
             <button data-v="github">GitHub</button>
             <button data-v="web">设计站</button>
           </div>
-          <div class="seg" id="lvlSeg">
-            <button data-v="all" class="on">全部</button>
-            <button data-v="入门">入门</button>
-            <button data-v="进阶">进阶</button>
-            <button data-v="专家">专家</button>
+          <div class="filters__right">
+            <button class="filter-toggle" id="imgOnlyBtn" type="button" aria-pressed="false">
+              <i class="filter-toggle__dot"></i>只看带参考图例 <small id="imgOnlyCount">48</small>
+            </button>
+            <div class="seg" id="lvlSeg">
+              <button data-v="all" class="on">全部</button>
+              <button data-v="入门">入门</button>
+              <button data-v="进阶">进阶</button>
+              <button data-v="专家">专家</button>
+            </div>
           </div>
         </div>
       </div>
@@ -136,16 +141,15 @@
 
     <!-- GALLERY -->
     <section class="gallery" id="gallery">
-      <div class="gallery__pin">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="eyebrow">04 · Refraction Gallery</p>
-            <h2>图例画廊：<i class="serif">提示词 → 作品</i></h2>
-          </div>
-          <p class="section-sub">站内所有配图均由本库提示词经 Gemini 图像模型（Nano Banana 系列）实际生成，点击查看完整提示词。</p>
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">04 · Visual Prompt Gallery</p>
+          <h2>实拍图例画廊 <span class="count" id="galCount">48</span></h2>
         </div>
-        <div class="gallery__track" id="galleryTrack"></div>
+        <p class="section-sub">每张参考案例图均由对应提示词实际生成，按自然画幅完整展示。涵盖写实人像、脑洞创意、商业电商、国风动漫、3D 潮玩、平面 UI 与电影空间，点击即可复制中英双语完整提示词并在线调参。</p>
       </div>
+      <div class="chips chips--small" id="galleryChips"></div>
+      <div class="gallery__wall" id="galleryWall"></div>
     </section>
 
     <!-- ACADEMY -->
@@ -215,10 +219,10 @@
     <div class="footer__big">SPECTRA</div>
     <div class="footer__cols">
       <div><h4>关于</h4><p>SPECTRA 提示词光谱馆是一个开源的 AI 开发与创作提示词模板库。所有原创模板以 MIT 协议开源，社区来源保留原作者署名与链接。</p></div>
-      <div><h4>贡献</h4><p>在 <code>data/templates/*.json</code> 中按 Schema 新增模板并提交 PR；或在 Issues 投稿你在 X / GitHub 发现的优质提示词。</p></div>
-      <div><h4>链接</h4><p><a href="https://github.com/HaizhuAI/HaizhuDesignPrompt" target="_blank" rel="noopener">GitHub 仓库</a><br/><a href="#library" data-link>模板库</a> · <a href="#academy" data-link>教程</a> · <a href="#observatory" data-link>项目星图</a> · <a href="#radar" data-link>设计雷达</a></p></div>
+      <div><h4>贡献</h4><p>在 <code>data/creative-cases.json</code> 或 <code>data/templates/*.json</code> 中按 Schema 新增模板并提交 PR；或在 Issues 投稿你在 X / GitHub 发现的优质提示词。</p></div>
+      <div><h4>链接</h4><p><a href="https://github.com/HaizhuAI/HaizhuDesignPrompt" target="_blank" rel="noopener">GitHub 仓库</a><br/><a href="#gallery" data-link>图例画廊</a> · <a href="#library" data-link>模板库</a> · <a href="#academy" data-link>教程</a> · <a href="#observatory" data-link>项目星图</a> · <a href="#radar" data-link>设计雷达</a></p></div>
     </div>
-    <p class="footer__copy">© 2026 Spectra Lab · Built with Vite + GSAP + Canvas · v1.0</p>
+    <p class="footer__copy">© 2026 Spectra Lab · Built with Vite + GSAP + Canvas · v2.0</p>
   </footer>
 
   <!-- Composer modal -->
@@ -237,6 +241,15 @@
       <div class="palette__input"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="paletteInput" placeholder="搜索提示词模板、项目、教程…" autocomplete="off" /><kbd>Esc</kbd></div>
       <ul class="palette__list" id="paletteList"></ul>
     </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" data-lb-close aria-label="关闭大图">✕</button>
+    <figure class="lightbox__fig">
+      <img id="lightboxImg" alt="" />
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
   </div>
 
   <div class="toast" id="toast"></div>
