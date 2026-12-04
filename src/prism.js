@@ -30,7 +30,7 @@ export function initPrism(canvas, labelsEl, onPick) {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0)
     const mobile = w < 760
     size = mobile ? Math.min(w * 0.42, 200) : Math.min(w * 0.2, h * 0.42, 340)
-    cx = mobile ? w * 0.56 : w * 0.6
+    cx = mobile ? w * 0.5 : w * 0.6
     cy = mobile ? h * 0.8 : h * 0.52
   }
 
@@ -188,6 +188,7 @@ export function initPrism(canvas, labelsEl, onPick) {
 
   const hero = canvas.parentElement
   hero.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return
     const r = canvas.getBoundingClientRect()
     tmx = (e.clientX - r.left) / r.width; tmy = (e.clientY - r.top) / r.height
     if (!e.target.closest('.ray-label')) hot = pickRay(e.clientX - r.left, e.clientY - r.top)
